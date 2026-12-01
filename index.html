@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Ramo Works — We Build What Connects People</title>
+<meta name="description" content="Ramo Works is a Washington, DC product studio building apps, events, and websites that bridge the gaps between people, businesses, and communities." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-2:#f4f1ec;
+    --bg-3:#111110;
+    --ink:#141311;
+    --ink-2:#3d3a36;
+    --muted:#6f6a63;
+    --line:#e6e0d6;
+    --accent:#e94e1b;
+    --accent-ink:#ffffff;
+    --accent-soft:#fff0e9;
+    --green:#0f6b4f;
+    --green-soft:#e6f2ec;
+    --gold:#b7791f;
+    --gold-soft:#fdf3d7;
+    --card:#ffffff;
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121110;
+      --bg-2:#1c1a18;
+      --bg-3:#f4f1ec;
+      --ink:#f5f2ed;
+      --ink-2:#d8d2c9;
+      --muted:#a8a099;
+      --line:#2e2a26;
+      --accent:#ff6b35;
+      --accent-soft:#2b1a12;
+      --green-soft:#122a22;
+      --gold-soft:#2b2310;
+      --card:#1a1816;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* Nav */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.02em;font-size:22px;text-decoration:none;line-height:1}
+  .brand span{color:var(--accent)}
+  .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+  .navlinks{display:none;gap:4px;flex-wrap:wrap}
+  .navlinks a{text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:999px}
+  .navlinks a:hover{background:var(--bg-2)}
+  .navcta{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;white-space:nowrap}
+  @media(min-width:860px){.navlinks{display:flex}}
+  /* Hero */
+  .hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+  .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  h1,h2,h3{font-family:"Archivo",sans-serif;line-height:.95;letter-spacing:-.03em;margin:0}
+  h1{font-size:clamp(44px,9vw,84px);font-weight:900;margin:18px 0 18px;max-width:900px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lede{font-size:clamp(18px,2.6vw,22px);line-height:1.55;color:var(--ink-2);max-width:720px;margin:0}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid var(--ink)}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .hero-proof{display:grid;grid-template-columns:1fr;gap:0;margin-top:36px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .proof{padding:18px;background:var(--card)}
+  .proof + .proof{border-top:1px solid var(--line)}
+  .proof b{font-family:"Archivo",sans-serif;font-size:28px;display:block;line-height:1}
+  .proof span{font-size:13px;color:var(--muted);font-weight:600}
+  @media(min-width:760px){.hero-proof{grid-template-columns:repeat(4,1fr)}.proof + .proof{border-top:none;border-left:1px solid var(--line)}}
+  /* Sections */
+  section{padding:56px 0}
+  .section-head{max-width:760px;margin-bottom:28px}
+  .section-head h2{font-size:clamp(32px,5.5vw,52px);font-weight:900;margin-bottom:12px}
+  .section-head p{color:var(--ink-2);font-size:17px;margin:0}
+  .label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  /* Problem */
+  .problem-grid{display:grid;gap:16px}
+  @media(min-width:860px){.problem-grid{grid-template-columns:repeat(3,1fr)}}
+  .problem{background:var(--bg-2);border-radius:var(--radius);padding:24px}
+  .problem .num{font-family:"Archivo",sans-serif;font-weight:900;font-size:14px;color:var(--accent);letter-spacing:.08em}
+  .problem h3{font-size:22px;margin:10px 0 8px;line-height:1.05}
+  .problem p{margin:0;color:var(--ink-2);font-size:15px}
+  .bridge{margin-top:20px;background:var(--bg-3);color:var(--bg);border-radius:var(--radius);padding:26px}
+  @media (prefers-color-scheme: dark){.bridge{background:#f4f1ec;color:#141311}}
+  .bridge h3{font-size:clamp(24px,4vw,34px);max-width:700px}
+  .bridge p{opacity:.85;max-width:700px;margin:10px 0 0}
+  /* Filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .filter{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+  .filter[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  /* Work list */
+  .work{display:grid;gap:16px}
+  .work-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:18px}
+  @media(min-width:860px){.work-card{grid-template-columns:1.1fr .9fr;padding:28px}}
+  .work-card h3{font-size:28px;line-height:1}
+  .work-card .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:999px;margin-bottom:12px}
+  .tag-community{background:var(--green-soft);color:var(--green)}
+  .tag-events{background:var(--accent-soft);color:var(--accent)}
+  .tag-family{background:#e9e7ff;color:#3b2fb5}
+  @media (prefers-color-scheme: dark){.tag-family{background:#221f3d;color:#b9b2ff}}
+  .tag-business{background:var(--gold-soft);color:var(--gold)}
+  .work-card p.desc{color:var(--ink-2);margin:10px 0 0;font-size:16px}
+  .ps{display:grid;gap:12px}
+  .ps div{border-top:1px solid var(--line);padding-top:12px}
+  .ps dt{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .ps dd{margin:0;font-size:15px;color:var(--ink-2)}
+  .ps dd strong{color:var(--ink)}
+  /* Who */
+  .who{background:var(--bg-2)}
+  .who-grid{display:grid;gap:16px}
+  @media(min-width:860px){.who-grid{grid-template-columns:repeat(3,1fr)}}
+  .who-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .who-card h3{font-size:21px;margin-bottom:8px}
+  .who-card p,.who-card li{font-size:15px;color:var(--ink-2)}
+  .who-card ul{margin:12px 0 0;padding-left:18px}
+  .who-card li{margin:6px 0}
+  /* How */
+  .steps{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .step{display:grid;gap:6px;padding:22px;background:var(--card)}
+  .step + .step{border-top:1px solid var(--line)}
+  @media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr)}.step + .step{border-top:none;border-left:1px solid var(--line)}}
+  .step b{font-family:"Archivo",sans-serif;font-size:32px;color:var(--accent);line-height:1}
+  .step h3{font-size:18px}
+  .step p{margin:0;font-size:14px;color:var(--ink-2)}
+  /* Investor */
+  .investor{display:grid;gap:20px}
+  @media(min-width:860px){.investor{grid-template-columns:1.05fr .95fr}}
+  .investor-box{border-radius:20px;padding:26px;background:var(--ink);color:var(--bg)}
+  .investor-box h3{font-size:28px;margin-bottom:12px}
+  .investor-box p{opacity:.88}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 44px;position:relative;font-size:15px;color:var(--ink-2)}
+  .checklist li::before{content:"✓";position:absolute;left:16px;top:14px;font-weight:900;color:var(--green)}
+  .checklist li strong{color:var(--ink);display:block}
+  /* CTA */
+  .cta{background:var(--accent);color:#fff;border-radius:24px;padding:32px 24px;text-align:left}
+  .cta h2{font-size:clamp(30px,6vw,48px);color:#fff}
+  .cta p{font-size:17px;opacity:.92;max-width:620px}
+  .cta .btn{background:#fff;color:#141311;border-color:#fff}
+  .cta .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+  footer{padding:32px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  .status{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px solid var(--line);margin-left:8px;vertical-align:middle}
+  .status-live{background:var(--green-soft);color:var(--green);border-color:transparent}
+  .status-build{background:var(--gold-soft);color:var(--gold);border-color:transparent}
+  .status-demo{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+  .hidden{display:none !important}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">RAMO<span> WORKS</span><small>Washington, DC • Est. by Omar Rashad Ahmed</small></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#problem">The Problem</a>
+      <a href="#work">Everything We Do</a>
+      <a href="#who">Who It's For</a>
+      <a href="#how">How We Work</a>
+      <a href="#partners">Partners &amp; Investors</a>
+    </nav>
+    <a class="navcta" href="#contact">Start a Conversation →</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <span class="kicker">Product Studio • Community • Technology</span>
+    <h1>We build what <em>connects</em> people who are disconnected.</h1>
+    <p class="lede">Ramo Works is a Washington, DC studio that turns real, everyday problems into working products — apps, events, and websites people can actually use. Not ideas on paper. Things you can tap, join, book, learn from, and share. This is the public site for ramoworks.com — the domain we own, with hosting connection in progress.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#work">See everything we do</a>
+      <a class="btn btn-ghost" href="#partners">For partners &amp; investors</a>
+    </div>
+    <div class="hero-proof" aria-label="Ramo Works at a glance">
+      <div class="proof"><b>11</b><span>Products &amp; programs under one roof — each labeled by status</span></div>
+      <div class="proof"><b>ramoworks.com</b><span>Domain owned — hosting connection in progress</span></div>
+      <div class="proof"><b>DC</b><span>Rooted in Washington, built for everywhere</span></div>
+      <div class="proof"><b>2 sides</b><span>For-profit studio + Home Rule nonprofit</span></div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Why we exist</div>
+        <h2>The problem is disconnection.</h2>
+        <p>Almost every product we build starts the same way: people who should be connected, aren't. The information exists. The people exist. The bridge doesn't.</p>
+      </div>
+      <div class="problem-grid">
+        <article class="problem">
+          <div class="num">GAP 01</div>
+          <h3>People can't find what's happening</h3>
+          <p>A court is packed or empty and nobody knows until they drive there. A neighborhood's history is rich but scattered. An event is happening and the guest list lives in three different apps.</p>
+        </article>
+        <article class="problem">
+          <div class="num">GAP 02</div>
+          <h3>Families face big moments alone</h3>
+          <p>A mom recovering from a stroke can't work a phone to call her kids. A family facing divorce defaults to lawyers because no one showed them a calmer path. The support exists — it just isn't reachable.</p>
+        </article>
+        <article class="problem">
+          <div class="num">GAP 03</div>
+          <h3>Small businesses &amp; nonprofits get left behind on tech</h3>
+          <p>Most people don't know what a domain is, let alone how to build a website, run an event, or sell online. Agencies charge for confusion. Good ideas stall before they ever launch.</p>
+        </article>
+      </div>
+      <div class="bridge">
+        <h3>Our principle: bridge the gap.</h3>
+        <p>Everything Ramo Works and Home Rule build has to connect two sides that are currently apart — mediation instead of only lawyers, free learning alongside paid expertise, a family's voice reaching a hospital room, a player's phone reaching a live court. If it doesn't bridge a gap, we don't build it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">The full catalog</div>
+        <h2>Everything we do — and the problem each thing solves.</h2>
+        <p>This is the page to send someone who asks, “So what is Ramo Works?” Every product below is real work, built under the same roof and the same standard.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter products">
+        <button class="filter" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="community" aria-pressed="false">Community &amp; Culture</button>
+        <button class="filter" data-filter="events" aria-pressed="false">Events &amp; Play</button>
+        <button class="filter" data-filter="family" aria-pressed="false">Health &amp; Family</button>
+        <button class="filter" data-filter="business" aria-pressed="false">Business &amp; Web</button>
+      </div>
+
+      <div class="work" id="workList">
+
+        <article class="work-card" data-cat="community">
+          <div>
+            <span class="tag tag-community">Community &amp; Culture</span>
+            <h3>DC Stories <span class="status status-build">In active build</span></h3>
+            <p class="desc">An interactive home for Washington, DC's stories — maps, neighborhood history, go-go and cultural trails, weekly trivia, and leaderboards that turn learning the city into a game you play with other people.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>DC's history and culture are <strong>scattered, hard to discover, and easy to lose</strong> — especially for young people and visitors.</dd></div>
+            <div><dt>What it solves</dt><dd>One place to <strong>explore, learn, and compete</strong> — so the city's stories stay alive and bring people together.</dd></div>
+            <div><dt>Who it's for</dt><dd>Residents, students, visitors, schools, and cultural partners.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="events">
+          <div>
+            <span class="tag tag-events">Events &amp; Play</span>
+            <h3>EventTraq <span class="status status-build">In build</span></h3>
+            <p class="desc">Event management being rebuilt for how events actually run today — guest lists, check-ins, scans, and follow-up in one system. It's the modern rebuild of TRAQ-IT, the Ahmed family's original event technology business. The core codebase is being unpacked and rebuilt now — this is the foundation the bar app depends on.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>Organizers juggle <strong>spreadsheets, paper lists, and disconnected tools</strong> — and lose track of who came and what worked.</dd></div>
+            <div><dt>What it solves</dt><dd><strong>One system from invite to door to follow-up</strong>, so an event becomes an audience you actually own.</dd></div>
+            <div><dt>Who it's for</dt><dd>Event organizers, venues, brands, festivals, and pop-ups.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="events">
+          <div>
+            <span class="tag tag-events">Events &amp; Play</span>
+            <h3>Bar Trivia &amp; Game Nights <span class="status status-build">In build — follows EventTraq</span></h3>
+            <p class="desc">Designed as a host-run live room for bars and venues: Trivia Night, Movie Night, and Game Night. Players will join in seconds by QR code with just a name — no app download — and climb a live leaderboard (10 / 8 / 6 / 4 / 2 / 1 points). Hosts will run the built-in category library or build their own custom sets. The verified DC question bank (294 questions) is finished; the live room ships once EventTraq is unpacked.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>Bars need <strong>weeknight crowds</strong>, but trivia is either paper-slow or app-clunky — and the venue keeps none of the audience.</dd></div>
+            <div><dt>What it solves</dt><dd>A night that <strong>fills seats and builds a guest list</strong> at the same time, because every trivia night is also an EventTraq event.</dd></div>
+            <div><dt>Who it's for</dt><dd>Bars, restaurants, hosts, and private event organizers.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="events community">
+          <div>
+            <span class="tag tag-events">Events &amp; Play</span>
+            <h3>Pickleball — The Crew's Home <span class="status status-build">In build</span></h3>
+            <p class="desc">A live-court app for pickleball addicts: see who's at the court right now, what level they're playing, how long the wait is, and get into a fair game — then keep every game in your history. Built with community partners including Melanin Pickleball and BB&amp;B Pickleball.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>Nobody tells the <strong>live truth about open play</strong>. Directories are stale, courts are overcrowded, levels can't be trusted, and players need 4–5 apps to do one thing.</dd></div>
+            <div><dt>What it solves</dt><dd><strong>One link answers it all:</strong> where are my people, is the level right, and can I get a fair game — before you drive over.</dd></div>
+            <div><dt>Who it's for</dt><dd>Players, leagues, clubs, and city parks departments.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="family">
+          <div>
+            <span class="tag tag-family">Health &amp; Family</span>
+            <h3>Gigi's Family Companion <span class="status status-live">Built &amp; ready</span></h3>
+            <p class="desc">An iPad companion built for Omar's mom, Gwen “Gigi” Ahmed, recovering from a stroke at Future Care Rehabilitation. A familiar family voice greets her when she wakes, family photos fill the first screen, and one tap reaches Ava, Rasheedah, Jamal, Omar, Jameel, or Aqeel. It follows what she wants to talk about — family history and memory prompts — and turns speech, attention, and progress into a clear report for the family, instead of relying only on staff notes.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>A loved one in rehab is <strong>cut off from family all day</strong> because she can't work a phone — and families can't see how recovery is really going.</dd></div>
+            <div><dt>What it solves</dt><dd><strong>All-day family connection without needing to operate a device</strong>, plus honest, measured progress the whole family can see.</dd></div>
+            <div><dt>Who it's for</dt><dd>Families first — designed with one family, built to help many in rehab and care.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="family business">
+          <div>
+            <span class="tag tag-family">Health &amp; Family</span>
+            <h3>Mediation, Not Just Lawyers <span class="status status-live">Built</span></h3>
+            <p class="desc">With Mei Miles of My Mindful Divorce — Virginia Supreme Court–certified family mediator and Home Rule's Preferred mediation consultant for DC — we built a clearer path through divorce and family conflict: a decision tool (lawyer, mediation, or both together), co-parenting and parenting-plan tools, and free learning for everyone.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>People <strong>default to lawyers</strong> because no one explains the calmer, often cheaper mediation path — and families who can't pay get nothing.</dd></div>
+            <div><dt>What it solves</dt><dd><strong>Understand your options first, then choose.</strong> Bookings route to Mei; learning is free for all, and families who can't afford fees are served free through the Home Rule nonprofit.</dd></div>
+            <div><dt>Who it's for</dt><dd>Couples and parents, mediation practices, courts, and community mediation centers.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="business">
+          <div>
+            <span class="tag tag-business">Business &amp; Web</span>
+            <h3>Websites, Done For You <span class="status status-live">Service open</span></h3>
+            <p class="desc">Our service for people with an idea and no tech team: you tell us the idea, we make the logo, build the website on our platform, and handle the domain end-to-end — explaining what a domain is in plain words, finding the right name, buying it, setting it up, and handing it over working.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>Most people stall at step one. <strong>Domains, hosting, and builders are a foreign language</strong>, so good businesses never get online.</dd></div>
+            <div><dt>What it solves</dt><dd><strong>One flow, idea to live website</strong> — no jargon, no loose ends, and a site you actually own.</dd></div>
+            <div><dt>Who it's for</dt><dd>Small businesses, creators, nonprofits, and first-time founders. ramoworks.com — domain purchased, hosting being connected — is our own first example in progress.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="business community">
+          <div>
+            <span class="tag tag-business">Business &amp; Web</span>
+            <h3>Ava's Dollhouse &amp; Young Builders <span class="status status-live">Live</span></h3>
+            <p class="desc">A kid-friendly store for Ava — nine years old — to sell her dolls, with orders handled by her mom, Rasheedah. It's also our proof of a bigger idea: young people don't just use what we build, they build and sell with it. Through Home Rule, Omar teaches hands-on classes — including parent-and-child sessions — so families learn AI and building together instead of fearing it.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>Kids and parents hear “AI slop” and <strong>fear the tools that could help them create and earn</strong>.</dd></div>
+            <div><dt>What it solves</dt><dd><strong>Learning by launching something real</strong> — a store, a site, a game — with a trusted adult beside you.</dd></div>
+            <div><dt>Who it's for</dt><dd>Young creators, parents, students, and community programs.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="community">
+          <div>
+            <span class="tag tag-community">Community &amp; Culture</span>
+            <h3>Home Rule — The Nonprofit Side <span class="status status-live">Active</span></h3>
+            <p class="desc">Home Rule is the nonprofit behind the festival work, DC Stories, and our free learning. It's the other half of the model: Ramo Works builds and earns where people can pay; Home Rule makes sure the learning, the culture, and the help reach people who can't.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>Communities are asked to <strong>pay for access to their own culture and education</strong>, or go without.</dd></div>
+            <div><dt>What it solves</dt><dd><strong>Free learning and free services, funded by the work that can pay</strong> — one mission, two doors.</dd></div>
+            <div><dt>Who it's for</dt><dd>Families, students, neighborhood partners, sponsors, and funders.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="business">
+          <div>
+            <span class="tag tag-business">Business &amp; Web</span>
+            <h3>TrendPulse <span class="status status-demo">Working demo</span></h3>
+            <p class="desc">A product-signal demo built for a partner: it surfaces what products are trending and — crucially — shows buyers committing before inventory is bought, so money isn't spent guessing. It's an example of how fast Ramo Works can turn a partner's idea into something they can tap through on their phone.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>Sellers <strong>buy inventory on hunches</strong> and get stuck with what nobody wanted.</dd></div>
+            <div><dt>What it solves</dt><dd><strong>Demand first, buying second:</strong> see the signal and the buyer commits before you spend.</dd></div>
+            <div><dt>Who it's for</dt><dd>Sellers, buyers, and partners testing a commerce idea before funding it.</dd></div>
+          </dl>
+        </article>
+
+        <article class="work-card" data-cat="business community">
+          <div>
+            <span class="tag tag-business">Business &amp; Web</span>
+            <h3>The Private Table <span class="status status-demo">Working demo</span></h3>
+            <p class="desc">A verified, invite-only demo for off-market deals and travel meetups: pick a city, browse members, turn on Travel Mode, and run a due-diligence checklist before any deal moves. Built alongside TrendPulse as a second partner concept, with market reality built in — not hidden.</p>
+          </div>
+          <dl class="ps">
+            <div><dt>The problem</dt><dd>The best deals and connections happen <strong>off-market and by word of mouth</strong>, with no trusted, private place to verify people and do diligence.</dd></div>
+            <div><dt>What it solves</dt><dd>A <strong>private, verified room</strong> where members can meet, travel, and check a deal properly before committing.</dd></div>
+            <div><dt>Who it's for</dt><dd>Invited members, investors, and partners exploring private deal flow.</dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section id="who" class="who">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Who it's for</div>
+        <h2>Different doors, same house.</h2>
+        <p>Like Zynga built many games under one brand, Ramo Works builds many products under one roof — sharing one platform, one audience, and one standard of care.</p>
+      </div>
+      <div class="who-grid">
+        <article class="who-card">
+          <h3>For businesses &amp; creators</h3>
+          <p>You get a working product, not a pitch deck.</p>
+          <ul>
+            <li>A website, store, or event system that's live and yours</li>
+            <li>An audience you keep — guest lists, players, customers</li>
+            <li>Plain-language help at every step, domain included</li>
+          </ul>
+        </article>
+        <article class="who-card">
+          <h3>For nonprofits &amp; communities</h3>
+          <p>You get reach without the tech burden.</p>
+          <ul>
+            <li>Free learning and services for the people you serve</li>
+            <li>Tools for events, culture, and family support</li>
+            <li>A partner who shows up in the community, not just online</li>
+          </ul>
+        </article>
+        <article class="who-card">
+          <h3>For partners &amp; investors</h3>
+          <p>You back the studio, not a single bet.</p>
+          <ul>
+            <li>Many products, one shared platform and team</li>
+            <li>Every product proves the next one faster</li>
+            <li>Real users in DC communities from day one</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">How we work</div>
+        <h2>Idea in. Working thing out.</h2>
+        <p>No endless planning cycles. We build the real thing, put it in people's hands, and keep improving it — this website itself is a living document that grows every time we add something new.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Listen first</h3><p>We start with the person's actual problem — observed, not assumed. With Gigi, we watch where she goes first and follow what helps her.</p></div>
+        <div class="step"><b>02</b><h3>Build it real</h3><p>A tappable, working product — not a mockup — so anyone can understand it in their hand in under a minute.</p></div>
+        <div class="step"><b>03</b><h3>Put it on your door</h3><p>Published under Ramo Works or on your own domain, with the setup handled end-to-end.</p></div>
+        <div class="step"><b>04</b><h3>Keep it alive</h3><p>We measure what happens, report it honestly, and update the product — and this page — as it grows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="label">Partners &amp; investors</div>
+        <h2>Invest in the machine that builds them.</h2>
+        <p>Any one product above could be a company. Together, they're a studio: one team, one platform, and a community that trusts the name on the door.</p>
+      </div>
+      <div class="investor">
+        <div class="investor-box">
+          <h3>What support makes possible</h3>
+          <p>Monthly support keeps the studio building full-time: finishing and launching the products in this catalog, connecting ramoworks.com hosting so every demo lives on our own domain, and bringing the next partners — bars, leagues, clinics, and mediation centers — on board.</p>
+          <p>In return, partners see everything first: working demos you can tap through, honest progress reports, and a front-row seat as each gap we bridge becomes a product people pay for — or a service a community gets free.</p>
+        </div>
+        <ul class="checklist">
+          <li><strong>Much is already built, the rest is honestly labeled</strong>Working products and demos across culture, events, sport, health, family, and commerce — each with its real status listed above.</li>
+          <li><strong>One brand, many doors</strong>DC Stories, EventTraq, pickleball, mediation, and more all feed the same audience and platform.</li>
+          <li><strong>A nonprofit engine beside it</strong>Home Rule opens doors — city partnerships, community trust, free services — that a studio alone can't.</li>
+          <li><strong>A founder who ships</strong>Omar builds with AI daily and teaches others to do the same. The pace you see is the pace you fund.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" style="padding-top:8px">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Have a gap we should bridge?</h2>
+        <p>Tell us the idea, the event, the business, or the family moment. We'll show you — in a working product, not a promise — what Ramo Works can do with it.</p>
+        <div class="hero-actions">
+          <a class="btn" href="mailto:omar@hrmfdc.org?subject=Hello%20Ramo%20Works">Email Omar — omar@hrmfdc.org</a>
+          <a class="btn alt" href="#work">Browse everything we do</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong style="color:var(--ink)">RAMO WORKS</strong> • ramoworks.com • Washington, DC</span>
+    <span>Built by Omar Rashad Ahmed with Home Rule. This page grows as we do.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buttons = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('.work-card');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var cats = (card.getAttribute('data-cat')||'').split(' ');
+        var show = (f==='all' || cats.indexOf(f)!==-1);
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

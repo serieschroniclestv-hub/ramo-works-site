@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Big Night Advance — Tap-Through Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f1ea; --surface:#ffffff; --surface2:#ece7db; --ink:#17202e; --muted:#5a6472;
+    --line:#d8d0bf; --navy:#14213d; --navy-ink:#ffffff; --red:#b91f2a; --red-dark:#8f1620;
+    --gold:#d99a1f; --gold-soft:#fdf0d3; --green:#1d7a4f; --green-soft:#e2f2e8;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e131d; --surface:#171f2e; --surface2:#1f2939; --ink:#eef1f6; --muted:#a7b0bf;
+      --line:#2c3850; --navy:#0a0f1c; --gold-soft:#3a2f14; --green-soft:#143325;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.5}
+  button,select,input,textarea{font:inherit}
+  button,select,input[type="range"]{min-height:52px}
+  a{color:var(--red)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+  .demo-bar{background:var(--red);color:#fff;text-align:center;padding:10px 14px;font-weight:700;letter-spacing:.04em;font-size:14px;text-transform:uppercase}
+  .demo-bar span{font-weight:500;text-transform:none;letter-spacing:0;opacity:.92}
+  header{background:var(--navy);color:var(--navy-ink);padding:26px 0 28px;border-bottom:6px solid var(--gold)}
+  header .wrap{padding-bottom:0}
+  .brandline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c9d3e6}
+  .brandline b{color:var(--gold)}
+  h1{font-family:"Barlow Condensed",sans-serif;font-size:clamp(42px,9vw,68px);line-height:.95;margin:12px 0 6px;text-transform:uppercase;font-weight:700}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lede{font-size:clamp(17px,2.6vw,20px);max-width:640px;color:#e6ebf4;margin:8px 0 0}
+  .lede strong{color:#fff}
+  .head-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .chip{border:1px solid #3a4a6b;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:#dbe3f0;background:rgba(255,255,255,.05)}
+  .chip.gold{border-color:var(--gold);color:var(--gold)}
+
+  /* App nav — every screen one tap away */
+  .app-nav{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3px solid var(--gold);padding:10px 0}
+  .app-nav .wrap{padding-bottom:0;display:flex;gap:8px;flex-wrap:wrap}
+  .nav-btn{flex:1 1 auto;border:2px solid #3a4a6b;background:transparent;color:#dbe3f0;border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:15.5px;min-height:52px;white-space:nowrap}
+  .nav-btn.active{background:var(--gold);border-color:var(--gold);color:#17202e}
+  @media(max-width:640px){.nav-btn{flex:1 1 30%;font-size:14.5px;padding:10px 6px}}
+
+  .view{display:none;margin-top:28px}
+  .view.active{display:block}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-num{font-family:"Barlow Condensed",sans-serif;background:var(--navy);color:#fff;font-weight:700;border-radius:8px;padding:2px 10px;font-size:18px}
+  h2.sec{font-family:"Barlow Condensed",sans-serif;font-size:clamp(28px,5vw,38px);text-transform:uppercase;margin:0;line-height:1}
+  .sec-sub{color:var(--muted);margin:4px 0 18px;max-width:680px}
+  .view-tag{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--gold-soft);color:#7a5200;border:1px solid var(--gold);padding:4px 10px;border-radius:999px}
+  @media (prefers-color-scheme: dark){.view-tag{color:var(--gold)}}
+  .tap-hint{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:12px 16px;font-weight:700;margin-bottom:16px}
+
+  /* Next / back bars */
+  .flow-bar{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .back-btn,.next-btn{border-radius:12px;padding:14px 22px;font-weight:700;cursor:pointer;font-size:17px;min-height:56px}
+  .back-btn{background:var(--surface);color:var(--ink);border:2px solid var(--line);flex:0 1 auto}
+  .next-btn{background:var(--red);color:#fff;border:none;flex:1 1 auto}
+  .next-btn:hover{background:var(--red-dark)}
+  .next-btn.alt{background:var(--navy)}
+  .next-btn.green{background:var(--green)}
+
+  /* Wizard progress */
+  .wiz-progress{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .wiz-dot{flex:1;text-align:center;border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 6px;font-weight:700;font-size:14.5px;color:var(--muted);min-height:48px}
+  .wiz-dot.on{border-color:var(--navy);background:var(--navy);color:#fff}
+  .wiz-dot.done{border-color:var(--green);color:var(--green)}
+
+  /* Night cards */
+  .nights{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.nights{grid-template-columns:1fr}}
+  .night{text-align:left;width:100%;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;color:var(--ink);min-height:56px}
+  .night:hover{border-color:var(--navy)}
+  .night.selected{border-color:var(--red);box-shadow:0 0 0 3px rgba(185,31,42,.18)}
+  .night .when{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+  .night h3{font-family:"Barlow Condensed",sans-serif;font-size:26px;margin:4px 0 2px;text-transform:uppercase;line-height:1.05}
+  .night .venue{font-weight:600}
+  .night .detail{color:var(--muted);font-size:15px;margin-top:4px}
+  .night .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap}
+  .night .go{font-weight:700;color:var(--red)}
+  .ahead{background:var(--green-soft);color:var(--green);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+  .left{font-size:14px;font-weight:600;color:var(--muted)}
+  .left b{color:var(--ink)}
+  .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+  @media(max-width:820px){.cal{grid-template-columns:1fr 1fr}}
+  .cal-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;width:100%;color:var(--ink);cursor:pointer;min-height:56px}
+  .cal-card:hover{border-color:var(--navy)}
+  .cal-card .d{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;line-height:1.1}
+  .cal-card .n{font-weight:700;font-size:15.5px;margin-top:2px}
+  .cal-card .note{font-size:13px;color:var(--muted);margin-top:2px}
+  .tier{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-top:8px}
+  .tier.premium{background:var(--red);color:#fff}
+  .tier.holiday{background:var(--gold-soft);color:#7a5200;border:1px solid var(--gold)}
+  @media (prefers-color-scheme: dark){.tier.holiday{color:var(--gold)}}
+
+  /* Booking */
+  .book{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .book h3{font-family:"Barlow Condensed",sans-serif;font-size:26px;text-transform:uppercase;margin:0 0 2px}
+  .book .sub{color:var(--muted);margin:0 0 16px}
+  .tables{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.tables{grid-template-columns:1fr}}
+  .table-opt{border:2px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;background:var(--surface);color:var(--ink);text-align:left;width:100%;min-height:56px}
+  .table-opt.selected{border-color:var(--red);box-shadow:0 0 0 3px rgba(185,31,42,.15)}
+  .table-opt .size{font-family:"Barlow Condensed",sans-serif;font-size:24px;font-weight:700;text-transform:uppercase}
+  .table-opt .price{font-size:30px;font-weight:700;margin:2px 0}
+  .table-opt .price small{font-size:14px;font-weight:600;color:var(--muted)}
+  .table-opt p{margin:2px 0;color:var(--muted);font-size:14.5px}
+  .modes{display:grid;grid-template-columns:1fr;gap:12px}
+  .mode-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:18px;cursor:pointer;font-weight:700;font-size:19px;min-height:64px;text-align:left;width:100%}
+  .mode-btn small{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:2px}
+  .mode-btn.selected{border-color:var(--navy);background:var(--navy);color:#fff}
+  .mode-btn.selected small{color:#c9d3e6}
+  .credit-note{background:var(--green-soft);border:1px solid var(--green);border-radius:12px;padding:14px 16px;margin-top:4px}
+  .credit-note strong{color:var(--green)}
+  .credit-note p{margin:4px 0 0;font-size:15.5px}
+  .terms{border:2px dashed var(--gold);background:var(--gold-soft);border-radius:12px;padding:16px 18px;margin-top:16px}
+  .terms h4{margin:0 0 8px;font-family:"Barlow Condensed",sans-serif;font-size:20px;text-transform:uppercase}
+  .terms ul{margin:0;padding-left:20px}
+  .terms li{margin:6px 0}
+  .summary{display:flex;flex-wrap:wrap;gap:10px 26px;background:var(--surface2);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:15.5px}
+  .summary div span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .summary div b{font-size:17px}
+  .pay-btn{width:100%;margin-top:16px;background:var(--red);color:#fff;border:none;border-radius:12px;padding:16px;font-size:19px;font-weight:700;cursor:pointer;min-height:60px}
+  .pay-btn:hover{background:var(--red-dark)}
+  .pay-btn:disabled{opacity:.45;cursor:not-allowed}
+  .fineprint{font-size:13.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+  .confirm{background:var(--green-soft);border:2px solid var(--green);border-radius:12px;padding:22px}
+  .confirm h4{margin:0 0 6px;font-family:"Barlow Condensed",sans-serif;font-size:28px;text-transform:uppercase;color:var(--green)}
+  .confirm p{margin:6px 0;font-size:17px}
+  .gid{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:8px;padding:4px 12px;letter-spacing:.06em}
+
+  /* Relist */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:14px}
+  .panel h3{font-family:"Barlow Condensed",sans-serif;font-size:24px;text-transform:uppercase;margin:0 0 4px}
+  .panel .sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+  .relist-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:720px){.relist-grid{grid-template-columns:1fr}}
+  .relist-grid label{font-weight:700;display:block;margin-bottom:6px}
+  .relist-grid input[type="range"]{width:100%;accent-color:var(--red)}
+  .relist-grid select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .big-price{font-family:"Barlow Condensed",sans-serif;font-size:44px;font-weight:700;line-height:1}
+  .math{list-style:none;margin:0;padding:0}
+  .math li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .math li:last-child{border-bottom:none}
+  .math .amt{font-weight:700;white-space:nowrap}
+  .math .total{font-size:19px}
+  .math .total .amt{color:var(--green)}
+  .story{background:var(--surface2);border-radius:12px;padding:14px 16px;font-size:15.5px}
+  .story p{margin:6px 0}
+
+  /* Venue */
+  .venue-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .vtab{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:52px}
+  .vtab.selected{border-color:var(--navy);background:var(--navy);color:#fff}
+  .vpanel{display:none}
+  .vpanel.on{display:block}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px}
+  .stat .v{font-family:"Barlow Condensed",sans-serif;font-size:38px;font-weight:700;line-height:1;color:var(--gold)}
+  .stat .l{font-size:13.5px;color:#c9d3e6;margin-top:4px;line-height:1.35}
+  .guest{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .guest:last-child{border-bottom:none}
+  .guest .who b{font-size:16.5px}
+  .guest .who div{color:var(--muted);font-size:14px}
+  .badge{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;align-self:center}
+  .badge.paid{background:var(--green-soft);color:var(--green)}
+  .badge.invited{background:var(--gold-soft);color:#7a5200;border:1px solid var(--gold)}
+  @media (prefers-color-scheme: dark){.badge.invited{color:var(--gold)}}
+  .badge.new{background:var(--red);color:#fff}
+  .invite-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:720px){.invite-grid{grid-template-columns:1fr}}
+  .invite-grid label{font-weight:700;display:block;margin-bottom:6px}
+  .invite-grid select,.invite-grid textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .invite-grid textarea{min-height:150px;resize:vertical;line-height:1.45}
+  .send-btn{background:var(--navy);color:#fff;border:none;border-radius:12px;padding:14px 22px;font-weight:700;cursor:pointer;width:100%;margin-top:12px;min-height:56px;font-size:17px}
+  .sent-msg{display:none;margin-top:12px;background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:12px 14px;font-weight:600}
+  .sent-msg.show{display:block}
+  .price-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+  .price-row:last-of-type{border-bottom:none}
+  .price-row .tier-name{font-weight:700;min-width:170px}
+  .price-row .tier-name small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+  .price-row label{font-weight:600;font-size:14.5px;color:var(--muted)}
+  .price-row input{width:84px;padding:10px;border-radius:10px;border:2px solid var(--gold);background:var(--surface);color:var(--ink);font-weight:700;font-size:17px;min-height:52px}
+  .price-row .computed{font-weight:700}
+  .snap-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  @media(max-width:720px){.snap-steps{grid-template-columns:1fr}}
+  .snap-step{background:var(--surface2);border-radius:10px;padding:14px}
+  .snap-step .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--red);font-size:20px}
+  .snap-step h4{margin:2px 0 4px;font-size:16px}
+  .snap-step p{margin:0;font-size:14.5px;color:var(--muted)}
+  .floorplan{border:2px dashed var(--line);border-radius:12px;padding:16px}
+  .floorplan .bar-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .floorplan .bar-label{width:100%;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .floorplan .table-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:560px){.floorplan .table-grid{grid-template-columns:repeat(2,1fr)}}
+  .spot{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 6px;cursor:pointer;font-weight:700;font-size:15px;min-height:56px}
+  .spot small{display:block;font-weight:600;font-size:12.5px;color:var(--muted)}
+  .spot.on{border-color:var(--green);background:var(--green-soft)}
+  .spot.on small{color:var(--green)}
+  .snap-summary{font-weight:700;margin-top:12px;font-size:16px}
+  .snap-summary span{color:var(--green)}
+  .voice-strip{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
+  .voice-strip .say{font-size:19px;font-weight:700}
+  .voice-strip .say span{color:var(--muted);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+  .voice-btn{margin-top:12px;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:52px}
+  .voice-out{display:none;margin-top:12px;background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:12px 14px;font-weight:600}
+  .voice-out.show{display:block}
+  .staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  @media(max-width:720px){.staff-grid{grid-template-columns:1fr}}
+  .staff-card{background:var(--surface2);border-radius:12px;padding:16px;width:100%;text-align:left;border:2px solid transparent;color:var(--ink);cursor:pointer;min-height:56px}
+  .staff-card.selected{border-color:var(--navy);background:var(--surface)}
+  .staff-card .role{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--red)}
+  .staff-card ul{margin:8px 0 0;padding-left:18px}
+  .staff-card li{margin:4px 0;font-size:15px}
+  .checkin-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .checkin-row:last-child{border-bottom:none}
+  .check-btn{background:var(--green);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:52px}
+  .check-btn.done{background:var(--surface2);color:var(--green);border:2px solid var(--green)}
+
+  /* Tab */
+  .tab-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  @media(max-width:720px){.tab-steps{grid-template-columns:1fr}}
+  .tab-step{background:var(--surface2);border-radius:10px;padding:14px}
+  .tab-step .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--red);font-size:20px}
+  .tab-step h4{margin:2px 0 4px;font-size:16px}
+  .tab-step p{margin:0;font-size:14.5px;color:var(--muted)}
+  .tab-card{border:2px solid var(--navy);border-radius:12px;padding:16px 18px;max-width:560px;background:var(--surface)}
+  .tab-card h4{margin:0 0 8px;font-size:17px}
+  .tab-card .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+  .tab-card .row.credit{color:var(--green);font-weight:700}
+  .tab-card .row.due{font-weight:700;font-size:17px;border-bottom:none}
+  .tips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .tip-btn{flex:1;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px;font-weight:700;cursor:pointer;min-height:52px}
+  .tip-btn.selected{border-color:var(--navy);background:var(--navy);color:#fff}
+  .close-btn{width:100%;margin-top:12px;background:var(--green);color:#fff;border:none;border-radius:10px;padding:14px;font-weight:700;font-size:16px;cursor:pointer;min-height:56px}
+  .tab-done{display:none;margin-top:12px;background:var(--green-soft);border:1px solid var(--green);border-radius:10px;padding:12px 14px;font-weight:600}
+  .tab-done.show{display:block}
+
+  /* Reports */
+  .report-overview{background:var(--navy);color:#fff;border-radius:var(--radius);padding:22px;font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.4}
+  .report-overview b{color:var(--gold)}
+  .rep-toggle{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+  .rep-btn{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;min-height:52px;flex:1 1 auto}
+  .rep-btn.selected{border-color:var(--navy);background:var(--navy);color:#fff}
+  .report-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .rrow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .rrow:last-child{border-bottom:none}
+  .rrow .k{font-weight:700}
+  .rrow .v{text-align:right}
+  .rrow .v small{display:block;color:var(--muted)}
+  .share-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .share-stats span{background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14.5px}
+  .fyllan{background:var(--navy);color:#eef1f6;border-radius:var(--radius);padding:26px;border-left:8px solid var(--gold);margin-top:28px}
+  .fyllan h2{font-family:"Barlow Condensed",sans-serif;font-size:32px;text-transform:uppercase;margin:0 0 8px;color:#fff}
+  .fyllan h2 em{font-style:normal;color:var(--gold)}
+  .fyllan p{margin:8px 0;max-width:720px;color:#d7deeb}
+  .fyllan p strong{color:#fff}
+  .verdict{background:var(--surface);border:2px solid var(--navy);border-radius:var(--radius);padding:26px;text-align:center;margin-top:20px}
+  .verdict h2{font-family:"Barlow Condensed",sans-serif;font-size:34px;text-transform:uppercase;margin:0 0 6px}
+  .verdict p{color:var(--muted);max-width:560px;margin:0 auto 18px}
+  .verdict-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .v-yes{background:var(--green);color:#fff;border:none;border-radius:12px;padding:16px 30px;font-size:18px;font-weight:700;cursor:pointer;min-height:56px}
+  .v-no{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:16px 30px;font-size:18px;font-weight:700;cursor:pointer;min-height:56px}
+  .verdict-out{display:none;margin-top:16px;font-weight:700;font-size:17px}
+  .verdict-out.show{display:block}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Tap-through demo — tap a night to start <span>· Sample venues &amp; prices · No real payments</span></div>
+
+<header>
+  <div class="wrap">
+    <div class="brandline"><span>Ramo Works</span><span>·</span><b>EventTraq + SeatTraq</b><span>·</span><span>Built by SCTV Productions</span></div>
+    <h1>Big Night <em>Advance</em></h1>
+    <p class="lede">Book a seat, a table, or a plain reservation at a DC bar or restaurant <strong>months before the big night</strong>. Tap through it below — every screen works.</p>
+    <div class="head-meta">
+      <span class="chip gold">Washington, DC only — for now</span>
+      <span class="chip">An idea from Iannick Torrez, Omar's Fyllan partner</span>
+    </div>
+  </div>
+</header>
+
+<nav class="app-nav" aria-label="Demo screens">
+  <div class="wrap">
+    <button class="nav-btn active" data-go="nights">1 · Pick a Night</button>
+    <button class="nav-btn" data-go="book">2 · Book It</button>
+    <button class="nav-btn" data-go="tab">3 · On the Night</button>
+    <button class="nav-btn" data-go="relist">4 · Relist</button>
+    <button class="nav-btn" data-go="venue">5 · Venue &amp; Staff</button>
+    <button class="nav-btn" data-go="reports">6 · Reports</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- VIEW: NIGHTS -->
+  <section class="view active" id="view-nights">
+    <div class="sec-head"><span class="sec-num">1</span><h2 class="sec">Pick a big night</h2><span class="view-tag">Guest view · Step 1 of 3</span></div>
+    <p class="sec-sub">Tap any night below and it opens straight into booking for that night. Regular night, big game night, holiday — they all work the same way.</p>
+    <div class="tap-hint">Start here — tap a night card below to book it.</div>
+
+    <div class="cal" aria-label="Big Nights calendar">
+      <button class="cal-card" data-night-jump="superbowl"><div class="d">Sun · Feb 14, 2027</div><div class="n">Super Bowl Sunday</div><div class="note">Also Valentine's Day</div><span class="tier premium">Premium</span></button>
+      <button class="cal-card" data-night-jump="playoff"><div class="d">Sat · Jan 16, 2027</div><div class="n">Commanders Playoff</div><div class="note">Regular big game night</div><span class="tier holiday">Big game</span></button>
+      <button class="cal-card" data-night-jump="superbowl"><div class="d">Thu · Dec 31, 2026</div><div class="n">New Year's Eve</div><span class="tier premium">Premium</span></button>
+      <button class="cal-card" data-night-jump="anniversary"><div class="d">Sat · Mar 20, 2027</div><div class="n">Anniversary Night</div><div class="note">Your night, your start time</div><span class="tier holiday">Private</span></button>
+      <button class="cal-card" data-night-jump="worldcup"><div class="d">Sun · Aug 29, 2027</div><div class="n">Women's World Cup Final</div><span class="tier holiday">Holiday night</span></button>
+      <button class="cal-card" data-night-jump="playoff"><div class="d">Wed · Mar 17, 2027</div><div class="n">St. Patrick's Day</div><span class="tier holiday">Holiday night</span></button>
+      <button class="cal-card" data-night-jump="playoff"><div class="d">Sun · May 9, 2027</div><div class="n">Mother's Day</div><span class="tier holiday">Holiday night</span></button>
+      <button class="cal-card" data-night-jump="worldcup"><div class="d">Sun · Jul 4, 2027</div><div class="n">July 4th</div><span class="tier holiday">Holiday night</span></button>
+    </div>
+
+    <div class="nights" id="nights"></div>
+
+    <div class="flow-bar">
+      <button class="next-btn alt" data-go="venue">I'm a venue — show me my side →</button>
+      <button class="next-btn" data-go="reports">Skip to Reports →</button>
+    </div>
+  </section>
+
+  <!-- VIEW: BOOK -->
+  <section class="view" id="view-book">
+    <div class="sec-head"><span class="sec-num">2</span><h2 class="sec">Book it</h2><span class="view-tag">Guest view · Steps 2–3</span></div>
+    <p class="sec-sub" id="bookSubTop">Three quick taps: how you want in, which spot, then confirm.</p>
+
+    <div class="wiz-progress" aria-label="Booking progress">
+      <div class="wiz-dot on" id="wdot1">1 · How</div>
+      <div class="wiz-dot" id="wdot2">2 · Which spot</div>
+      <div class="wiz-dot" id="wdot3">3 · Review &amp; confirm</div>
+    </div>
+
+    <div class="book">
+      <h3 id="bookTitle">Pick a table</h3>
+      <p class="sub" id="bookSub"></p>
+
+      <!-- Wiz step 1 -->
+      <div id="wiz1">
+        <p style="font-weight:700;margin:0 0 12px">How do you want in? Tap one:</p>
+        <div class="modes" id="modeOpts" role="group" aria-label="How do you want to book?"></div>
+        <div class="flow-bar">
+          <button class="back-btn" data-go="nights">← Back to nights</button>
+          <button class="next-btn" id="wiz1Next">Next: pick your spot →</button>
+        </div>
+      </div>
+
+      <!-- Wiz step 2 -->
+      <div id="wiz2" style="display:none">
+        <p style="font-weight:700;margin:0 0 12px">Tap the exact spot you want:</p>
+        <div class="tables" id="tableOpts"></div>
+        <div class="flow-bar">
+          <button class="back-btn" id="wiz2Back">← Back</button>
+          <button class="next-btn" id="wiz2Next">Next: review the rules →</button>
+        </div>
+      </div>
+
+      <!-- Wiz step 3 -->
+      <div id="wiz3" style="display:none">
+        <div class="credit-note">
+          <strong>How the prepay works — read this first.</strong>
+          <p>The money you prepay is <strong>not an extra fee</strong>. It is held as <strong>credit toward your overall tab that night</strong> — food, drinks, everything. Order $180 worth and prepaid $150? You only owe $30 more. And the money goes <strong>straight to the venue</strong>, not to us.</p>
+        </div>
+        <div class="terms">
+          <h4>The rules, in plain words — before you pay</h4>
+          <ul>
+            <li><strong>Need to cancel?</strong> You get a <strong>refund</strong>, or you can <strong>move the money to another night or another party</strong>. Your choice.</li>
+            <li><strong>Day of the night:</strong> be there within <strong>15 minutes</strong> of your set time. After 15 minutes with no word from you, the table can be released — the same 15-minute rule SeatTraq already uses.</li>
+            <li><strong>Can't come but your table is in demand?</strong> It can be relisted — and you may get money back on top. Tap “Relist” at the top to try it.</li>
+          </ul>
+        </div>
+        <div class="summary" id="summary"></div>
+        <button class="pay-btn" id="payBtn">Confirm — demo</button>
+        <p class="fineprint">Demo button. No card is asked for and no money moves.</p>
+        <div class="flow-bar">
+          <button class="back-btn" id="wiz3Back">← Back to spots</button>
+          <button class="next-btn alt" data-go="nights">Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: DONE -->
+  <section class="view" id="view-done">
+    <div class="sec-head"><span class="sec-num">✓</span><h2 class="sec">You're booked</h2><span class="view-tag">Confirmation</span></div>
+    <p class="sec-sub">This is what the guest sees right after confirming. Tap any button below to keep going.</p>
+    <div class="confirm">
+      <h4>You're booked ✔</h4>
+      <p id="confirmText"></p>
+      <p>Your SeatTraq booking code for this night: <span class="gid" id="confirmId"></span></p>
+      <p>Show that code at the door on the night. That's the whole check-in — the host taps it in and you're seated.</p>
+    </div>
+    <div class="flow-bar">
+      <button class="back-btn" data-go="book">← Back to booking</button>
+      <button class="next-btn green" data-go="tab">See your tab on the night →</button>
+    </div>
+    <div class="flow-bar">
+      <button class="next-btn alt" data-go="venue">See how the venue sees it →</button>
+      <button class="next-btn" data-go="nights">Book another night</button>
+    </div>
+  </section>
+
+  <!-- VIEW: TAB -->
+  <section class="view" id="view-tab">
+    <div class="sec-head"><span class="sec-num">3</span><h2 class="sec">On the night: your tab</h2><span class="view-tag">Guest view</span></div>
+    <p class="sec-sub">Same SeatTraq booking, later that night. Tap a tip, then tap once to close. Sample tab, demo only.</p>
+    <div class="tab-steps">
+      <div class="tab-step"><div class="n">1</div><h4>Card saved once</h4><p>Your card connects to your account the moment you book. It's held securely by the payment processor — never by us, never by the bar. Your prepay becomes the start of one open tab tied to your seat or table.</p></div>
+      <div class="tab-step"><div class="n">2</div><h4>Order from your seat</h4><p>Order like normal. Your server sees everything on one simple screen. You watch your running tab right here.</p></div>
+      <div class="tab-step"><div class="n">3</div><h4>One tap to close</h4><p>Your prepay credit comes off automatically. Pick a tip, tap once, walk out.</p></div>
+    </div>
+    <div class="tab-card">
+      <h4>Your tab — Table T3 · Walter's Sports Bar</h4>
+      <div class="row"><span>Wings + two rounds for the table</span><b>$212.00</b></div>
+      <div class="row credit"><span>Your prepay credit</span><b>− $200.00</b></div>
+      <div class="row"><span>Due before tip</span><b>$12.00</b></div>
+      <div class="tips" role="group" aria-label="Pick a tip">
+        <button class="tip-btn" data-tip="18">Tip 18%</button>
+        <button class="tip-btn selected" data-tip="20">Tip 20%</button>
+        <button class="tip-btn" data-tip="25">Tip 25%</button>
+      </div>
+      <div class="row due" style="margin-top:10px"><span>You pay now</span><b id="tabTotal">$54.40</b></div>
+      <button class="close-btn" id="closeTab">Close my tab — one tap (demo)</button>
+      <div class="tab-done" id="tabDone" role="status">Tab closed ✔ Receipt sent to your phone. The $200 credit is settled, the tip went to your server, and Walter's sees the whole night on one report.</div>
+    </div>
+    <div class="flow-bar">
+      <button class="back-btn" data-go="done">← Back to confirmation</button>
+      <button class="next-btn" data-go="relist">Can't come instead? Try Relist →</button>
+    </div>
+    <div class="flow-bar">
+      <button class="next-btn alt" data-go="venue">Next: Venue &amp; Staff →</button>
+    </div>
+  </section>
+
+  <!-- VIEW: RELIST -->
+  <section class="view" id="view-relist">
+    <div class="sec-head"><span class="sec-num">4</span><h2 class="sec">Can't come? Relist it</h2><span class="view-tag">Iannick's twist</span></div>
+    <p class="sec-sub">You booked early and got the early price. Plans change. Your table goes back on sale — and if it sells for more than you paid, the venue shares the extra with you. Drag the price and watch the math change:</p>
+    <div class="panel" style="margin-top:0">
+      <div class="relist-grid">
+        <div>
+          <div class="story">
+            <p><strong>The worked example:</strong> You booked a 4-person table for Super Bowl Sunday back in October and prepaid <strong>$200</strong>. In January you find out you can't come. The night is nearly sold out, so your table relists at a higher price.</p>
+          </div>
+          <label for="relistRange" style="margin-top:18px">Relist price — drag to change it</label>
+          <div class="big-price" id="relistBig">$300</div>
+          <input type="range" id="relistRange" min="200" max="600" step="10" value="300" aria-label="Relist price in dollars">
+          <label for="pctSelect" style="margin-top:14px">Venue's share-back percentage <span style="font-weight:500;color:var(--muted)">(example — each venue sets its own)</span></label>
+          <select id="pctSelect">
+            <option value="25">25% back to you</option>
+            <option value="50" selected>50% back to you — the example rate</option>
+            <option value="75">75% back to you</option>
+          </select>
+        </div>
+        <div>
+          <ul class="math">
+            <li><span>You prepaid (back in October)</span><span class="amt">$200</span></li>
+            <li><span>Your table relists for</span><span class="amt" id="mRelist">$300</span></li>
+            <li><span>The difference</span><span class="amt" id="mDiff">$100</span></li>
+            <li><span>Your share of the difference (<span id="mPct">50%</span>)</span><span class="amt" id="mShare">$50</span></li>
+            <li><span>Venue keeps of the difference</span><span class="amt" id="mVenue">$50</span></li>
+            <li class="total"><span>Total back to you — prepay + your share</span><span class="amt" id="mTotal">$250</span></li>
+          </ul>
+          <p style="color:var(--muted);font-size:15px">You don't lose for booking early — you can come out ahead. If the table relists at the same price or less, you simply get your prepay back or move it to another night.</p>
+        </div>
+      </div>
+    </div>
+    <div class="flow-bar">
+      <button class="back-btn" data-go="tab">← Back to On the Night</button>
+      <button class="next-btn" data-go="venue">Next: Venue &amp; Staff →</button>
+    </div>
+  </section>
+
+  <!-- VIEW: VENUE -->
+  <section class="view" id="view-venue">
+    <div class="sec-head"><span class="sec-num">5</span><h2 class="sec">Venue &amp; staff</h2><span class="view-tag">EventTraq + SeatTraq view</span></div>
+    <p class="sec-sub">Same night, seen from behind the bar — Super Bowl Sunday at Walter's. Tap a tab below to open each tool. Book in the guest flow and watch these numbers move.</p>
+
+    <div class="venue-tabs" role="group" aria-label="Venue tools">
+      <button class="vtab selected" data-vpanel="overview">Tonight</button>
+      <button class="vtab" data-vpanel="room">Snap Your Room</button>
+      <button class="vtab" data-vpanel="prices">Prices</button>
+      <button class="vtab" data-vpanel="guests">Guests &amp; Invites</button>
+      <button class="vtab" data-vpanel="staff">Staff Screens</button>
+    </div>
+
+    <div class="vpanel on" id="vpanel-overview">
+      <div class="voice-strip">
+        <div class="say"><span>Set it up by talking — the owner just says it</span>“Set up Super Bowl at Walter's — 4-tops at $200, 10-tops at $500, open it now.”</div>
+        <button class="voice-btn" id="voiceBtn">Build the night from that — demo</button>
+        <div class="voice-out" id="voiceOut" role="status">Built ✔ Super Bowl Sunday at Walter's Sports Bar — 4-tops $200, 10-tops $500, seats $50, sales open. The owner just taps confirm. No forms, no setup screens.</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="v" id="statTables">18 / 24</div><div class="l">Tables sold for Super Bowl Sunday</div></div>
+        <div class="stat"><div class="v" id="statBanked">$3,850</div><div class="l">Banked in advance — already in the venue's account</div></div>
+        <div class="stat"><div class="v" id="statReserve">$770</div><div class="l">Refund reserve held back (20%) so cancellations are never a scramble</div></div>
+        <div class="stat"><div class="v" id="statGuests">112</div><div class="l">Guests on the list, each with a SeatTraq booking on the venue's people list</div></div>
+      </div>
+      <div class="flow-bar"><button class="next-btn" data-vpanel-go="room">Next: set up your room →</button></div>
+    </div>
+
+    <div class="vpanel" id="vpanel-room">
+      <div class="panel" style="margin-top:0">
+        <h3>Snap your room — that's all the setup there is</h3>
+        <p class="sub">A venue doesn't draw a floor plan. They give us the picture — SeatTraq does the rest.</p>
+        <div class="snap-steps">
+          <div class="snap-step"><div class="n">1</div><h4>Send a picture of your room</h4><p>A photo, a full picture of the space, or a hand-drawn layout on paper.</p></div>
+          <div class="snap-step"><div class="n">2</div><h4>SeatTraq builds the draft</h4><p>The picture becomes a floor plan on its own — tables, bar seats, and sections found and numbered for you.</p></div>
+          <div class="snap-step"><div class="n">3</div><h4>You check it, price it, go live</h4><p>Tap anything that's off, tap which spots are for sale, put a price on each one.</p></div>
+        </div>
+        <div class="floorplan" aria-label="Draft floor plan demo — tap a spot to turn it on or off for sale">
+          <div class="bar-row"><span class="bar-label">The bar — draft from Walter's photo · tap a spot to turn it on / off</span></div>
+          <div class="bar-row" id="barSpots"></div>
+          <div class="table-grid" id="tableSpots"></div>
+          <p class="snap-summary" id="snapSummary"></p>
+        </div>
+      </div>
+      <div class="flow-bar"><button class="back-btn" data-vpanel-go="overview">← Back to Tonight</button><button class="next-btn" data-vpanel-go="prices">Next: set your prices →</button></div>
+    </div>
+
+    <div class="vpanel" id="vpanel-prices">
+      <div class="panel" style="margin-top:0">
+        <h3>Suggested prices — our suggestion, your call</h3>
+        <p class="sub">We suggest a starting price per seat based on the night. Tap a number and type your own — it updates the table prices right away. A table is just seats × the per-seat price.</p>
+        <div class="price-row">
+          <div class="tier-name">Regular big game<small>Commanders playoff · March Madness</small></div>
+          <label>$ <input type="number" class="price-input" data-tier="regular" value="25" min="0" step="5" aria-label="Regular big game — dollars per seat"> / seat</label>
+          <span class="computed" id="computed-regular"></span>
+        </div>
+        <div class="price-row">
+          <div class="tier-name">Holiday night<small>St. Patrick's · Cinco de Mayo · July 4th · Thanksgiving Eve</small></div>
+          <label>$ <input type="number" class="price-input" data-tier="holiday" value="35" min="0" step="5" aria-label="Holiday night — dollars per seat"> / seat</label>
+          <span class="computed" id="computed-holiday"></span>
+        </div>
+        <div class="price-row">
+          <div class="tier-name">Premium<small>Super Bowl · New Year's Eve — a restaurant can go up to $100 a seat</small></div>
+          <label>$ <input type="number" class="price-input" data-tier="premium" value="50" min="0" step="5" aria-label="Premium night — dollars per seat"> / seat</label>
+          <span class="computed" id="computed-premium"></span>
+        </div>
+        <p style="color:var(--muted);font-size:15px;margin:12px 0 0">Why these numbers: DC restaurants already charge $110–$150 a person prepaid on New Year's Eve, and a SeatTraq seat has always been $25. The prepay is tab credit, so the suggestion is roughly what a guest would spend anyway.</p>
+      </div>
+      <div class="flow-bar"><button class="back-btn" data-vpanel-go="room">← Back to Room</button><button class="next-btn" data-vpanel-go="guests">Next: guests &amp; invites →</button></div>
+    </div>
+
+    <div class="vpanel" id="vpanel-guests">
+      <div class="panel" style="margin-top:0">
+        <h3>Guest list → the venue's people</h3>
+        <p class="sub">Every advance booking lands in EventTraq's guest list with its SeatTraq booking code, so the venue knows exactly who is coming — and who to invite back.</p>
+        <div id="guestList"></div>
+      </div>
+      <div class="panel">
+        <h3>Owner invite — bring back the exact people you want</h3>
+        <p class="sub">Pick a regular, read the invite, tap send. This is Iannick's example offer: bring 8 more friends, and you and your wife or friend are comped.</p>
+        <div class="invite-grid">
+          <div>
+            <label for="regularSelect">Pick a regular</label>
+            <select id="regularSelect">
+              <option value="Marcus T.">Marcus T. — ST-10482 · comes every Commanders Sunday</option>
+              <option value="Denise W.">Denise W. — ST-10517 · birthday crew of 10, twice a year</option>
+              <option value="The Johnson Crew">The Johnson Crew — ST-10553 · family of 8, first in on big nights</option>
+            </select>
+            <button class="send-btn" id="sendInvite">Send this invite — demo</button>
+            <div class="sent-msg" id="sentMsg" role="status"></div>
+          </div>
+          <div>
+            <label for="inviteText">The invite</label>
+            <textarea id="inviteText">Hey — it's the team at Walter's Sports Bar. Super Bowl Sunday is booking now, months out, and I want my regulars in first.
+
+Bring 8 more friends with you and you and your wife (or your friend) are comped on me — your table's on the house.
+
+Book your table in advance through SeatTraq and your prepay is just credit toward your tab that night. Cancel and it's refunded or moved to another night. No games, just first shot because you're one of ours.</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="flow-bar"><button class="back-btn" data-vpanel-go="prices">← Back to Prices</button><button class="next-btn" data-vpanel-go="staff">Next: staff screens →</button></div>
+    </div>
+
+    <div class="vpanel" id="vpanel-staff">
+      <div class="panel" style="margin-top:0">
+        <h3>Staff — one back-end, three simple screens</h3>
+        <p class="sub">Staff sign in on <strong>their own phones</strong> with a role code the owner gives them — or on the <strong>one tablet at the host stand</strong>. Tap a role to see what that person sees. Try the host check-in buttons:</p>
+        <div class="staff-grid">
+          <button class="staff-card selected" data-role="host"><div class="role">Host</div><ul><li>Tonight's arrivals, in order</li><li>One-tap check-in at the door</li><li>Live seating map</li></ul></button>
+          <button class="staff-card" data-role="server"><div class="role">Server</div><ul><li>My tables only — nothing else</li><li>Orders coming in as they happen</li><li>Each table's open tab, one-tap close-out</li></ul></button>
+          <button class="staff-card" data-role="owner"><div class="role">Owner</div><ul><li>The people list — every guest, regulars marked</li><li>The Reports view</li><li>Invites to the exact people they want back</li></ul></button>
+        </div>
+        <div id="roleDetail" style="margin-top:16px">
+          <p style="font-weight:700;margin:0 0 6px">Host screen — tonight's arrivals. Tap “Check in”:</p>
+          <div class="checkin-row"><span><b>Marcus T.</b> · Table for 10 · ST-10482</span><button class="check-btn" data-check>Check in</button></div>
+          <div class="checkin-row"><span><b>Denise W.</b> · Table for 4 · ST-10517</span><button class="check-btn" data-check>Check in</button></div>
+          <div class="checkin-row"><span><b>Priya S.</b> · Table for 4 · ST-10561</span><button class="check-btn" data-check>Check in</button></div>
+        </div>
+        <p style="font-weight:600;margin:14px 0 0">Same system, three simple screens — staff see only their job, the owner sees everything, and every check-in lands on the same guest record automatically.</p>
+      </div>
+      <div class="flow-bar"><button class="back-btn" data-vpanel-go="guests">← Back to Guests</button><button class="next-btn" data-go="reports">Next: Reports →</button></div>
+    </div>
+
+    <div class="flow-bar">
+      <button class="back-btn" data-go="relist">← Back to Relist</button>
+      <button class="next-btn alt" data-go="nights">Back to start</button>
+    </div>
+  </section>
+
+  <!-- VIEW: REPORTS -->
+  <section class="view" id="view-reports">
+    <div class="sec-head"><span class="sec-num">6</span><h2 class="sec">Reports</h2><span class="view-tag">The reporting engine</span></div>
+    <p class="sec-sub">One engine reads the one EventTraq + SeatTraq record. Every booking, check-in, tab and game lands in it on its own — nobody fills out a report by hand. Tap which version you want:</p>
+
+    <div class="report-overview">Super Bowl Sunday at Walter's: <b>18 of 24 tables sold</b>, <b>$3,850 banked</b> six weeks early, <b>2 tables relisted</b> — and your top regulars are already in.</div>
+
+    <div class="rep-toggle" role="group" aria-label="Which version of the report?">
+      <button class="rep-btn" id="repLiveBtn">Tonight — live</button>
+      <button class="rep-btn selected" id="repOwnerBtn">Morning after</button>
+      <button class="rep-btn" id="repShareBtn">Sponsor version</button>
+    </div>
+
+    <div class="report-card" id="liveReport" style="display:none">
+      <div class="rrow"><span class="k">Checked in so far</span><span class="v"><b>87 of 112 guests</b><small>Doors opened 4:00 PM · updates as people arrive</small></span></div>
+      <div class="rrow"><span class="k">Tables seated</span><span class="v"><b>15 of 18 sold tables</b><small>3 parties still on their way</small></span></div>
+      <div class="rrow"><span class="k">Open tabs right now</span><span class="v"><b>14 tabs · $3,240 and counting</b><small>Prepay credit already on every one</small></span></div>
+      <div class="rrow"><span class="k">No-shows so far</span><span class="v"><b>1</b><small>Their table relisted at the door in 6 minutes</small></span></div>
+      <div class="rrow"><span class="k">Regulars in the room</span><span class="v"><b>Marcus T. · Denise W.</b><small>Johnson Crew due at 5:30</small></span></div>
+      <p style="color:var(--muted);font-size:14.5px;margin:12px 0 0">The owner watches this during the night. When the night ends, the same engine writes the morning-after report.</p>
+    </div>
+
+    <div class="report-card" id="ownerReport">
+      <div class="rrow"><span class="k">Money banked in advance</span><span class="v"><b>$3,850</b><small>$770 of it held as refund reserve</small></span></div>
+      <div class="rrow"><span class="k">Tables &amp; seats sold</span><span class="v"><b>18 of 24 tables · 96 seats</b><small>6 tables still open</small></span></div>
+      <div class="rrow"><span class="k">Who actually showed</span><span class="v"><b>104 of 112 guests checked in</b><small>93% show rate</small></span></div>
+      <div class="rrow"><span class="k">Tabs for the night</span><span class="v"><b>$9,480 in orders</b><small>Prepay credit covered $3,850 of it</small></span></div>
+      <div class="rrow"><span class="k">No-shows &amp; relists</span><span class="v"><b>3 no-shows · 2 relists</b><small>$130 of relist extra split with the original guests</small></span></div>
+      <div class="rrow"><span class="k">Top regulars who came back</span><span class="v"><b>3 of your top 5</b><small>Marcus T. · Denise W. · the Johnson Crew</small></span></div>
+    </div>
+
+    <div class="report-card" id="shareReport" style="display:none">
+      <p style="margin:0;font-size:17.5px">Super Bowl Sunday at <strong>Walter's Sports Bar</strong> was booked out weeks ahead — a full room, every reserved table seated before kickoff, and the bar's top regulars back with their crews. Because tables sold in advance through SeatTraq, the crowd was committed early: no line at the door, no empty tables, no guesswork.</p>
+      <div class="share-stats"><span>104 guests in the room</span><span>18 tables booked ahead</span><span>93% of bookings showed</span><span>Top regulars returned with crews of 8–10</span></div>
+      <p style="color:var(--muted);font-size:14.5px;margin:14px 0 0">Same report, written for a sponsor or partner to read. The owner's private numbers stay out of this version.</p>
+    </div>
+
+    <div class="fyllan">
+      <h2>Fyllan, <em>grown up</em></h2>
+      <p>This is the Fyllan idea — the one Omar and Iannick built together — <strong>rebuilt right</strong>, inside the system that already works.</p>
+      <p><strong>The gap it bridges:</strong> venues need money and commitment <em>early</em>. Guests want a guaranteed table on the nights everybody wants. Big Night Advance meets them months ahead — <strong>the venue banks money early and locks in its best customers, and the guest locks the experience.</strong></p>
+    </div>
+
+    <div class="verdict">
+      <h2>Omar — your call</h2>
+      <p>This demo stands on its own. Nothing in the main EventTraq + SeatTraq demo changed. If you like what you see here, Big Night Advance gets added into that demo and into the real build. If you don't, it stays right here.</p>
+      <div class="verdict-btns">
+        <button class="v-yes" id="vYes">I like it — add it in</button>
+        <button class="v-no" id="vNo">Not yet — leave it as a demo</button>
+      </div>
+      <div class="verdict-out" id="verdictOut" role="status"></div>
+    </div>
+
+    <div class="flow-bar">
+      <button class="back-btn" data-go="venue">← Back to Venue &amp; Staff</button>
+      <button class="next-btn" data-go="nights">Start the walkthrough again →</button>
+    </div>
+  </section>
+
+  <footer>
+    <span><strong>Ramo Works</strong> · Built by SCTV Productions</span>
+    <span>Big Night Advance — a demo feature for EventTraq + SeatTraq · Washington, DC</span>
+    <span>Sample venues, prices &amp; people. No real payments.</span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var nights = [
+    { id:"superbowl", featured:true, name:"Super Bowl Sunday Watch Party", venue:"Walter's Sports Bar", area:"Navy Yard", date:"Sunday, Feb 14, 2027", doors:"Doors 4:00 PM · Kickoff 6:30 PM", ahead:"2 months ahead", total:24, sold:18, seat:50,
+      tables:{ four:{price:200, time:"Table held from 5:00 PM", note:"Window side, big-screen view"}, ten:{price:500, time:"Table held from 5:00 PM", note:"Raised section, your own server"} } },
+    { id:"playoff", featured:true, name:"Commanders Playoff Night", venue:"Awakening Bar and Grill", area:"Washington, DC", date:"Saturday, Jan 16, 2027", doors:"Doors 2:00 PM · Game 4:30 PM", ahead:"6 weeks ahead", total:20, sold:11, seat:25,
+      tables:{ four:{price:100, time:"Table held from 3:30 PM", note:"Main room, two screens in view"}, ten:{price:250, time:"Table held from 3:30 PM", note:"Back room, fits the whole crew"} } },
+    { id:"worldcup", name:"Women's World Cup Final", venue:"Union District Tavern", area:"NoMa", date:"Sunday, Aug 29, 2027", doors:"Doors 12:00 PM · Match 3:00 PM", ahead:"9 months ahead", total:22, sold:6, seat:25,
+      tables:{ four:{price:100, time:"Table held from 2:00 PM", note:"Patio edge, projector view"}, ten:{price:250, time:"Table held from 2:00 PM", note:"Full patio table, shade cover"} } },
+    { id:"anniversary", name:"Anniversary & Private Party Night", venue:"The Wharf Rooftop", area:"Southwest Waterfront", date:"Saturday, Mar 20, 2027", doors:"Your night, your start time", ahead:"4 months ahead", total:12, sold:4, seat:25,
+      tables:{ four:{price:200, time:"Reserved 6:00 PM – close", note:"Rooftop corner, river view"}, ten:{price:400, time:"Reserved 6:00 PM – close", note:"Rooftop section, name on the door list"} } }
+  ];
+
+  var guests = [
+    { name:"Marcus T.", detail:"Table for 10 · Super Bowl Sunday · Walter's Sports Bar", id:"ST-10482", status:"Prepaid — $500 credit", cls:"paid" },
+    { name:"Denise W.", detail:"Table for 4 · Super Bowl Sunday · Walter's Sports Bar", id:"ST-10517", status:"Prepaid — $200 credit", cls:"paid" },
+    { name:"The Johnson Crew", detail:"Table for 10 · Super Bowl Sunday · Walter's Sports Bar", id:"ST-10553", status:"Owner invite sent", cls:"invited" },
+    { name:"Priya S.", detail:"Table for 4 · Super Bowl Sunday · Walter's Sports Bar", id:"ST-10561", status:"Prepaid — $200 credit", cls:"paid" }
+  ];
+
+  var selNight = nights[0], selSize = "four", selMode = "table", selSeat = "bar", booked = false;
+  var banked = 3850, soldCount = 18, guestCount = 112;
+
+  var nightsEl = document.getElementById("nights");
+  var bookTitle = document.getElementById("bookTitle");
+  var bookSub = document.getElementById("bookSub");
+  var tableOpts = document.getElementById("tableOpts");
+  var summary = document.getElementById("summary");
+  var payBtn = document.getElementById("payBtn");
+
+  function money(n){ return "$" + n.toLocaleString("en-US"); }
+
+  /* ---- View switching ---- */
+  function showView(name){
+    document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+    var el = document.getElementById("view-" + name);
+    if(el) el.classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-go") === name);
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ showView(b.getAttribute("data-go")); });
+  });
+
+  /* ---- Wizard ---- */
+  function showWiz(n){
+    [1,2,3].forEach(function(i){
+      document.getElementById("wiz" + i).style.display = (i === n ? "" : "none");
+      var d = document.getElementById("wdot" + i);
+      d.classList.toggle("on", i === n);
+      d.classList.toggle("done", i < n);
+    });
+    document.getElementById("view-book").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  document.getElementById("wiz1Next").addEventListener("click", function(){ showWiz(2); });
+  document.getElementById("wiz2Back").addEventListener("click", function(){ showWiz(1); });
+  document.getElementById("wiz2Next").addEventListener("click", function(){ showWiz(3); });
+  document.getElementById("wiz3Back").addEventListener("click", function(){ showWiz(2); });
+
+  function openNight(n){
+    selNight = n; booked = false;
+    renderAll(); showWiz(1); showView("book");
+  }
+
+  function renderNights(){
+    nightsEl.innerHTML = "";
+    nights.forEach(function(n){
+      var b = document.createElement("button");
+      b.className = "night" + (n.id===selNight.id ? " selected" : "");
+      b.setAttribute("aria-pressed", n.id===selNight.id ? "true":"false");
+      b.innerHTML = (n.featured ? '<div style="display:inline-block;background:var(--gold);color:#17202e;font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:999px;margin-bottom:8px">FEATURED VENUE</div>' : '') + '<div class="when">'+n.date+'</div><h3>'+n.name+'</h3>' +
+        '<div class="venue">'+n.venue+' — '+n.area+'</div>' +
+        '<div class="detail">'+n.doors+'</div>' +
+        '<div class="foot"><span class="ahead">'+n.ahead+'</span><span class="left"><b>'+(n.total-n.sold)+'</b> of '+n.total+' tables left</span><span class="go">Tap to book →</span></div>';
+      b.addEventListener("click", function(){ openNight(n); });
+      nightsEl.appendChild(b);
+    });
+  }
+  document.querySelectorAll("[data-night-jump]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-night-jump");
+      for(var i=0;i<nights.length;i++){ if(nights[i].id===id){ openNight(nights[i]); break; } }
+    });
+  });
+
+  function currentOptions(){
+    if(selMode === "seat"){
+      return [
+        { key:"bar", label:"Seat at the bar", price:selNight.seat, time:selNight.tables.four.time, note:"One seat, right on the bar — full menu, every screen in view", party:1 },
+        { key:"hightop", label:"Seat at a high-top", price:selNight.seat, time:selNight.tables.four.time, note:"One seat at a shared high-top near the screens", party:1 }
+      ];
+    }
+    if(selMode === "reserve"){
+      return [
+        { key:"res", label:"Regular reservation", price:0, time:selNight.tables.four.time, note:"No money down. We hold the table, and you run your tab that night like normal.", party:4 }
+      ];
+    }
+    return [
+      { key:"four", label:"4-person table", price:selNight.tables.four.price, time:selNight.tables.four.time, note:selNight.tables.four.note, party:4 },
+      { key:"ten", label:"10-person table", price:selNight.tables.ten.price, time:selNight.tables.ten.time, note:selNight.tables.ten.note, party:10 }
+    ];
+  }
+  function selKey(){ return selMode==="seat" ? selSeat : selMode==="table" ? selSize : "res"; }
+  function selectedOption(){
+    var opts = currentOptions(), k = selKey();
+    for(var i=0;i<opts.length;i++){ if(opts[i].key===k) return opts[i]; }
+    return opts[0];
+  }
+
+  function renderBook(){
+    bookTitle.textContent = selNight.name + " — book your spot";
+    bookSub.textContent = selNight.venue + ", " + selNight.area + " · " + selNight.date + " · " + selNight.doors;
+    document.getElementById("bookSubTop").textContent = selNight.venue + " · " + selNight.date + " — three quick taps: how you want in, which spot, then confirm.";
+    var modeOpts = document.getElementById("modeOpts");
+    modeOpts.innerHTML = "";
+    [["seat","A seat","Just you — bar or high-top"],["table","A table","4 or 10 people, prepaid as tab credit"],["reserve","A regular reservation","Hold it, no money down"]].forEach(function(m){
+      var b = document.createElement("button");
+      b.className = "mode-btn" + (selMode===m[0] ? " selected" : "");
+      b.setAttribute("aria-pressed", selMode===m[0] ? "true":"false");
+      b.innerHTML = m[1] + "<small>" + m[2] + "</small>";
+      b.addEventListener("click", function(){ selMode = m[0]; booked=false; renderBook(); });
+      modeOpts.appendChild(b);
+    });
+    tableOpts.innerHTML = "";
+    currentOptions().forEach(function(o){
+      var b = document.createElement("button");
+      var isSel = o.key === selKey();
+      b.className = "table-opt" + (isSel ? " selected" : "");
+      b.setAttribute("aria-pressed", isSel ? "true":"false");
+      b.innerHTML = '<div class="size">'+o.label+'</div>' +
+        (o.price>0 ? '<div class="price">'+money(o.price)+' <small>prepay = tab credit</small></div>' : '<div class="price">$0 <small>nothing to prepay</small></div>') +
+        '<p>'+o.time+'</p><p>'+o.note+'</p>';
+      b.addEventListener("click", function(){
+        if(selMode==="seat") selSeat = o.key; else if(selMode==="table") selSize = o.key;
+        booked=false; renderBook();
+      });
+      tableOpts.appendChild(b);
+    });
+    var t = selectedOption();
+    summary.innerHTML =
+      '<div><span>Night</span><b>'+selNight.name+'</b></div>' +
+      '<div><span>Date</span><b>'+selNight.date+'</b></div>' +
+      '<div><span>You picked</span><b>'+t.label+'</b></div>' +
+      '<div><span>Set time</span><b>'+t.time.replace("Table held from ","")+'</b></div>' +
+      '<div><span>You prepay</span><b>'+(t.price>0 ? money(t.price)+' (tab credit)' : '$0')+'</b></div>';
+    payBtn.textContent = t.price>0 ? "Confirm — prepay " + money(t.price) + " (demo)" : "Confirm my reservation (demo)";
+    payBtn.disabled = booked;
+  }
+
+  function renderGuests(extra){
+    var list = document.getElementById("guestList");
+    list.innerHTML = "";
+    var all = extra ? [extra].concat(guests) : guests;
+    all.forEach(function(g){
+      var d = document.createElement("div");
+      d.className = "guest";
+      d.innerHTML = '<div class="who"><b>'+g.name+'</b> &nbsp;<span class="gid" style="font-size:12.5px;padding:2px 8px">'+g.id+'</span><div>'+g.detail+'</div></div><span class="badge '+g.cls+'">'+g.status+'</span>';
+      list.appendChild(d);
+    });
+  }
+
+  function renderStats(){
+    document.getElementById("statTables").textContent = soldCount + " / 24";
+    document.getElementById("statBanked").textContent = money(banked);
+    document.getElementById("statReserve").textContent = money(Math.round(banked*0.2));
+    document.getElementById("statGuests").textContent = guestCount;
+  }
+
+  function renderAll(){ renderNights(); renderBook(); }
+
+  payBtn.addEventListener("click", function(){
+    if(booked) return;
+    booked = true;
+    var t = selectedOption();
+    var newId = "ST-" + (10600 + Math.floor(Math.random()*300));
+    var moneyLine = t.price>0
+      ? "Your " + money(t.price) + " prepay is sitting as credit toward your tab that night, and it went straight to " + selNight.venue + "."
+      : "No money changed hands — your spot is held, and you just run your tab that night like normal.";
+    document.getElementById("confirmText").textContent =
+      selNight.name + " at " + selNight.venue + " · " + selNight.date + " · " +
+      t.label + " · " + t.time + ". " + moneyLine;
+    document.getElementById("confirmId").textContent = newId;
+    payBtn.disabled = true;
+    payBtn.textContent = "Booked ✔ — demo";
+    if(selNight.id === "superbowl"){
+      if(selMode==="table") soldCount += 1;
+      banked += t.price; guestCount += t.party;
+      renderStats();
+      renderGuests({ name:"You (demo booking)", detail:t.label+" · Super Bowl Sunday · Walter's Sports Bar", id:newId, status:(t.price>0 ? "Prepaid — "+money(t.price)+" credit" : "Reserved — no prepay"), cls:"new" });
+    }
+    showView("done");
+  });
+
+  /* Relist calculator */
+  var range = document.getElementById("relistRange");
+  var pctSel = document.getElementById("pctSelect");
+  function renderRelist(){
+    var relist = parseInt(range.value,10), pct = parseInt(pctSel.value,10);
+    var diff = Math.max(0, relist - 200);
+    var share = Math.round(diff * pct / 100);
+    document.getElementById("relistBig").textContent = money(relist);
+    document.getElementById("mRelist").textContent = money(relist);
+    document.getElementById("mDiff").textContent = money(diff);
+    document.getElementById("mPct").textContent = pct + "%";
+    document.getElementById("mShare").textContent = money(share);
+    document.getElementById("mVenue").textContent = money(diff - share);
+    document.getElementById("mTotal").textContent = money(200 + share);
+  }
+  range.addEventListener("input", renderRelist);
+  pctSel.addEventListener("change", renderRelist);
+
+  /* Venue panels */
+  function showVenuePanel(name){
+    document.querySelectorAll(".vpanel").forEach(function(p){ p.classList.remove("on"); });
+    var el = document.getElementById("vpanel-" + name);
+    if(el) el.classList.add("on");
+    document.querySelectorAll(".vtab").forEach(function(b){
+      b.classList.toggle("selected", b.getAttribute("data-vpanel") === name);
+    });
+  }
+  document.querySelectorAll(".vtab").forEach(function(b){
+    b.addEventListener("click", function(){ showVenuePanel(b.getAttribute("data-vpanel")); });
+  });
+  document.querySelectorAll("[data-vpanel-go]").forEach(function(b){
+    b.addEventListener("click", function(){ showVenuePanel(b.getAttribute("data-vpanel-go")); document.getElementById("view-venue").scrollIntoView({behavior:"smooth", block:"start"}); });
+  });
+
+  /* Owner invite */
+  document.getElementById("sendInvite").addEventListener("click", function(){
+    var who = document.getElementById("regularSelect").value;
+    var msg = document.getElementById("sentMsg");
+    msg.textContent = "Invite sent to " + who + " — demo only, nothing actually went out. In the real build this lands by text and email, and the reply books straight into the guest list above with their SeatTraq booking attached.";
+    msg.classList.add("show");
+  });
+
+  /* Suggested prices */
+  function renderPrices(){
+    document.querySelectorAll(".price-input").forEach(function(inp){
+      var v = parseFloat(inp.value) || 0;
+      document.getElementById("computed-" + inp.getAttribute("data-tier")).textContent =
+        "4-top " + money(v*4) + " · 10-top " + money(v*10);
+    });
+  }
+  document.querySelectorAll(".price-input").forEach(function(inp){
+    inp.addEventListener("input", renderPrices);
+  });
+
+  /* Voice setup */
+  document.getElementById("voiceBtn").addEventListener("click", function(){
+    document.getElementById("voiceOut").classList.add("show");
+    this.disabled = true; this.textContent = "Night built ✔ — demo";
+  });
+
+  /* Staff role cards + host check-in */
+  var roleCopy = {
+    host: '<p style="font-weight:700;margin:0 0 6px">Host screen — tonight\'s arrivals. Tap “Check in”:</p>' +
+      '<div class="checkin-row"><span><b>Marcus T.</b> · Table for 10 · ST-10482</span><button class="check-btn" data-check>Check in</button></div>' +
+      '<div class="checkin-row"><span><b>Denise W.</b> · Table for 4 · ST-10517</span><button class="check-btn" data-check>Check in</button></div>' +
+      '<div class="checkin-row"><span><b>Priya S.</b> · Table for 4 · ST-10561</span><button class="check-btn" data-check>Check in</button></div>',
+    server: '<p style="font-weight:700;margin:0 0 6px">Server screen — my tables only:</p>' +
+      '<div class="checkin-row"><span><b>Table T3</b> · Tab open · $212 in orders · $200 credit on it</span><button class="check-btn" data-check>View tab</button></div>' +
+      '<div class="checkin-row"><span><b>Table T5</b> · Just seated · no orders yet</span><button class="check-btn" data-check>Open tab</button></div>' +
+      '<p style="color:var(--muted);margin:8px 0 0">Nothing else on this screen — no other tables, no reports, no setup.</p>',
+    owner: '<p style="font-weight:700;margin:0 0 6px">Owner screen — everything:</p>' +
+      '<div class="checkin-row"><span><b>112 guests</b> on tonight\'s list · regulars marked</span><button class="check-btn" data-go="reports">Open Reports</button></div>' +
+      '<div class="checkin-row"><span><b>$3,850 banked</b> in advance · $770 reserve held</span><button class="check-btn" data-vpanel-go="guests">Invite regulars</button></div>' +
+      '<p style="color:var(--muted);margin:8px 0 0">Owner sees every screen, plus money and reports.</p>'
+  };
+  function bindRoleDetail(){
+    document.querySelectorAll("#roleDetail [data-check]").forEach(function(b){
+      if(b.getAttribute("data-bound")) return;
+      b.setAttribute("data-bound","1");
+      b.addEventListener("click", function(){
+        if(b.textContent.indexOf("✔") === -1){ b.textContent = b.textContent + " ✔"; b.classList.add("done"); }
+      });
+    });
+    document.querySelectorAll("#roleDetail [data-go]").forEach(function(b){
+      b.addEventListener("click", function(){ showView(b.getAttribute("data-go")); });
+    });
+    document.querySelectorAll("#roleDetail [data-vpanel-go]").forEach(function(b){
+      b.addEventListener("click", function(){ showVenuePanel(b.getAttribute("data-vpanel-go")); });
+    });
+  }
+  document.querySelectorAll(".staff-card").forEach(function(card){
+    card.addEventListener("click", function(){
+      document.querySelectorAll(".staff-card").forEach(function(c){ c.classList.remove("selected"); });
+      card.classList.add("selected");
+      document.getElementById("roleDetail").innerHTML = roleCopy[card.getAttribute("data-role")];
+      bindRoleDetail();
+    });
+  });
+  bindRoleDetail();
+
+  /* Reports toggle */
+  var repCards = { repLiveBtn:"liveReport", repOwnerBtn:"ownerReport", repShareBtn:"shareReport" };
+  Object.keys(repCards).forEach(function(btnId){
+    document.getElementById(btnId).addEventListener("click", function(){
+      Object.keys(repCards).forEach(function(b){
+        document.getElementById(repCards[b]).style.display = "none";
+        document.getElementById(b).classList.remove("selected");
+      });
+      document.getElementById(repCards[btnId]).style.display = "";
+      this.classList.add("selected");
+    });
+  });
+
+  /* Verdict */
+  var out = document.getElementById("verdictOut");
+  document.getElementById("vYes").addEventListener("click", function(){
+    out.textContent = "Got it — Big Night Advance gets added into the EventTraq + SeatTraq demo and the real build. Tell Muse in chat to make it official.";
+    out.classList.add("show");
+  });
+  document.getElementById("vNo").addEventListener("click", function(){
+    out.textContent = "Got it — it stays as this standalone demo for now. Nothing changes in the main demo.";
+    out.classList.add("show");
+  });
+
+  /* The tab */
+  var tipBtns = document.querySelectorAll(".tip-btn");
+  function renderTab(pct){
+    var tip = 212 * pct / 100;
+    document.getElementById("tabTotal").textContent = "$" + (12 + tip).toFixed(2);
+  }
+  tipBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      tipBtns.forEach(function(x){ x.classList.remove("selected"); });
+      b.classList.add("selected");
+      renderTab(parseInt(b.getAttribute("data-tip"),10));
+    });
+  });
+  document.getElementById("closeTab").addEventListener("click", function(){
+    document.getElementById("tabDone").classList.add("show");
+    this.disabled = true; this.textContent = "Tab closed ✔ — demo";
+  });
+
+  /* Snap your room */
+  var spots = [
+    { id:"B1", kind:"bar", price:25, on:true }, { id:"B2", kind:"bar", price:25, on:true },
+    { id:"B3", kind:"bar", price:25, on:true }, { id:"B4", kind:"bar", price:25, on:true },
+    { id:"T1", kind:"table", price:200, on:true }, { id:"T2", kind:"table", price:200, on:true },
+    { id:"T3", kind:"table", price:200, on:true }, { id:"T4", kind:"table", price:200, on:true },
+    { id:"T5", kind:"table", price:200, on:true }, { id:"T6", kind:"table", price:200, on:false }
+  ];
+  function renderSnap(){
+    var bar = document.getElementById("barSpots"), tbl = document.getElementById("tableSpots");
+    bar.innerHTML = ""; tbl.innerHTML = "";
+    var live = 0, total = 0;
+    spots.forEach(function(s){
+      if(s.on){ live++; total += s.price; }
+      var b = document.createElement("button");
+      b.className = "spot" + (s.on ? " on" : "");
+      b.setAttribute("aria-pressed", s.on ? "true":"false");
+      b.innerHTML = s.id + "<small>" + (s.on ? "For sale · " + money(s.price) : "Not for sale") + "</small>";
+      b.addEventListener("click", function(){ s.on = !s.on; renderSnap(); });
+      (s.kind==="bar" ? bar : tbl).appendChild(b);
+    });
+    document.getElementById("snapSummary").innerHTML =
+      "<span>" + live + " spots live</span> · up to " + money(total) + " banked if they all sell";
+  }
+
+  renderAll(); renderGuests(null); renderStats(); renderRelist(); renderSnap(); renderPrices();
+})();
+</script>
+</body>
+</html>

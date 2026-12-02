@@ -6,6 +6,20 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>GameTraq — presented by Ramo Works</title>
+    <meta name="description" content="GameTraq — 21 free games in one place: DC trivia, poker, arcade classics, pool, racing and more. Play in seconds, no download." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GameTraq" />
+    <meta property="og:title" content="GameTraq — Play 21 free games" />
+    <meta property="og:description" content="Trivia, poker, arcade, pool, racing and more — one tap and you're in. Presented by Ramo Works." />
+    <meta property="og:url" content="https://ramoworks.com/gametraq/" />
+    <meta property="og:image" content="https://ramoworks.com/gametraq/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GameTraq — play free games" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GameTraq — Play 21 free games" />
+    <meta name="twitter:description" content="Trivia, poker, arcade, pool, racing and more — one tap and you're in." />
+    <meta name="twitter:image" content="https://ramoworks.com/gametraq/share.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Archivo:wght@400;500;600;700;800&family=Archivo+Black&display=swap" rel="stylesheet" />
@@ -857,6 +871,12 @@
       .hb-row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
       .hb-row.me { background: var(--glow); border-radius: 8px; border-bottom-color: transparent; }
       .hb-you { background: var(--power); color: #fff; font-weight: 900; font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.05em; }
+      .home-board .hb-head { cursor: pointer; }
+      .hb-toggle { margin-left: auto; background: var(--ink); color: var(--panel); border: none; font: inherit; font-weight: 900; font-size: 0.92rem; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 44px; }
+      .hb-collapsed #homeBoardRows .hb-row:nth-child(n+4) { display: none; }
+      .hb-hint { margin: 6px 2px 0; font-weight: 700; color: var(--ink-soft); font-size: 0.95rem; }
+      .hb-collapsed .hb-hint-open { display: none; }
+      .home-board:not(.hb-collapsed) .hb-hint-closed { display: none; }
       /* Phone: the Top 10 runs in two short columns (1–5 left, 6–10 right)
          so the first game tiles still make the entry screen */
       @media (max-width: 700px) {
@@ -1186,6 +1206,129 @@
           <button class="btn btn-ghost" id="playAllBtn" type="button" aria-expanded="true" aria-controls="gamesBrowse">▾ Play All Games</button>
         </div>
       </header>
+    </div>
+
+    <div class="wrap">
+<div class="home-board hb-collapsed" id="homeBoard">
+        <div class="hb-head" id="hbHead" role="button" tabindex="0" aria-expanded="false" aria-controls="homeBoardRows"><h3>🏆 Leaderboard</h3><span style="font-weight:800;">Top 10</span><span class="hb-sample" id="hbSampleTag">SAMPLE</span><button class="hb-toggle" id="hbToggle" type="button">See all 10 ▾</button></div>
+        <div id="homeBoardRows"></div>
+        <p class="hb-hint hb-hint-closed">Tap the leaderboard to see the full Top 10.</p><p class="hb-hint hb-hint-open">Tap again to close it back up.</p>
+
+      <div class="door-row" id="portalDoors">
+        <button class="door-btn" id="doorTrendingBtn" type="button">Music board — what's trending</button>
+        <button class="door-btn" id="doorSponsorBtn" type="button">Sponsor</button>
+        <button class="door-btn" id="doorMoreBtn" type="button">Help &amp; how the room is doing</button>
+      </div>
+
+      <section id="trending" hidden>
+        <h2>Trending in the room</h2>
+        <p class="section-sub">What players are sharing and playing right now. <span class="pill-open" style="background:var(--amber);color:#111;">Sample</span></p>
+        <div class="panel-box">
+          <div id="trendList">
+            <div class="trend-row"><span class="trend-rank">1</span><div class="trend-main"><b>"Da Butt" — E.U.</b><span>Shared by DC Dee · Spotify</span></div><span class="trend-count">▲ 412 plays</span></div>
+            <div class="trend-row"><span class="trend-rank">2</span><div class="trend-main"><b>"Bustin' Loose" — Chuck Brown &amp; the Soul Searchers</b><span>Shared by Marcus · Apple Music</span></div><span class="trend-count">▲ 365 plays</span></div>
+            <div class="trend-row"><span class="trend-rank">3</span><div class="trend-main"><b>"Wind It Up" — Rare Essence</b><span>Shared by Priya · Spotify</span></div><span class="trend-count">▲ 289 plays</span></div>
+            <div class="trend-row"><span class="trend-rank">4</span><div class="trend-main"><b>"Sexy Lady" — Junk Yard Band</b><span>Shared by Jordan · Apple Music</span></div><span class="trend-count">▲ 198 plays</span></div>
+            <div class="trend-row"><span class="trend-rank">5</span><div class="trend-main"><b>"Run Joe" — Chuck Brown</b><span>Shared by Sam · Spotify</span></div><span class="trend-count">▲ 154 plays</span></div>
+          </div>
+          <form id="shareForm" style="margin-top:16px;">
+            <label for="shareLink" style="font-weight:800;display:block;margin-bottom:8px;">Share a track — paste a Spotify or Apple Music link</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input id="shareLink" type="url" placeholder="Paste the link here" style="flex:2;min-width:200px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
+              <input id="shareTitle" type="text" placeholder="Song title (optional)" style="flex:1;min-width:160px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
+              <button class="btn btn-red" type="submit" style="min-height:52px;">Share it</button>
+            </div>
+            <p class="hint" id="shareMsg" style="margin:8px 0 0;"></p>
+          </form>
+        </div>
+      </section>
+
+
+
+      <section id="make-money">
+        <h2>How GameTraq makes money</h2>
+        <p class="section-sub">Free for players, valuable for partners. Four clear ways this portal earns — starting now, not someday.</p>
+        <div class="rev-grid">
+          <article class="rev-card"><h3>1. Sponsorships</h3><p>A local business presents a game or owns a trivia round. Their name lives where people are already playing, plus social shout-outs and play counts reported back.</p><span class="price">Weekly &amp; monthly placements</span></article>
+          <article class="rev-card"><h3>2. Hosted trivia nights</h3><p>The real money night. Ramo Works hosts DC trivia at bars and private events — the portal is the demo, the room is the product. Bars keep the crowd, we bring the game.</p><span class="price">Per-night booking + licensing</span></article>
+          <article class="rev-card"><h3>3. Custom branded games</h3><p>A sponsor's own mini-game or trivia round, built for a launch, festival, or campaign and linked from their socials and QR codes at the venue.</p><span class="price">One-time build + run fee</span></article>
+          <article class="rev-card"><h3>4. Prize nights &amp; partners</h3><p>Gift cards, tabs, and merch from partners become prizes. Players compete harder, partners get foot traffic, and every prize night promotes the next one.</p><span class="price">Partner-funded prizes</span></article>
+        </div>
+      </section>
+
+      <section id="coming">
+        <h2>Coming to the portal</h2>
+        <p class="section-sub">The portal grows in public — every addition lands in the same shell, with the same hub, join grammar, points, and achievements, so the shelf can grow to a full classics library without ever feeling bolted together. Next in line — sponsors can claim naming rights before they launch. Further out: “My Bar Shelf,” your own saved collection of favorites, once the shelf grows past fifteen games.</p>
+        <div class="soon-grid">
+          <article class="soon-card"><span class="cat">Classics shelf · Same hub</span><h3>Gin Rummy &amp; Spades</h3><p>Tiered rooms by level so a beginner never sits against a shark, friends as their own lane, and bots always labelled as bots — launching with the same Join-with-Code, hub, grades, and achievements as everything else here.</p></article>
+          <article class="soon-card"><span class="cat">Classics shelf · Same hub</span><h3>Four in a Row, Dominoes &amp; Reversi</h3><p>One lobby grammar for the whole classics shelf: guided 60-second how-to, adjustable difficulty, and a running tally across games in the same room — win at one, carry the score to the next.</p></article>
+          <article class="soon-card"><span class="cat">Arcade shelf · Same hub</span><h3>Road Hopper &amp; Rock Breaker</h3><p>New arcade entries built to the standard from day one: instant restart, a grade and personal best on every run, and friends + tonight's-venue boards — no retrofit needed.</p></article>
+          <article class="soon-card"><span class="cat">In the works</span><h3>Go-Go Rhythm Tap</h3><p>Tap the beat to classic go-go rhythms. Built for DC, built for the culture — the most sponsor-ready game on the roadmap.</p></article>
+          <article class="soon-card"><span class="cat">In the works</span><h3>DC Stories Trail Game</h3><p>A map-based history hunt through real DC places — Chuck Brown, U Street, and beyond. The bridge between GameTraq and DC Stories.</p></article>
+          <article class="soon-card"><span class="cat">In the works</span><h3>Weekly Leaderboard Night</h3><p>One featured game, one week, one winner. Sponsored prizes, live shout-outs, and a reason for players to come back every Monday.</p></article>
+        </div>
+      </section>
+
+      <section id="sponsor" hidden>
+        <h2>Sponsor</h2>
+        <p class="section-sub">One quiet spot under the games — never in the way of playing.</p>
+        <article class="sponsor-card">
+          <span class="tag">SAMPLE SPONSOR</span>
+          <h3>U Street Social</h3>
+          <p>Trivia Tuesdays at 7 PM — the winner's dinner is on the house. This spot is free while we build it out; cartoon and video sponsor spots will live here later.</p>
+        </article>
+      </section>
+
+      <section id="more" hidden>
+        <h2>Help &amp; more</h2>
+        <div class="panel-box" style="margin-bottom:22px;">
+          <h3>Settings</h3>
+          <div class="set-row"><span class="set-label">Music &amp; game sounds<small>One switch for the groove and every game's sound effects.</small></span><button class="mus-btn" id="musBtnSettings" type="button" aria-label="Toggle music and sounds">♪ Off</button></div>
+          <div class="set-row"><span class="set-label">Graphics<small>Rich is the full neon arcade look. Lite is plainer and lighter on slow connections.</small></span><span class="set-btns"><button class="a11y-btn" id="gfxRichBtn" type="button" aria-pressed="true">Rich</button><button class="a11y-btn" id="gfxLiteBtn" type="button" aria-pressed="false">Lite — slow Wi-Fi</button></span></div>
+          <div class="set-row"><span class="set-label">Reading<small>Bigger text, stronger contrast, calmer motion — mix and match.</small></span><span class="set-btns"><button class="a11y-btn" id="a11yTextBtn" type="button" aria-pressed="true">Bigger text</button><button class="a11y-btn" id="a11yContrastBtn" type="button" aria-pressed="true">High contrast</button><button class="a11y-btn" id="a11yMotionBtn" type="button" aria-pressed="true">Calm motion</button></span></div>
+          <div class="set-row"><span class="set-label">Thumb pad size<small>The steering pad under every board.</small></span><span class="set-btns"><button class="a11y-btn" id="setPadRegularBtn" type="button" aria-pressed="true">Regular</button><button class="a11y-btn" id="setPadBigBtn" type="button" aria-pressed="false">Big</button></span></div>
+          <div class="set-row"><span class="set-label">Action buttons side<small>Put FIRE and the big action buttons on your thumb's side.</small></span><span class="set-btns"><button class="a11y-btn" id="setRightBtn" type="button" aria-pressed="true">Right hand</button><button class="a11y-btn" id="setLeftBtn" type="button" aria-pressed="false">Left hand</button></span></div>
+          <div class="set-row"><span class="set-label">Control placement<small>Steering is the whole area below the board. Drag a FIRE button by its ⠿ grip to move it; this puts buttons back.</small></span><span class="set-btns"><button class="a11y-btn" id="resetControlsBtn" type="button">Reset control positions</button></span></div>
+        </div>
+        <div class="two-col">
+          <div class="panel-box">
+            <h3>How the room is doing <span class="pill-open" style="background:var(--amber);color:#111;">Sample data</span></h3>
+            <div class="stat-grid">
+              <div class="stat-box"><b>128</b><span>Players this week</span></div>
+              <div class="stat-box"><b>342</b><span>Games played</span></div>
+              <div class="stat-box"><b>Bar Trivia</b><span>Most played game</span></div>
+              <div class="stat-box"><b>Tuesday</b><span>Busiest night</span></div>
+            </div>
+          </div>
+          <div class="panel-box">
+            <h3>Ask for help</h3>
+            <div class="chat-log" id="chatLog"><div class="chat-msg bot">Hey — I'm the games helper. Ask me about joining a game, hosting, saving your game, points, or the music.</div></div>
+            <form id="chatForm" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input id="chatInput" type="text" placeholder="Type your question…" style="flex:1;min-width:180px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
+              <button class="btn btn-red" type="submit" style="min-height:52px;">Ask</button>
+            </form>
+            <p style="margin:12px 0 0;font-weight:600;">Still stuck? <a href="mailto:serieschroniclestv@gmail.com">Email support</a> — a person reads it.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="foot-row">
+          <div>
+            <div class="foot-brand">GAMETRAQ</div>
+            <div>SCTV Productions · Free games, built to grow.</div>
+          </div>
+          <div>
+            Sponsorships &amp; bookings: <a href="mailto:serieschroniclestv@gmail.com?subject=GameTraq">serieschroniclestv@gmail.com</a>
+          </div>
+        </div>
+      </footer>
+    <nav class="bottom-nav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#games">Games</a>
+      <a href="#homeBoard">Leaderboard</a>
+    </nav>
+    </div>
     </div>
 
     <div class="wrap">
@@ -2193,125 +2336,7 @@
 
 
 
-      <div class="home-board" id="homeBoard">
-        <div class="hb-head"><h3>Leaderboard</h3><span style="font-weight:800;">Top 10</span><span class="hb-sample" id="hbSampleTag">SAMPLE</span></div>
-        <div id="homeBoardRows"></div>
-
-      <div class="door-row" id="portalDoors">
-        <button class="door-btn" id="doorTrendingBtn" type="button">Music board — what's trending</button>
-        <button class="door-btn" id="doorSponsorBtn" type="button">Sponsor</button>
-        <button class="door-btn" id="doorMoreBtn" type="button">Help &amp; how the room is doing</button>
-      </div>
-
-      <section id="trending" hidden>
-        <h2>Trending in the room</h2>
-        <p class="section-sub">What players are sharing and playing right now. <span class="pill-open" style="background:var(--amber);color:#111;">Sample</span></p>
-        <div class="panel-box">
-          <div id="trendList">
-            <div class="trend-row"><span class="trend-rank">1</span><div class="trend-main"><b>"Da Butt" — E.U.</b><span>Shared by DC Dee · Spotify</span></div><span class="trend-count">▲ 412 plays</span></div>
-            <div class="trend-row"><span class="trend-rank">2</span><div class="trend-main"><b>"Bustin' Loose" — Chuck Brown &amp; the Soul Searchers</b><span>Shared by Marcus · Apple Music</span></div><span class="trend-count">▲ 365 plays</span></div>
-            <div class="trend-row"><span class="trend-rank">3</span><div class="trend-main"><b>"Wind It Up" — Rare Essence</b><span>Shared by Priya · Spotify</span></div><span class="trend-count">▲ 289 plays</span></div>
-            <div class="trend-row"><span class="trend-rank">4</span><div class="trend-main"><b>"Sexy Lady" — Junk Yard Band</b><span>Shared by Jordan · Apple Music</span></div><span class="trend-count">▲ 198 plays</span></div>
-            <div class="trend-row"><span class="trend-rank">5</span><div class="trend-main"><b>"Run Joe" — Chuck Brown</b><span>Shared by Sam · Spotify</span></div><span class="trend-count">▲ 154 plays</span></div>
-          </div>
-          <form id="shareForm" style="margin-top:16px;">
-            <label for="shareLink" style="font-weight:800;display:block;margin-bottom:8px;">Share a track — paste a Spotify or Apple Music link</label>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <input id="shareLink" type="url" placeholder="Paste the link here" style="flex:2;min-width:200px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
-              <input id="shareTitle" type="text" placeholder="Song title (optional)" style="flex:1;min-width:160px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
-              <button class="btn btn-red" type="submit" style="min-height:52px;">Share it</button>
-            </div>
-            <p class="hint" id="shareMsg" style="margin:8px 0 0;"></p>
-          </form>
-        </div>
-      </section>
-
-
-
-      <section id="make-money">
-        <h2>How GameTraq makes money</h2>
-        <p class="section-sub">Free for players, valuable for partners. Four clear ways this portal earns — starting now, not someday.</p>
-        <div class="rev-grid">
-          <article class="rev-card"><h3>1. Sponsorships</h3><p>A local business presents a game or owns a trivia round. Their name lives where people are already playing, plus social shout-outs and play counts reported back.</p><span class="price">Weekly &amp; monthly placements</span></article>
-          <article class="rev-card"><h3>2. Hosted trivia nights</h3><p>The real money night. Ramo Works hosts DC trivia at bars and private events — the portal is the demo, the room is the product. Bars keep the crowd, we bring the game.</p><span class="price">Per-night booking + licensing</span></article>
-          <article class="rev-card"><h3>3. Custom branded games</h3><p>A sponsor's own mini-game or trivia round, built for a launch, festival, or campaign and linked from their socials and QR codes at the venue.</p><span class="price">One-time build + run fee</span></article>
-          <article class="rev-card"><h3>4. Prize nights &amp; partners</h3><p>Gift cards, tabs, and merch from partners become prizes. Players compete harder, partners get foot traffic, and every prize night promotes the next one.</p><span class="price">Partner-funded prizes</span></article>
-        </div>
-      </section>
-
-      <section id="coming">
-        <h2>Coming to the portal</h2>
-        <p class="section-sub">The portal grows in public — every addition lands in the same shell, with the same hub, join grammar, points, and achievements, so the shelf can grow to a full classics library without ever feeling bolted together. Next in line — sponsors can claim naming rights before they launch. Further out: “My Bar Shelf,” your own saved collection of favorites, once the shelf grows past fifteen games.</p>
-        <div class="soon-grid">
-          <article class="soon-card"><span class="cat">Classics shelf · Same hub</span><h3>Gin Rummy &amp; Spades</h3><p>Tiered rooms by level so a beginner never sits against a shark, friends as their own lane, and bots always labelled as bots — launching with the same Join-with-Code, hub, grades, and achievements as everything else here.</p></article>
-          <article class="soon-card"><span class="cat">Classics shelf · Same hub</span><h3>Four in a Row, Dominoes &amp; Reversi</h3><p>One lobby grammar for the whole classics shelf: guided 60-second how-to, adjustable difficulty, and a running tally across games in the same room — win at one, carry the score to the next.</p></article>
-          <article class="soon-card"><span class="cat">Arcade shelf · Same hub</span><h3>Road Hopper &amp; Rock Breaker</h3><p>New arcade entries built to the standard from day one: instant restart, a grade and personal best on every run, and friends + tonight's-venue boards — no retrofit needed.</p></article>
-          <article class="soon-card"><span class="cat">In the works</span><h3>Go-Go Rhythm Tap</h3><p>Tap the beat to classic go-go rhythms. Built for DC, built for the culture — the most sponsor-ready game on the roadmap.</p></article>
-          <article class="soon-card"><span class="cat">In the works</span><h3>DC Stories Trail Game</h3><p>A map-based history hunt through real DC places — Chuck Brown, U Street, and beyond. The bridge between GameTraq and DC Stories.</p></article>
-          <article class="soon-card"><span class="cat">In the works</span><h3>Weekly Leaderboard Night</h3><p>One featured game, one week, one winner. Sponsored prizes, live shout-outs, and a reason for players to come back every Monday.</p></article>
-        </div>
-      </section>
-
-      <section id="sponsor" hidden>
-        <h2>Sponsor</h2>
-        <p class="section-sub">One quiet spot under the games — never in the way of playing.</p>
-        <article class="sponsor-card">
-          <span class="tag">SAMPLE SPONSOR</span>
-          <h3>U Street Social</h3>
-          <p>Trivia Tuesdays at 7 PM — the winner's dinner is on the house. This spot is free while we build it out; cartoon and video sponsor spots will live here later.</p>
-        </article>
-      </section>
-
-      <section id="more" hidden>
-        <h2>Help &amp; more</h2>
-        <div class="panel-box" style="margin-bottom:22px;">
-          <h3>Settings</h3>
-          <div class="set-row"><span class="set-label">Music &amp; game sounds<small>One switch for the groove and every game's sound effects.</small></span><button class="mus-btn" id="musBtnSettings" type="button" aria-label="Toggle music and sounds">♪ Off</button></div>
-          <div class="set-row"><span class="set-label">Graphics<small>Rich is the full neon arcade look. Lite is plainer and lighter on slow connections.</small></span><span class="set-btns"><button class="a11y-btn" id="gfxRichBtn" type="button" aria-pressed="true">Rich</button><button class="a11y-btn" id="gfxLiteBtn" type="button" aria-pressed="false">Lite — slow Wi-Fi</button></span></div>
-          <div class="set-row"><span class="set-label">Reading<small>Bigger text, stronger contrast, calmer motion — mix and match.</small></span><span class="set-btns"><button class="a11y-btn" id="a11yTextBtn" type="button" aria-pressed="true">Bigger text</button><button class="a11y-btn" id="a11yContrastBtn" type="button" aria-pressed="true">High contrast</button><button class="a11y-btn" id="a11yMotionBtn" type="button" aria-pressed="true">Calm motion</button></span></div>
-          <div class="set-row"><span class="set-label">Thumb pad size<small>The steering pad under every board.</small></span><span class="set-btns"><button class="a11y-btn" id="setPadRegularBtn" type="button" aria-pressed="true">Regular</button><button class="a11y-btn" id="setPadBigBtn" type="button" aria-pressed="false">Big</button></span></div>
-          <div class="set-row"><span class="set-label">Action buttons side<small>Put FIRE and the big action buttons on your thumb's side.</small></span><span class="set-btns"><button class="a11y-btn" id="setRightBtn" type="button" aria-pressed="true">Right hand</button><button class="a11y-btn" id="setLeftBtn" type="button" aria-pressed="false">Left hand</button></span></div>
-          <div class="set-row"><span class="set-label">Control placement<small>Steering is the whole area below the board. Drag a FIRE button by its ⠿ grip to move it; this puts buttons back.</small></span><span class="set-btns"><button class="a11y-btn" id="resetControlsBtn" type="button">Reset control positions</button></span></div>
-        </div>
-        <div class="two-col">
-          <div class="panel-box">
-            <h3>How the room is doing <span class="pill-open" style="background:var(--amber);color:#111;">Sample data</span></h3>
-            <div class="stat-grid">
-              <div class="stat-box"><b>128</b><span>Players this week</span></div>
-              <div class="stat-box"><b>342</b><span>Games played</span></div>
-              <div class="stat-box"><b>Bar Trivia</b><span>Most played game</span></div>
-              <div class="stat-box"><b>Tuesday</b><span>Busiest night</span></div>
-            </div>
-          </div>
-          <div class="panel-box">
-            <h3>Ask for help</h3>
-            <div class="chat-log" id="chatLog"><div class="chat-msg bot">Hey — I'm the games helper. Ask me about joining a game, hosting, saving your game, points, or the music.</div></div>
-            <form id="chatForm" style="display:flex;gap:10px;flex-wrap:wrap;">
-              <input id="chatInput" type="text" placeholder="Type your question…" style="flex:1;min-width:180px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
-              <button class="btn btn-red" type="submit" style="min-height:52px;">Ask</button>
-            </form>
-            <p style="margin:12px 0 0;font-weight:600;">Still stuck? <a href="mailto:serieschroniclestv@gmail.com">Email support</a> — a person reads it.</p>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <div class="foot-row">
-          <div>
-            <div class="foot-brand">GAMETRAQ</div>
-            <div>SCTV Productions · Free games, built to grow.</div>
-          </div>
-          <div>
-            Sponsorships &amp; bookings: <a href="mailto:serieschroniclestv@gmail.com?subject=GameTraq">serieschroniclestv@gmail.com</a>
-          </div>
-        </div>
-      </footer>
-    <nav class="bottom-nav" aria-label="Main">
-      <a href="#top">Home</a>
-      <a href="#games">Games</a>
-      <a href="#homeBoard">Leaderboard</a>
-    </nav>
-    </div>
+      
 
     <div class="toast" id="achToast" role="status" aria-live="polite">
       <b>★ Achievement unlocked · +25 portal points</b>
@@ -6012,6 +6037,21 @@
       var _rpbHome = renderPublicBoard;
       renderPublicBoard = function () { _rpbHome(); renderHomeBoard(); };
       renderHomeBoard();
+
+      (function () {
+        var board = document.getElementById("homeBoard");
+        var head = document.getElementById("hbHead");
+        var btn = document.getElementById("hbToggle");
+        if (!board || !head || !btn) return;
+        function toggle() {
+          var collapsed = board.classList.toggle("hb-collapsed");
+          head.setAttribute("aria-expanded", collapsed ? "false" : "true");
+          btn.textContent = collapsed ? "See all 10 \u25BE" : "Show less \u25B4";
+        }
+        btn.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+      })();
 
       function exitToGames() {
         /* Back lands on THAT game's own start (its card with the Play button),

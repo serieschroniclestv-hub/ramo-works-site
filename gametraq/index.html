@@ -872,6 +872,12 @@
       .hb-row.me { background: var(--glow); border-radius: 8px; border-bottom-color: transparent; }
       .hb-you { background: var(--power); color: #fff; font-weight: 900; font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.05em; }
       .home-board .hb-head { cursor: pointer; }
+      .head-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+      .points-pill { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--ink); border-radius: 999px; padding: 7px 15px; font-weight: 900; font-size: 1.02rem; background: var(--panel); color: var(--ink); white-space: nowrap; }
+      .avatar-btn { width: 48px; height: 48px; min-height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); font-size: 1.35rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; overflow: hidden; flex: 0 0 auto; }
+      .avatar-btn[hidden] { display: none; }
+      .avatar-btn .avatar { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.3rem; border-radius: 50%; overflow: hidden; }
+      .avatar-btn .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .hb-toggle { margin-left: auto; background: var(--ink); color: var(--panel); border: none; font: inherit; font-weight: 900; font-size: 0.92rem; padding: 10px 16px; border-radius: 999px; cursor: pointer; min-height: 44px; }
       .hb-collapsed #homeBoardRows .hb-row:nth-child(n+4) { display: none; }
       .hb-hint { margin: 6px 2px 0; font-weight: 700; color: var(--ink-soft); font-size: 0.95rem; }
@@ -1179,13 +1185,13 @@
           <h1>GameTraq</h1>
         </div>
         <p class="slim-tag">Free games for everybody — tap one and play.</p>
-        <div class="profile-bar">
-          <button class="btn btn-ghost" id="signInBtn" type="button">Sign in</button>
-          <div class="profile-id" id="profileId" hidden>
+        <div class="head-right">
+          <span class="points-pill" title="Your GameTraq points">&#11088; <span id="pointsPillVal">0</span></span>
+          <button class="avatar-btn" id="signInBtn" type="button" aria-label="Sign in - set up your profile">&#128100;</button>
+          <button class="avatar-btn" id="profileId" type="button" hidden aria-label="Your profile - tap to edit">
             <span class="avatar" id="profileAvatar">?</span>
-            <span class="profile-name" id="profileName">Player</span>
-            <button class="mini-btn" id="editProfileBtn" type="button">Edit Profile</button>
-          </div>
+          </button>
+          <span class="profile-name" id="profileName" hidden>Player</span>
         </div>
         <div class="drop-panel" id="profilePanel" hidden>
           <label class="pf-label">Your name
@@ -1644,7 +1650,7 @@
           <div class="account-form" id="guestForm">
             <label class="sr-only" for="displayName" style="position:absolute;left:-9999px;">Display name</label>
             <input id="displayName" type="text" maxlength="24" placeholder="Your name — for the leaderboard" autocomplete="nickname" />
-            <button class="btn btn-red" id="signInBtn" type="button" style="min-height:46px;">Join the leaderboard</button>
+            <button class="btn btn-red" id="lbSignInBtn" type="button" style="min-height:46px;">Join the leaderboard</button>
           </div>
           <div class="account-form" id="signedInForm" hidden>
             <span style="font-weight:800;font-size:1.1rem;" id="signedInLabel"></span>
@@ -3946,7 +3952,7 @@
         box.innerHTML = rows.length ? "<h3 style='margin:16px 0 4px;font-size:1.15rem;'>Public leaderboard — you're on it</h3>" + rows.join("") : SAMPLE_BOARD;
         document.getElementById("lbNote").textContent = "Signed in as " + playerName + " — these scores ride under your name on the public board below.";
       }
-      document.getElementById("signInBtn").addEventListener("click", function () {
+      document.getElementById("lbSignInBtn").addEventListener("click", function () {
         var v = document.getElementById("displayName").value.trim();
         if (!v) { document.getElementById("displayName").focus(); return; }
         playerName = v;
@@ -4538,6 +4544,7 @@
         checkAchievements(!!announce);
         var pts = portalPoints();
         var lp = document.getElementById("lbPoints"); if (lp) lp.textContent = pts;
+        var pp = document.getElementById("pointsPillVal"); if (pp) pp.textContent = pts;
         var unlockedCount = Object.keys(achUnlocked).filter(function (k) { return achUnlocked[k]; }).length;
         var lac = document.getElementById("lbAchCount"); if (lac) lac.textContent = unlockedCount + " / " + ACH_DEFS.length;
         Object.keys(bests).forEach(function (game) {
@@ -7882,6 +7889,7 @@
         if (signInBtn) signInBtn.addEventListener("click", openPanel);
         var ep = document.getElementById("editProfileBtn");
         if (ep) ep.addEventListener("click", openPanel);
+        if (profileId) profileId.addEventListener("click", openPanel);
         if (photoInput) photoInput.addEventListener("change", function () {
           var f = photoInput.files && photoInput.files[0];
           if (!f) return;

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>GameTraq Poker — Play Chips</title>
+<!--
+  GameTraq Poker — split-screen table rebuild (staging, per POKERRRR2_CAPTURE_SPEC_2026-12-01.md).
+  Split-screen table: oval + seat pods on top, YOUR cards huge below,
+  circular bet wheel on your turn, big fallback buttons always available.
+  Play chips only. No real money. Original GameTraq art/branding throughout.
+  Hand engine adapted from the verified GameTraq poker engine in
+  gametraq/index.html (seeded fair shuffle + commit/reveal + 7-card eval).
+-->
+<style>
+  :root{
+    --pk2-bg:#0b0e13; --pk2-panel:#14171d; --pk2-line:#333945;
+    --pk2-ink:#f1f5f9; --pk2-dim:#aeb8c4;
+    --pk2-gold:#f5b921; --pk2-gold-dark:#b45309;
+    --pk2-teal:#0e9f83; --pk2-teal-dark:#0b5a4a;
+    --pk2-power:#e53224; --pk2-power-dark:#8f1d14;
+    --pk2-chip-red:#c1271b; --pk2-chip-blue:#1d4ed8;
+    --pk2-felt-1:#1e7046; --pk2-felt-2:#14532d; --pk2-felt-3:#0d3a20; --pk2-rail:#6d4c2f;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; height:100%; }
+  body{ background:#05070a; color:var(--pk2-ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  button{ font-family:inherit; cursor:pointer; touch-action:manipulation; }
+  button:disabled{ opacity:.38; cursor:default; }
+
+  /* ===== App shell: one phone screen, no scroll while playing ===== */
+  .pk2-app{ position:relative; height:100dvh; max-width:430px; margin:0 auto; background:var(--pk2-bg); display:flex; flex-direction:column; overflow:hidden; }
+  .pk2-screen{ display:none; flex-direction:column; flex:1 1 auto; min-height:0; }
+  .pk2-screen.on{ display:flex; }
+
+  /* ===== Shared bits ===== */
+  .pk2-topbar{ display:flex; align-items:center; gap:8px; padding:8px 10px 6px; flex:none; }
+  .pk2-topbar .pk2-title{ font-weight:900; font-size:1.02rem; letter-spacing:.02em; margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pk2-round-btn{ width:40px; height:40px; flex:none; border-radius:50%; border:2px solid var(--pk2-line); background:#1d2129; color:var(--pk2-ink); font-weight:900; font-size:1.05rem; display:grid; place-items:center; }
+  .pk2-code-chip{ flex:none; border:2px dashed var(--pk2-gold); color:var(--pk2-gold); border-radius:999px; padding:5px 10px; font-weight:900; font-size:.82rem; letter-spacing:.14em; }
+  .pk2-stack-line{ display:flex; gap:14px; justify-content:center; padding:2px 10px 8px; color:var(--pk2-dim); font-weight:700; font-size:.92rem; flex:none; }
+  .pk2-stack-line b{ color:#fff; font-variant-numeric:tabular-nums; }
+  .pk2-stack-line .pk2-pts b{ color:var(--pk2-gold); }
+
+  /* ===== Cards ===== */
+  .pk2-card{ display:inline-grid; place-items:center; background:#fdfdf8; color:#141414; border-radius:8px; font-weight:900; line-height:1; box-shadow:0 2px 6px rgba(0,0,0,.45); position:relative; }
+  .pk2-card.red{ color:#c81e1e; }
+  .pk2-card small{ line-height:1; }
+  .pk2-card.back{
+    background:
+      radial-gradient(circle at 50% 50%, rgba(245,185,33,.28) 0 26%, transparent 27%),
+      repeating-linear-gradient(45deg, #16294d 0 7px, #101f3a 7px 14px);
+    border:2px solid #d8b25c; color:var(--pk2-gold);
+  }
+  .pk2-card.back .pk2-gt{ font-size:.95em; letter-spacing:.04em; text-shadow:0 1px 2px #000; }
+  .pk2-card.empty{ background:rgba(255,255,255,.08); color:rgba(255,255,255,.35); box-shadow:none; border:1.5px dashed rgba(255,255,255,.25); }
+
+  /* ================= ENTRY ================= */
+  #pk2Entry{ padding-bottom:10px; }
+  .pk2-hero{ margin:6px 12px 0; border-radius:18px; overflow:hidden; border:2px solid var(--pk2-line); background:radial-gradient(ellipse at 50% 120%, #1e7046 0%, #123f27 55%, #0a2417 100%); flex:none; }
+  .pk2-hero-art{ padding:20px 14px 6px; text-align:center; }
+  .pk2-hero-art .pk2-hero-cards{ display:flex; justify-content:center; gap:10px; margin-bottom:8px; }
+  .pk2-hero-art .pk2-card{ width:56px; height:78px; font-size:1.5rem; border-radius:9px; }
+  .pk2-hero-art .pk2-card small{ font-size:1.6rem; }
+  .pk2-hero-art .pk2-card.tilt-l{ transform:rotate(-8deg); }
+  .pk2-hero-art .pk2-card.tilt-r{ transform:rotate(8deg); }
+  .pk2-hero h2{ margin:2px 0 2px; font-size:1.55rem; letter-spacing:.02em; }
+  .pk2-hero p{ margin:0 0 4px; color:#d7e6da; font-weight:600; font-size:.92rem; }
+  .pk2-chip-row{ display:flex; gap:14px; justify-content:center; padding:14px 12px 18px; }
+  .pk2-chip-btn{ width:118px; height:118px; border-radius:50%; border:none; position:relative; color:#fff; font-weight:900; font-size:1.28rem; letter-spacing:.03em;
+    box-shadow:0 8px 18px rgba(0,0,0,.5), inset 0 0 0 5px rgba(255,255,255,.16); }
+  .pk2-chip-btn::before{ content:""; position:absolute; inset:9px; border-radius:50%; border:3.5px dashed rgba(255,255,255,.85); }
+  .pk2-chip-btn::after{ content:""; position:absolute; inset:24px; border-radius:50%; background:rgba(255,255,255,.94); }
+  .pk2-chip-btn span{ position:relative; z-index:1; color:#191919; }
+  .pk2-chip-btn.host{ background:radial-gradient(circle at 50% 42%, #e0483a, var(--pk2-chip-red) 70%); }
+  .pk2-chip-btn.join{ background:radial-gradient(circle at 50% 42%, #3f74e6, var(--pk2-chip-blue) 70%); }
+  .pk2-chip-btn:active{ transform:scale(.96); }
+  .pk2-entry-actions{ padding:2px 14px 0; display:flex; flex-direction:column; gap:10px; }
+  .pk2-big-btn{ min-height:58px; border-radius:14px; border:2px solid var(--pk2-teal-dark); background:var(--pk2-teal); color:#fff; font-weight:900; font-size:1.08rem; }
+  .pk2-big-btn.alt{ background:#23272e; border-color:var(--pk2-line); }
+  .pk2-join-box{ display:none; margin:0 14px; padding:12px; border:2px solid var(--pk2-line); border-radius:14px; background:var(--pk2-panel); }
+  .pk2-join-box.on{ display:block; }
+  .pk2-join-box label{ display:block; font-weight:800; font-size:.85rem; color:var(--pk2-dim); margin:0 0 4px; }
+  .pk2-join-box input{ width:100%; min-height:52px; border-radius:10px; border:2px solid var(--pk2-line); background:#0a0c0e; color:#fff; font-family:inherit; font-weight:800; font-size:1.15rem; padding:8px 12px; margin-bottom:10px; text-transform:uppercase; letter-spacing:.2em; }
+  .pk2-join-box input#pk2JoinName{ text-transform:none; letter-spacing:0; font-size:1rem; }
+  .pk2-entry-foot{ margin-top:auto; text-align:center; color:var(--pk2-dim); font-size:.8rem; font-weight:600; padding:8px 12px 0; }
+  .pk2-mission-strip{ margin:10px 14px 0; border:1.5px solid var(--pk2-gold-dark); background:rgba(245,185,33,.09); color:#fde68a; border-radius:12px; padding:9px 12px; font-weight:800; font-size:.9rem; text-align:center; flex:none; }
+
+  /* ================= HOST SETTINGS ================= */
+  #pk2Host{ overflow:hidden; }
+  .pk2-host-scroll{ overflow-y:auto; flex:1 1 auto; padding:2px 12px 12px; -webkit-overflow-scrolling:touch; }
+  .pk2-set-group{ font-weight:900; letter-spacing:.07em; text-transform:uppercase; font-size:.78rem; color:var(--pk2-gold); margin:14px 2px 6px; }
+  .pk2-set-row{ display:flex; align-items:center; gap:10px; background:var(--pk2-panel); border:1.5px solid var(--pk2-line); border-radius:12px; padding:10px 12px; margin-bottom:8px; flex-wrap:wrap; }
+  .pk2-set-row .pk2-set-name{ font-weight:800; font-size:.98rem; margin-right:auto; }
+  .pk2-help-btn{ width:30px; height:30px; flex:none; border-radius:50%; border:2px solid var(--pk2-line); background:#23272e; color:var(--pk2-gold); font-weight:900; }
+  .pk2-help-text{ display:none; flex:1 1 100%; color:var(--pk2-dim); font-size:.86rem; font-weight:600; line-height:1.35; border-top:1px solid var(--pk2-line); padding-top:7px; }
+  .pk2-help-text.on{ display:block; }
+  .pk2-seg{ display:flex; gap:6px; flex-wrap:wrap; }
+  .pk2-seg button{ min-height:42px; padding:6px 13px; border-radius:999px; border:2px solid var(--pk2-line); background:#23272e; color:var(--pk2-ink); font-weight:800; font-size:.92rem; }
+  .pk2-seg button.sel{ background:var(--pk2-gold); border-color:var(--pk2-gold-dark); color:#191204; }
+  .pk2-switch{ width:58px; height:34px; flex:none; border-radius:999px; border:2px solid var(--pk2-line); background:#23272e; position:relative; padding:0; }
+  .pk2-switch::after{ content:""; position:absolute; top:3px; left:4px; width:24px; height:24px; border-radius:50%; background:#8b95a3; transition:left .15s ease, background .15s ease; }
+  .pk2-switch.on{ background:var(--pk2-teal-dark); border-color:var(--pk2-teal); }
+  .pk2-switch.on::after{ left:26px; background:#fff; }
+  .pk2-set-row input[type="range"]{ flex:1 1 130px; accent-color:var(--pk2-gold); min-height:34px; }
+  .pk2-set-row input[type="datetime-local"]{ min-height:44px; border-radius:9px; border:2px solid var(--pk2-line); background:#0a0c0e; color:#fff; font-family:inherit; font-weight:700; padding:6px 9px; }
+  .pk2-set-val{ font-weight:900; color:var(--pk2-gold); min-width:74px; text-align:right; font-variant-numeric:tabular-nums; }
+  .pk2-adv-toggle{ width:100%; min-height:50px; border-radius:12px; border:2px solid var(--pk2-line); background:#1d2129; color:#fff; font-weight:900; font-size:1rem; margin:6px 0 10px; }
+  .pk2-adv{ display:none; }
+  .pk2-adv.on{ display:block; }
+  .pk2-host-foot{ flex:none; display:flex; gap:10px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--pk2-panel); border-top:2px solid var(--pk2-line); }
+  .pk2-host-foot button{ flex:1 1 0; min-height:56px; border-radius:13px; font-weight:900; font-size:1.02rem; border:2px solid var(--pk2-line); background:#23272e; color:#fff; }
+  .pk2-host-foot button.go{ background:var(--pk2-power); border-color:var(--pk2-power-dark); }
+
+  /* ================= TABLE ================= */
+  #pk2Table{ padding-bottom:calc(6px + env(safe-area-inset-bottom)); }
+  .pk2-mission{ flex:none; margin:0 10px 6px; border-radius:10px; padding:7px 12px; text-align:center; font-weight:900; font-size:.9rem; color:#1a1205; background:linear-gradient(180deg,#f5b921,#d97706); letter-spacing:.02em; }
+  .pk2-mission:empty{ display:none; }
+  .pk2-table-zone{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; padding:0 8px 30px; }
+  .pk2-felt{ position:relative; flex:1 1 auto; min-height:218px; border-radius:46% / 40%; border:11px solid var(--pk2-rail);
+    background:radial-gradient(ellipse at center, var(--pk2-felt-1) 0%, var(--pk2-felt-2) 68%, var(--pk2-felt-3) 100%);
+    box-shadow:inset 0 0 0 4px rgba(0,0,0,.35), inset 0 0 55px rgba(0,0,0,.45); }
+  .pk2-felt.night{ --pk2-felt-1:#274b73; --pk2-felt-2:#16283f; --pk2-felt-3:#0a1626; --pk2-rail:#3d3d46; }
+  /* Seat pods around the oval edge */
+  .pk2-pod{ position:absolute; width:104px; transform:translate(-50%,-50%); background:rgba(5,8,10,.78); border:2px solid rgba(255,255,255,.42); border-radius:12px; padding:4px 6px 5px; text-align:center; color:#fff; z-index:2; }
+  .pk2-pod b{ display:block; font-size:.74rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.01em; }
+  .pk2-pod .pk2-pod-stack{ display:block; font-size:.8rem; font-weight:800; font-variant-numeric:tabular-nums; opacity:.95; }
+  .pk2-pod .pk2-pod-state{ display:block; font-size:.66rem; font-weight:900; letter-spacing:.07em; text-transform:uppercase; color:#fde68a; min-height:.8em; }
+  .pk2-pod.folded{ opacity:.42; }
+  .pk2-pod.allin{ border-color:#c084fc; background:rgba(88,28,135,.72); }
+  .pk2-pod.allin .pk2-pod-state{ color:#e9d5ff; }
+  .pk2-pod.busted{ border-color:#ff7a6e; opacity:.55; }
+  .pk2-pod.acting{ border-color:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.55), 0 0 18px rgba(74,222,128,.5); }
+  .pk2-pod.winner{ border-color:var(--pk2-gold); box-shadow:0 0 0 3px rgba(245,185,33,.6), 0 0 22px rgba(245,185,33,.55); }
+  .pk2-pod .pk2-pod-cards{ display:flex; gap:3px; justify-content:center; margin-top:3px; }
+  .pk2-pod .pk2-card{ width:21px; height:29px; font-size:.58rem; border-radius:4px; }
+  .pk2-pod .pk2-card small{ font-size:.62rem; }
+  .pk2-pod .pk2-d{ position:absolute; top:-9px; right:-9px; width:22px; height:22px; border-radius:50%; background:var(--pk2-gold); color:#111; border:2px solid var(--pk2-gold-dark); font-weight:900; font-size:.72rem; display:grid; place-items:center; }
+  .pk2-pod-you{ border-color:var(--pk2-gold); background:rgba(20,16,4,.85); width:118px; }
+  .pk2-pod-you .pk2-pod-state{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pk2-hole-wrap.turn{ justify-content:flex-start; padding-left:2px; }
+  .pk2-you-zone.turn .pk2-you-label{ text-align:left; padding-left:4px; }
+  .pk2-betchips{ position:absolute; transform:translate(-50%,-50%); z-index:2; display:flex; align-items:center; gap:4px; background:rgba(0,0,0,.55); border-radius:999px; padding:2px 8px 2px 3px; font-weight:900; font-size:.78rem; color:#fff; font-variant-numeric:tabular-nums; }
+  .pk2-betchips i{ width:17px; height:17px; border-radius:50%; background:radial-gradient(circle at 50% 45%, #ffd34d, var(--pk2-gold) 62%, var(--pk2-gold-dark)); border:2px dashed rgba(0,0,0,.4); display:block; }
+  /* Felt centre */
+  .pk2-centre{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); text-align:center; z-index:1; width:96%; }
+  .pk2-pot{ display:inline-block; background:#0a0c0e; color:var(--pk2-gold); border:2px solid var(--pk2-gold); border-radius:999px; padding:4px 18px; font-weight:900; font-size:1.08rem; letter-spacing:.05em; }
+  @keyframes pk2PotBump{ 0%{ transform:scale(1);} 40%{ transform:scale(1.14);} 100%{ transform:scale(1);} }
+  .pk2-pot.bump{ animation:pk2PotBump .45s ease; }
+  .pk2-street{ color:#fde68a; font-weight:800; font-size:.8rem; margin:4px 0 3px; text-shadow:0 1px 3px rgba(0,0,0,.7); }
+  .pk2-board{ display:flex; gap:5px; justify-content:center; min-height:52px; }
+  .pk2-board .pk2-card{ width:38px; height:52px; font-size:1.02rem; border-radius:6px; }
+  .pk2-board .pk2-card small{ font-size:1.05rem; }
+  .pk2-strength{ display:inline-block; margin-top:5px; background:linear-gradient(180deg,#f5b921,#d97706); color:#1a1205; font-weight:900; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; border-radius:999px; padding:4px 14px; min-height:24px; }
+  .pk2-strength:empty{ display:none; }
+  .pk2-rabbit{ margin-top:4px; color:#fde68a; font-size:.74rem; font-weight:800; }
+  .pk2-rabbit:empty{ display:none; }
+  /* Your cards zone */
+  .pk2-you-zone{ flex:none; position:relative; padding:8px 10px 0; }
+  .pk2-you-label{ text-align:center; font-weight:900; font-size:.9rem; letter-spacing:.03em; margin:0 0 4px; }
+  .pk2-you-label span{ color:var(--pk2-dim); font-weight:700; }
+  .pk2-you-label .pk2-you-act{ color:#fde68a; }
+  .pk2-hole-wrap{ position:relative; display:flex; justify-content:center; }
+  .pk2-hole{ display:flex; gap:12px; touch-action:none; }
+  .pk2-hole .pk2-card{ width:96px; height:134px; font-size:1.9rem; border-radius:13px; }
+  .pk2-hole .pk2-card small{ font-size:2.1rem; }
+  .pk2-hole .pk2-card.back .pk2-gt{ font-size:2rem; }
+  @media (max-width:380px){ .pk2-hole .pk2-card{ width:84px; height:118px; } }
+  .pk2-hole-wrap.peeking .pk2-hole .pk2-card{ box-shadow:0 0 0 3px var(--pk2-gold), 0 12px 24px rgba(0,0,0,.55); }
+  .pk2-help-fab{ position:absolute; left:2px; bottom:2px; width:44px; height:44px; border-radius:50%; border:2px solid var(--pk2-line); background:#1d2129; color:var(--pk2-gold); font-weight:900; font-size:1.15rem; z-index:4; }
+  .pk2-precheck{ position:absolute; left:2px; top:-6px; z-index:4; min-height:46px; padding:8px 16px; border-radius:999px; border:2px solid #4a5160; background:#23272e; color:#fff; font-weight:900; font-size:.92rem; }
+  .pk2-precheck[hidden]{ display:none; }
+  .pk2-precheck.on{ background:var(--pk2-teal); border-color:var(--pk2-teal-dark); }
+  .pk2-timerbar{ height:5px; border-radius:99px; background:#23272e; margin:7px 4px 0; overflow:hidden; }
+  .pk2-timerbar i{ display:block; height:100%; width:100%; background:var(--pk2-teal); border-radius:99px; }
+  .pk2-timerbar:empty{ display:none; }
+  /* Bet wheel */
+  .pk2-wheel{ position:absolute; right:0; bottom:-4px; width:168px; height:168px; z-index:5; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .pk2-wheel[hidden]{ display:none; }
+  .pk2-wheel .pk2-wheel-face{ position:absolute; inset:5px; border-radius:50%; background:radial-gradient(circle at 50% 40%, #2e333d, #14161b 74%); border:3px solid var(--pk2-gold); box-shadow:0 10px 24px rgba(0,0,0,.6); }
+  .pk2-wheel .pk2-wseg{ position:absolute; border:none; background:transparent; color:#fff; font-weight:900; z-index:2; display:grid; place-items:center; }
+  .pk2-wheel .pk2-wseg small{ font-size:.6rem; font-weight:800; letter-spacing:.05em; color:var(--pk2-gold); text-transform:uppercase; }
+  .pk2-wheel .pk2-w-minus{ left:8px; top:34px; width:40px; height:44px; font-size:1.5rem; }
+  .pk2-wheel .pk2-w-plus{ right:8px; top:34px; width:40px; height:44px; font-size:1.5rem; }
+  .pk2-wheel .pk2-w-key{ left:50%; top:6px; transform:translateX(-50%); width:52px; height:34px; font-size:1.02rem; }
+  .pk2-wheel .pk2-w-allin{ left:50%; bottom:2px; transform:translateX(-50%); width:74px; height:28px; color:#ff9d94; font-size:.8rem; letter-spacing:.06em; }
+  .pk2-wheel .pk2-w-q{ width:46px; height:30px; font-size:.72rem; color:#fde68a; }
+  .pk2-wheel .pk2-w-q2{ left:4px; bottom:38px; }
+  .pk2-wheel .pk2-w-q3{ left:50%; transform:translateX(-50%); bottom:34px; }
+  .pk2-wheel .pk2-w-q5{ right:4px; bottom:38px; }
+  .pk2-wheel-centre{ position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); width:78px; height:78px; border-radius:50%; border:3px solid var(--pk2-teal); background:#0d2b23; color:#fff; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; padding:4px; }
+  .pk2-wheel-centre .pk2-w-act{ font-weight:900; font-size:.98rem; line-height:1.05; text-align:center; }
+  .pk2-wheel-centre .pk2-w-amt{ font-weight:900; font-size:1.06rem; color:#7bf0cd; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .pk2-wheel-centre.raise{ border-color:var(--pk2-gold); background:#2b2107; }
+  .pk2-wheel-centre.raise .pk2-w-amt{ color:#fde68a; }
+  /* Action row */
+  .pk2-actions{ flex:none; display:flex; gap:7px; padding:9px 10px 2px; }
+  .pk2-actions button{ flex:1 1 0; min-height:56px; border-radius:13px; border:2px solid #4a5160; background:#262b34; color:#fff; font-weight:900; font-size:1rem; padding:4px 2px; }
+  .pk2-actions button .pk2-sub{ display:block; font-size:.72rem; font-weight:800; color:var(--pk2-dim); }
+  .pk2-actions #pk2DealBtn, .pk2-actions #pk2CallBtn{ background:var(--pk2-teal); border-color:var(--pk2-teal-dark); }
+  .pk2-actions #pk2FoldBtn{ background:#3a2320; border-color:#7c2d22; }
+  .pk2-actions #pk2AllInBtn{ background:var(--pk2-power); border-color:var(--pk2-power-dark); }
+  .pk2-actions #pk2PeekBtn{ flex:0 1 76px; }
+  .pk2-ticker{ flex:none; margin:6px 10px 0; background:#0a0c0e; border:1px solid var(--pk2-line); border-radius:9px; padding:7px 11px; font-size:.86rem; color:var(--pk2-dim); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pk2-ticker b{ color:#fff; }
+  /* Overlays */
+  .pk2-overlay{ position:absolute; inset:0; background:rgba(4,6,9,.9); z-index:20; display:none; flex-direction:column; padding:14px; }
+  .pk2-overlay.on{ display:flex; }
+  .pk2-overlay h3{ margin:2px 0 10px; font-size:1.15rem; }
+  .pk2-overlay .pk2-ov-body{ flex:1 1 auto; overflow-y:auto; background:var(--pk2-panel); border:1.5px solid var(--pk2-line); border-radius:14px; padding:12px 14px; font-size:.94rem; line-height:1.5; }
+  .pk2-overlay .pk2-ov-body div{ padding:2.5px 0; border-bottom:1px solid rgba(255,255,255,.05); }
+  .pk2-overlay .pk2-ov-body code{ color:var(--pk2-gold); word-break:break-all; font-size:.76rem; }
+  .pk2-overlay .pk2-close{ flex:none; margin-top:12px; min-height:54px; border-radius:13px; border:2px solid var(--pk2-line); background:#23272e; color:#fff; font-weight:900; font-size:1rem; }
+  .pk2-keypad{ position:absolute; left:50%; bottom:170px; transform:translateX(-50%); z-index:15; width:230px; background:var(--pk2-panel); border:2px solid var(--pk2-gold-dark); border-radius:14px; padding:12px; display:none; box-shadow:0 14px 30px rgba(0,0,0,.6); }
+  .pk2-keypad.on{ display:block; }
+  .pk2-keypad label{ font-weight:800; font-size:.82rem; color:var(--pk2-dim); display:block; margin-bottom:5px; }
+  .pk2-keypad input{ width:100%; min-height:50px; border-radius:9px; border:2px solid var(--pk2-line); background:#0a0c0e; color:#fff; font-family:inherit; font-weight:900; font-size:1.2rem; padding:6px 10px; margin-bottom:9px; }
+  .pk2-keypad .pk2-kp-row{ display:flex; gap:8px; }
+  .pk2-keypad button{ flex:1; min-height:46px; border-radius:10px; border:2px solid var(--pk2-line); background:#23272e; color:#fff; font-weight:900; }
+  .pk2-keypad button.go{ background:var(--pk2-teal); border-color:var(--pk2-teal-dark); }
+  .pk2-toast{ position:absolute; left:50%; top:64px; transform:translateX(-50%) translateY(-8px); z-index:30; background:linear-gradient(180deg,#f5b921,#d97706); color:#1a1205; font-weight:900; border-radius:999px; padding:9px 18px; font-size:.95rem; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; white-space:nowrap; }
+  .pk2-toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div style="background:#f5b921;color:#1a1200;font-weight:900;font-size:.95rem;text-align:center;padding:10px 12px;letter-spacing:.02em;">DEMO — Poker rebuild for review. Not live yet.</div>
+<div class="pk2-app" id="pk2App">
+
+  <!-- ================= ENTRY ================= -->
+  <section class="pk2-screen on" id="pk2Entry" aria-label="Poker entry">
+    <div class="pk2-topbar">
+      <span class="pk2-title">♠ GameTraq Poker</span>
+      <button class="pk2-round-btn" id="pk2EntryHelp" type="button" aria-label="How to play">?</button>
+    </div>
+    <div class="pk2-stack-line">
+      <span>Your stack <b id="pk2EntryStack">1,000</b></span>
+      <span class="pk2-pts">⭐ <b id="pk2EntryPoints">0</b> pts</span>
+    </div>
+    <div class="pk2-hero">
+      <div class="pk2-hero-art">
+        <div class="pk2-hero-cards">
+          <span class="pk2-card tilt-l">A<small>♠</small></span>
+          <span class="pk2-card red tilt-r">K<small>♥</small></span>
+        </div>
+        <h2>Friendly Game</h2>
+        <p>Host a table or join one with a code.<br />Play chips only — the prize is bragging rights and the bar's prize ticket.</p>
+      </div>
+      <div class="pk2-chip-row">
+        <button class="pk2-chip-btn host" id="pk2HostChip" type="button"><span>Host</span></button>
+        <button class="pk2-chip-btn join" id="pk2JoinChip" type="button"><span>Join</span></button>
+      </div>
+    </div>
+    <div class="pk2-mission-strip" id="pk2EntryMission">⭐ Mission: win 2 hands · +50 pts</div>
+    <div class="pk2-join-box" id="pk2JoinBox">
+      <label for="pk2JoinCode">Room code</label>
+      <input id="pk2JoinCode" maxlength="4" autocomplete="off" placeholder="ABCD" />
+      <label for="pk2JoinName">Your name at the table</label>
+      <input id="pk2JoinName" maxlength="16" autocomplete="off" placeholder="You" />
+      <button class="pk2-big-btn" id="pk2JoinGo" type="button" style="width:100%;">Sit down</button>
+    </div>
+    <div class="pk2-entry-actions">
+      <button class="pk2-big-btn" id="pk2QuickSeat" type="button">Play now — quick seat vs bots</button>
+    </div>
+    <p class="pk2-entry-foot">GameTraq Poker · presented by Ramo Works<br />Bots are labelled as bots. Every deal is fingerprint-locked before the cards come out.</p>
+  </section>
+
+  <!-- ================= HOST SETTINGS ================= -->
+  <section class="pk2-screen" id="pk2Host" aria-label="Host setup">
+    <div class="pk2-topbar">
+      <button class="pk2-round-btn" id="pk2HostBack" type="button" aria-label="Back">←</button>
+      <span class="pk2-title">Host a game</span>
+      <span class="pk2-code-chip" id="pk2HostCode">ROOM ····</span>
+    </div>
+    <div class="pk2-host-scroll" id="pk2HostScroll">
+      <p class="pk2-set-group">The essentials</p>
+      <div class="pk2-set-row"><span class="pk2-set-name">Game</span>
+        <span class="pk2-seg" id="pk2SegVariant">
+          <button type="button" data-v="holdem" class="sel">Hold'em</button>
+          <button type="button" data-v="omaha">Omaha</button>
+          <button type="button" data-v="mixed">Mixed</button>
+        </span>
+        <button class="pk2-help-btn" type="button" data-help="hVariant">?</button>
+        <p class="pk2-help-text" id="hVariant">Hold'em: 2 cards each, best 5 of your cards + the board. Omaha: 4 cards, your hand must use exactly 2 of yours + 3 on the board. Mixed rotates the two hand by hand.</p>
+      </div>
+      <div class="pk2-set-row"><span class="pk2-set-name">Format</span>
+        <span class="pk2-seg" id="pk2SegFormat">
+          <button type="button" data-v="cash" class="sel">Cash — come &amp; go</button>
+          <button type="button" data-v="tournament">Tournament</button>
+        </span>
+        <button class="pk2-help-btn" type="button" data-help="hFormat">?</button>
+        <p class="pk2-help-text" id="hFormat">Cash: busted seats reload, blinds stay put, leave any time. Tournament: blinds climb on a schedule and a busted seat is out — last stack standing wins.</p>
+      </div>
+      <div class="pk2-set-row"><span class="pk2-set-name">Table size</span>
+        <span class="pk2-seg" id="pk2SegSeats">
+          <button type="button" data-v="1">Heads-up · 2</button>
+          <button type="button" data-v="3" class="sel">4 seats</button>
+          <button type="button" data-v="5">6 seats</button>
+        </span>
+        <button class="pk2-help-btn" type="button" data-help="hSeats">?</button>
+        <p class="pk2-help-text" id="hSeats">How many seats at the table, you included. Heads-up is 1-on-1. Empty seats are filled by labelled bots so the game can start.</p>
+      </div>
+      <div class="pk2-set-row"><span class="pk2-set-name">Starting chips</span>
+        <span class="pk2-seg" id="pk2SegChips">
+          <button type="button" data-v="500">500</button>
+          <button type="button" data-v="1000" class="sel">1,000</button>
+          <button type="button" data-v="2500">2,500</button>
+        </span>
+        <button class="pk2-help-btn" type="button" data-help="hChips">?</button>
+        <p class="pk2-help-text" id="hChips">Play chips everyone starts with. They are worth nothing outside the game — the winner's prize is the venue's prize ticket, never cash.</p>
+      </div>
+      <div class="pk2-set-row"><span class="pk2-set-name">Blind pace</span>
+        <span class="pk2-seg" id="pk2SegPace">
+          <button type="button" data-v="5">Relaxed · 5</button>
+          <button type="button" data-v="3" class="sel">Standard · 3</button>
+          <button type="button" data-v="2">Turbo · 2</button>
+        </span>
+        <button class="pk2-help-btn" type="button" data-help="hPace">?</button>
+        <p class="pk2-help-text" id="hPace">Tournaments only: blinds go up every this many hands, which keeps the game moving toward a winner.</p>
+      </div>
+
+      <button class="pk2-adv-toggle" id="pk2AdvToggle" type="button" aria-expanded="false">Advanced settings +</button>
+      <div class="pk2-adv" id="pk2Adv">
+        <div class="pk2-set-row"><span class="pk2-set-name">Table theme</span>
+          <span class="pk2-seg" id="pk2SegTheme">
+            <button type="button" data-v="default" class="sel">Classic green</button>
+            <button type="button" data-v="night">DC Night</button>
+          </span>
+          <button class="pk2-help-btn" type="button" data-help="hTheme">?</button>
+          <p class="pk2-help-text" id="hTheme">Just the look of the felt. Classic green, or DC Night — deep blue with a gold rail.</p>
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Auto start</span>
+          <button class="pk2-switch" id="pk2SwAutoStart" type="button" role="switch" aria-checked="false" aria-label="Auto start"></button>
+          <button class="pk2-help-btn" type="button" data-help="hAuto">?</button>
+          <p class="pk2-help-text" id="hAuto">The first hand deals itself as soon as enough players are seated — nobody has to press Deal.</p>
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Start when this many are seated</span>
+          <input type="range" id="pk2AutoCount" min="2" max="6" step="1" value="2" />
+          <span class="pk2-set-val" id="pk2AutoCountVal">2 players</span>
+          <button class="pk2-help-btn" type="button" data-help="hAutoCount">?</button>
+          <p class="pk2-help-text" id="hAutoCount">Works with Auto start: the table waits until this many seats are filled, then deals.</p>
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Schedule this game</span>
+          <button class="pk2-switch" id="pk2SwSchedule" type="button" role="switch" aria-checked="false" aria-label="Schedule game"></button>
+          <button class="pk2-help-btn" type="button" data-help="hSched">?</button>
+          <p class="pk2-help-text" id="hSched">Set a start time and share the room code ahead — players join the room and the table opens at that time.</p>
+        </div>
+        <div class="pk2-set-row" id="pk2SchedRow" hidden><span class="pk2-set-name">Starts at</span>
+          <input type="datetime-local" id="pk2SchedAt" />
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Repeat game</span>
+          <button class="pk2-switch" id="pk2SwRepeat" type="button" role="switch" aria-checked="false" aria-label="Repeat game"></button>
+          <button class="pk2-help-btn" type="button" data-help="hRepeat">?</button>
+          <p class="pk2-help-text" id="hRepeat">Same table, same code, same time next week — your regular game night runs itself.</p>
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Random sit-in</span>
+          <button class="pk2-switch" id="pk2SwRandomSit" type="button" role="switch" aria-checked="false" aria-label="Random sit-in"></button>
+          <button class="pk2-help-btn" type="button" data-help="hRandomSit">?</button>
+          <p class="pk2-help-text" id="hRandomSit">Seats are shuffled when the game starts, so friends can't pick spots next to each other on purpose.</p>
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Venue-only seating</span>
+          <button class="pk2-switch" id="pk2SwVenueOnly" type="button" role="switch" aria-checked="false" aria-label="Venue-only seating"></button>
+          <button class="pk2-help-btn" type="button" data-help="hVenue">?</button>
+          <p class="pk2-help-text" id="hVenue">Our location check: only people physically at this venue — on the venue's Wi-Fi or scanned in at the seat — can take a seat. It's how a bar game stays a bar game. (In this preview it just labels the room "venue-only"; the live room enforces it.)</p>
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Run it twice</span>
+          <button class="pk2-switch" id="pk2SwRunTwice" type="button" role="switch" aria-checked="false" aria-label="Run it twice"></button>
+          <button class="pk2-help-btn" type="button" data-help="hRunTwice">?</button>
+          <p class="pk2-help-text" id="hRunTwice">When everyone left is all-in, the rest of the board comes out twice and the pot is split across the two boards — less luck, same drama. (Saved with your table; the preview table deals one board.)</p>
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Rabbit hunting</span>
+          <button class="pk2-switch" id="pk2SwRabbit" type="button" role="switch" aria-checked="false" aria-label="Rabbit hunting"></button>
+          <button class="pk2-help-btn" type="button" data-help="hRabbit">?</button>
+          <p class="pk2-help-text" id="hRabbit">When a hand ends early because everyone folded, the table shows the cards that would have come — "would I have won?" settled on the spot.</p>
+        </div>
+        <div class="pk2-set-row"><span class="pk2-set-name">Time bank</span>
+          <button class="pk2-switch on" id="pk2SwTimeBank" type="button" role="switch" aria-checked="true" aria-label="Time bank"></button>
+          <span class="pk2-seg" id="pk2SegTimeBank">
+            <button type="button" data-v="15">15s</button>
+            <button type="button" data-v="30" class="sel">30s</button>
+            <button type="button" data-v="60">60s</button>
+          </span>
+          <button class="pk2-help-btn" type="button" data-help="hTimeBank">?</button>
+          <p class="pk2-help-text" id="hTimeBank">How long you get to act on your turn. Run out and the table checks for you if checking is free. Keeps the game moving.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pk2-host-foot">
+      <button id="pk2TemplateBtn" type="button">Save as template</button>
+      <button id="pk2HostGo" class="go" type="button">Host game</button>
+    </div>
+  </section>
+
+  <!-- ================= TABLE ================= -->
+  <section class="pk2-screen" id="pk2Table" aria-label="Poker table">
+    <div class="pk2-topbar">
+      <button class="pk2-round-btn" id="pk2LeaveBtn" type="button" aria-label="Leave table">←</button>
+      <span class="pk2-title" id="pk2TableTitle">Hold'em · 10/20</span>
+      <span class="pk2-code-chip" id="pk2TableCode">····</span>
+      <button class="pk2-round-btn" id="pk2LogBtn" type="button" aria-label="Hand log">≡</button>
+      <button class="pk2-round-btn" id="pk2TableHelp" type="button" aria-label="How to play">?</button>
+    </div>
+    <div class="pk2-mission" id="pk2Mission"></div>
+    <div class="pk2-table-zone">
+      <div class="pk2-felt" id="pk2Felt">
+        <div id="pk2Pods"></div>
+        <div id="pk2BetChips"></div>
+        <div class="pk2-centre">
+          <span class="pk2-pot" id="pk2Pot">POT 0</span>
+          <p class="pk2-street" id="pk2Street">Press “Deal a hand” to start</p>
+          <div class="pk2-board" id="pk2Board" aria-label="Community cards"></div>
+          <span class="pk2-strength" id="pk2Strength"></span>
+          <p class="pk2-rabbit" id="pk2Rabbit"></p>
+        </div>
+      </div>
+    </div>
+    <div class="pk2-you-zone" id="pk2YouZone">
+      <p class="pk2-you-label">YOUR CARDS · <span id="pk2YouStack">1,000 chips</span> <span class="pk2-you-act" id="pk2YouAction"></span></p>
+      <div class="pk2-hole-wrap" id="pk2HoleWrap">
+        <button class="pk2-precheck" id="pk2PreCheckBtn" type="button" hidden>Pre-Check</button>
+        <div class="pk2-hole" id="pk2Hole"></div>
+        <button class="pk2-help-fab" id="pk2CardsHelp" type="button" aria-label="How to play">?</button>
+        <div class="pk2-wheel" id="pk2Wheel" hidden>
+          <div class="pk2-wheel-face"></div>
+          <button class="pk2-wseg pk2-w-key" id="pk2WheelKey" type="button" aria-label="Type an amount">⌨<small>keys</small></button>
+          <button class="pk2-wseg pk2-w-minus" id="pk2WheelMinus" type="button" aria-label="Bet less">−</button>
+          <button class="pk2-wseg pk2-w-plus" id="pk2WheelPlus" type="button" aria-label="Bet more">+</button>
+          <button class="pk2-wseg pk2-w-q pk2-w-q2" id="pk2WheelQ2" type="button">2.0<small>BB</small></button>
+          <button class="pk2-wseg pk2-w-q pk2-w-q3" id="pk2WheelQ3" type="button">3.0<small>BB</small></button>
+          <button class="pk2-wseg pk2-w-q pk2-w-q5" id="pk2WheelQ5" type="button">5.0<small>BB</small></button>
+          <button class="pk2-wseg pk2-w-allin" id="pk2WheelAllIn" type="button">ALL-IN</button>
+          <button class="pk2-wheel-centre" id="pk2WheelCentre" type="button">
+            <span class="pk2-w-act" id="pk2WheelAct">Check</span>
+            <span class="pk2-w-amt" id="pk2WheelAmt"></span>
+          </button>
+        </div>
+      </div>
+      <div class="pk2-timerbar" id="pk2TimerBar"></div>
+    </div>
+    <div class="pk2-actions">
+      <button id="pk2DealBtn" type="button">Deal a hand</button>
+      <button id="pk2PeekBtn" type="button">Peek</button>
+      <button id="pk2FoldBtn" type="button" disabled>Fold</button>
+      <button id="pk2CallBtn" type="button" disabled>Check</button>
+      <button id="pk2RaiseBtn" type="button" disabled>Raise<span class="pk2-sub">wheel</span></button>
+      <button id="pk2AllInBtn" type="button" disabled>All-In</button>
+    </div>
+    <p class="pk2-ticker" id="pk2Ticker">Welcome to the table. <b>Play chips only — no real money, ever.</b></p>
+  </section>
+
+  <!-- Log + fair-deal overlay -->
+  <div class="pk2-overlay" id="pk2LogOverlay" role="dialog" aria-label="Hand log and fair deal">
+    <h3>Hand log &amp; fair deal</h3>
+    <div class="pk2-ov-body">
+      <div id="pk2Log"></div>
+      <div style="margin-top:10px;"><b>Provably fair deal.</b> Before each hand the table locks a secret seed and shows its SHA-256 fingerprint. After the hand the seed is revealed — re-run the shuffle and every card must match.</div>
+      <div>Fingerprint: <code id="pk2Commit">— deal a hand to lock one in —</code></div>
+      <div id="pk2Reveal">Seed stays hidden while the hand is live.</div>
+      <div><button id="pk2VerifyBtn" type="button" disabled style="min-height:44px;padding:6px 16px;border-radius:10px;border:2px solid var(--pk2-line);background:#23272e;color:#fff;font-weight:900;">Verify last hand</button> <span id="pk2VerifyResult" style="font-weight:800;"></span></div>
+    </div>
+    <button class="pk2-close" id="pk2LogClose" type="button">Back to the table</button>
+  </div>
+
+  <!-- Help overlay -->
+  <div class="pk2-overlay" id="pk2HelpOverlay" role="dialog" aria-label="How to play">
+    <h3>How to play — 30 seconds</h3>
+    <div class="pk2-ov-body">
+      <div><b>Your cards</b> live big at the bottom. Drag them up (or tap <b>Peek</b>) to see them.</div>
+      <div><b>Double-tap your cards</b> to check or call — the fast way.</div>
+      <div><b>The wheel</b> pops up over your cards on your turn. The centre says the play — <b>Check</b>, <b>Call</b>, <b>Bet</b>, <b>Raise</b>. Drag on the wheel or tap − / + to size it, tap a quick size (2.0 / 3.0 / 5.0 big blinds), tap ⌨ to type an exact amount — then <b>tap the centre</b> or <b>flip the wheel up</b> to bet.</div>
+      <div><b>Buttons always work too:</b> Fold · Check/Call · Raise (opens the wheel) · All-In. Nobody has to learn gestures to play.</div>
+      <div><b>Pre-Check:</b> while the bots are acting, tap Pre-Check and the table checks for you the moment your turn comes. Tap it again to undo.</div>
+      <div><b>Seats</b> sit around the table: name, stack, and what they just did. ALL-IN and BUSTED replace the stack when they happen. The gold <b>D</b> is the dealer — it moves every hand.</div>
+      <div><b>Missions:</b> the gold banner over the table is one small mission. Finish it, earn ⭐ points on your GameTraq card.</div>
+      <div>Play chips only. Winning the pot grows your stack — your biggest stack goes on your GameTraq card.</div>
+    </div>
+    <button class="pk2-close" id="pk2HelpClose" type="button">Got it</button>
+  </div>
+
+  <!-- Keypad popover -->
+  <div class="pk2-keypad" id="pk2Keypad">
+    <label for="pk2KeypadInput">Bet / raise amount (chips)</label>
+    <input id="pk2KeypadInput" type="number" inputmode="numeric" min="0" step="10" />
+    <div class="pk2-kp-row">
+      <button id="pk2KeypadCancel" type="button">Cancel</button>
+      <button id="pk2KeypadSet" class="go" type="button">Set amount</button>
+    </div>
+  </div>
+
+  <div class="pk2-toast" id="pk2Toast" role="status"></div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   GameTraq Poker — engine core REUSED from the verified poker engine in
+   gametraq/index.html (same deck, seeded shuffle, commit/reveal proof,
+   hand evaluator, bot heuristic and street flow). UI is all new.
+   ===================================================================== */
+var SUITS = [["♠","s",false],["♥","h",true],["♦","d",true],["♣","c",false]];
+var RANKS = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+function freshDeck(){ var d=[]; SUITS.forEach(function(s){ RANKS.forEach(function(r,i){ d.push({r:r, v:i+2, s:s[0], red:s[2], id:r+s[0]}); }); }); return d; }
+function cyrb53(str, seed){ var h1=0xdeadbeef^seed, h2=0x41c6ce57^seed; for(var i=0,ch;i<str.length;i++){ ch=str.charCodeAt(i); h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677); } h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909); return 4294967296*(2097151&h2)+(h1>>>0); }
+function rngFromSeed(seedHex){ var s=cyrb53(seedHex,0)%4294967296; return function(){ s|=0; s=s+0x6D2B79F5|0; var t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function shuffledDeck(seedHex){ var d=freshDeck(); var rand=rngFromSeed(seedHex); for(var i=d.length-1;i>0;i--){ var j=Math.floor(rand()*(i+1)); var t=d[i]; d[i]=d[j]; d[j]=t; } return d; }
+function newSeed(){ try{ var b=new Uint8Array(16); if(window.crypto&&crypto.getRandomValues){ crypto.getRandomValues(b); return Array.prototype.map.call(b,function(x){ return ("0"+x.toString(16)).slice(-2); }).join(""); } }catch(e){} var s=""; for(var i=0;i<32;i++) s+=Math.floor(Math.random()*16).toString(16); return s; }
+function sha256Hex(text){ try{ if(!(window.crypto&&crypto.subtle&&window.TextEncoder)) return Promise.resolve("unavailable"); return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function(buf){ return Array.prototype.map.call(new Uint8Array(buf),function(x){ return ("0"+x.toString(16)).slice(-2); }).join(""); }, function(){ return "unavailable"; }); }catch(e){ return Promise.resolve("unavailable"); } }
+function evalHand(cards){
+  var best=null;
+  function score5(cs){
+    var vals=cs.map(function(c){return c.v;}).sort(function(a,b){return b-a;});
+    var flush=cs.every(function(c){return c.s===cs[0].s;});
+    var uniq=[]; vals.forEach(function(v){ if(uniq.indexOf(v)===-1) uniq.push(v); });
+    var straightHigh=0;
+    if(uniq.length===5){ if(uniq[0]-uniq[4]===4) straightHigh=uniq[0]; else if(uniq.join()==="14,5,4,3,2") straightHigh=5; }
+    var counts={}; vals.forEach(function(v){ counts[v]=(counts[v]||0)+1; });
+    var groups=Object.keys(counts).map(function(k){ return [counts[k],+k]; }).sort(function(a,b){ return b[0]-a[0]||b[1]-a[1]; });
+    var cat,name;
+    if(straightHigh&&flush){ cat=8; name="Straight flush"; }
+    else if(groups[0][0]===4){ cat=7; name="Four of a kind"; }
+    else if(groups[0][0]===3&&groups[1][0]===2){ cat=6; name="Full house"; }
+    else if(flush){ cat=5; name="Flush"; }
+    else if(straightHigh){ cat=4; name="Straight"; }
+    else if(groups[0][0]===3){ cat=3; name="Three of a kind"; }
+    else if(groups[0][0]===2&&groups[1][0]===2){ cat=2; name="Two pair"; }
+    else if(groups[0][0]===2){ cat=1; name="One pair"; }
+    else { cat=0; name="High card"; }
+    var tie=(cat===8||cat===4)?[straightHigh]:groups.map(function(g){return g[1];});
+    return {cat:cat, tie:tie, name:name};
+  }
+  function combos(arr,k,start,cur){ if(cur.length===k){ var sc=score5(cur); if(!best) best=sc; else { var cmp=sc.cat-best.cat; if(cmp===0){ for(var i=0;i<Math.max(sc.tie.length,best.tie.length);i++){ cmp=(sc.tie[i]||0)-(best.tie[i]||0); if(cmp) break; } } if(cmp>0) best=sc; } return; } for(var i=start;i<arr.length;i++){ cur.push(arr[i]); combos(arr,k,i+1,cur); cur.pop(); } }
+  combos(cards,5,0,[]);
+  return best;
+}
+function cmpScore(a,b){ var c=a.cat-b.cat; if(c===0){ for(var i=0;i<5;i++){ c=(a.tie[i]||0)-(b.tie[i]||0); if(c) break; } } return c; }
+function evalOmaha(hole,board){
+  var best=null;
+  for(var a=0;a<hole.length-1;a++) for(var b=a+1;b<hole.length;b++)
+    for(var x=0;x<board.length-2;x++) for(var y=x+1;y<board.length-1;y++) for(var z=y+1;z<board.length;z++){
+      var sc=evalHand([hole[a],hole[b],board[x],board[y],board[z]]);
+      if(!best||cmpScore(sc,best)>0) best=sc;
+    }
+  return best;
+}
+function evalFor(variant,hole,board){ return variant==="omaha" ? evalOmaha(hole,board) : evalHand(hole.concat(board)); }
+var BOT_NAMES = ["U Street Uma","Go-Go Gus","Anacostia Ana","Benning Road Bo","H Street Hazel"];
+
+/* ================= State ================= */
+function pk2Defaults(){ return {
+  variant:"holdem", format:"cash", seats:3, startChips:1000, pace:3,
+  theme:"default", autoStart:false, autoCount:2, schedule:false, scheduleAt:"",
+  repeat:false, randomSit:false, venueOnly:false, runTwice:false, rabbit:false,
+  timeBank:true, timeSecs:30
+}; }
+var pk2Cfg = pk2Defaults();
+var pk2Template = null;
+var pk2Room = "OPEN";           /* current room code */
+var pk2YouName = "You";
+var pk2Points = 0;              /* GameTraq star points earned at this table */
+var pk2Best = 0;                /* biggest stack this visit (leaderboard hook) */
+var pk2 = null;                 /* hand state, created by pk2ResetGame */
+var pk2Busy = false;
+var pk2Peeked = false, pk2PreCheck = false, pk2WheelAmt = 40;
+var pk2Wins = 0;                /* hands you won (mission counter) */
+var pk2MissionIdx = 0;
+var pk2Timer = null, pk2TimerLeft = 0;
+var PK2_MISSIONS = [
+  { text:"Win 2 hands", need:2, pts:50,  metric:function(){ return pk2Wins; } },
+  { text:"Win 5 hands", need:5, pts:100, metric:function(){ return pk2Wins; } },
+  { text:"Reach a 1,500 stack", need:1500, pts:100, metric:function(){ return pk2 ? pk2.stack : 0; } },
+  { text:"Win 10 hands", need:10, pts:200, metric:function(){ return pk2Wins; } }
+];
+
+function $(id){ return document.getElementById(id); }
+function pk2BigBlind(){ return 20 * (pk2Cfg.format==="tournament" ? 1 + Math.floor((pk2?pk2.handNum:0) / pk2Cfg.pace) : 1); }
+function pk2VariantName(v){ return v==="omaha" ? "Omaha" : "Hold'em"; }
+function pk2RoomCode(){ var L="ABCDEFGHJKMNPQRSTUVWXYZ"; var s=""; for(var i=0;i<4;i++) s+=L[Math.floor(Math.random()*L.length)]; return s; }
+
+/* Points hook: parent page (GameTraq shell / star system) can listen. */
+function pk2AwardPoints(n, why){
+  pk2Points += n;
+  try{ window.dispatchEvent(new CustomEvent("gametraq:points", { detail:{ points:n, why:why, total:pk2Points } })); }catch(e){}
+  pk2RenderChrome();
+  pk2Toast("⭐ +" + n + " pts — " + why);
+}
+function pk2Toast(msg){
+  var t=$("pk2Toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(pk2Toast._h); pk2Toast._h=setTimeout(function(){ t.classList.remove("on"); }, 2600);
+}
+
+/* ================= Screens ================= */
+function pk2Show(id){
+  ["pk2Entry","pk2Host","pk2Table"].forEach(function(s){ $(s).classList.toggle("on", s===id); });
+  pk2RenderChrome();
+}
+function pk2RenderChrome(){
+  $("pk2EntryStack").textContent = (pk2 ? pk2.stack : pk2Cfg.startChips).toLocaleString();
+  $("pk2EntryPoints").textContent = pk2Points.toLocaleString();
+  var m = PK2_MISSIONS[pk2MissionIdx];
+  $("pk2EntryMission").textContent = m ? ("⭐ Mission: " + m.text.toLowerCase() + " · +" + m.pts + " pts") : "⭐ All missions done — nice run.";
+}
+
+/* ================= Log ================= */
+function pk2Log(msg){
+  var log=$("pk2Log"); var d=document.createElement("div"); d.textContent=msg; log.appendChild(d); log.scrollTop=log.scrollHeight;
+  $("pk2Ticker").innerHTML = msg.replace(/</g,"&lt;");
+}
+
+/* ================= Game setup ================= */
+function pk2ResetGame(msg){
+  pk2 = { stack:pk2Cfg.startChips, handNum:0, pot:0, street:0, live:false, over:false,
+          seed:null, commit:null, deckOrder:null, hole:[], board:[], dealt:0,
+          bots:[], curVariant:"holdem", youAction:"", acting:-2, winnerNames:[] };
+  pk2.bots = BOT_NAMES.slice(0, pk2Cfg.seats).map(function(n){ return { name:n, stack:pk2Cfg.startChips, folded:false, out:false, cards:[], lastAction:"", bet:0 }; });
+  pk2Busy=false; pk2Peeked=false; pk2PreCheck=false; pk2WheelAmt=pk2BigBlind()*2;
+  pk2StopTimer();
+  if(msg) pk2Log(msg);
+  pk2Render(false);
+}
+function pk2SitDown(roomCode, viaLabel){
+  pk2Room = roomCode;
+  pk2ResetGame("— " + viaLabel + " · Room " + roomCode + (pk2Cfg.venueOnly ? " · venue-only seating" : "") + " — " +
+    pk2VariantName(pk2Cfg.variant==="mixed"?"holdem":pk2Cfg.variant) + (pk2Cfg.variant==="mixed"?" (mixed)":"") + ", " +
+    (pk2Cfg.format==="tournament"?"tournament":"cash") + ", " + pk2Cfg.startChips.toLocaleString() + " chips. Bots fill the empty seats and are labelled. —");
+  $("pk2TableCode").textContent = roomCode;
+  $("pk2Felt").classList.toggle("night", pk2Cfg.theme==="night");
+  pk2Show("pk2Table");
+  if(pk2Cfg.autoStart){ pk2Log("Auto start is on — dealing the first hand."); setTimeout(function(){ pk2Deal(); }, 700); }
+}
+
+/* ================= Rendering ================= */
+function pk2CardHtml(c, faceDown){
+  if(faceDown) return "<span class='pk2-card back'><span class='pk2-gt'>GT</span></span>";
+  if(!c) return "<span class='pk2-card empty'>·</span>";
+  return "<span class='pk2-card" + (c.red?" red":"") + "'>" + c.r + "<small>" + c.s + "</small></span>";
+}
+function pk2StrengthLabel(){
+  if(!pk2.hole.length) return "";
+  if(pk2.dealt>=3){ try{ return evalFor(pk2.curVariant, pk2.hole, pk2.board.slice(0,pk2.dealt)).name.toUpperCase(); }catch(e){ return ""; } }
+  var counts={}; pk2.hole.forEach(function(c){ counts[c.v]=(counts[c.v]||0)+1; });
+  var pairV=0; Object.keys(counts).forEach(function(v){ if(counts[v]>=2 && +v>pairV) pairV=+v; });
+  if(pairV){ var pc=pk2.hole.filter(function(c){ return c.v===pairV; })[0]; return "PAIR · " + pc.r; }
+  var hi=pk2.hole.slice().sort(function(a,b){ return b.v-a.v; })[0];
+  return hi ? "HIGH CARD · " + hi.r : "";
+}
+/* Seat positions around the oval, by bot count (percent of felt). */
+var PK2_SPOTS = {
+  1: [ {x:50,y:6, bx:50,by:24} ],
+  2: [ {x:22,y:10, bx:26,by:27}, {x:78,y:10, bx:74,by:27} ],
+  3: [ {x:16,y:16, bx:22,by:32}, {x:50,y:3, bx:50,by:21}, {x:84,y:16, bx:78,by:32} ],
+  4: [ {x:13,y:14, bx:20,by:30}, {x:38,y:3, bx:40,by:20}, {x:62,y:3, bx:60,by:20}, {x:87,y:14, bx:80,by:30} ],
+  5: [ {x:11,y:20, bx:18,by:35}, {x:30,y:4, bx:33,by:21}, {x:50,y:2, bx:50,by:19}, {x:70,y:4, bx:67,by:21}, {x:89,y:20, bx:82,by:35} ]
+};
+function pk2DealerIdx(){ return pk2.bots.length ? (pk2.handNum % (pk2.bots.length+1)) : 0; }
+function pk2Render(revealBots){
+  if(!pk2) return;
+  var bb = pk2BigBlind();
+  /* header + centre */
+  $("pk2TableTitle").textContent = (pk2Cfg.variant==="mixed" ? "Mixed · " + pk2VariantName(pk2.curVariant) : pk2VariantName(pk2Cfg.variant)) +
+    " · " + (bb/2) + "/" + bb + (pk2Cfg.format==="tournament" ? " · L" + (1+Math.floor(pk2.handNum/pk2Cfg.pace)) : "");
+  var streets=["Pre-flop","Flop","Turn","River","Showdown"];
+  var dIdx = pk2DealerIdx();
+  var dealerName = dIdx===0 ? pk2YouName : (pk2.bots[dIdx-1] ? pk2.bots[dIdx-1].name : pk2YouName);
+  $("pk2Street").textContent = pk2.live ? ("Dealer: " + dealerName + " · " + streets[pk2.street]) :
+    (pk2.over ? "Game over — head back and run it back" : (pk2.handNum ? "Hand over — deal again when you're ready" : "Press “Deal a hand” to start"));
+  var potEl=$("pk2Pot"); potEl.textContent="POT " + pk2.pot.toLocaleString();
+  if(pk2.pot > (pk2._lastPot||0)){ potEl.classList.remove("bump"); void potEl.offsetWidth; potEl.classList.add("bump"); }
+  pk2._lastPot = pk2.pot;
+  var shown = pk2.board.slice(0, pk2.dealt);
+  var bh = shown.map(function(c){ return pk2CardHtml(c); }).join("");
+  for(var i=shown.length;i<5;i++) bh += pk2CardHtml(null);
+  $("pk2Board").innerHTML = bh;
+  $("pk2Strength").textContent = pk2.live ? pk2StrengthLabel() : "";
+  /* pods + bet chips */
+  var spots = PK2_SPOTS[pk2.bots.length] || PK2_SPOTS[3];
+  var podsHtml="", chipsHtml="";
+  pk2.bots.forEach(function(b, i){
+    var sp = spots[i];
+    var busted = b.out || (pk2.live && b.stack<=0 && pk2Cfg.format==="tournament");
+    var allin = !busted && !b.folded && pk2.live && b.stack<=0 && pk2.handNum>0;
+    var state = b.out ? "Busted" : b.folded ? "Folded" : allin ? "ALL-IN" : (b.lastAction || "");
+    var cards = b.cards.length ? "<div class='pk2-pod-cards'>" + (revealBots && !b.folded ? b.cards.map(function(c){ return pk2CardHtml(c); }).join("") : b.cards.map(function(){ return pk2CardHtml(null,true); }).join("")) + "</div>" : "";
+    var isDealer = pk2.live && dIdx === i+1;
+    var isWinner = pk2.winnerNames.indexOf(b.name) !== -1;
+    podsHtml += "<div class='pk2-pod" + (b.folded?" folded":"") + (allin?" allin":"") + (busted?" busted":"") + (pk2.acting===i?" acting":"") + (isWinner?" winner":"") + "' style='left:" + sp.x + "%;top:" + sp.y + "%;'>" +
+      (isDealer ? "<span class='pk2-d'>D</span>" : "") +
+      "<b>" + b.name + " · bot</b><span class='pk2-pod-stack'>" + (busted ? "BUSTED" : b.stack.toLocaleString()) + "</span>" +
+      "<span class='pk2-pod-state'>" + state + "</span>" + cards + "</div>";
+    if(pk2.live && b.bet>0) chipsHtml += "<div class='pk2-betchips' style='left:" + sp.bx + "%;top:" + sp.by + "%;'><i></i>" + b.bet.toLocaleString() + "</div>";
+  });
+  /* your pod, bottom edge of the oval */
+  var youWinner = pk2.winnerNames.indexOf(pk2YouName) !== -1 || pk2.winnerNames.indexOf("You") !== -1;
+  podsHtml += "<div class='pk2-pod pk2-pod-you" + (pk2.acting===-1?" acting":"") + (youWinner?" winner":"") + "' style='left:50%;top:97%;'>" +
+    (pk2.live && dIdx===0 ? "<span class='pk2-d'>D</span>" : "") +
+    "<b>" + pk2YouName + "</b><span class='pk2-pod-stack'>" + pk2.stack.toLocaleString() + "</span>" +
+    "<span class='pk2-pod-state'>" + (pk2.youAction || "") + "</span></div>";
+  if(pk2.live && pk2.youBet>0) chipsHtml += "<div class='pk2-betchips' style='left:50%;top:76%;'><i></i>" + pk2.youBet.toLocaleString() + "</div>";
+  $("pk2Pods").innerHTML = podsHtml;
+  $("pk2BetChips").innerHTML = chipsHtml;
+  /* your cards */
+  var holeCount = pk2.curVariant==="omaha" ? 4 : 2;
+  $("pk2Hole").innerHTML = pk2.hole.length ? pk2.hole.map(function(c){ return pk2Peeked ? pk2CardHtml(c) : pk2CardHtml(null,true); }).join("")
+    : Array.apply(null,{length:holeCount}).map(function(){ return pk2CardHtml(null,true); }).join("");
+  $("pk2HoleWrap").classList.toggle("peeking", pk2Peeked && pk2.hole.length>0);
+  $("pk2YouStack").textContent = pk2.stack.toLocaleString() + " chips";
+  $("pk2YouAction").textContent = pk2.youAction ? "· " + pk2.youAction : "";
+  /* controls */
+  var yourTurn = pk2.live && !pk2Busy;
+  if(pk2WheelAmt > pk2.stack) pk2WheelAmt = pk2.stack;
+  $("pk2FoldBtn").disabled = !yourTurn;
+  $("pk2CallBtn").disabled = !yourTurn;
+  $("pk2RaiseBtn").disabled = !yourTurn || pk2.stack < 1;
+  $("pk2AllInBtn").disabled = !yourTurn || pk2.stack < 1;
+  $("pk2DealBtn").disabled = pk2.live || pk2Busy || pk2.over;
+  $("pk2PeekBtn").disabled = !pk2.hole.length;
+  $("pk2PeekBtn").textContent = pk2Peeked ? "Cover" : "Peek";
+  $("pk2CallBtn").innerHTML = pk2.street===0 ? ("Call<span class='pk2-sub'>you posted the blind</span>") : "Check";
+  var wheel=$("pk2Wheel");
+  wheel.hidden = !yourTurn;
+  $("pk2HoleWrap").classList.toggle("turn", yourTurn);
+  $("pk2YouZone").classList.toggle("turn", yourTurn);
+  pk2RenderWheel();
+  var pcb=$("pk2PreCheckBtn");
+  pcb.hidden = !(pk2.live && pk2Busy && pk2.street>=0);
+  pcb.textContent = pk2PreCheck ? "Undo Pre-Check ✓" : "Pre-Check";
+  pcb.classList.toggle("on", pk2PreCheck);
+  /* mission banner */
+  var m = PK2_MISSIONS[pk2MissionIdx];
+  $("pk2Mission").textContent = m ? ("⭐ Mission — " + m.text + " · " + Math.min(m.metric(), m.need) + "/" + m.need + " · +" + m.pts + " pts") : "";
+  /* timer bar */
+  if(!(yourTurn && pk2Cfg.timeBank)) $("pk2TimerBar").innerHTML = "";
+  pk2RenderChrome();
+  /* pre-check fires the moment your turn arrives */
+  if(yourTurn && pk2PreCheck){
+    pk2PreCheck=false;
+    setTimeout(function(){ if(pk2.live && !pk2Busy){ pk2.youAction="pre-checks"; pk2Log("Your pre-check fires — you check."); pk2Advance(); } }, 450);
+  }
+}
+function pk2RenderWheel(){
+  var bb=pk2BigBlind(), amt=Math.max(0, Math.min(pk2WheelAmt, pk2.stack));
+  var centre=$("pk2WheelCentre"), act=$("pk2WheelAct"), amtEl=$("pk2WheelAmt");
+  if(amt<=0){ act.textContent = pk2.street===0 ? "Call" : "Check"; amtEl.textContent = pk2.street===0 ? bb.toLocaleString() : ""; centre.classList.remove("raise"); }
+  else { act.textContent = pk2.street===0 ? "Raise" : "Bet"; amtEl.textContent = "+" + amt.toLocaleString(); centre.classList.add("raise"); }
+  $("pk2RaiseBtn").innerHTML = "Raise<span class='pk2-sub'>" + (amt>0 ? "+" + amt.toLocaleString() + " on the wheel" : "wheel") + "</span>";
+}
+function pk2CheckMission(){
+  var m = PK2_MISSIONS[pk2MissionIdx];
+  if(m && m.metric() >= m.need){ pk2MissionIdx++; pk2AwardPoints(m.pts, "mission done — " + m.text.toLowerCase()); }
+}
+
+/* ================= Turn timer (time bank) ================= */
+function pk2StartTimer(){
+  pk2StopTimer();
+  if(!pk2Cfg.timeBank || !pk2.live || pk2Busy) return;
+  pk2TimerLeft = pk2Cfg.timeSecs;
+  var bar=$("pk2TimerBar"); bar.innerHTML="<i></i>";
+  var fill=bar.firstChild;
+  pk2Timer=setInterval(function(){
+    pk2TimerLeft -= 0.1;
+    if(fill) fill.style.width = Math.max(0, pk2TimerLeft/pk2Cfg.timeSecs*100) + "%";
+    if(pk2TimerLeft<=0){ pk2StopTimer(); if(pk2.live && !pk2Busy){ pk2Log("Time bank ran out — the table checks for you."); pk2YouCheckCall(); } }
+  }, 100);
+}
+function pk2StopTimer(){ if(pk2Timer){ clearInterval(pk2Timer); pk2Timer=null; } var b=$("pk2TimerBar"); if(b) b.innerHTML=""; }
+
+/* ================= Hand flow (street model reused from the verified engine) ================= */
+function pk2ActiveBots(){ return pk2.bots.filter(function(b){ return !b.folded && !b.out; }); }
+function pk2Deal(){
+  try{
+    if(!pk2 || pk2.live || pk2Busy) return;
+    if(pk2Cfg.format==="cash"){
+      if(pk2.stack < pk2BigBlind()){ pk2.stack = pk2Cfg.startChips; pk2Log("Stack reloaded to " + pk2Cfg.startChips.toLocaleString() + " play chips — on the house."); }
+      pk2.bots.forEach(function(b){ if(b.stack < pk2BigBlind()*2) b.stack = pk2Cfg.startChips; });
+    }
+    pk2.curVariant = pk2Cfg.variant==="mixed" ? (pk2.handNum % 2 === 0 ? "holdem" : "omaha") : pk2Cfg.variant;
+    pk2.seed = newSeed(); pk2.handNum++;
+    pk2.deckOrder = shuffledDeck(pk2.seed);
+    var d = pk2.deckOrder;
+    var n = pk2.bots.length + 1, per = pk2.curVariant==="omaha" ? 4 : 2;
+    function holeFor(p){ var cs=[]; for(var r=0;r<per;r++) cs.push(d[r*n+p]); return cs; }
+    pk2.hole = holeFor(0);
+    pk2.bots.forEach(function(b,i){ b.folded=b.out; b.cards = b.out ? [] : holeFor(i+1); b.bet=0; b.lastAction=""; });
+    var base = per*n;
+    pk2.board = [d[base], d[base+1], d[base+2], d[base+3], d[base+4]];
+    var bb = pk2BigBlind();
+    /* Blinds are fully funded: you post the big blind, the first live bot
+       posts the small blind — no phantom chips in the pot. */
+    var sbBot = pk2.bots.filter(function(b){ return !b.out; })[0];
+    var sbAmt = sbBot ? Math.min(Math.floor(bb/2), sbBot.stack) : 0;
+    if(sbBot){ sbBot.stack -= sbAmt; sbBot.bet += sbAmt; sbBot.lastAction = "posts " + sbAmt; }
+    pk2.pot = bb + sbAmt; pk2.stack -= bb; pk2.youBet = bb; pk2.contrib = bb;
+    pk2.street = 0; pk2.dealt = 0; pk2.live = true; pk2.winnerNames = [];
+    pk2.youAction = "posts the big blind";
+    $("pk2Rabbit").textContent = "";
+    $("pk2Commit").textContent = "locking…";
+    $("pk2Reveal").textContent = "Seed stays hidden while the hand is live.";
+    $("pk2VerifyBtn").disabled = true;
+    $("pk2VerifyResult").textContent = "";
+    sha256Hex(pk2.seed + ":hand" + pk2.handNum).then(function(h){ pk2.commit=h; $("pk2Commit").textContent = h.slice(0,32) + "… (hand #" + pk2.handNum + ", locked before the deal)"; });
+    pk2Log("— Hand #" + pk2.handNum + " (" + pk2VariantName(pk2.curVariant) + ") — blinds " + (bb/2) + " / " + bb + " in, fingerprint locked before any card was dealt.");
+    pk2Peeked=false; pk2PreCheck=false; pk2WheelAmt = bb*2;
+    pk2Render(false);
+    pk2BotsActSeq(function(){
+      if(!pk2ActiveBots().length){ pk2Win("Everyone folded pre-flop — the pot is yours."); return; }
+      pk2Render(false); pk2StartTimer();
+    });
+  }catch(err){ pk2Log("That deal hit a snag — tap Deal a hand again."); try{ pk2Render(false); }catch(e2){} }
+}
+function pk2BotActOne(b){
+  if(b.folded || b.out) return;
+  var boardSoFar = pk2.board.slice(0, pk2.dealt);
+  var strength = 0;
+  if(boardSoFar.length>=3) strength = evalFor(pk2.curVariant, b.cards, pk2.board).cat * 15 + Math.random()*18;
+  else if(pk2.curVariant==="omaha") strength = b.cards.reduce(function(a,c){ return a+c.v; },0) * 0.7 + Math.random()*14;
+  else strength = b.cards.reduce(function(a,c){ return a+c.v; },0) + (b.cards[0].v===b.cards[1].v ? 22 : 0) + Math.random()*14;
+  var bb = pk2BigBlind();
+  if(strength < 16){ b.folded=true; b.lastAction="folds"; pk2Log(b.name + " folds."); }
+  else if(strength > 52 && pk2.street < 4 && b.stack >= bb*2){ var raise=bb*2; b.stack-=raise; pk2.pot+=raise; b.bet+=raise; b.lastAction="raises " + raise; pk2Log(b.name + " raises " + raise + " — chips in the middle."); }
+  else { var call = pk2.street===0 ? Math.min(bb, b.stack) : 0; if(call>0){ b.stack-=call; pk2.pot+=call; b.bet+=call; } b.lastAction = call ? "calls " + call : "checks"; pk2Log(b.name + (call ? " calls " + call + "." : " checks.")); }
+}
+function pk2BotsActSeq(done){
+  var queue = pk2.bots.filter(function(b){ return !b.folded && !b.out; });
+  if(!queue.length){ if(done) done(); return; }
+  pk2Busy = true; pk2Render(false);
+  var i = 0;
+  function next(){
+    if(i >= queue.length){ pk2Busy=false; pk2.acting=-2; pk2Render(false); if(done) done(); return; }
+    var b = queue[i]; pk2.acting = pk2.bots.indexOf(b); pk2Render(false);
+    setTimeout(function(){ pk2BotActOne(b); pk2Render(false); i++; setTimeout(next, 260); }, 380);
+  }
+  setTimeout(next, 300);
+}
+function pk2Advance(){
+  pk2StopTimer();
+  pk2WheelAmt = pk2BigBlind();
+  pk2.street++;
+  if(pk2.street===1) pk2.dealt=3; else if(pk2.street===2) pk2.dealt=4; else if(pk2.street===3) pk2.dealt=5;
+  pk2.bots.forEach(function(b){ b.lastAction=""; b.bet=0; });
+  pk2.youBet = 0;
+  if(!pk2ActiveBots().length){ pk2Win("Everyone else folded — the pot is yours."); return; }
+  if(pk2.street>=4){ pk2Showdown(); return; }
+  pk2Render(false);
+  pk2BotsActSeq(function(){
+    if(!pk2ActiveBots().length){ pk2Win("Everyone else folded — the pot is yours."); return; }
+    pk2Render(false); pk2StartTimer();
+  });
+}
+function pk2FinishHand(){
+  pk2.live=false; pk2PreCheck=false; pk2StopTimer();
+  $("pk2Reveal").textContent = pk2.seed ? ("Seed: " + pk2.seed + " — re-run the shuffle and compare every card.") : "Seed stays hidden while the hand is live.";
+  $("pk2VerifyBtn").disabled = !pk2.seed;
+  if(pk2.stack > pk2Best){ pk2Best = pk2.stack; try{ window.dispatchEvent(new CustomEvent("gametraq:poker-best", { detail:{ best:pk2Best } })); }catch(e){} }
+  if(pk2.stack <= 0 && !pk2.over){ pk2.over=true; pk2Log("You're out of chips — this game is over. Head back and run it back."); }
+  if(pk2Cfg.format==="tournament"){ pk2.bots.forEach(function(b){ if(b.stack<=0 && !b.out){ b.out=true; pk2Log(b.name + " is busted out of the tournament."); } }); }
+  pk2CheckMission();
+  pk2Render(true);
+}
+function pk2Win(msg){
+  var won = pk2.pot;
+  pk2.stack += won; pk2.pot = 0; pk2.winnerNames = [pk2YouName];
+  pk2Wins++;
+  pk2Log(msg + " You take " + won.toLocaleString() + " chips.");
+  pk2RabbitReveal();
+  pk2FinishHand();
+}
+function pk2RabbitReveal(){
+  if(!pk2Cfg.rabbit || pk2.dealt >= 5 || !pk2.board.length) return;
+  var rest = pk2.board.slice(pk2.dealt);
+  $("pk2Rabbit").textContent = "🐇 Rabbit hunt — the rest of the board would have been: " + rest.map(function(c){ return c.r + c.s; }).join("  ");
+}
+function pk2Showdown(){
+  var mine = evalFor(pk2.curVariant, pk2.hole, pk2.board);
+  var contenders = [{ name:pk2YouName, ev:mine, you:true }];
+  pk2.bots.forEach(function(b){ if(!b.folded && !b.out) contenders.push({ name:b.name, ev:evalFor(pk2.curVariant, b.cards, pk2.board), bot:b }); });
+  contenders.sort(function(a,b){ return cmpScore(b.ev, a.ev); });
+  var topEv = contenders[0].ev;
+  var winners = contenders.filter(function(c){ return cmpScore(c.ev, topEv)===0; });
+  var share = Math.floor(pk2.pot / winners.length);
+  pk2Log("Showdown — your hand: " + mine.name + ".");
+  contenders.forEach(function(c){ if(!c.you) pk2Log(c.name + " shows " + c.ev.name + "."); });
+  pk2.winnerNames = winners.map(function(w){ return w.name; });
+  winners.forEach(function(w){
+    if(w.you){ pk2.stack += share; pk2Wins++; pk2Log("You win " + share.toLocaleString() + " chips with " + w.ev.name + "!"); }
+    else { w.bot.stack += share; pk2Log(w.name + " wins " + share.toLocaleString() + " chips with " + w.ev.name + "."); }
+  });
+  pk2.pot = 0;
+  pk2Render(true);
+  pk2FinishHand();
+}
+
+/* ================= Your actions — buttons, wheel and gestures share one path ================= */
+function pk2YouFold(){ if(!pk2.live || pk2Busy) return; pk2StopTimer(); pk2Log("You fold."); pk2.pot=0; pk2.youAction="folds"; pk2RabbitReveal(); pk2FinishHand(); }
+function pk2YouCheckCall(){
+  if(!pk2.live || pk2Busy) return;
+  pk2StopTimer();
+  if(pk2.street===0){ pk2.youAction="calls"; pk2Log("You call — your blind is already in."); }
+  else { pk2.youAction="checks"; pk2Log("You check."); }
+  pk2Advance();
+}
+function pk2YouBet(amt, kind){
+  if(!pk2.live || pk2Busy) return;
+  amt = Math.max(0, Math.min(Math.floor(amt||0), pk2.stack));
+  if(amt < 1){ pk2YouCheckCall(); return; }
+  pk2StopTimer();
+  pk2.stack -= amt; pk2.pot += amt; pk2.youBet = (pk2.youBet||0) + amt;
+  if(kind==="allin"){ pk2.youAction="ALL-IN " + amt.toLocaleString(); pk2Log("You go all-in for " + amt.toLocaleString() + "!"); }
+  else if(kind==="raise"){ pk2.youAction="raises +" + amt.toLocaleString(); pk2Log("You raise +" + amt.toLocaleString() + " — chips in the middle."); }
+  else { pk2.youAction="bets " + amt.toLocaleString(); pk2Log("You bet " + amt.toLocaleString() + " — chips in the middle."); }
+  pk2Advance();
+}
+function pk2WheelConfirm(){
+  var amt = Math.max(0, Math.min(pk2WheelAmt, pk2.stack));
+  if(amt > 0) pk2YouBet(amt, pk2.street===0 ? "raise" : "bet"); else pk2YouCheckCall();
+}
+function pk2WheelSet(amt){ pk2WheelAmt = Math.max(0, Math.min(Math.floor(amt), pk2.stack)); pk2RenderWheel(); }
+</script>
+
+<script>
+"use strict";
+/* ================= Wiring ================= */
+function pk2SegWire(id, fn){
+  var seg=$(id);
+  seg.addEventListener("click", function(e){
+    var b=e.target.closest("button[data-v]"); if(!b) return;
+    Array.prototype.forEach.call(seg.querySelectorAll("button"), function(x){ x.classList.toggle("sel", x===b); });
+    fn(b.getAttribute("data-v"));
+  });
+}
+function pk2SegSet(id, val){
+  Array.prototype.forEach.call($(id).querySelectorAll("button"), function(x){ x.classList.toggle("sel", x.getAttribute("data-v")===String(val)); });
+}
+function pk2SwitchWire(id, fn){
+  var sw=$(id);
+  sw.addEventListener("click", function(){
+    var on=!sw.classList.contains("on");
+    sw.classList.toggle("on", on); sw.setAttribute("aria-checked", on ? "true" : "false");
+    fn(on);
+  });
+}
+function pk2SwitchSet(id, on){ var sw=$(id); sw.classList.toggle("on", !!on); sw.setAttribute("aria-checked", on ? "true" : "false"); }
+
+/* ---- Entry ---- */
+$("pk2HostChip").addEventListener("click", function(){
+  $("pk2HostCode").textContent = "ROOM " + pk2RoomCode();
+  pk2Show("pk2Host");
+});
+$("pk2JoinChip").addEventListener("click", function(){ $("pk2JoinBox").classList.toggle("on"); $("pk2JoinCode").focus(); });
+$("pk2JoinGo").addEventListener("click", function(){
+  var code=($("pk2JoinCode").value || "").toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);
+  if(code.length < 4){ pk2Toast("Enter the 4-letter room code"); return; }
+  var nm=($("pk2JoinName").value || "").trim(); if(nm) pk2YouName=nm;
+  pk2SitDown(code, "Joined with a code");
+});
+$("pk2QuickSeat").addEventListener("click", function(){ pk2SitDown(pk2RoomCode(), "Quick seat vs bots"); });
+$("pk2EntryHelp").addEventListener("click", function(){ $("pk2HelpOverlay").classList.add("on"); });
+
+/* ---- Host settings ---- */
+$("pk2HostBack").addEventListener("click", function(){ pk2Show("pk2Entry"); });
+pk2SegWire("pk2SegVariant", function(v){ pk2Cfg.variant=v; });
+pk2SegWire("pk2SegFormat", function(v){ pk2Cfg.format=v; });
+pk2SegWire("pk2SegSeats", function(v){ pk2Cfg.seats=parseInt(v,10); $("pk2AutoCount").max = String(pk2Cfg.seats+1); });
+pk2SegWire("pk2SegChips", function(v){ pk2Cfg.startChips=parseInt(v,10); });
+pk2SegWire("pk2SegPace", function(v){ pk2Cfg.pace=parseInt(v,10); });
+pk2SegWire("pk2SegTheme", function(v){ pk2Cfg.theme=v; });
+pk2SegWire("pk2SegTimeBank", function(v){ pk2Cfg.timeSecs=parseInt(v,10); });
+pk2SwitchWire("pk2SwAutoStart", function(on){ pk2Cfg.autoStart=on; });
+pk2SwitchWire("pk2SwSchedule", function(on){ pk2Cfg.schedule=on; $("pk2SchedRow").hidden=!on; });
+pk2SwitchWire("pk2SwRepeat", function(on){ pk2Cfg.repeat=on; });
+pk2SwitchWire("pk2SwRandomSit", function(on){ pk2Cfg.randomSit=on; });
+pk2SwitchWire("pk2SwVenueOnly", function(on){ pk2Cfg.venueOnly=on; });
+pk2SwitchWire("pk2SwRunTwice", function(on){ pk2Cfg.runTwice=on; });
+pk2SwitchWire("pk2SwRabbit", function(on){ pk2Cfg.rabbit=on; });
+pk2SwitchWire("pk2SwTimeBank", function(on){ pk2Cfg.timeBank=on; });
+$("pk2AutoCount").addEventListener("input", function(){ pk2Cfg.autoCount=parseInt(this.value,10); $("pk2AutoCountVal").textContent=this.value + " players"; });
+$("pk2SchedAt").addEventListener("change", function(){ pk2Cfg.scheduleAt=this.value; });
+$("pk2AdvToggle").addEventListener("click", function(){
+  var adv=$("pk2Adv"), open=adv.classList.toggle("on");
+  this.textContent = open ? "Advanced settings −" : "Advanced settings +";
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+});
+Array.prototype.forEach.call(document.querySelectorAll(".pk2-help-btn"), function(b){
+  b.addEventListener("click", function(){
+    var t=$(b.getAttribute("data-help")); if(!t) return;
+    var was=t.classList.contains("on");
+    Array.prototype.forEach.call(document.querySelectorAll(".pk2-help-text"), function(x){ x.classList.remove("on"); });
+    if(!was) t.classList.add("on");
+  });
+});
+function pk2ReadHostForm(){
+  pk2Cfg.scheduleAt = $("pk2SchedAt").value || "";
+  pk2Cfg.autoCount = parseInt($("pk2AutoCount").value, 10) || 2;
+}
+$("pk2TemplateBtn").addEventListener("click", function(){
+  pk2ReadHostForm();
+  pk2Template = JSON.parse(JSON.stringify(pk2Cfg));
+  pk2Toast("Template saved for this visit");
+});
+$("pk2HostGo").addEventListener("click", function(){
+  pk2ReadHostForm();
+  var code=($("pk2HostCode").textContent.replace("ROOM ","") || pk2RoomCode());
+  var note = "You host · Room " + code +
+    (pk2Cfg.schedule && pk2Cfg.scheduleAt ? " · scheduled " + pk2Cfg.scheduleAt.replace("T"," ") : "") +
+    (pk2Cfg.repeat ? " · repeats weekly" : "") +
+    (pk2Cfg.randomSit ? " · random sit-in" : "") +
+    (pk2Cfg.runTwice ? " · run it twice on" : "");
+  pk2SitDown(code, note);
+});
+
+/* ---- Table controls ---- */
+$("pk2LeaveBtn").addEventListener("click", function(){ pk2StopTimer(); pk2Show("pk2Entry"); });
+$("pk2DealBtn").addEventListener("click", pk2Deal);
+$("pk2FoldBtn").addEventListener("click", pk2YouFold);
+$("pk2CallBtn").addEventListener("click", pk2YouCheckCall);
+$("pk2AllInBtn").addEventListener("click", function(){ pk2YouBet(pk2.stack, "allin"); });
+$("pk2RaiseBtn").addEventListener("click", function(){
+  var w=$("pk2Wheel"); if(w.hidden) return;
+  w.scrollIntoView({ block:"nearest" });
+  pk2Toast("Wheel is live — size it, tap the centre");
+});
+$("pk2PeekBtn").addEventListener("click", function(){ if(!pk2.hole.length) return; pk2Peeked=!pk2Peeked; pk2Render(false); });
+$("pk2PreCheckBtn").addEventListener("click", function(){ pk2PreCheck=!pk2PreCheck; pk2Render(false); });
+$("pk2LogBtn").addEventListener("click", function(){ $("pk2LogOverlay").classList.add("on"); });
+$("pk2LogClose").addEventListener("click", function(){ $("pk2LogOverlay").classList.remove("on"); });
+$("pk2TableHelp").addEventListener("click", function(){ $("pk2HelpOverlay").classList.add("on"); });
+$("pk2CardsHelp").addEventListener("click", function(){ $("pk2HelpOverlay").classList.add("on"); });
+$("pk2HelpClose").addEventListener("click", function(){ $("pk2HelpOverlay").classList.remove("on"); });
+$("pk2VerifyBtn").addEventListener("click", function(){
+  if(!pk2.seed) return;
+  var redo=shuffledDeck(pk2.seed).map(function(c){ return c.id; }).join(",");
+  var orig=pk2.deckOrder.map(function(c){ return c.id; }).join(",");
+  var deckOk = redo===orig;
+  sha256Hex(pk2.seed + ":hand" + pk2.handNum).then(function(h){
+    var hashOk = h===pk2.commit;
+    var el=$("pk2VerifyResult");
+    el.textContent = deckOk && hashOk ? "✓ Verified — same seed, same fingerprint, same deck. The deal was clean." : "✗ Mismatch — do not trust this hand.";
+    el.style.color = deckOk && hashOk ? "#2fceac" : "#ff7a6e";
+  });
+});
+
+/* ---- Gestures on your cards: drag up = peek, double-tap = check/call ---- */
+var pk2HoleEl=$("pk2Hole"), pk2DragY=null;
+pk2HoleEl.addEventListener("pointerdown", function(e){ pk2DragY=e.clientY; });
+pk2HoleEl.addEventListener("pointermove", function(e){ if(pk2DragY===null) return; if(pk2DragY - e.clientY > 34 && !pk2Peeked){ pk2Peeked=true; pk2Render(false); } });
+["pointerup","pointercancel"].forEach(function(ev){ pk2HoleEl.addEventListener(ev, function(){ pk2DragY=null; }); });
+pk2HoleEl.addEventListener("dblclick", function(){ pk2YouCheckCall(); });
+
+/* ---- Bet wheel: steppers, quick sizes, keypad, all-in, drag-to-size, tap/flip to confirm ---- */
+$("pk2WheelMinus").addEventListener("click", function(){ pk2WheelSet(pk2WheelAmt - pk2BigBlind()); });
+$("pk2WheelPlus").addEventListener("click", function(){ pk2WheelSet(pk2WheelAmt + pk2BigBlind()); });
+$("pk2WheelQ2").addEventListener("click", function(){ pk2WheelSet(pk2BigBlind()*2); });
+$("pk2WheelQ3").addEventListener("click", function(){ pk2WheelSet(pk2BigBlind()*3); });
+$("pk2WheelQ5").addEventListener("click", function(){ pk2WheelSet(pk2BigBlind()*5); });
+$("pk2WheelAllIn").addEventListener("click", function(){ pk2YouBet(pk2.stack, "allin"); });
+$("pk2WheelCentre").addEventListener("click", function(){ pk2WheelConfirm(); });
+$("pk2WheelKey").addEventListener("click", function(){
+  $("pk2KeypadInput").value = pk2WheelAmt > 0 ? pk2WheelAmt : "";
+  $("pk2Keypad").classList.add("on");
+  $("pk2KeypadInput").focus();
+});
+$("pk2KeypadCancel").addEventListener("click", function(){ $("pk2Keypad").classList.remove("on"); });
+$("pk2KeypadSet").addEventListener("click", function(){
+  var v=parseInt($("pk2KeypadInput").value, 10);
+  if(!isNaN(v)) pk2WheelSet(v);
+  $("pk2Keypad").classList.remove("on");
+});
+var pk2WheelEl=$("pk2Wheel"), pk2WDrag=null;
+pk2WheelEl.addEventListener("pointerdown", function(e){ pk2WDrag={ x:e.clientX, y:e.clientY, amt:pk2WheelAmt, moved:false }; });
+pk2WheelEl.addEventListener("pointermove", function(e){
+  if(!pk2WDrag) return;
+  var dx=e.clientX - pk2WDrag.x;
+  if(Math.abs(dx) > 8) pk2WDrag.moved=true;
+  var steps=Math.round(dx/16);
+  if(steps) pk2WheelSet(pk2WDrag.amt + steps * pk2BigBlind());
+});
+["pointerup","pointercancel"].forEach(function(ev){
+  pk2WheelEl.addEventListener(ev, function(e){
+    if(!pk2WDrag) return;
+    var dy = pk2WDrag.y - e.clientY, dx = Math.abs(e.clientX - pk2WDrag.x);
+    var wasDrag = pk2WDrag.moved;
+    pk2WDrag=null;
+    if(dy > 44 && dx < 60){ pk2WheelConfirm(); return; }   /* flip chip up to bet */
+    void wasDrag;
+  });
+});
+
+/* ---- Init ---- */
+pk2ResetGame("");
+pk2Log("Welcome to GameTraq Poker. Play chips only — no real money, ever.");
+pk2RenderChrome();
+
+/* Integration surface for the GameTraq shell (parent page wires the star to this). */
+window.GameTraqPoker = {
+  version: "poker-rebuild-2026-12-02",
+  getPoints: function(){ return pk2Points; },
+  getBest: function(){ return pk2Best; },
+  getState: function(){ return { room:pk2Room, points:pk2Points, best:pk2Best, stack:pk2 ? pk2.stack : null, handNum:pk2 ? pk2.handNum : 0, live:!!(pk2 && pk2.live), cfg:JSON.parse(JSON.stringify(pk2Cfg)) }; },
+  applyTemplate: function(t){ if(!t) return; pk2Cfg = Object.assign(pk2Defaults(), t); pk2SegSet("pk2SegVariant", pk2Cfg.variant); pk2SegSet("pk2SegFormat", pk2Cfg.format); pk2SegSet("pk2SegSeats", pk2Cfg.seats); pk2SegSet("pk2SegChips", pk2Cfg.startChips); pk2SegSet("pk2SegPace", pk2Cfg.pace); pk2SegSet("pk2SegTheme", pk2Cfg.theme); pk2SegSet("pk2SegTimeBank", pk2Cfg.timeSecs); pk2SwitchSet("pk2SwAutoStart", pk2Cfg.autoStart); pk2SwitchSet("pk2SwSchedule", pk2Cfg.schedule); pk2SwitchSet("pk2SwRepeat", pk2Cfg.repeat); pk2SwitchSet("pk2SwRandomSit", pk2Cfg.randomSit); pk2SwitchSet("pk2SwVenueOnly", pk2Cfg.venueOnly); pk2SwitchSet("pk2SwRunTwice", pk2Cfg.runTwice); pk2SwitchSet("pk2SwRabbit", pk2Cfg.rabbit); pk2SwitchSet("pk2SwTimeBank", pk2Cfg.timeBank); $("pk2SchedRow").hidden=!pk2Cfg.schedule; },
+  quickSeat: function(){ pk2SitDown(pk2RoomCode(), "Quick seat vs bots"); }
+};
+</script>
+</body>
+</html>

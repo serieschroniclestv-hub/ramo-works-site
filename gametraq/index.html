@@ -388,10 +388,10 @@
       /* Portrait: the rotate note is a slim, non-blocking hint bar — the game
          runs and stays visible underneath; sideways it disappears entirely. */
       @media (orientation: portrait) {
-        body.in-game.wide-on .game-pane.on .rotate-note { inset: auto 10px auto 10px; top: 54px; flex-direction: row; justify-content: center; padding: 7px 12px; gap: 8px; background: rgba(13, 16, 23, 0.88); pointer-events: none; }
+        body.in-game.wide-on .game-pane.on .rotate-note { inset: auto 10px 10px 10px; top: auto; flex-direction: row; justify-content: center; padding: 7px 12px; gap: 8px; background: rgba(13, 16, 23, 0.88); pointer-events: none; }
         body.in-game.wide-on .rotate-note svg { display: none; }
-        body.in-game.wide-on .rotate-note .rotate-big { font-size: 0.92rem; margin: 0; }
-        body.in-game.wide-on .rotate-note .rotate-sub { font-size: 0.78rem; margin: 0; }
+        body.in-game.wide-on .rotate-note .rotate-big { font-size: 0.92rem; margin: 0; white-space: nowrap; }
+        body.in-game.wide-on .rotate-note .rotate-sub { font-size: 0.78rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
       }
       @media (orientation: landscape) {
         body.in-game #tp-racer { display: none; }
@@ -995,6 +995,13 @@
       .tile-art { box-shadow: inset 0 0 0 2px rgba(255,255,255,0.14), inset 0 -28px 36px rgba(0,0,0,0.30), inset 0 14px 22px rgba(255,255,255,0.07), 0 6px 14px rgba(0,0,0,0.18); }
       .tile-art::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.05) 30%, transparent 56%); }
       .tile-art svg { position: relative; z-index: 1; filter: saturate(1.14) drop-shadow(0 7px 9px rgba(0,0,0,0.32)); }
+      /* Key art: illustrated tile fills the art box edge to edge, name barred across the bottom */
+      .tile-art .tile-img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .tile-art .ta-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 26px 14px 10px; background: linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%); color: #fff; font-family: "Archivo Black", sans-serif; font-size: 1.12rem; letter-spacing: 0.03em; text-transform: uppercase; text-shadow: 1px 1px 0 rgba(0,0,0,0.5); pointer-events: none; }
+      .featured-art { position: relative; }
+      .featured-art .featured-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .mini-art { position: relative; }
+      .mini-art .mini-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
       .g-trivia .tile-art { background-color: #7c1d14; background-image: repeating-linear-gradient(45deg, transparent, transparent 14px, rgba(255,255,255,0.06) 14px, rgba(255,255,255,0.06) 28px), linear-gradient(160deg, #a5281b 0%, #7c1d14 52%, #571105 100%); }
       .g-snake .tile-art { background-color: #0e7c66; background-image: repeating-linear-gradient(0deg, transparent, transparent 13px, rgba(255,255,255,0.07) 13px, rgba(255,255,255,0.07) 14px), repeating-linear-gradient(90deg, transparent, transparent 13px, rgba(255,255,255,0.07) 13px, rgba(255,255,255,0.07) 14px), linear-gradient(160deg, #13a37f 0%, #0e7c66 55%, #064534 100%); }
       .g-memory .tile-art { background-color: #92400e; background-image: radial-gradient(rgba(255,255,255,0.14) 2px, transparent 2px), linear-gradient(160deg, #b45f10 0%, #92400e 55%, #5f2a04 100%); background-size: 18px 18px, 100% 100%; }
@@ -1174,6 +1181,65 @@
       .controls-row .btn-screen { border-radius: var(--r-md); }
       h2 { letter-spacing: -0.01em; }
       .bottom-nav { background: rgba(9,12,22,0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+      /* ===== 2026-12-02: rotation / screen-fill / profile-settings / points pass ===== */
+      .points-pill { cursor: pointer; }
+      #profilePanel { max-height: min(82dvh, 760px); overflow-y: auto; }
+      #profilePanel .panel-box { margin-top: 14px; box-shadow: none; }
+      .points-panel { position: fixed; left: 50%; transform: translateX(-50%); top: 60px; width: min(440px, calc(100vw - 20px)); max-height: calc(100dvh - 80px); overflow-y: auto; z-index: 95; background: var(--panel); color: var(--ink); border: 2px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 18px 50px rgba(0,0,0,0.5); }
+      .points-panel[hidden] { display: none; }
+      .points-panel h3 { margin: 0; font-family: "Archivo Black", sans-serif; }
+      .points-panel h4 { margin: 16px 0 6px; font-size: 0.95rem; }
+      .pp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .pp-total { font-size: 1.05rem; margin: 8px 0 0; }
+      .pp-total b { font-size: 1.5rem; color: var(--amber); }
+      .pp-row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-weight: 600; }
+      .pp-row span:last-child { font-weight: 900; white-space: nowrap; }
+      .pp-row.done span:last-child { color: #4ade80; }
+      .pp-empty { color: var(--muted); font-weight: 600; margin: 4px 0; }
+      .pp-note { color: var(--muted); font-size: 0.82rem; font-weight: 600; margin: 6px 0 0; }
+      /* Landscape: slimmer chrome so the game screen gets the height */
+      @media (orientation: landscape) {
+        body.in-game section#games { padding: 2px 6px 4px; }
+        body.in-game .cabinet { margin-top: 2px; padding: 4px; }
+        body.in-game .screen { padding: 6px; }
+        body.in-game .dev-credit { display: none; }
+      }
+      /* Landscape stage/deck: board fills the left, controls stack at the right */
+      body.in-game .game-pane.on > .gt-row { display: flex; flex: 1 1 auto; min-height: 0; width: 100%; gap: 8px; }
+      .gt-stage { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .gt-stage > * { flex: none; }
+      .gt-deck { flex: 0 0 208px; width: 208px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; min-height: 0; }
+      .gt-deck > * { flex: none; }
+      .gt-deck .wide-controls { flex-direction: column; justify-content: flex-start; margin-top: 0; }
+      .gt-deck .wc-cluster { flex-direction: column; }
+      .gt-deck .thumb-pad { width: 100%; }
+      .gt-deck .hint { font-size: 0.8rem; }
+      .gt-deck .controls-row { flex-wrap: wrap; }
+      .gt-stage .ck-board, .gt-stage .ttt-grid, .gt-stage .wh-grid, .gt-stage .bf-board { height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; margin: 0 auto; }
+      .gt-stage .mj-board { height: 100%; max-height: 300px; }
+      .gt-stage .memory-grid, .gt-stage #rGrid { width: 100%; height: 100%; }
+      /* Portrait: center short panes so the empty half-screen is split, not all below */
+      @media (orientation: portrait) {
+        body.in-game .wide-pane.on, body.in-game #pane-corridor.on, body.in-game #pane-ratleap.on,
+        body.in-game #pane-tictac.on, body.in-game #pane-mahjong.on, body.in-game #pane-wordhunt.on,
+        body.in-game #pane-checkers.on, body.in-game #pane-blockfit.on, body.in-game #pane-trivia.on { justify-content: center; }
+        /* Trivia in landscape: answers in two columns so the round fits the short screen */
+      }
+      @media (orientation: landscape) {
+        body.in-game #pane-trivia .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        body.in-game #pane-trivia .q-text { font-size: 1.05rem; margin: 6px 0; }
+        body.in-game #pane-trivia .center-col { gap: 7px; padding: 4px 0 2px; }
+        body.in-game #pane-trivia .big-msg { font-size: 1.15rem; }
+        body.in-game #pane-trivia .soft-msg { font-size: 0.82rem; line-height: 1.3; margin: 0; }
+        body.in-game #pane-trivia .trivia-cat-wrap { margin: 0; }
+        body.in-game #pane-trivia .trivia-cat-wrap label { display: none; }
+        body.in-game #pane-trivia .trivia-cat-wrap select { min-height: 38px; }
+        body.in-game #pane-trivia .trivia-cat-note { font-size: 0.72rem; margin: 2px 0 0; }
+        body.in-game #pane-trivia .btn-screen { min-height: 42px; padding: 6px 14px; }
+      }
+      @media (orientation: portrait) {
+        body.in-game .ck-board, body.in-game .wh-grid { width: 100%; }
+      }
     </style>
   </head>
   <body class="a11y-large a11y-contrast a11y-motion">
@@ -1186,7 +1252,7 @@
         </div>
         <p class="slim-tag">Free games for everybody — tap one and play.</p>
         <div class="head-right">
-          <span class="points-pill" title="Your GameTraq points">&#11088; <span id="pointsPillVal">0</span></span>
+          <span class="points-pill" id="pointsPill" role="button" tabindex="0" title="Your points — tap for missions and history">&#11088; <span id="pointsPillVal">0</span></span>
           <button class="avatar-btn" id="signInBtn" type="button" aria-label="Sign in - set up your profile">&#128100;</button>
           <button class="avatar-btn" id="profileId" type="button" hidden aria-label="Your profile - tap to edit">
             <span class="avatar" id="profileAvatar">?</span>
@@ -1205,6 +1271,26 @@
           </label>
           <img id="profilePhotoPreview" class="avatar-preview" alt="Your profile picture preview" hidden />
           <button class="btn-screen" id="profileSaveBtn" type="button" style="width:100%;">Save profile</button>
+          <div class="panel-box" style="margin-top:14px;">
+                    <h3>Settings</h3>
+                    <div class="set-row"><span class="set-label">Music &amp; game sounds<small>One switch for the groove and every game's sound effects.</small></span><button class="mus-btn" id="musBtnSettings" type="button" aria-label="Toggle music and sounds">♪ Off</button></div>
+                    <div class="set-row"><span class="set-label">Graphics<small>Rich is the full neon arcade look. Lite is plainer and lighter on slow connections.</small></span><span class="set-btns"><button class="a11y-btn" id="gfxRichBtn" type="button" aria-pressed="true">Rich</button><button class="a11y-btn" id="gfxLiteBtn" type="button" aria-pressed="false">Lite — slow Wi-Fi</button></span></div>
+                    <div class="set-row"><span class="set-label">Reading<small>Bigger text, stronger contrast, calmer motion — mix and match.</small></span><span class="set-btns"><button class="a11y-btn" id="a11yTextBtn" type="button" aria-pressed="true">Bigger text</button><button class="a11y-btn" id="a11yContrastBtn" type="button" aria-pressed="true">High contrast</button><button class="a11y-btn" id="a11yMotionBtn" type="button" aria-pressed="true">Calm motion</button></span></div>
+                    <div class="set-row"><span class="set-label">Thumb pad size<small>The steering pad under every board.</small></span><span class="set-btns"><button class="a11y-btn" id="setPadRegularBtn" type="button" aria-pressed="true">Regular</button><button class="a11y-btn" id="setPadBigBtn" type="button" aria-pressed="false">Big</button></span></div>
+                    <div class="set-row"><span class="set-label">Action buttons side<small>Put FIRE and the big action buttons on your thumb's side.</small></span><span class="set-btns"><button class="a11y-btn" id="setRightBtn" type="button" aria-pressed="true">Right hand</button><button class="a11y-btn" id="setLeftBtn" type="button" aria-pressed="false">Left hand</button></span></div>
+                    <div class="set-row"><span class="set-label">Control placement<small>Steering is the whole area below the board. Drag a FIRE button by its ⠿ grip to move it; this puts buttons back.</small></span><span class="set-btns"><button class="a11y-btn" id="resetControlsBtn" type="button">Reset control positions</button></span></div>
+                  </div>
+        </div>
+        <div class="points-panel" id="pointsPanel" hidden role="dialog" aria-label="Your points, missions and play history">
+          <div class="pp-head"><h3>&#11088; Your points</h3><button class="btn-screen alt" id="pointsCloseBtn" type="button">Close</button></div>
+          <p class="pp-total"><b id="ppTotal">0</b> points</p>
+          <h4>Missions</h4>
+          <div id="ppMissions"></div>
+          <h4>Where your points come from</h4>
+          <div id="ppSources"></div>
+          <p class="pp-note">Points come from your best score in the games listed here, plus 25 for every achievement. They live on this device.</p>
+          <h4>Recent plays</h4>
+          <div id="ppHistory"></div>
         </div>
         <div class="head-actions">
           <button class="btn btn-red" id="joinToggleBtn" type="button" aria-expanded="false" aria-controls="joinPanel">Join with a code</button>
@@ -1287,16 +1373,7 @@
 
       <section id="more" hidden>
         <h2>Help &amp; more</h2>
-        <div class="panel-box" style="margin-bottom:22px;">
-          <h3>Settings</h3>
-          <div class="set-row"><span class="set-label">Music &amp; game sounds<small>One switch for the groove and every game's sound effects.</small></span><button class="mus-btn" id="musBtnSettings" type="button" aria-label="Toggle music and sounds">♪ Off</button></div>
-          <div class="set-row"><span class="set-label">Graphics<small>Rich is the full neon arcade look. Lite is plainer and lighter on slow connections.</small></span><span class="set-btns"><button class="a11y-btn" id="gfxRichBtn" type="button" aria-pressed="true">Rich</button><button class="a11y-btn" id="gfxLiteBtn" type="button" aria-pressed="false">Lite — slow Wi-Fi</button></span></div>
-          <div class="set-row"><span class="set-label">Reading<small>Bigger text, stronger contrast, calmer motion — mix and match.</small></span><span class="set-btns"><button class="a11y-btn" id="a11yTextBtn" type="button" aria-pressed="true">Bigger text</button><button class="a11y-btn" id="a11yContrastBtn" type="button" aria-pressed="true">High contrast</button><button class="a11y-btn" id="a11yMotionBtn" type="button" aria-pressed="true">Calm motion</button></span></div>
-          <div class="set-row"><span class="set-label">Thumb pad size<small>The steering pad under every board.</small></span><span class="set-btns"><button class="a11y-btn" id="setPadRegularBtn" type="button" aria-pressed="true">Regular</button><button class="a11y-btn" id="setPadBigBtn" type="button" aria-pressed="false">Big</button></span></div>
-          <div class="set-row"><span class="set-label">Action buttons side<small>Put FIRE and the big action buttons on your thumb's side.</small></span><span class="set-btns"><button class="a11y-btn" id="setRightBtn" type="button" aria-pressed="true">Right hand</button><button class="a11y-btn" id="setLeftBtn" type="button" aria-pressed="false">Left hand</button></span></div>
-          <div class="set-row"><span class="set-label">Control placement<small>Steering is the whole area below the board. Drag a FIRE button by its ⠿ grip to move it; this puts buttons back.</small></span><span class="set-btns"><button class="a11y-btn" id="resetControlsBtn" type="button">Reset control positions</button></span></div>
-        </div>
-        <div class="two-col">
+                <div class="two-col">
           <div class="panel-box">
             <h3>How the room is doing <span class="pill-open" style="background:var(--amber);color:#111;">Sample data</span></h3>
             <div class="stat-grid">
@@ -1437,7 +1514,7 @@
         <h2>All games</h2>
         <div id="gamesBrowse">
         <div class="featured-banner">
-          <div class="featured-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#1e1b4b"/><rect y="150" width="400" height="60" fill="#312e81"/><circle cx="200" cy="96" r="58" fill="#ffb02e"/><text x="200" y="122" font-family="Archivo, sans-serif" font-weight="900" font-size="84" fill="#1e1b4b" text-anchor="middle">?</text><g fill="#f8fafc" opacity="0.85"><rect x="52" y="168" width="52" height="10" rx="5"/><rect x="296" y="168" width="52" height="10" rx="5"/><rect x="66" y="140" width="8" height="30" rx="4"/><rect x="326" y="140" width="8" height="30" rx="4"/></g><text x="200" y="195" font-family="Archivo, sans-serif" font-weight="800" font-size="15" fill="#f8fafc" text-anchor="middle" letter-spacing="1">DC TRIVIA</text></svg></div>
+          <div class="featured-art" aria-hidden="true"><img class="featured-img" src="tiles/bar-trivia.jpg" alt="" loading="eager" decoding="async"></div>
           <div class="featured-body">
             <span class="featured-tag">Featured · the real DC bank</span>
             <h3>Bar Trivia — DC Edition</h3>
@@ -1450,7 +1527,7 @@
           <h3 class="cat-title">Quick Play</h3>
           <p class="cat-desc">Five-minute fun for your next break.</p>
           <div class="cat-track">
-          <button class="mini-tile" data-load="snake" type="button"><span class="mini-art" style="background:#14532d"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><path d="M14 62 Q 40 62 44 44 Q 48 26 74 26 L 104 26" stroke="#22c55e" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="106" cy="26" r="8" fill="#22c55e"/><circle cx="30" cy="24" r="7" fill="#e53224"/></svg></span><span class="mini-name">Snake</span></button>          <button class="mini-tile" data-load="reaction" type="button"><span class="mini-art" style="background:#1e3a8a"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect x="18" y="12" width="42" height="28" rx="6" fill="#e53224"/><rect x="68" y="12" width="42" height="28" rx="6" fill="#2563eb"/><rect x="18" y="46" width="42" height="28" rx="6" fill="#f59e0b"/><rect x="68" y="46" width="42" height="28" rx="6" fill="#22c55e"/></svg></span><span class="mini-name">Memory Reaction</span></button>          <button class="mini-tile" data-load="memory" type="button"><span class="mini-art" style="background:#4c1d95"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><g fill="#7c3aed"><rect x="16" y="12" width="28" height="26" rx="5"/><rect x="50" y="12" width="28" height="26" rx="5"/><rect x="84" y="12" width="28" height="26" rx="5"/><rect x="16" y="46" width="28" height="26" rx="5"/><rect x="84" y="46" width="28" height="26" rx="5"/></g><rect x="50" y="46" width="28" height="26" rx="5" fill="#ffb02e"/></svg></span><span class="mini-name">Memory Match</span></button>          <button class="mini-tile" data-load="corridor" type="button"><span class="mini-art" style="background:#4db2f7"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><ellipse cx="58" cy="48" rx="30" ry="16" fill="#f8fafc"/><circle cx="84" cy="36" r="11" fill="#f8fafc"/><path d="M93 32 L110 37 L93 42 Z" fill="#f59e0b"/><ellipse cx="50" cy="40" rx="14" ry="7" fill="#cbd5e1" transform="rotate(-18 50 40)"/></svg></span><span class="mini-name">Duck Shooter</span></button>          <button class="mini-tile" data-load="ratleap" type="button"><span class="mini-art" style="background:#2a1440"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect y="64" width="128" height="20" fill="#2a2d33"/><ellipse cx="66" cy="56" rx="24" ry="13" fill="#878d99"/><circle cx="44" cy="48" r="10" fill="#878d99"/><circle cx="40" cy="48" r="3" fill="#d42a1e"/><path d="M88 54 Q 106 48 102 38" stroke="#e58aa5" stroke-width="4" fill="none"/></svg></span><span class="mini-name">Rat Leap</span></button>
+          <button class="mini-tile" data-load="snake" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="tiles/snake.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Snake</span></button>          <button class="mini-tile" data-load="reaction" type="button"><span class="mini-art" style="background:#1e3a8a"><img class="mini-img" src="tiles/memory-reaction.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Memory Reaction</span></button>          <button class="mini-tile" data-load="memory" type="button"><span class="mini-art" style="background:#4c1d95"><img class="mini-img" src="tiles/memory-match.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Memory Match</span></button>          <button class="mini-tile" data-load="corridor" type="button"><span class="mini-art" style="background:#4db2f7"><img class="mini-img" src="tiles/duck-shooter.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Duck Shooter</span></button>          <button class="mini-tile" data-load="ratleap" type="button"><span class="mini-art" style="background:#2a1440"><img class="mini-img" src="tiles/rat-leap.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Rat Leap</span></button>
           </div>
         </div>
 
@@ -1458,7 +1535,7 @@
           <h3 class="cat-title">Arcade Action</h3>
           <p class="cat-desc">Fast hands, faster screens.</p>
           <div class="cat-track">
-          <button class="mini-tile" data-load="sky" type="button"><span class="mini-art" style="background:#0f172a"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><g fill="#4ade80"><rect x="24" y="16" width="14" height="10"/><rect x="46" y="16" width="14" height="10"/><rect x="68" y="16" width="14" height="10"/><rect x="90" y="16" width="14" height="10"/><rect x="24" y="32" width="14" height="10"/><rect x="68" y="32" width="14" height="10"/></g><polygon points="64,58 52,76 76,76" fill="#e53224"/><rect x="61" y="44" width="6" height="12" fill="#fde047"/></svg></span><span class="mini-name">Sky Invaders</span></button>          <button class="mini-tile" data-load="breakout" type="button"><span class="mini-art" style="background:#111827"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><g><rect x="14" y="12" width="30" height="10" fill="#e53224"/><rect x="49" y="12" width="30" height="10" fill="#f59e0b"/><rect x="84" y="12" width="30" height="10" fill="#2563eb"/><rect x="14" y="27" width="30" height="10" fill="#22c55e"/><rect x="49" y="27" width="30" height="10" fill="#7c3aed"/><rect x="84" y="27" width="30" height="10" fill="#e53224"/></g><circle cx="64" cy="56" r="6" fill="#fff"/><rect x="44" y="72" width="40" height="7" rx="3" fill="#f8fafc"/></svg></span><span class="mini-name">Breakout</span></button>          <button class="mini-tile" data-load="rock" type="button"><span class="mini-art" style="background:#1c1917"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><circle cx="34" cy="26" r="13" fill="#78716c"/><circle cx="88" cy="18" r="9" fill="#57534e"/><circle cx="102" cy="48" r="15" fill="#78716c"/><polygon points="58,74 50,58 66,58" fill="#f59e0b"/><circle cx="58" cy="52" r="4" fill="#fde047"/></svg></span><span class="mini-name">Rock Breaker</span></button>          <button class="mini-tile" data-load="racer" type="button"><span class="mini-art" style="background:#0b1e3a"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect y="52" width="128" height="32" fill="#1d4d2b"/><polygon points="48,84 74,52 82,52 108,84" fill="#2b2f36"/><rect x="52" y="58" width="34" height="15" rx="4" fill="#e53224"/><rect x="60" y="50" width="18" height="10" rx="3" fill="#b91c1c"/></svg></span><span class="mini-name">Street Racer</span></button>          <button class="mini-tile" data-load="biker" type="button"><span class="mini-art" style="background:#b45309"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect y="62" width="128" height="22" fill="#374151"/><g stroke="#111" stroke-width="4" fill="none"><circle cx="46" cy="64" r="11"/><circle cx="86" cy="42" r="11"/><path d="M46 64 L66 46 L86 42 M66 46 L60 64 L46 64"/></g><circle cx="70" cy="30" r="6" fill="#111"/></svg></span><span class="mini-name">Wheelie City</span></button>          <button class="mini-tile" data-load="hopper" type="button"><span class="mini-art" style="background:#292524"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect y="30" width="128" height="16" fill="#44403c"/><rect y="52" width="128" height="14" fill="#2563eb"/><rect x="16" y="34" width="30" height="9" rx="3" fill="#e53224"/><rect x="70" y="55" width="44" height="7" rx="3" fill="#a16207"/><circle cx="58" cy="22" r="9" fill="#22c55e"/><circle cx="54" cy="14" r="4" fill="#22c55e"/><circle cx="62" cy="14" r="4" fill="#22c55e"/></svg></span><span class="mini-name">Road Hopper</span></button>
+          <button class="mini-tile" data-load="sky" type="button"><span class="mini-art" style="background:#0f172a"><img class="mini-img" src="tiles/sky-invaders.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Sky Invaders</span></button>          <button class="mini-tile" data-load="breakout" type="button"><span class="mini-art" style="background:#111827"><img class="mini-img" src="tiles/breakout.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Breakout</span></button>          <button class="mini-tile" data-load="rock" type="button"><span class="mini-art" style="background:#1c1917"><img class="mini-img" src="tiles/rock-breaker.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Rock Breaker</span></button>          <button class="mini-tile" data-load="racer" type="button"><span class="mini-art" style="background:#0b1e3a"><img class="mini-img" src="tiles/street-racer.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Street Racer</span></button>          <button class="mini-tile" data-load="biker" type="button"><span class="mini-art" style="background:#b45309"><img class="mini-img" src="tiles/wheelie-city.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Wheelie City</span></button>          <button class="mini-tile" data-load="hopper" type="button"><span class="mini-art" style="background:#292524"><img class="mini-img" src="tiles/road-hopper.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Road Hopper</span></button>
           </div>
         </div>
 
@@ -1466,7 +1543,7 @@
           <h3 class="cat-title">Classics</h3>
           <p class="cat-desc">The timeless ones everybody knows.</p>
           <div class="cat-track">
-          <button class="mini-tile" data-load="muncher" type="button"><span class="mini-art" style="background:#0a0c2e"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><g fill="#2563eb"><rect x="10" y="10" width="108" height="8"/><rect x="10" y="66" width="108" height="8"/><rect x="10" y="10" width="8" height="64"/><rect x="110" y="10" width="8" height="64"/><rect x="34" y="30" width="24" height="8"/><rect x="70" y="44" width="24" height="8"/></g><circle cx="88" cy="34" r="9" fill="#facc15"/><circle cx="34" cy="52" r="4" fill="#f8fafc"/></svg></span><span class="mini-name">Maze Muncher</span></button>          <button class="mini-tile" data-load="dcmaze" type="button"><span class="mini-art" style="background:#1a1033"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><circle cx="64" cy="42" r="24" fill="none" stroke="#ffb02e" stroke-width="5"/><ellipse cx="64" cy="46" rx="15" ry="8" fill="#878d99"/><circle cx="51" cy="41" r="6" fill="#878d99"/><path d="M78 44 Q 92 40 90 32" stroke="#e58aa5" stroke-width="3" fill="none"/></svg></span><span class="mini-name">DC Stories Maze</span></button>          <button class="mini-tile" data-load="snake" type="button"><span class="mini-art" style="background:#14532d"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><path d="M14 62 Q 40 62 44 44 Q 48 26 74 26 L 104 26" stroke="#22c55e" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="106" cy="26" r="8" fill="#22c55e"/><circle cx="30" cy="24" r="7" fill="#e53224"/></svg></span><span class="mini-name">Snake</span></button>          <button class="mini-tile" data-load="breakout" type="button"><span class="mini-art" style="background:#111827"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><g><rect x="14" y="12" width="30" height="10" fill="#e53224"/><rect x="49" y="12" width="30" height="10" fill="#f59e0b"/><rect x="84" y="12" width="30" height="10" fill="#2563eb"/><rect x="14" y="27" width="30" height="10" fill="#22c55e"/><rect x="49" y="27" width="30" height="10" fill="#7c3aed"/><rect x="84" y="27" width="30" height="10" fill="#e53224"/></g><circle cx="64" cy="56" r="6" fill="#fff"/><rect x="44" y="72" width="40" height="7" rx="3" fill="#f8fafc"/></svg></span><span class="mini-name">Breakout</span></button>
+          <button class="mini-tile" data-load="muncher" type="button"><span class="mini-art" style="background:#0a0c2e"><img class="mini-img" src="tiles/maze-muncher.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Maze Muncher</span></button>          <button class="mini-tile" data-load="dcmaze" type="button"><span class="mini-art" style="background:#1a1033"><img class="mini-img" src="tiles/dc-stories-maze.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">DC Stories Maze</span></button>          <button class="mini-tile" data-load="snake" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="tiles/snake.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Snake</span></button>          <button class="mini-tile" data-load="breakout" type="button"><span class="mini-art" style="background:#111827"><img class="mini-img" src="tiles/breakout.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Breakout</span></button>
           </div>
         </div>
 
@@ -1474,7 +1551,7 @@
           <h3 class="cat-title">Card &amp; Table</h3>
           <p class="cat-desc">Pull up a chair.</p>
           <div class="cat-track">
-          <button class="mini-tile" data-load="poker" type="button"><span class="mini-art" style="background:#14532d"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect x="30" y="14" width="30" height="44" rx="5" fill="#fff" transform="rotate(-8 45 36)"/><rect x="66" y="14" width="30" height="44" rx="5" fill="#fff" transform="rotate(8 81 36)"/><text x="40" y="38" font-size="20" font-weight="900" fill="#e53224">A</text><text x="76" y="38" font-size="20" font-weight="900" fill="#111">K</text><circle cx="64" cy="68" r="9" fill="#e53224"/><circle cx="82" cy="68" r="9" fill="#111"/></svg></span><span class="mini-name">Poker</span></button>          <button class="mini-tile" data-load="trivia" type="button"><span class="mini-art" style="background:#4c1d95"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><circle cx="64" cy="40" r="26" fill="#fff"/><text x="64" y="56" font-size="36" font-weight="900" fill="#7c3aed" text-anchor="middle">?</text></svg></span><span class="mini-name">Bar Trivia</span></button>          <button class="mini-tile" data-load="tictac" type="button"><span class="mini-art" style="background:#111827"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><g stroke="#f8fafc" stroke-width="4"><path d="M44 14 L44 70 M84 14 L84 70 M16 32 L112 32 M16 54 L112 54"/></g><path d="M24 20 L36 30 M36 20 L24 30" stroke="#e53224" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="43" r="8" fill="none" stroke="#2563eb" stroke-width="5"/></svg></span><span class="mini-name">Tic-Tac-Toe</span></button>
+          <button class="mini-tile" data-load="poker" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="tiles/poker.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Poker</span></button>          <button class="mini-tile" data-load="trivia" type="button"><span class="mini-art" style="background:#4c1d95"><img class="mini-img" src="tiles/bar-trivia.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Bar Trivia</span></button>          <button class="mini-tile" data-load="tictac" type="button"><span class="mini-art" style="background:#111827"><img class="mini-img" src="tiles/tic-tac-toe.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Tic-Tac-Toe</span></button>
           </div>
         </div>
 
@@ -1482,7 +1559,7 @@
           <h3 class="cat-title">Puzzle &amp; Brain</h3>
           <p class="cat-desc">Slow down and think it through.</p>
           <div class="cat-track">
-          <button class="mini-tile" data-load="mahjong" type="button"><span class="mini-art" style="background:#14532d"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect x="16" y="14" width="30" height="52" rx="5" fill="#fdfbf5"/><text x="31" y="52" font-size="24" text-anchor="middle" fill="#b91c1c">★</text><rect x="50" y="14" width="30" height="52" rx="5" fill="#fdfbf5"/><text x="65" y="52" font-size="24" text-anchor="middle" fill="#14532d">●</text><rect x="84" y="14" width="30" height="52" rx="5" fill="#fdfbf5"/><text x="99" y="52" font-size="24" text-anchor="middle" fill="#1d4ed8">◆</text></svg></span><span class="mini-name">Tile Match</span></button>          <button class="mini-tile" data-load="wordhunt" type="button"><span class="mini-art" style="background:#1e3a8a"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><g font-weight="900" font-size="17" fill="#fff" text-anchor="middle"><rect x="14" y="14" width="24" height="24" rx="5" fill="#7c3aed"/><text x="26" y="32">W</text><rect x="42" y="14" width="24" height="24" rx="5" fill="#2563eb"/><text x="54" y="32">O</text><rect x="70" y="14" width="24" height="24" rx="5" fill="#2563eb"/><text x="82" y="32">R</text><rect x="28" y="44" width="24" height="24" rx="5" fill="#2563eb"/><text x="40" y="62">D</text><rect x="56" y="44" width="24" height="24" rx="5" fill="#7c3aed"/><text x="68" y="62">S</text></g></svg></span><span class="mini-name">Word Hunt</span></button>          <button class="mini-tile" data-load="blockfit" type="button"><span class="mini-art" style="background:#111827"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect x="16" y="14" width="20" height="20" rx="4" fill="#e53224"/><rect x="38" y="14" width="20" height="20" rx="4" fill="#e53224"/><rect x="16" y="36" width="20" height="20" rx="4" fill="#2563eb"/><rect x="60" y="36" width="20" height="20" rx="4" fill="#f59e0b"/><rect x="82" y="36" width="20" height="20" rx="4" fill="#22c55e"/><rect x="60" y="14" width="20" height="20" rx="4" fill="#7c3aed"/></svg></span><span class="mini-name">Block Fit</span></button>          <button class="mini-tile" data-load="memory" type="button"><span class="mini-art" style="background:#4c1d95"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><g fill="#7c3aed"><rect x="16" y="12" width="28" height="26" rx="5"/><rect x="50" y="12" width="28" height="26" rx="5"/><rect x="84" y="12" width="28" height="26" rx="5"/><rect x="16" y="46" width="28" height="26" rx="5"/><rect x="84" y="46" width="28" height="26" rx="5"/></g><rect x="50" y="46" width="28" height="26" rx="5" fill="#ffb02e"/></svg></span><span class="mini-name">Memory Match</span></button>          <button class="mini-tile" data-load="checkers" type="button"><span class="mini-art" style="background:#9a6a35"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect x="24" y="6" width="80" height="72" fill="#e8cf9f"/><g fill="#9a6a35"><rect x="44" y="6" width="20" height="18"/><rect x="84" y="6" width="20" height="18"/><rect x="24" y="24" width="20" height="18"/><rect x="64" y="24" width="20" height="18"/><rect x="44" y="42" width="20" height="18"/><rect x="84" y="42" width="20" height="18"/><rect x="24" y="60" width="20" height="18"/><rect x="64" y="60" width="20" height="18"/></g><circle cx="54" cy="15" r="7" fill="#111827"/><circle cx="74" cy="69" r="7" fill="#b91c1c"/></svg></span><span class="mini-name">Checkers</span></button>
+          <button class="mini-tile" data-load="mahjong" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="tiles/tile-match.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Tile Match</span></button>          <button class="mini-tile" data-load="wordhunt" type="button"><span class="mini-art" style="background:#1e3a8a"><img class="mini-img" src="tiles/word-hunt.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Word Hunt</span></button>          <button class="mini-tile" data-load="blockfit" type="button"><span class="mini-art" style="background:#111827"><img class="mini-img" src="tiles/block-fit.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Block Fit</span></button>          <button class="mini-tile" data-load="memory" type="button"><span class="mini-art" style="background:#4c1d95"><img class="mini-img" src="tiles/memory-match.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Memory Match</span></button>          <button class="mini-tile" data-load="checkers" type="button"><span class="mini-art" style="background:#9a6a35"><img class="mini-img" src="tiles/checkers.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Checkers</span></button>
           </div>
         </div>
 
@@ -1490,7 +1567,7 @@
           <h3 class="cat-title">Sports</h3>
           <p class="cat-desc">Sideways games — turn your phone.</p>
           <div class="cat-track">
-          <button class="mini-tile" data-load="pool" type="button"><span class="mini-art" style="background:#14532d"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect x="8" y="10" width="112" height="64" rx="10" fill="#166534"/><circle cx="52" cy="42" r="10" fill="#fff"/><circle cx="80" cy="34" r="10" fill="#e53224"/><circle cx="88" cy="54" r="10" fill="#111"/><line x1="14" y1="66" x2="44" y2="46" stroke="#d6a558" stroke-width="4" stroke-linecap="round"/></svg></span><span class="mini-name">Pool</span></button>          <button class="mini-tile" data-load="racer" type="button"><span class="mini-art" style="background:#0b1e3a"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect y="52" width="128" height="32" fill="#1d4d2b"/><polygon points="48,84 74,52 82,52 108,84" fill="#2b2f36"/><rect x="52" y="58" width="34" height="15" rx="4" fill="#e53224"/><rect x="60" y="50" width="18" height="10" rx="3" fill="#b91c1c"/></svg></span><span class="mini-name">Street Racer</span></button>          <button class="mini-tile" data-load="biker" type="button"><span class="mini-art" style="background:#b45309"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect y="62" width="128" height="22" fill="#374151"/><g stroke="#111" stroke-width="4" fill="none"><circle cx="46" cy="64" r="11"/><circle cx="86" cy="42" r="11"/><path d="M46 64 L66 46 L86 42 M66 46 L60 64 L46 64"/></g><circle cx="70" cy="30" r="6" fill="#111"/></svg></span><span class="mini-name">Wheelie City</span></button>          <button class="mini-tile" data-load="hopper" type="button"><span class="mini-art" style="background:#292524"><svg viewBox="0 0 128 84" preserveAspectRatio="xMidYMid slice"><rect y="30" width="128" height="16" fill="#44403c"/><rect y="52" width="128" height="14" fill="#2563eb"/><rect x="16" y="34" width="30" height="9" rx="3" fill="#e53224"/><rect x="70" y="55" width="44" height="7" rx="3" fill="#a16207"/><circle cx="58" cy="22" r="9" fill="#22c55e"/></svg></span><span class="mini-name">Road Hopper</span></button>
+          <button class="mini-tile" data-load="pool" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="tiles/pool.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Pool</span></button>          <button class="mini-tile" data-load="racer" type="button"><span class="mini-art" style="background:#0b1e3a"><img class="mini-img" src="tiles/street-racer.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Street Racer</span></button>          <button class="mini-tile" data-load="biker" type="button"><span class="mini-art" style="background:#b45309"><img class="mini-img" src="tiles/wheelie-city.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Wheelie City</span></button>          <button class="mini-tile" data-load="hopper" type="button"><span class="mini-art" style="background:#292524"><img class="mini-img" src="tiles/road-hopper.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Road Hopper</span></button>
           </div>
         </div>
 
@@ -1501,7 +1578,7 @@
         </div>
         <div class="game-grid" id="gameGrid">
           <article class="game-card g-trivia active" data-game="trivia" data-cats="brain quick group live" data-search="bar trivia dc edition questions go-go play trivia">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="96" y="26" width="208" height="128" rx="20" fill="#ffffff"/><polygon points="150,154 150,190 196,154" fill="#ffffff"/><text x="200" y="128" text-anchor="middle" font-family="Bungee, cursive" font-size="96" fill="#d92b20">?</text><circle cx="118" cy="182" r="10" fill="#ffb02e"/><circle cx="200" cy="182" r="10" fill="#ffffff" opacity="0.65"/><circle cx="282" cy="182" r="10" fill="#ffffff" opacity="0.35"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/dc-trivia.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Trivia</span></div>
             <h3>Trivia</h3>
             <p>Same trivia as the Bar Trivia host room — same questions, same points, one leaderboard. The host runs the night in Bar Trivia; you play here.</p>
             <p class="card-note">The one live shared leaderboard lands when the shared backend connects — until then, your standing sits on this page's board.</p>
@@ -1509,119 +1586,119 @@
           </article>
 
           <article class="game-card g-snake" data-game="snake" data-cats="arcade quick" data-search="snake arcade classic play snake">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><path d="M52 158 C 110 158, 118 84, 176 84 C 234 84, 240 138, 292 118" fill="none" stroke="#4ade80" stroke-width="36" stroke-linecap="round"/><circle cx="306" cy="112" r="27" fill="#4ade80"/><circle cx="316" cy="104" r="8" fill="#ffffff"/><circle cx="319" cy="104" r="4" fill="#0d1013"/><path d="M330 118 L352 126 M330 118 L350 108" stroke="#ff4a3d" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="86" cy="52" r="17" fill="#e53224"/><path d="M86 36 C 88 24, 98 18, 108 20 C 104 30, 96 36, 86 36 Z" fill="#4ade80"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/snake.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Snake</span></div>
             <h3>Snake</h3>
             <button class="play-btn" data-load="snake" type="button">Play Snake</button>
           </article>
 
           <article class="game-card g-memory" data-game="memory" data-cats="brain quick" data-search="memory match cards pairs play memory">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="rotate(-9 118 105)"><rect x="66" y="42" width="104" height="128" rx="12" fill="#b01e14" stroke="#ffffff" stroke-width="5"/><text x="118" y="128" text-anchor="middle" font-family="Bungee, cursive" font-size="52" fill="#ffffff">R</text></g><g transform="rotate(9 282 105)"><rect x="230" y="42" width="104" height="128" rx="12" fill="#b01e14" stroke="#ffffff" stroke-width="5"/><text x="282" y="128" text-anchor="middle" font-family="Bungee, cursive" font-size="52" fill="#ffffff">R</text></g><rect x="148" y="30" width="104" height="140" rx="12" fill="#ffffff" stroke="#d9d9d9" stroke-width="3"/><polygon points="200,58 213,88 245,90 220,110 229,142 200,123 171,142 180,110 155,90 187,88" fill="#e8930c"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/memory-match.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Memory Match</span></div>
             <h3>Memory Match</h3>
             <button class="play-btn" data-load="memory" type="button">Play Memory Match</button>
           </article>
 
           <article class="game-card g-breakout" data-game="breakout" data-cats="arcade" data-search="breakout paddle bricks arcade play breakout">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><g><rect x="52" y="26" width="68" height="22" rx="5" fill="#ff4a3d"/><rect x="128" y="26" width="68" height="22" rx="5" fill="#ffb02e"/><rect x="204" y="26" width="68" height="22" rx="5" fill="#2fceac"/><rect x="280" y="26" width="68" height="22" rx="5" fill="#ff4a3d"/><rect x="52" y="56" width="68" height="22" rx="5" fill="#ffb02e"/><rect x="128" y="56" width="68" height="22" rx="5" fill="#2fceac"/><rect x="204" y="56" width="68" height="22" rx="5" fill="#ff4a3d"/><rect x="280" y="56" width="68" height="22" rx="5" fill="#ffb02e"/><rect x="52" y="86" width="68" height="22" rx="5" fill="#2fceac"/><rect x="128" y="86" width="68" height="22" rx="5" fill="#ff4a3d"/><rect x="204" y="86" width="68" height="22" rx="5" fill="#ffb02e"/><rect x="280" y="86" width="68" height="22" rx="5" fill="#2fceac"/></g><circle cx="238" cy="140" r="13" fill="#ffffff"/><rect x="130" y="176" width="140" height="16" rx="8" fill="#ffffff"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/breakout.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Breakout</span></div>
             <h3>Breakout</h3>
             <button class="play-btn" data-load="breakout" type="button">Play Breakout</button>
           </article>
 
           <article class="game-card g-reaction" data-game="reaction" data-cats="quick arcade" data-search="memory reaction pattern simon remember pads sequence play reaction">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="112" y="22" width="82" height="82" rx="16" fill="#e53224"/><rect x="206" y="22" width="82" height="82" rx="16" fill="#f5b921"/><rect x="112" y="112" width="82" height="82" rx="16" fill="#14b8a6"/><rect x="206" y="112" width="82" height="82" rx="16" fill="#3d7bd9"/><circle cx="247" cy="63" r="52" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.85"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/memory-reaction.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Reaction</span></div>
             <h3>Reaction</h3>
             <button class="play-btn" data-load="reaction" type="button">Play Reaction</button>
           </article>
 
           <article class="game-card g-tictac" data-game="tictac" data-cats="brain quick 2player" data-search="tic tac toe showdown head to head play tic tac toe">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><g stroke="#ffffff" stroke-width="7" stroke-linecap="round"><line x1="168" y1="22" x2="168" y2="188"/><line x1="232" y1="22" x2="232" y2="188"/><line x1="112" y1="77" x2="288" y2="77"/><line x1="112" y1="133" x2="288" y2="133"/></g><g stroke="#ff4a3d" stroke-width="10" stroke-linecap="round"><line x1="124" y1="34" x2="156" y2="66"/><line x1="156" y1="34" x2="124" y2="66"/></g><circle cx="264" cy="105" r="17" fill="none" stroke="#ffb02e" stroke-width="9"/><g stroke="#ff4a3d" stroke-width="10" stroke-linecap="round"><line x1="188" y1="146" x2="220" y2="178"/><line x1="220" y1="146" x2="188" y2="178"/></g><circle cx="140" cy="105" r="17" fill="none" stroke="#ffb02e" stroke-width="9"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/tic-tac-toe.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Tic-Tac-Toe</span></div>
             <h3>Tic-Tac-Toe</h3>
             <button class="play-btn" data-load="tictac" type="button">Play Tic-Tac-Toe</button>
           </article>
 
           <article class="game-card g-poker" data-game="poker" data-cats="cards brain 2player group live" data-search="poker texas holdem omaha cards tournament play poker">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><g transform="rotate(-10 158 100)"><rect x="106" y="34" width="104" height="136" rx="12" fill="#ffffff"/><text x="124" y="72" font-family="Archivo, sans-serif" font-weight="900" font-size="34" fill="#0d1013">A</text><text x="158" y="128" text-anchor="middle" font-size="52" fill="#0d1013">♠</text></g><g transform="rotate(10 242 100)"><rect x="190" y="34" width="104" height="136" rx="12" fill="#ffffff"/><text x="208" y="72" font-family="Archivo, sans-serif" font-weight="900" font-size="34" fill="#d92b20">K</text><text x="242" y="128" text-anchor="middle" font-size="52" fill="#d92b20">♥</text></g><circle cx="316" cy="158" r="24" fill="#e53224" stroke="#ffffff" stroke-width="6" stroke-dasharray="8 6"/><circle cx="316" cy="128" r="24" fill="#f5b921" stroke="#ffffff" stroke-width="6" stroke-dasharray="8 6"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/poker.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Poker</span></div>
             <h3>Poker</h3>
             <button class="play-btn" data-load="poker" type="button">Play Poker</button>
           </article>
 
           <article class="game-card g-muncher" data-game="muncher" data-cats="arcade quick" data-search="maze muncher maze chomp ghosts dots pellet arcade play maze muncher">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><path d="M200 105 L272 66 A82 82 0 1 0 272 144 Z" fill="#f5b921"/><circle cx="182" cy="66" r="8" fill="#0d1013"/><circle cx="66" cy="105" r="7" fill="#ffffff"/><circle cx="106" cy="105" r="7" fill="#ffffff"/><circle cx="146" cy="105" r="10" fill="#ffffff"/><path d="M316 138 L316 84 A26 26 0 0 1 368 84 L368 138 L359 126 L350 138 L341 126 L332 138 L325 126 Z" fill="#7dd3fc"/><circle cx="332" cy="88" r="6" fill="#0d1013"/><circle cx="352" cy="88" r="6" fill="#0d1013"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/maze-muncher.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Maze Muncher</span></div>
             <h3>Maze Muncher</h3>
             <button class="play-btn" data-load="muncher" type="button">Play Maze Muncher</button>
           </article>
 
           <article class="game-card g-dcmaze" data-game="dcmaze" data-cats="arcade quick" data-search="dc stories maze chuck gigi ava capitol cat free dc tokens go-go record flag sticker arcade play dc maze">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><g stroke="#7dd3fc" stroke-width="9" stroke-linecap="round" fill="none"><path d="M36 36 H150 V92"/><path d="M364 36 H250 V92"/><path d="M36 174 H150 V118"/><path d="M364 174 H250 V118"/></g><rect x="146" y="52" width="108" height="66" rx="6" fill="#ffffff"/><rect x="146" y="66" width="108" height="10" fill="#d92b20"/><rect x="146" y="90" width="108" height="10" fill="#d92b20"/><g fill="#d92b20"><polygon points="164,52 167,59 174,59 168,63 170,70 164,66 158,70 160,63 154,59 161,59"/><polygon points="200,52 203,59 210,59 204,63 206,70 200,66 194,70 196,63 190,59 197,59"/><polygon points="236,52 239,59 246,59 240,63 242,70 236,66 230,70 232,63 226,59 233,59"/></g><circle cx="200" cy="158" r="21" fill="#f5b921" stroke="#ffffff" stroke-width="5"/><text x="200" y="167" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="19" fill="#0d1013">DC</text></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/dc-stories-maze.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">DC Maze</span></div>
             <h3>DC Maze</h3>
             <button class="play-btn" data-load="dcmaze" type="button">Play DC Maze</button>
           </article>
 
           <article class="game-card g-rock" data-game="rock" data-cats="arcade quick" data-search="rock breaker asteroids ship space rocks shooter play rock breaker">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><g fill="#ffffff"><circle cx="52" cy="36" r="3"/><circle cx="330" cy="28" r="3"/><circle cx="368" cy="90" r="3"/><circle cx="40" cy="150" r="3"/><circle cx="300" cy="180" r="3"/><circle cx="96" cy="186" r="3"/></g><polygon points="200,52 226,140 200,122 174,140" fill="#ffffff"/><polygon points="200,140 190,166 200,158 210,166" fill="#ffb02e"/><path d="M92 62 L126 48 L148 74 L132 106 L92 100 L76 80 Z" fill="#9aa7b0"/><circle cx="112" cy="76" r="11" fill="#6b7680"/><path d="M282 108 L308 98 L324 118 L314 142 L284 140 L272 124 Z" fill="#9aa7b0"/><circle cx="298" cy="122" r="8" fill="#6b7680"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/rock-breaker.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Rock Breaker</span></div>
             <h3>Rock Breaker</h3>
             <button class="play-btn" data-load="rock" type="button">Play Rock Breaker</button>
           </article>
 
           <article class="game-card g-sky" data-game="sky" data-cats="arcade quick" data-search="sky invaders space shooter rows aliens waves play sky invaders">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><g fill="#2fceac"><g><rect x="86" y="34" width="44" height="30" rx="4"/><rect x="94" y="24" width="10" height="12"/><rect x="112" y="24" width="10" height="12"/><rect x="86" y="62" width="12" height="12"/><rect x="118" y="62" width="12" height="12"/></g><g><rect x="178" y="34" width="44" height="30" rx="4"/><rect x="186" y="24" width="10" height="12"/><rect x="204" y="24" width="10" height="12"/><rect x="178" y="62" width="12" height="12"/><rect x="210" y="62" width="12" height="12"/></g><g><rect x="270" y="34" width="44" height="30" rx="4"/><rect x="278" y="24" width="10" height="12"/><rect x="296" y="24" width="10" height="12"/><rect x="270" y="62" width="12" height="12"/><rect x="302" y="62" width="12" height="12"/></g></g><g fill="#0d1013"><rect x="98" y="44" width="9" height="9"/><rect x="109" y="44" width="9" height="9"/><rect x="190" y="44" width="9" height="9"/><rect x="201" y="44" width="9" height="9"/><rect x="282" y="44" width="9" height="9"/><rect x="293" y="44" width="9" height="9"/></g><rect x="196" y="104" width="8" height="26" fill="#ffb02e"/><polygon points="200,140 232,182 214,182 214,192 186,192 186,182 168,182" fill="#f5b921"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/sky-invaders.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Sky Invaders</span></div>
             <h3>Sky Invaders</h3>
             <button class="play-btn" data-load="sky" type="button">Play Sky Invaders</button>
           </article>
 
           <article class="game-card g-corridor" data-game="corridor" data-cats="arcade quick" data-search="duck shooter hunt tap shooting ducks play duck shooter">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#7cc4f5"/><circle cx="338" cy="34" r="17" fill="#fde047"/><g fill="#ffffff" opacity="0.92"><ellipse cx="70" cy="36" rx="30" ry="11"/><ellipse cx="238" cy="24" rx="24" ry="9"/></g><rect y="168" width="400" height="42" fill="#4c9a45"/><g><ellipse cx="150" cy="98" rx="46" ry="26" fill="#f8fafc"/><path d="M108 92 L84 76 L88 102 Z" fill="#f8fafc"/><ellipse cx="140" cy="86" rx="24" ry="12" fill="#cbd5e1" transform="rotate(-18 140 86)"/><circle cx="188" cy="80" r="17" fill="#f8fafc"/><path d="M202 74 L226 80 L202 88 Z" fill="#f59e0b"/><circle cx="192" cy="76" r="3.2" fill="#111111"/></g><g><ellipse cx="292" cy="130" rx="36" ry="20" fill="#b45309"/><circle cx="322" cy="116" r="14" fill="#16a34a"/><path d="M334 110 L354 116 L334 122 Z" fill="#f59e0b"/></g></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/duck-shooter.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Duck Shooter</span></div>
             <h3>Duck Shooter</h3>
             <button class="play-btn" data-load="corridor" type="button">Play Duck Shooter</button>
           </article>
 
           <article class="game-card g-hopper" data-game="hopper" data-cats="arcade quick" data-search="road hopper frogger crossing traffic logs river hop play road hopper">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="18" width="400" height="52" fill="#2563eb"/><rect x="30" y="38" width="120" height="16" rx="8" fill="#8a5a2b"/><rect x="250" y="38" width="120" height="16" rx="8" fill="#8a5a2b"/><rect x="0" y="118" width="400" height="62" fill="#3a3f46"/><g stroke="#ffffff" stroke-width="5" stroke-dasharray="26 20"><line x1="0" y1="149" x2="400" y2="149"/></g><rect x="262" y="126" width="86" height="34" rx="10" fill="#e53224"/><rect x="282" y="116" width="44" height="16" rx="6" fill="#7dd3fc"/><circle cx="282" cy="162" r="9" fill="#0d1013"/><circle cx="330" cy="162" r="9" fill="#0d1013"/><circle cx="96" cy="96" r="24" fill="#4ade80"/><circle cx="84" cy="76" r="10" fill="#4ade80"/><circle cx="108" cy="76" r="10" fill="#4ade80"/><circle cx="84" cy="76" r="4" fill="#0d1013"/><circle cx="108" cy="76" r="4" fill="#0d1013"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/road-hopper.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Road Hopper</span></div>
             <h3>Road Hopper</h3>
             <button class="play-btn" data-load="hopper" type="button">Play Road Hopper</button>
           </article>
           <article class="game-card g-ratleap" data-game="ratleap" data-cats="arcade quick" data-search="rat leap alley jump rats runner endless tap jump play rat leap">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect x="0" y="0" width="400" height="210" fill="#2a1440"/><circle cx="330" cy="36" r="17" fill="#f5eeda"/><rect x="0" y="150" width="400" height="60" fill="#2a2d33"/><rect x="0" y="150" width="400" height="5" fill="#3a3e46"/><rect x="18" y="62" width="70" height="88" fill="#120a24"/><rect x="240" y="44" width="58" height="106" fill="#120a24"/><rect x="30" y="78" width="10" height="12" fill="#ffb02e"/><rect x="56" y="102" width="10" height="12" fill="#ffb02e"/><rect x="256" y="66" width="10" height="12" fill="#ffb02e"/><g><ellipse cx="286" cy="140" rx="26" ry="14" fill="#878d99"/><circle cx="262" cy="132" r="11" fill="#878d99"/><circle cx="256" cy="122" r="5" fill="#5d626e"/><circle cx="268" cy="122" r="5" fill="#5d626e"/><circle cx="254" cy="132" r="3" fill="#d42a1e"/><path d="M310 138 Q 330 132 326 122" stroke="#e58aa5" stroke-width="4" fill="none"/></g><g><rect x="96" y="96" width="17" height="26" rx="5" fill="#0e7c66"/><circle cx="104" cy="82" r="13" fill="#c68850"/><path d="M91 80 A 13 13 0 0 1 117 80 Z" fill="#cf1f11"/><rect x="88" y="78" width="32" height="4" fill="#cf1f11"/><line x1="100" y1="120" x2="88" y2="140" stroke="#26355e" stroke-width="6" stroke-linecap="round"/><line x1="108" y1="120" x2="122" y2="134" stroke="#26355e" stroke-width="6" stroke-linecap="round"/></g></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/rat-leap.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Rat Leap</span></div>
             <h3>Rat Leap</h3>
             <button class="play-btn" data-load="ratleap" type="button">Play Rat Leap</button>
           </article>
 
           <article class="game-card g-racer" data-game="racer" data-cats="arcade sports" data-search="street racer racing car drive sideways landscape speed traffic play street racer">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#0b1e3a"/><rect y="118" width="400" height="92" fill="#1d4d2b"/><polygon points="150,210 235,118 265,118 350,210" fill="#2b2f36"/><polygon points="196,210 246,118 254,118 304,210" fill="#f5f5f5" opacity="0.25"/><g><rect x="158" y="150" width="84" height="34" rx="9" fill="#e53224"/><rect x="176" y="136" width="48" height="20" rx="7" fill="#b91c1c"/><rect x="183" y="140" width="34" height="11" rx="3" fill="#bae6fd"/><circle cx="172" cy="186" r="9" fill="#111"/><circle cx="228" cy="186" r="9" fill="#111"/><rect x="166" y="176" width="12" height="6" fill="#fde047"/><rect x="222" y="176" width="12" height="6" fill="#fde047"/></g></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/street-racer.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Street Racer</span></div>
             <h3>Street Racer</h3>
             <button class="play-btn" data-load="racer" type="button">Play Street Racer</button>
           </article>
 
           <article class="game-card g-biker" data-game="biker" data-cats="arcade sports" data-search="wheelie city bike bicycle ride wheelie city streets play wheelie city">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#f59e0b"/><rect y="150" width="400" height="60" fill="#374151"/><rect y="150" width="400" height="5" fill="#fbbf24"/><g fill="#1f2937" opacity="0.35"><rect x="18" y="60" width="42" height="90"/><rect x="76" y="38" width="36" height="112"/><rect x="292" y="52" width="40" height="98"/><rect x="344" y="70" width="34" height="80"/></g><g stroke="#111" stroke-width="5" fill="none"><circle cx="168" cy="168" r="17"/><circle cx="238" cy="128" r="17"/><path d="M168 168 L204 132 L238 128 M204 132 L196 168 L168 168" /></g><circle cx="212" cy="102" r="10" fill="#111"/><path d="M212 110 L204 132 L222 148" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/wheelie-city.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Wheelie City</span></div>
             <h3>Wheelie City</h3>
             <button class="play-btn" data-load="biker" type="button">Play Wheelie City</button>
           </article>
           <article class="game-card g-mahjong" data-game="mahjong" data-cats="brain" data-search="tile match mahjong tiles pairs puzzle play tile match">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#14532d"/><g><rect x="70" y="46" width="72" height="104" rx="9" fill="#fdfbf5" stroke="#b8ad8c" stroke-width="3"/><text x="106" y="118" font-size="52" text-anchor="middle" fill="#b91c1c">★</text><rect x="164" y="46" width="72" height="104" rx="9" fill="#fdfbf5" stroke="#b8ad8c" stroke-width="3"/><text x="200" y="118" font-size="52" text-anchor="middle" fill="#14532d">●</text><rect x="258" y="46" width="72" height="104" rx="9" fill="#fdfbf5" stroke="#b8ad8c" stroke-width="3"/><text x="294" y="118" font-size="52" text-anchor="middle" fill="#1d4ed8">◆</text></g></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/tile-match.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Tile Match</span></div>
             <h3>Tile Match</h3>
             <button class="play-btn" data-load="mahjong" type="button">Play Tile Match</button>
           </article>
 
           <article class="game-card g-wordhunt" data-game="wordhunt" data-cats="brain quick" data-search="word hunt letters words search puzzle dc play word hunt">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#1e3a8a"/><g font-family="Archivo, sans-serif" font-weight="900" font-size="34" fill="#fff" text-anchor="middle"><rect x="88" y="34" width="48" height="48" rx="8" fill="#7c3aed"/><text x="112" y="70">G</text><rect x="144" y="34" width="48" height="48" rx="8" fill="#7c3aed"/><text x="168" y="70">O</text><rect x="200" y="34" width="48" height="48" rx="8" fill="#2563eb"/><text x="224" y="70">G</text><rect x="256" y="34" width="48" height="48" rx="8" fill="#2563eb"/><text x="280" y="70">O</text><rect x="116" y="96" width="48" height="48" rx="8" fill="#2563eb"/><text x="140" y="132">D</text><rect x="172" y="96" width="48" height="48" rx="8" fill="#2563eb"/><text x="196" y="132">C</text><rect x="228" y="96" width="48" height="48" rx="8" fill="#7c3aed"/><text x="252" y="132">!</text></g></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/word-hunt.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Word Hunt</span></div>
             <h3>Word Hunt</h3>
             <button class="play-btn" data-load="wordhunt" type="button">Play Word Hunt</button>
           </article>
 
           <article class="game-card g-blockfit" data-game="blockfit" data-cats="brain" data-search="block fit puzzle blocks grid lines play block fit">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#111827"/><g><rect x="120" y="30" width="34" height="34" rx="5" fill="#e53224"/><rect x="158" y="30" width="34" height="34" rx="5" fill="#e53224"/><rect x="196" y="30" width="34" height="34" rx="5" fill="#f59e0b"/><rect x="120" y="68" width="34" height="34" rx="5" fill="#2563eb"/><rect x="196" y="68" width="34" height="34" rx="5" fill="#f59e0b"/><rect x="234" y="68" width="34" height="34" rx="5" fill="#22c55e"/><rect x="120" y="106" width="34" height="34" rx="5" fill="#2563eb"/><rect x="158" y="106" width="34" height="34" rx="5" fill="#7c3aed"/><rect x="196" y="106" width="34" height="34" rx="5" fill="#7c3aed"/><rect x="234" y="106" width="34" height="34" rx="5" fill="#22c55e"/></g></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/block-fit.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Block Fit</span></div>
             <h3>Block Fit</h3>
             <button class="play-btn" data-load="blockfit" type="button">Play Block Fit</button>
           </article>
 
           <article class="game-card g-pool" data-game="pool" data-cats="arcade sports" data-search="pool 8 ball billiards table shoot pockets sideways play pool">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#14532d"/><rect x="30" y="22" width="340" height="166" rx="18" fill="#166534" stroke="#713f12" stroke-width="10"/><g fill="#111"><circle cx="48" cy="40" r="11"/><circle cx="200" cy="34" r="11"/><circle cx="352" cy="40" r="11"/><circle cx="48" cy="170" r="11"/><circle cx="200" cy="176" r="11"/><circle cx="352" cy="170" r="11"/></g><circle cx="130" cy="105" r="15" fill="#fff"/><circle cx="238" cy="88" r="15" fill="#e53224"/><circle cx="262" cy="118" r="15" fill="#111"/><circle cx="238" cy="124" r="15" fill="#f59e0b"/><line x1="60" y1="160" x2="118" y2="112" stroke="#d6a558" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/pool.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Pool</span></div>
             <h3>Pool</h3>
             <button class="play-btn" data-load="pool" type="button">Play Pool</button>
           </article>
 
           <article class="game-card g-checkers" data-game="checkers" data-cats="brain" data-search="checkers board kings jump play checkers">
-            <div class="tile-art" aria-hidden="true"><svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="400" height="210" fill="#9a6a35"/><g><rect x="110" y="15" width="180" height="180" fill="#e8cf9f"/><g fill="#9a6a35"><rect x="155" y="15" width="45" height="45"/><rect x="245" y="15" width="45" height="45"/><rect x="110" y="60" width="45" height="45"/><rect x="200" y="60" width="45" height="45"/><rect x="155" y="105" width="45" height="45"/><rect x="245" y="105" width="45" height="45"/><rect x="110" y="150" width="45" height="45"/><rect x="200" y="150" width="45" height="45"/></g><circle cx="177" cy="37" r="15" fill="#111827"/><circle cx="267" cy="82" r="15" fill="#111827"/><circle cx="132" cy="127" r="15" fill="#b91c1c"/><circle cx="222" cy="172" r="15" fill="#b91c1c"/></g></svg></div>
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/checkers.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Checkers</span></div>
             <h3>Checkers</h3>
             <button class="play-btn" data-load="checkers" type="button">Play Checkers</button>
           </article>
@@ -2096,7 +2173,6 @@
                   <span>Score <b id="rcScore">0</b></span>
                   <span>Speed <b id="rcSpeed">0</b></span>
                   <span>Hits <b id="rcHits">0/3</b></span>
-                  <span>Gear <b id="rcGear">1</b></span>
                   <span>Best <b id="rcBest">0</b></span>
                 </div>
               </div>
@@ -2104,11 +2180,6 @@
               <div class="wide-controls">
                 <div class="wc-cluster">
                   <div class="wc-btn wc-steer" id="rcSteerZone" role="group" aria-label="Steering zone — drag left or right to steer">DRAG TO STEER</div>
-                </div>
-                <div class="wc-cluster">
-                  <button class="wc-btn wc-brake" id="rcBrake" type="button">BRAKE</button>
-                  <button class="wc-btn wc-shift" id="rcShiftBtn" type="button">SHIFT</button>
-                  <button class="wc-btn wc-gas" id="rcGas" type="button">GAS</button>
                 </div>
               </div>
               <div class="thumb-pad" id="tp-racer" role="group" aria-label="Thumb pad — drag to steer the car"><span class="tp-knob" aria-hidden="true"></span><span class="tp-cap" aria-hidden="true">Drag to steer</span></div>
@@ -4410,7 +4481,7 @@
         corridor: { how: "Ducks fly across the sky — tap one to shoot it down for +100. Three ducks get away and the hunt is over. Every round flies faster.", fair: "Single player" },
         hopper: { how: "Dodge traffic, ride the logs, fill all five home bays to level up. Endless — gets harder the further you go. Beat your best.", fair: "Single player" },
         ratleap: { how: "Tap the alley to jump the rats charging at you. More rats, faster, the further you go. Endless — gets harder the further you go. Beat your best.", fair: "Single player" },
-        racer: { how: "Sideways racing: steer on the left, GAS and BRAKE on the right. Weave through traffic — clean passes pay +50, three hits ends the run.", fair: "Single player" },
+        racer: { how: "Sideways racing: drag to steer — the car cruises on its own. Weave through traffic — clean passes pay +50, three hits ends the run.", fair: "Single player" },
         biker: { how: "Hold GAS to lift the front wheel and ride the wheelie over cones and cars for +100 each. Lean too far back and you loop out.", fair: "Single player" },
         mahjong: { how: "Match two free tiles with the same symbol to clear the board. Tiles under another tile are locked until the top clears.", fair: "Single player" },
         wordhunt: { how: "Five DC words hide in the letter grid. Tap letters in a straight line — across, down, or diagonal — to spell one.", fair: "Single player" },
@@ -5958,26 +6029,37 @@
          ever pushed off the phone screen while playing. */
       window.fitGameCanvas = function () {
         if (!document.body.classList.contains("in-game")) return;
-        var pane = document.querySelector(".game-pane.on"); if (!pane) return;
-        var cv = pane.querySelector("canvas.game-canvas"); if (!cv) return;
+        var pane = document.querySelector(".game-pane.on");
+        if (!pane) return;
+        var cv = pane.querySelector("canvas.game-canvas");
+        if (!cv) return;
         cv.style.width = ""; cv.style.height = "";
-        var availW = pane.clientWidth, used = 0;
-        for (var i = 0; i < pane.children.length; i++) {
-          var el = pane.children[i];
-          if (el === cv || el.contains(cv) || !el.offsetHeight) continue;
-          var cs = getComputedStyle(el);
-          /* The steer zone flexes to fill leftover space — reserve a fixed
-             allowance for it so the board never shrinks in a feedback loop. */
-          var isSteer = el.classList.contains("thumb-pad") || (el.querySelector && el.querySelector(".thumb-pad"));
-          used += (isSteer ? 118 : el.offsetHeight) + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+        var ratio = (parseFloat(cv.getAttribute("data-lw")) || cv.width) / (parseFloat(cv.getAttribute("data-lh")) || cv.height);
+        var w, h;
+        var stage = pane.querySelector(".gt-stage");
+        if (stage) {
+          /* Landscape stage/deck layout: the stage IS the play area. */
+          var sW = stage.clientWidth, sH = stage.clientHeight;
+          if (sW < 40 || sH < 40) return;
+          w = Math.min(sW, sH * ratio, cv.classList.contains("wide-canvas") ? 1600 : 900);
+          h = w / ratio;
+          if (h > sH) { h = Math.max(60, sH); w = h * ratio; }
+        } else {
+          var availW = pane.clientWidth;
+          var used = 0;
+          Array.prototype.forEach.call(pane.children, function (el) {
+            if (el === cv || el.contains(cv) || !el.offsetHeight) return;
+            var cs = getComputedStyle(el);
+            used += el.offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+          });
+          var availH = pane.clientHeight - used;
+          if (availW < 40 || availH < 40) return;
+          w = Math.min(availW, availH * ratio, cv.classList.contains("wide-canvas") ? 1600 : 640);
+          h = w / ratio;
+          if (h > availH) { h = Math.max(90, availH); w = h * ratio; }
         }
-        var availH = pane.clientHeight - used;
-        var ratio = (parseInt(cv.getAttribute("data-lw"), 10) || cv.width) / (parseInt(cv.getAttribute("data-lh"), 10) || cv.height);
-        var w = Math.min(availW, availH * ratio, cv.classList.contains("wide-canvas") ? 1600 : 640);
-        var h = w / ratio;
-        if (h > availH) { h = Math.max(90, availH); w = h * ratio; }
-        cv.style.width = Math.max(90, Math.floor(w)) + "px";
-        cv.style.height = Math.floor(h) + "px";
+        cv.style.width = Math.round(w) + "px";
+        cv.style.height = Math.round(h) + "px";
       };
       window.clearGameCanvasFit = function () {
         document.querySelectorAll("canvas.game-canvas").forEach(function (cv) { cv.style.width = ""; cv.style.height = ""; });
@@ -6745,7 +6827,6 @@
         document.getElementById("rcScore").textContent = Math.floor(rcScore);
         document.getElementById("rcSpeed").textContent = Math.round(rcSpeed * 118);
         document.getElementById("rcHits").textContent = rcHits + "/3";
-        document.getElementById("rcGear").textContent = rcGear;
         document.getElementById("rcBest").textContent = Math.max(rcBest(), Math.floor(rcScore));
       }
       function rcMsg(t) { document.getElementById("rcMsg").textContent = t; }
@@ -6774,7 +6855,7 @@
         rcOver = false; rcPaused = false; rcRunning = true;
         document.getElementById("rcStartBtn").textContent = "Restart";
         document.getElementById("rcPauseBtn").textContent = "Pause";
-        rcMsg("Green light — GO! Hold GAS, tap SHIFT for more speed, weave through traffic.");
+        rcMsg("Green light — GO! The car cruises on its own — just steer and weave through traffic.");
         rcTimer = setInterval(rcStep, 33);
         rcHud(); try { rcDraw(); } catch (e) {}
       }
@@ -6817,7 +6898,7 @@
       function rcCrash() {
         rcHits++; sfx("hit"); rcSpeed = 0.12; rcShake = 9; rcHud();
         if (rcHits >= 3) rcGameOver();
-        else rcMsg("Hit! " + (3 - rcHits) + " left — ease off and thread through.");
+        else rcMsg("Hit! " + (3 - rcHits) + " left — thread through the gap.");
       }
       function rcGameOver() {
         stopRacer(); rcOver = true; sfx("gameover");
@@ -6900,7 +6981,7 @@
           rcCtx.fillStyle = "rgba(5,8,12,0.45)"; rcCtx.fillRect(0, 0, W, H);
           rcCtx.fillStyle = "#ffffff"; rcCtx.textAlign = "center";
           rcCtx.font = "900 34px 'Archivo Black', sans-serif"; rcCtx.fillText("STREET RACER", W / 2, Math.round(H * 0.44));
-          rcCtx.font = "700 17px Archivo, sans-serif"; rcCtx.fillText("Tap Start — then hold GAS and weave through traffic", W / 2, Math.round(H * 0.53));
+          rcCtx.font = "700 17px Archivo, sans-serif"; rcCtx.fillText("Tap Start — then steer and weave through traffic", W / 2, Math.round(H * 0.53));
         }
         if (rcOver) {
           rcCtx.fillStyle = "#ffffff"; rcCtx.textAlign = "center";
@@ -6913,11 +6994,9 @@
         if (!rcRunning) return;
         rcPaused = !rcPaused;
         this.textContent = rcPaused ? "Resume" : "Pause";
-        rcMsg(rcPaused ? "Paused." : "Back on the gas!");
+        rcMsg(rcPaused ? "Paused." : "Rolling again!");
       });
 
-      holdWideBtn("rcGas", function () { rcKeys.gas = true; }, function () { rcKeys.gas = false; });
-      holdWideBtn("rcBrake", function () { rcKeys.brake = true; }, function () { rcKeys.brake = false; });
 
       /* ===== WHEELIE CITY — sideways bike ride ===== */
       var bkCanvas = document.getElementById("bkCanvas"), bkCtx = bkCanvas.getContext("2d");
@@ -7803,13 +7882,6 @@
           tb.setAttribute("aria-expanded", open ? "true" : "false");
           tb.classList.toggle("open", open);
         });
-        /* Street Racer SHIFT — big thumb button, gears 1-4 */
-        var sh = document.getElementById("rcShiftBtn");
-        if (sh) sh.addEventListener("click", function () {
-          window.rcGear = (window.rcGear % 4) + 1;
-          if (window.sfx) sfx("turn");
-          if (window.rcHud) rcHud();
-        });
         /* Street Racer — tilt steering: the phone is the steering wheel.
            iOS needs a user tap to grant motion permission, so it arms from
            this button; tilting left/right in landscape steers smoothly. */
@@ -8236,6 +8308,177 @@
           box.appendChild(body);
           makeFold(h, body, false);
         });
+      })();
+    </script>
+    <script>
+      /* ===== 2026-12-02 pass: landscape stage/deck layout + star points panel =====
+         Landscape fix: a phone sideways is SHORT, so stacking head + board +
+         controls in one column starved the board (90px boards). Instead, in
+         landscape the active pane is rebuilt as a row: the board gets a
+         stage that fills the space, and every control stacks in a deck
+         column at the right. Portrait restores the original column exactly.
+         The star (points pill) opens a panel with missions, where points
+         come from, and recent plays — all from data this page already keeps. */
+      (function () {
+        "use strict";
+        var BOARD_SEL = [".memory-grid", "#rGrid", ".ttt-grid", ".poker-table", ".mj-board", ".wh-grid", ".bf-board", ".ck-board"];
+        function boardEl(pane) {
+          var kids = Array.prototype.slice.call(pane.children), i, el;
+          for (i = 0; i < kids.length; i++) {
+            el = kids[i];
+            if ((el.tagName === "CANVAS" && el.classList.contains("game-canvas")) || (el.querySelector && el.querySelector("canvas.game-canvas"))) return el;
+          }
+          for (i = 0; i < kids.length; i++) {
+            for (var s = 0; s < BOARD_SEL.length; s++) {
+              if (kids[i].matches && kids[i].matches(BOARD_SEL[s])) return kids[i];
+            }
+          }
+          return null;
+        }
+        function wrap(pane) {
+          if (pane.querySelector(":scope > .gt-row")) return;
+          var board = boardEl(pane);
+          if (!board) return;
+          var kids = Array.prototype.slice.call(pane.children);
+          pane._gtKids = kids;
+          var row = document.createElement("div"); row.className = "gt-row";
+          var stage = document.createElement("div"); stage.className = "gt-stage";
+          var deck = document.createElement("div"); deck.className = "gt-deck";
+          kids.forEach(function (k) {
+            if (k.classList.contains("pane-head") || k.classList.contains("rotate-note")) return;
+            if (k === board) stage.appendChild(k); else deck.appendChild(k);
+          });
+          row.appendChild(stage); row.appendChild(deck);
+          var head = null;
+          kids.forEach(function (k) { if (k.classList.contains("pane-head")) head = k; });
+          if (head && head.nextSibling) pane.insertBefore(row, head.nextSibling);
+          else if (head) pane.appendChild(row);
+          else pane.insertBefore(row, pane.firstChild);
+        }
+        function unwrap(pane) {
+          var row = pane.querySelector(":scope > .gt-row");
+          if (!row) return;
+          if (pane._gtKids) {
+            pane._gtKids.forEach(function (k) {
+              if (k.classList.contains("pane-head") || k.classList.contains("rotate-note")) return;
+              if (k.parentNode !== pane) pane.insertBefore(k, row);
+            });
+          } else {
+            Array.prototype.slice.call(row.querySelectorAll(":scope > div > *")).forEach(function (k) { pane.insertBefore(k, row); });
+          }
+          row.remove();
+          pane._gtKids = null;
+        }
+        function layout() {
+          var panes = document.querySelectorAll(".game-pane");
+          var active = document.querySelector(".game-pane.on");
+          var landscape = window.innerWidth > window.innerHeight;
+          var inGame = document.body.classList.contains("in-game");
+          Array.prototype.forEach.call(panes, function (p) { if (p !== active) unwrap(p); });
+          if (!active) return;
+          var pokerSetup = active.id === "pane-poker" && (active.classList.contains("show-setup") || active.classList.contains("show-fair"));
+          if (inGame && landscape && !pokerSetup) wrap(active); else unwrap(active);
+          if (window.fitGameCanvas) { try { window.fitGameCanvas(); } catch (e) {} }
+        }
+        function layoutSoon() { setTimeout(layout, 40); setTimeout(layout, 350); }
+        if (typeof window.loadGame === "function") {
+          var prevLoad = window.loadGame;
+          window.loadGame = function () {
+            var r = prevLoad.apply(this, arguments);
+            closePoints();
+            layoutSoon();
+            return r;
+          };
+        }
+        if (typeof window.backToGames === "function") {
+          var prevBack = window.backToGames;
+          window.backToGames = function () {
+            var r = prevBack.apply(this, arguments);
+            document.querySelectorAll(".game-pane").forEach(function (p) { unwrap(p); });
+            return r;
+          };
+        }
+        window.addEventListener("orientationchange", layoutSoon);
+        var rzT = null;
+        window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(layout, 120); });
+        document.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("#pane-poker")) setTimeout(layout, 80);
+        });
+
+        /* ----- Star = points home ----- */
+        var pill = document.getElementById("pointsPill");
+        var panel = document.getElementById("pointsPanel");
+        function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+        function plays() {
+          try { return JSON.parse(localStorage.getItem("gametraq_plays_v1") || "[]"); } catch (e) { return []; }
+        }
+        function achCount() {
+          var el = document.getElementById("lbAchCount");
+          var m = el ? /^(\d+)/.exec(el.textContent || "") : null;
+          return m ? parseInt(m[1], 10) : 0;
+        }
+        function sources() {
+          var b = (typeof bests !== "undefined" && bests) ? bests : {};
+          function raw(k) { return b[k] ? (b[k].raw || 0) : 0; }
+          /* Mirrors portalPoints() above exactly — same games, same math. */
+          var rows = [];
+          function add(name, pts) { pts = Math.floor(pts); if (pts > 0) rows.push([name, pts]); }
+          add("Bar Trivia", raw("trivia")); add("Snake Sprint", raw("snake"));
+          add("Memory Match", raw("memory")); add("Breakout Blitz", Math.floor(raw("breakout") / 2));
+          add("Reaction Rush", raw("reaction") * 15); add("Tic-Tac-Toe win", raw("tictac") ? 100 : 0);
+          add("Poker Night", Math.max(0, (raw("poker") - 1000) / 10)); add("Maze Muncher", Math.floor(raw("muncher") / 10));
+          add("DC Stories Maze", Math.floor(raw("dcmaze") / 10)); add("Rock Breaker", Math.floor(raw("rock") / 10));
+          add("Sky Defender", Math.floor(raw("sky") / 10)); add("DC Corridor Run", Math.floor(raw("corridor") / 10));
+          add("Road Hopper", Math.floor(raw("hopper") / 10));
+          var ach = achCount();
+          if (ach > 0) rows.push(["Achievements (" + ach + " × 25)", ach * 25]);
+          rows.sort(function (a, c) { return c[1] - a[1]; });
+          return rows;
+        }
+        function missions() {
+          var list = plays();
+          var now = new Date();
+          function sameDay(ts) { var d = new Date(ts); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate(); }
+          var today = list.filter(function (p) { return sameDay(p.endedAt || p.startedAt); });
+          var distinct = {};
+          today.forEach(function (p) { distinct[p.game] = true; });
+          var b = (typeof bests !== "undefined" && bests) ? bests : {};
+          var scored = Object.keys(b).filter(function (k) { return b[k] && b[k].raw > 0; }).length;
+          return [
+            { text: "Play 3 different games today", have: Object.keys(distinct).length, goal: 3 },
+            { text: "Finish a game today", have: today.length > 0 ? 1 : 0, goal: 1 },
+            { text: "Set a score in 5 different games", have: scored, goal: 5 },
+            { text: "Earn 3 achievements", have: achCount(), goal: 3 }
+          ];
+        }
+        function renderPoints() {
+          if (!panel) return;
+          var total = document.getElementById("pointsPillVal");
+          document.getElementById("ppTotal").textContent = total ? total.textContent : "0";
+          document.getElementById("ppMissions").innerHTML = missions().map(function (mi) {
+            var done = mi.have >= mi.goal;
+            return '<div class="pp-row' + (done ? " done" : "") + '"><span>' + esc(mi.text) + '</span><span>' + (done ? "Done ✓" : mi.have + " / " + mi.goal) + '</span></div>';
+          }).join("");
+          var src = sources();
+          document.getElementById("ppSources").innerHTML = src.length ? src.map(function (r) {
+            return '<div class="pp-row"><span>' + esc(r[0]) + '</span><span>' + r[1] + ' pts</span></div>';
+          }).join("") : '<p class="pp-empty">No points yet — finish a game and they land here.</p>';
+          var hist = plays().slice(-8).reverse();
+          document.getElementById("ppHistory").innerHTML = hist.length ? hist.map(function (p) {
+            var d = new Date(p.endedAt || p.startedAt);
+            var when = isNaN(d.getTime()) ? "" : d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+            var what = esc(p.gameName || p.game) + (p.score !== "" && p.score != null ? " — " + esc(p.score) : "") + (p.result ? " (" + esc(p.result) + ")" : "");
+            return '<div class="pp-row"><span>' + what + '</span><span>' + esc(when) + '</span></div>';
+          }).join("") : '<p class="pp-empty">No plays logged yet on this device.</p>';
+        }
+        function openPoints() { if (panel) { renderPoints(); panel.hidden = false; } }
+        function closePoints() { if (panel) panel.hidden = true; }
+        if (pill) {
+          pill.addEventListener("click", function () { if (panel && panel.hidden) openPoints(); else closePoints(); });
+          pill.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (panel && panel.hidden) openPoints(); else closePoints(); } });
+        }
+        var cb = document.getElementById("pointsCloseBtn");
+        if (cb) cb.addEventListener("click", closePoints);
       })();
     </script>
   </body>

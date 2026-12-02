@@ -5972,7 +5972,7 @@
           used += (isSteer ? 118 : el.offsetHeight) + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
         }
         var availH = pane.clientHeight - used;
-        var ratio = cv.width / cv.height;
+        var ratio = (parseInt(cv.getAttribute("data-lw"), 10) || cv.width) / (parseInt(cv.getAttribute("data-lh"), 10) || cv.height);
         var w = Math.min(availW, availH * ratio, cv.classList.contains("wide-canvas") ? 1600 : 640);
         var h = w / ratio;
         if (h > availH) { h = Math.max(90, availH); w = h * ratio; }
@@ -6750,11 +6750,26 @@
       }
       function rcMsg(t) { document.getElementById("rcMsg").textContent = t; }
       function stopRacer() { rcRunning = false; if (rcTimer) { clearInterval(rcTimer); rcTimer = null; } }
+      /* Set the road's LOGICAL height (640 portrait / 360 landscape) the
+         retina-safe way: update data-lh, rebuild the backing store at the
+         current graphics scale, and re-apply the context transform.
+         Setting canvas.height directly (the old code) wiped the transform
+         and left a mismatched backing store that fitGameCanvas read as a
+         wide thin strip — the "small screen, car does nothing" bug. */
+      window.rcSetLogicalHeight = function (h) {
+        var dpr = document.body.classList.contains("gfx-lite") ? 1 : Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+        var lw = parseInt(rcCanvas.getAttribute("data-lw"), 10) || 800;
+        rcCanvas.setAttribute("data-lh", h);
+        rcCanvas.width = Math.round(lw * dpr);
+        rcCanvas.height = Math.round(h * dpr);
+        if (rcCtx && rcCtx.setTransform) rcCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
       function rcStart() {
         stopRacer();
         /* Portrait gets a tall road (fills the screen); landscape the wide one. */
         var rcTargetH = window.innerHeight > window.innerWidth ? 640 : 360;
-        if (rcCanvas.height !== rcTargetH) { rcCanvas.height = rcTargetH; if (window.fitGameCanvas) { try { window.fitGameCanvas(); } catch (e) {} } }
+        if (window.rcSetLogicalHeight) window.rcSetLogicalHeight(rcTargetH);
+        if (window.fitGameCanvas) { try { window.fitGameCanvas(); } catch (e) {} }
         rcScore = 0; rcDist = 0; rcSpeed = 0.42; rcX = 0; rcHits = 0; rcCars = []; rcSpawnIn = 0.7; rcShake = 0; rcBonus = 0; rcPasses = 0; rcGear = 1; rcTiltSmooth = 0;
         rcOver = false; rcPaused = false; rcRunning = true;
         document.getElementById("rcStartBtn").textContent = "Restart";
@@ -6833,7 +6848,7 @@
         rcCtx.fillRect(x + w * 0.27, y + h * 0.12, w * 0.13, h * 0.12);
       }
       function rcDraw() {
-        var W = 800, H = rcCanvas.height || 360, horizon = Math.round(H * 0.355);
+        var W = 800, H = parseInt(rcCanvas.getAttribute("data-lh"), 10) || 360, horizon = Math.round(H * 0.355);
         var shX = rcShake > 0 ? (Math.random() - 0.5) * 10 : 0, shY = rcShake > 0 ? (Math.random() - 0.5) * 6 : 0;
         rcCtx.save(); rcCtx.translate(shX, shY);
         var sky = rcCtx.createLinearGradient(0, 0, 0, horizon);
@@ -7373,7 +7388,12 @@
       }
       function stopBlockfit() { bfPlaying = false; }
       document.getElementById("bfStartBtn").addEventListener("click", bfStart);
-      function drawBlockfitIdle() { if (!bfBoard.length) { bfBoard = new Array(100).fill(null); bfDealTray(); bfRender(); } }
+      /* The idle deal IS the first game: the tray renders playable-looking
+         pieces on pane open, so it must be live immediately — before this
+         fix bfPlaying stayed false until "New game" was tapped and every
+         piece tap was silently ignored ("nothing comes down / it doesn't
+         work"). Reopening the pane mid-game also re-arms play. */
+      function drawBlockfitIdle() { if (!bfBoard.length) { bfBoard = new Array(100).fill(null); bfDealTray(); bfRender(); } if (!bfOverGame) bfPlaying = true; }
 
       /* ===== POOL — sideways table, drag to aim ===== */
       var plCanvas = document.getElementById("plCanvas"), plCtx = plCanvas.getContext("2d");
@@ -7747,7 +7767,7 @@
           var rc = document.getElementById("rcCanvas");
           if (rc) {
             var target = window.innerHeight > window.innerWidth ? 640 : 360;
-            if (rc.height !== target) { rc.height = target; if (window.drawRacerIdle && !window.rcRunning) { try { drawRacerIdle(); } catch (e) {} } }
+            if (parseInt(rc.getAttribute("data-lh"), 10) !== target) { if (window.rcSetLogicalHeight) window.rcSetLogicalHeight(target); else rc.height = target; if (window.drawRacerIdle && !window.rcRunning) { try { drawRacerIdle(); } catch (e) {} } }
           }
           if (window.fitGameCanvas) { try { window.fitGameCanvas(); } catch (e) {} }
         }
@@ -7834,6 +7854,16 @@
             else if (dir === "down") rhHop(0, 1);
             else if (dir === "left") rhHop(-1, 0);
             else if (dir === "right") rhHop(1, 0);
+          },
+          onUp: function (info) {
+            /* A plain tap (no flick) hops toward the side tapped — the
+               pad's own caption promises "tap its top, bottom or sides",
+               but only flicks were wired, so taps did nothing. */
+            if (info.moved || info.dirFired || typeof rhHop !== "function") return;
+            var r = info.rect; if (!r || !r.width) return;
+            var dx = info.x - (r.left + r.width / 2), dy = info.y - (r.top + r.height / 2);
+            if (Math.abs(dx) > Math.abs(dy)) rhHop(dx > 0 ? 1 : -1, 0);
+            else rhHop(0, dy > 0 ? 1 : -1);
           }
         });
         /* Street Racer — thumb pad steering under the board (portrait deck) */
@@ -8148,6 +8178,63 @@
           body.hidden = !open;
           tgl.setAttribute("aria-expanded", open ? "true" : "false");
           if (open) window.renderAnalytics();
+        });
+      })();
+    </script>
+    <style>
+      /* ===== Front-page folds (2026-12-01 audit): the blocks around the
+         games start collapsed so the first screen is top bar, leaderboard
+         card, and games. Tap a header (+ / −) to open or close one. ===== */
+      .fold-head { cursor: pointer; }
+      .fold-ind { float: right; font-weight: 900; font-size: 1.05em; line-height: 1; padding: 3px 11px; border: 2px solid currentColor; border-radius: 999px; margin-left: 10px; }
+      .fold-off { display: none !important; }
+    </style>
+    <script>
+      /* ===== Front-page folds — see the style note above. The leaderboard
+         keeps its own expand/collapse; the games themselves never fold. */
+      (function () {
+        function makeFold(head, body, startOpen) {
+          if (!head || !body) return;
+          var ind = document.createElement("span");
+          ind.className = "fold-ind";
+          ind.setAttribute("aria-hidden", "true");
+          head.appendChild(ind);
+          head.classList.add("fold-head");
+          head.setAttribute("role", "button");
+          head.setAttribute("tabindex", "0");
+          function set(open) {
+            body.classList.toggle("fold-off", !open);
+            ind.textContent = open ? "−" : "+";
+            head.setAttribute("aria-expanded", open ? "true" : "false");
+          }
+          head.addEventListener("click", function () { set(body.classList.contains("fold-off")); });
+          head.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(body.classList.contains("fold-off")); } });
+          set(!!startOpen);
+        }
+        function foldSection(id) {
+          var sec = document.getElementById(id); if (!sec) return;
+          var head = sec.querySelector("h2, h3"); if (!head) return;
+          var body = document.createElement("div");
+          body.className = "fold-body";
+          var n = head.nextSibling;
+          while (n) { var nx = n.nextSibling; body.appendChild(n); n = nx; }
+          sec.appendChild(body);
+          makeFold(head, body, false);
+        }
+        foldSection("make-money");
+        foldSection("coming");
+        document.querySelectorAll(".cat-row").forEach(function (row) {
+          makeFold(row.querySelector(".cat-title"), row.querySelector(".cat-track"), false);
+        });
+        document.querySelectorAll(".panel-box").forEach(function (box) {
+          var h = box.querySelector("h3"); if (!h) return;
+          if (!/How it works|Reports/.test(h.textContent || "")) return;
+          var body = document.createElement("div");
+          body.className = "fold-body";
+          var n = h.nextSibling;
+          while (n) { var nx = n.nextSibling; body.appendChild(n); n = nx; }
+          box.appendChild(body);
+          makeFold(h, body, false);
         });
       })();
     </script>

@@ -1256,6 +1256,7 @@
   </head>
   <body class="a11y-large a11y-contrast a11y-motion">
 <div style="background:#f5b921;color:#1a1200;font-weight:900;font-size:.95rem;text-align:center;padding:10px 12px;letter-spacing:.02em;">DEMO — GameTraq screen-size fixes for review. Not live yet.</div>
+<div style="background:#0d2136;color:#fff;font-weight:700;font-size:.95rem;text-align:center;padding:10px 12px;">GameTraq — by <a href="https://ramoworks.com/" style="color:#f5b921;text-decoration:underline;">Ramo Works</a></div>
     <div class="wrap">
       <header class="slim-head" id="top">
         <p class="presents">Ramo Works presents</p>
@@ -7892,7 +7893,7 @@
         Array.prototype.forEach.call(document.querySelectorAll(".game-pane"), function (p) {
           var d = document.createElement("p");
           d.className = "dev-credit";
-          d.textContent = "GameTraq — presented by Ramo Works";
+          d.innerHTML = 'GameTraq — presented by <a href="https://ramoworks.com/">Ramo Works</a>';
           p.appendChild(d);
         });
         /* End-stats overlay: a tap elsewhere in the pane dismisses it, so it can never trap the player */
@@ -8577,5 +8578,6 @@
         window.addEventListener("resize", function () { if (gtRzT) clearTimeout(gtRzT); gtRzT = setTimeout(function () { gtSync(); }, 200); });
       })();
     </script>
+    <footer style="text-align:center;padding:18px 12px;font-size:.85rem;">GameTraq — presented by <a href="https://ramoworks.com/">Ramo Works</a></footer>
   </body>
 </html>

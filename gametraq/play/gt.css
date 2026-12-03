@@ -70,6 +70,11 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 .hud-chip{display:none}
 @media (max-width:430px){
   #bt .gts-chip,#ip .gts-chip,#ttt .gts-chip,#wh .gts-chip{display:none}
+  /* sponsors.js' floating bug (right:52px, z-index:31) sits on the HUD row's right end — exactly
+     where the HUD chip lands (margin-left:auto against the HUD's 56px right padding) — so at this
+     width it covers the chip. The chip already carries the sponsor presence here; hide the bug
+     inside these four roots only. Desktop keeps bug + pill + chip exactly as today. */
+  #bt .gts-bug,#ip .gts-bug,#ttt .gts-bug,#wh .gts-bug{display:none}
   .has-hudchip .hud{gap:10px}
   .has-hudchip .hud .it{flex:none}
   .hud-chip{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:2px 6px;border-radius:6px;background:#f4f2ee;margin-left:auto;flex:0 1 auto;min-width:0;align-self:center}

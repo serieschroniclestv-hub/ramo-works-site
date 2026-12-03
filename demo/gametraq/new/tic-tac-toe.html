@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>DC Flag Tic-Tac-Toe — Game Picture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eef3; --panel:#ffffff; --ink:#101826; --muted:#5b6b82; --line:#d3dde8;
+    --accent:#e5322d; --accent2:#ffb020; --dark:#0d1524;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b111e; --panel:#131e31; --ink:#eef3fa; --muted:#9db0c8; --line:#26344d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  button{min-height:44px}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+  .flag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#101826;color:#fff;border:2px solid #ffb020;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  .pill i{width:9px;height:9px;background:#ffb020;border-radius:50%;display:block}
+  @media (prefers-color-scheme: dark){ .pill{background:#ffb020;color:#101826;border-color:#ffb020} .pill i{background:#101826} }
+  h1{font-family:Orbitron,monospace;font-size:42px;line-height:.95;letter-spacing:.02em;margin:14px 0 8px;text-transform:uppercase}
+  h1 span{color:var(--accent)}
+  .lead{font-size:17px;line-height:1.5;color:var(--muted);max-width:640px;margin:0}
+  .lead strong{color:var(--ink)}
+  .phones{display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:28px}
+  .phone-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .phone-label{font-family:Orbitron,monospace;font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--muted)}
+  .phone{width:min(390px,94vw);aspect-ratio:390/844;background:#05080f;border:10px solid #05080f;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);position:relative;flex:none}
+  .phone.land{width:min(844px,96vw);aspect-ratio:844/390;border-radius:30px}
+  .screen{position:absolute;inset:0;overflow:hidden;background:#0a1220}
+  .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .topfade{position:absolute;top:0;left:0;right:0;height:118px;background:linear-gradient(to bottom,rgba(3,10,24,.88),rgba(3,10,24,.55) 58%,transparent);z-index:3;pointer-events:none}
+  .readout{position:absolute;top:0;left:0;right:0;z-index:4;padding:12px 14px 0;color:#fff;font-family:Orbitron,monospace}
+  .readout-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .ro-label{font-size:9px;letter-spacing:.16em;opacity:.75;font-weight:700}
+  .ro-value{font-size:19px;font-weight:900;line-height:1;letter-spacing:.04em;text-shadow:0 0 12px rgba(80,200,255,.65)}
+  .ro-value.small{font-size:14px;padding-top:3px}
+  .ro-center{text-align:center}
+  .ro-right{text-align:right}
+  .lives{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+  .life{color:#ff3b30;font-size:16px;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .wavebar{margin:10px auto 0;width:fit-content;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 10px;font-size:10px;letter-spacing:.12em;font-weight:700;display:flex;gap:8px;align-items:center}
+  .wavebar b{color:#ffd23f}
+  .timerbar{margin:10px 4px 0;height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+  .timerbar i{display:block;height:100%;background:#ffd23f;border-radius:99px}
+  .music{position:absolute;top:86px;right:12px;z-index:6;width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,15,30,.55);color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer}
+  .phone.land .music{top:auto;bottom:74px}
+  .controls{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:14px 14px 18px;background:linear-gradient(to top,rgba(3,10,24,.72),transparent);display:flex;gap:12px;align-items:stretch}
+  .pad{flex:1;background:rgba(8,20,38,.78);border:2px solid rgba(255,255,255,.85);border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;min-height:92px;backdrop-filter:blur(2px)}
+  .pad-arrows{font-size:22px;letter-spacing:10px;line-height:1;font-weight:900}
+  .pad-title{font-family:Orbitron,monospace;font-weight:900;letter-spacing:.12em;font-size:15px;margin-top:6px}
+  .pad-sub{font-size:11px;opacity:.85;margin-top:3px;font-weight:600;letter-spacing:.02em}
+  .tapbar{flex:1;background:rgba(8,20,38,.78);border:2px dashed rgba(255,255,255,.65);border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 10px;min-height:92px;text-align:center}
+  .tapbar .pad-title{margin-top:0}
+  .tapbar .pad-sub{font-size:12px;opacity:.9}
+  .start-screen{background:linear-gradient(180deg,#0d2136 0%,#173a5e 50%,#8a2432 100%);display:flex;flex-direction:column;align-items:center;padding:28px 22px 22px;text-align:center;color:#fff}
+  .start-kicker{font-family:Orbitron,monospace;font-size:11px;letter-spacing:.22em;font-weight:700;opacity:.9}
+  .start-title{font-family:Orbitron,monospace;font-size:44px;line-height:.95;font-weight:900;margin:10px 0 4px;text-shadow:0 4px 0 rgba(0,0,0,.25);letter-spacing:.02em}
+  .start-sub{font-weight:700;font-size:14px;letter-spacing:.06em;opacity:.95}
+  .start-art{margin:16px 0 4px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.3))}
+  .diff-label{font-family:Orbitron,monospace;font-size:11px;letter-spacing:.18em;font-weight:700;margin-top:10px;opacity:.9}
+  .diff{display:flex;gap:10px;width:100%;margin-top:10px}
+  .diff button{flex:1;border-radius:14px;border:2px solid rgba(255,255,255,.75);background:rgba(5,20,40,.45);color:#fff;padding:12px 8px;cursor:pointer;text-align:center}
+  .diff button strong{display:block;font-family:Orbitron,monospace;font-size:17px;letter-spacing:.06em}
+  .diff button span{display:block;font-size:11px;opacity:.85;margin-top:3px;font-weight:600;line-height:1.3}
+  .diff button[aria-pressed="true"]{background:#ffb020;border-color:#ffb020;color:#14100a}
+  .diff button[aria-pressed="true"] span{opacity:.8}
+  .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .meta-row span{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25);padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+  .play{margin-top:12px;width:100%;border:none;border-radius:18px;background:#22a83a;color:#fff;font-family:Orbitron,monospace;font-size:26px;font-weight:900;letter-spacing:.1em;padding:18px 12px;box-shadow:0 7px 0 #116324, inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer}
+  .play:active{transform:translateY(3px);box-shadow:0 4px 0 #116324}
+  .start-note{font-size:12px;line-height:1.45;opacity:.92;margin:12px 4px 0;font-weight:600}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  @media(max-width:760px){.notes{grid-template-columns:1fr} h1{font-size:34px}}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .note h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;font-family:Orbitron,monospace}
+  .note p{margin:0;line-height:1.55;font-size:15px;color:var(--muted)}
+  .note p strong{color:var(--ink)}
+  .verdict{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+  .verdict h2{margin:0 0 6px;font-size:20px}
+  .verdict p{margin:0;color:var(--muted);line-height:1.5}
+  .verdict-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .vbtn{border-radius:999px;padding:13px 22px;font-size:16px;font-weight:800;cursor:pointer;border:2px solid var(--ink);min-width:170px}
+  .vbtn.good{background:#178a34;color:#fff;border-color:#178a34}
+  .vbtn.change{background:transparent;color:var(--ink)}
+  .vbtn[aria-pressed="true"]{outline:4px solid rgba(255,176,32,.55);outline-offset:2px}
+  #verdictMsg{margin-top:12px;font-weight:700;min-height:24px}
+  .foot{margin-top:16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+  .caption{font-size:13px;color:var(--muted);text-align:center;max-width:360px;line-height:1.45}
+  .phone.land + .caption, .caption.wide{max-width:640px}
+  .start-screen.land{padding:12px 26px}
+  .start-screen.land .start-title{font-size:30px;margin:4px 0 2px}
+  .start-screen.land .start-art{margin:4px 0 0}
+  .start-screen.land .diff-label{margin-top:4px}
+  .start-screen.land .diff button{padding:7px 6px}
+  .start-screen.land .meta-row{margin-top:8px}
+  .start-screen.land .play{padding:11px 12px;font-size:20px;margin-top:8px}
+  .start-screen.land .start-note{margin-top:6px;font-size:11px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="flag"><span class="pill"><i></i> Picture / Mockup — For Approval</span><span style="font-weight:700;color:var(--muted);font-size:14px;">Not the finished game · Nothing is playable yet</span></div>
+  <h1>DC Flag <span>Tic-Tac-Toe</span></h1>
+  <p class="lead"><strong>This is the look to judge.</strong> Tic-tac-toe played with the DC flag — you're the stars, the other side is the stripes. Best of three takes the match.</p>
+
+  <section class="phones" aria-label="DC Flag Tic-Tac-Toe — Game Picture game pictures">
+
+    <div class="phone-col">
+      <div class="phone-label">1 · Game screen — mid-action</div>
+      <div class="phone" role="img" aria-label="DC Flag Tic-Tac-Toe game screen: a big three-by-three board with red stars and stripes pieces, one glowing empty square, match score readout on top, tap controls below">
+        <div class="screen">
+          <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="390" height="844" fill="#0d1b2e"/>
+            <rect x="40" y="225" width="310" height="310" rx="18" fill="#12293f" stroke="#f5b921" stroke-width="3"/>
+            <g stroke="#dbe7f3" stroke-width="4" opacity=".8"><line x1="143" y1="235" x2="143" y2="525"/><line x1="247" y1="235" x2="247" y2="525"/><line x1="50" y1="328" x2="340" y2="328"/><line x1="50" y1="432" x2="340" y2="432"/></g>
+            <text x="95" y="289.36" text-anchor="middle" font-size="52" fill="#e5322d">★</text><rect x="169" y="264" width="52" height="8" rx="4" fill="#e5322d"/><rect x="169" y="277" width="52" height="8" rx="4" fill="#e5322d"/><rect x="169" y="290" width="52" height="8" rx="4" fill="#e5322d"/><rect x="269" y="264" width="52" height="8" rx="4" fill="#e5322d"/><rect x="269" y="277" width="52" height="8" rx="4" fill="#e5322d"/><rect x="269" y="290" width="52" height="8" rx="4" fill="#e5322d"/><rect x="69" y="364" width="52" height="8" rx="4" fill="#e5322d"/><rect x="69" y="377" width="52" height="8" rx="4" fill="#e5322d"/><rect x="69" y="390" width="52" height="8" rx="4" fill="#e5322d"/><text x="195" y="389.36" text-anchor="middle" font-size="52" fill="#e5322d">★</text><rect x="169" y="464" width="52" height="8" rx="4" fill="#e5322d"/><rect x="169" y="477" width="52" height="8" rx="4" fill="#e5322d"/><rect x="169" y="490" width="52" height="8" rx="4" fill="#e5322d"/><g opacity=".35"><text x="295" y="489.36" text-anchor="middle" font-size="52" fill="#e5322d">★</text></g><rect x="249" y="434" width="92" height="92" rx="12" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="7 6"/>
+            <path d="M62,247 L328,513" stroke="#22c55e" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+            <text x="195" y="600" text-anchor="middle" fill="#ffffff" opacity=".55" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="3">STARS vs STRIPES · DC FLAG RULES</text>
+          </svg>
+          <div class="topfade"></div>
+          <div class="readout" aria-label="Score readout">
+            <div class="readout-row">
+              <div><div class="ro-label">YOU ★</div><div class="ro-value">2</div></div>
+              <div class="ro-center"><div class="ro-label">ROUND</div><div class="ro-value small">3 OF 3</div></div>
+              <div class="ro-right"><div class="ro-label">CPU ▬</div><div class="ro-value small">1</div></div>
+            </div>
+            <div class="wavebar"><span>BEST OF 3 <b>TAKES THE MATCH</b></span></div>
+          </div>
+          <button class="music" type="button" aria-label="Music on or off" aria-pressed="true" id="musicBtn">♪</button>
+          <div class="controls">
+            <div class="tapbar" aria-label="How to control">
+              <div class="pad-title">TAP A SQUARE</div>
+              <div class="pad-sub">Stars vs stripes — that's the whole control. No pad needed.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Stars on the diagonal — one glowing square left to complete the line</div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-label">2 · Start screen</div>
+      <div class="phone" role="img" aria-label="DC Flag Tic-Tac-Toe — Game Picture start screen with Easy and Hard choices and a big Play button">
+        <div class="screen start-screen">
+          <div class="start-kicker">THE CLASSIC · DC FLAG PIECES</div>
+          <div class="start-title">TIC-TAC-<br>TOE</div>
+          <div class="start-sub">DC Flag style — stars vs stripes.</div>
+          <div class="start-art"><svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"><rect x="6" y="6" width="138" height="138" rx="14" fill="#12293f" stroke="#f5b921" stroke-width="3"/><g stroke="#dbe7f3" stroke-width="3" opacity=".8"><line x1="52" y1="12" x2="52" y2="138"/><line x1="98" y1="12" x2="98" y2="138"/><line x1="12" y1="52" x2="138" y2="52"/><line x1="12" y1="98" x2="138" y2="98"/></g><text x="29" y="44" text-anchor="middle" font-size="30" fill="#e5322d">★</text><g><rect x="66" y="20" width="34" height="6" rx="3" fill="#e5322d"/><rect x="66" y="30" width="34" height="6" rx="3" fill="#e5322d"/><rect x="66" y="40" width="34" height="6" rx="3" fill="#e5322d"/></g><text x="121" y="90" text-anchor="middle" font-size="30" fill="#e5322d">★</text></svg></div>
+          <div class="diff-label">PICK YOUR OPPONENT</div>
+          <div class="diff" role="group" aria-label="Difficulty">
+            <button type="button" id="easyBtn" aria-pressed="true"><strong>EASY</strong><span>Casual<br>Makes a mistake now and then</span></button>
+            <button type="button" id="hardBtn" aria-pressed="false"><strong>HARD</strong><span>Sharp<br>Blocks everything you try</span></button>
+          </div>
+          <div class="meta-row"><span>STARS vs STRIPES</span><span>BEST OF 3</span><span>PASS & PLAY TOO</span></div>
+          <div style="margin-top:auto;width:100%">
+            <button class="play" type="button" id="playBtn">▶ &nbsp;PLAY</button>
+            <p class="start-note">Three rounds, first to take two takes the match. Or pass the phone and play a friend.</p>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Easy / Hard up front · big Play button, fully on screen</div>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="How this game plays">
+    <article class="note"><h2>Controls</h2><p><strong>Just tap a square.</strong> It's a tap game — no pad, nothing to steer. Your star lands where you tap, the stripes answer, and the board fills the whole screen so every square is a big, easy target.</p></article>
+    <article class="note"><h2>How it plays</h2><p>You play the <strong>stars</strong> from the DC flag; the other side plays the <strong>stripes</strong>. Three in a row takes the round, and <strong>best of three rounds takes the match</strong>. Play the computer, or pass-and-play with a friend on the same phone.</p></article>
+    <article class="note"><h2>What ramps</h2><p>Easy's opponent <strong>misses a block now and then</strong>, so you learn the traps. Hard <strong>blocks everything</strong> — the only way through is a fork it can't cover. The match score rides in the readout the whole way.</p></article>
+  </section>
+
+  <section class="verdict" aria-label="Your verdict on this picture">
+    <h2>Does this look right, Omar?</h2>
+    <p>Tap one — this is only about the picture. Nothing gets built until you say so.</p>
+    <div class="verdict-btns">
+      <button class="vbtn good" type="button" id="looksBtn" aria-pressed="false">✓ &nbsp;Looks right</button>
+      <button class="vbtn change" type="button" id="changesBtn" aria-pressed="false">Needs changes</button>
+    </div>
+    <div id="verdictMsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="foot">GameTraq picture standard, same as the games you already approved: full phone screen, digital score readout on the game itself, one big thumb pad only where the game moves, tap the screen to pause, Play Again only when the run is over.</p>
+</main>
+
+<script>
+  (function(){
+    var easy=document.getElementById('easyBtn'), hard=document.getElementById('hardBtn');
+    if(easy&&hard){
+      function setDiff(hardOn){
+        easy.setAttribute('aria-pressed', hardOn?'false':'true');
+        hard.setAttribute('aria-pressed', hardOn?'true':'false');
+      }
+      easy.addEventListener('click',function(){setDiff(false)});
+      hard.addEventListener('click',function(){setDiff(true)});
+    }
+    var music=document.getElementById('musicBtn');
+    if(music){ music.addEventListener('click',function(){
+      var on=music.getAttribute('aria-pressed')==='true';
+      music.setAttribute('aria-pressed', on?'false':'true');
+      music.textContent= on ? '♪̸' : '♪';
+      music.style.opacity= on ? '.55' : '1';
+    });}
+    var play=document.getElementById('playBtn');
+    if(play){ play.addEventListener('click',function(){
+      var old=play.innerHTML; play.textContent='PICTURE ONLY — NOT PLAYABLE YET';
+      setTimeout(function(){play.innerHTML=old},1600);
+    });}
+    var looks=document.getElementById('looksBtn'), changes=document.getElementById('changesBtn'), msg=document.getElementById('verdictMsg');
+    looks.addEventListener('click',function(){
+      looks.setAttribute('aria-pressed','true'); changes.setAttribute('aria-pressed','false');
+      msg.textContent='Got it — you tapped “Looks right” on this picture. Your call is noted here for the review.';
+    });
+    changes.addEventListener('click',function(){
+      changes.setAttribute('aria-pressed','true'); looks.setAttribute('aria-pressed','false');
+      msg.textContent='Got it — “Needs changes.” Tell us what to fix in the picture and we’ll redraw it.';
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1069,10 +1069,7 @@
       .fest-banner a{flex:none;font-weight:800;color:#7c231b;font-size:14px;white-space:nowrap}
       .fest-banner .fb-close{flex:none;background:transparent;border:none;color:#1c2733;font-size:21px;font-weight:700;line-height:1;width:38px;height:38px;min-height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
       .fest-banner .fb-close:hover{background:rgba(28,39,51,.14)}
-      /* TEST ENVIRONMENT strip — this whole copy is Omar's review copy,
-         not the live site. Slim, high-contrast, and always on screen at
-         the top of the Home view, above the festival banner, so nobody
-         mistakes it for the real thing. */
+      /* top strip styles retained */
       .test-strip{background:#7c231b;color:#fff;border-bottom:3px solid var(--gold)}
       .test-strip-in{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
       .test-strip .ts-tag{flex:none;background:#fff;color:#7c231b;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border-radius:999px;padding:4px 11px}
@@ -1592,12 +1589,6 @@
     </aside>
 
     <div class="panel" id="panel-map" data-panel="map">
-    <div class="test-strip" role="note" aria-label="Test environment">
-      <div class="wrap test-strip-in">
-        <span class="ts-tag">Test</span>
-        <p><b>TEST ENVIRONMENT</b> — demo sign-in, try everything, nothing here is live.</p>
-      </div>
-    </div>
     <div class="fest-banner" id="fest-banner" role="region" aria-label="Home Rule Music Festival — save the date">
       <div class="wrap fest-banner-in">
         <span class="fb-tag">Save the date</span>
@@ -1679,8 +1670,8 @@
     <header class="hero hero-home" id="top">
       <div class="hero-media">
         <picture>
-          <source media="(max-width: 760px)" srcset="assets/festival-stage-live.svg" />
-          <img class="hero-photo" src="assets/festival-stage-live.svg" alt="The Home Rule Music Festival at The Parks at Walter Reed, June 2023 — E.U. performing live on stage, and the crowd laughing on the Great Lawn. Photos from the Foundation's own site." />
+          <source media="(max-width: 760px)" srcset="assets/eu-stage-live-2023.svg" />
+          <img class="hero-photo" src="assets/eu-stage-live-2023.svg" alt="The Home Rule Music Festival at The Parks at Walter Reed, June 2023 — E.U. performing live on stage, and the crowd laughing on the Great Lawn. Photos from the Foundation's own site." />
         </picture>
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-overlay">
@@ -1701,7 +1692,7 @@
         <div class="wrap">
           <div class="landing-grid" aria-label="Start with a picture — tap one">
             <a class="landing-card" href="#festival" aria-label="The Festival — the Home Rule Music Festival at The Parks at Walter Reed. Free, outdoors, hometown — jazz, go-go, and a record fair on the Great Lawn. Save the date, June 19, 2027.">
-              <img src="assets/festival-crowd-live.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed — families dancing under the stage lights" />
+              <img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed — families dancing under the stage lights" />
               <span class="lc-bar"><span class="lc-ic" aria-hidden="true">♪</span><span class="lc-word">The Festival</span></span>
             </a>
             <a class="landing-card" href="#map" aria-label="The Map — DC Stories, one map of the DMV. History, music, universities, the Go-Go Trail — and tonight's games. Tap a pin, hear its story.">
@@ -1911,7 +1902,7 @@
       <div class="visual-grid" aria-label="Explore DC Stories">
         <a class="vtile brick" href="#daily" aria-label="Daily Trivia — explore DC and trivia. A new genre every day — movies, music, sports, DC."><img src="assets/game-trivia.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">▶</span><span class="v-word">Daily Trivia</span></span></a>
         <a class="vtile navy" href="#origins" aria-label="Stories — explore DC and history. Where DC started — the first people, the survey, the boundary stones."><img src="assets/hero.svg" alt="" loading="lazy" style="object-position:center 30%" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◆</span><span class="v-word">Stories</span></span></a>
-        <a class="vtile brick" href="#trivia" aria-label="Play Trivia — today's round, play from your seat. Code plus your name, you're in."><img src="assets/festival-crowd-live.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">▶</span><span class="v-word">Play Trivia</span></span></a>
+        <a class="vtile brick" href="#trivia" aria-label="Play Trivia — today's round, play from your seat. Code plus your name, you're in."><img src="assets/festival-crowd-laughing-2023.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">▶</span><span class="v-word">Play Trivia</span></span></a>
         <a class="vtile gold" href="#venues" aria-label="Venues — explore Home Rule partner venues. The venues running DC Stories nights — restaurants, halls, house parties — and how yours joins."><img src="assets/festival-tanner.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◆</span><span class="v-word">Venues</span></span></a>
         <a class="vtile river" href="#map" data-cat-link="music" aria-label="Music — explore music in DC. Tap Music on the map — the record shops and studios, pin by pin."><img src="assets/festival-stage.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◉</span><span class="v-word">Music</span></span></a>
         <a class="vtile slate" href="#foundation" aria-label="Home Rule — explore more about Home Rule. The Foundation and the festival — next: Saturday, June 19, 2027 at Walter Reed."><img src="assets/festival-collage.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">⌂</span><span class="v-word">Home Rule</span></span></a>
@@ -1923,7 +1914,7 @@
         <a class="vtile slate" href="#leaderboard" aria-label="Leaderboard — one leaderboard for stories, trivia, and games. Points 10, 8, 6, 4, 2, 1."><img src="assets/game-duels.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">#1</span><span class="v-word">Leaderboard</span></span></a>
         <a class="vtile brick" href="#card" aria-label="Free Card — get your free Home Rule Card. Discounts at partner venues — and your key into every game. Any neighborhood card welcome."><img src="assets/game-poker.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">▣</span><span class="v-word">Free Card</span></span></a>
         <a class="vtile gold" href="#store" aria-label="Merch — the Home Rule Store. Home Rule sweatshirts and hoodies, HR Records vinyl, and festival gear — opening soon, every piece marked Coming soon."><img src="assets/store-hoodies.svg" alt="" loading="lazy" style="object-position:center 30%" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◉</span><span class="v-word">Merch</span></span></a>
-        <a class="vtile river" href="#local" aria-label="Local Artists — local artists and events. Who's playing around DC — fed by public local posts, newest first."><img src="assets/festival-stage-live.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◉</span><span class="v-word">Local Artists</span></span></a>
+        <a class="vtile river" href="#local" aria-label="Local Artists — local artists and events. Who's playing around DC — fed by public local posts, newest first."><img src="assets/eu-stage-live-2023.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◉</span><span class="v-word">Local Artists</span></span></a>
         <a class="vtile brick" href="#marketplace" aria-label="Marketplace — neighbors buying, selling, hiring, and helping. Every post flaggable, support reviewing."><img src="assets/festival-collage.svg" alt="" loading="lazy" style="object-position:50% 0%" /><span class="v-bar"><span class="v-ic" aria-hidden="true">⇄</span><span class="v-word">Marketplace</span></span></a>
         <a class="vtile river" href="#community" aria-label="Community Stories — the neighborhood page. Local businesses and Home Rule sponsors on a creative-pin map, local artists and concerts, school sports, and every ward, 1 through 8."><img src="assets/festival-crowd-laughing-2023.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">⌂</span><span class="v-word">Community</span></span></a>
         <a class="vtile navy" href="#connect" aria-label="Connect — connect with us on Instagram and Facebook. Home Rule and Home Rule Records, posting every day — follow along and join the conversation."><img src="assets/festival-stage.svg" alt="" loading="lazy" style="object-position:12% 50%" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◉</span><span class="v-word">Connect</span></span></a>
@@ -2091,7 +2082,7 @@
             <article class="tn-card">
               <div class="tn-visual">
                 <div class="tn-then"><span class="tn-tag">Then</span><span class="tn-year">1958</span><span class="tn-then-line">A silent-movie theater on Black Broadway</span></div>
-                <figure class="tn-now"><img src="assets/gogo-night-stage-downtown.svg" alt="A go-go band performing at night on a downtown DC stage, a dancer in a GO-GO shirt mid-move in front of the band" loading="lazy" /><span class="tn-tag tn-tag-now">Now</span></figure>
+                <figure class="tn-now"><img src="assets/festival-downtown.svg" alt="A go-go band performing at night on a downtown DC stage, a dancer in a GO-GO shirt mid-move in front of the band" loading="lazy" /><span class="tn-tag tn-tag-now">Now</span></figure>
               </div>
               <div class="tn-body">
                 <h3>Ben's Chili Bowl</h3>
@@ -2104,7 +2095,7 @@
             <article class="tn-card">
               <div class="tn-visual">
                 <div class="tn-then"><span class="tn-tag">Then</span><span class="tn-year">Black Broadway</span><span class="tn-then-line">The Howard, the Lincoln, and a corridor of clubs and record shops</span></div>
-                <figure class="tn-now"><img src="assets/festival-crowd-live.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed — families dancing under the stage lights" loading="lazy" /><span class="tn-tag tn-tag-now">Now</span></figure>
+                <figure class="tn-now"><img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed — families dancing under the stage lights" loading="lazy" /><span class="tn-tag tn-tag-now">Now</span></figure>
               </div>
               <div class="tn-body">
                 <h3>The Howard Theatre &amp; U Street</h3>
@@ -2842,7 +2833,7 @@
             </div>
           </article>
           <article class="gd-card" data-kind="trivia">
-            <div class="gc-art"><img src="assets/festival-crowd-live.svg" alt="A packed crowd at a Home Rule night, hands up under the stage lights" /><span class="gc-tag soon">In the room</span></div>
+            <div class="gc-art"><img src="assets/festival-crowd-laughing-2023.svg" alt="A packed crowd at a Home Rule night, hands up under the stage lights" /><span class="gc-tag soon">In the room</span></div>
             <div class="gc-body">
               <h3>Trivia Night</h3>
               <p>The hosted room game — a new genre every day, teams on one board, prizes at the venue.</p>
@@ -3034,7 +3025,7 @@
           </figure>
         </div>
         <figure class="photo-band" style="margin-top:22px">
-          <img src="assets/festival-stage-live.svg" alt="Experience Unlimited — E.U. — performing live on the Home Rule Music Festival stage at The Parks at Walter Reed, June 2023" />
+          <img src="assets/eu-stage-live-2023.svg" alt="Experience Unlimited — E.U. — performing live on the Home Rule Music Festival stage at The Parks at Walter Reed, June 2023" />
           <figcaption>The festival stage, for real: E.U. at the Home Rule Music Festival, Walter Reed, June 2023. The shop exists to promote artists like these — the stage is where the bins come to life. Photo: the Foundation's site.</figcaption>
         </figure>
         <div class="cards">
@@ -3145,7 +3136,7 @@
           </div>
         </div>
         <figure class="photo-band">
-          <img src="assets/festival-crowd-live.svg" alt="The crowd at the Home Rule Music Festival on the Great Lawn at The Parks at Walter Reed — the Foundation's biggest day, free and outdoors" />
+          <img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd at the Home Rule Music Festival on the Great Lawn at The Parks at Walter Reed — the Foundation's biggest day, free and outdoors" />
           <figcaption>The Foundation in one picture: the Home Rule Music Festival crowd at Walter Reed. Everything below is who makes this happen — and how it started in a record shop on Kennedy Street.</figcaption>
         </figure>
         <div class="sec-head">
@@ -3337,7 +3328,7 @@
         </div>
         <div class="fest-gallery" style="margin-top:22px">
           <figure>
-            <img src="assets/stage-crowd-golden-hour-2021.svg" alt="View from the festival stage over the drum kit to the crowd at golden hour" loading="lazy" />
+            <img src="assets/festival-stage.svg" alt="View from the festival stage over the drum kit to the crowd at golden hour" loading="lazy" />
             <figcaption>Golden hour, 2021 — the view from the stage: a sea of DC, all the way back.</figcaption>
           </figure>
           <figure>
@@ -3367,7 +3358,7 @@
               <p>Home Rule's own digital and print publication. Issue 005 — “A Cosmic Celebration of D.C. Music, Culture, and Community” — features the Sun Ra Arkestra, checks in on the Go-Go Museum's first anniversary, and reviews the year's best DC projects. Print copies, $10, at HR Records. <a href="https://www.hrmfdc.org/magzine">See the Mag.Zine →</a></p>
             </article>
             <article class="card news-card">
-              <img src="assets/festival-crowd-live.svg" alt="The crowd at the Home Rule Music Festival, Walter Reed" />
+              <img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd at the Home Rule Music Festival, Walter Reed" />
               <h3>Five years of Home Rule — 2026</h3>
               <p>The fifth year ran twice: June 20 at The Parks at Walter Reed and October 3 at Alethia Tanner Park — with Brand Nubian inducted into the National Hip-Hop Museum on the festival stage in June. <a href="https://theparksdc.com/event/home-rule-music-festival/">The Parks' festival page →</a> · <a href="https://www.instagram.com/hrmusicfest/">Festival Instagram →</a></p>
             </article>
@@ -3586,7 +3577,7 @@
         </div>
         <div class="fest-gallery">
           <figure>
-            <img src="assets/festival-crowd-live.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, The Parks at Walter Reed, June 2023 — laughing, dancing, families together" />
+            <img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, The Parks at Walter Reed, June 2023 — laughing, dancing, families together" />
             <figcaption>The real crowd: Home Rule Music Festival, Walter Reed, June 2023 — the Great Lawn, laughing. Photo: the Foundation's site.</figcaption>
           </figure>
           <figure>
@@ -3602,11 +3593,11 @@
             <figcaption>The next generation: a young guitarist locked in on stage, 2026 festival.</figcaption>
           </figure>
           <figure>
-            <img src="assets/gogo-night-stage-downtown.svg" alt="A go-go band performing at night on a downtown DC stage, a dancer in a GO-GO shirt mid-move in front of the band" loading="lazy" />
+            <img src="assets/festival-downtown.svg" alt="A go-go band performing at night on a downtown DC stage, a dancer in a GO-GO shirt mid-move in front of the band" loading="lazy" />
             <figcaption>Go-go after dark: a dancer mid-move in front of the band, downtown.</figcaption>
           </figure>
           <figure>
-            <img src="assets/gogo-street-crowd-bw.svg" alt="Black-and-white photo of a go-go street performance — a huge downtown crowd around the band under a Rare Essence banner" loading="lazy" />
+            <img src="assets/festival-crowd.svg" alt="Black-and-white photo of a go-go street performance — a huge downtown crowd around the band under a Rare Essence banner" loading="lazy" />
             <figcaption>Go-go belongs to the street: Rare Essence and a downtown crowd, in black and white.</figcaption>
           </figure>
         </div>
@@ -3931,7 +3922,7 @@
         </div>
         <div class="connect-grid">
           <article class="social-card">
-            <img src="assets/festival-stage-live.svg" alt="Experience Unlimited — E.U. — live on the Home Rule Music Festival stage at Walter Reed, June 2023" />
+            <img src="assets/eu-stage-live-2023.svg" alt="Experience Unlimited — E.U. — live on the Home Rule Music Festival stage at Walter Reed, June 2023" />
             <div class="sc-body">
               <span class="sc-plat">Instagram</span>
               <h3>Home Rule — the Foundation</h3>
@@ -3941,7 +3932,7 @@
             </div>
           </article>
           <article class="social-card">
-            <img src="assets/festival-crowd-live.svg" alt="The crowd at the Home Rule Music Festival, Walter Reed, June 2023" />
+            <img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd at the Home Rule Music Festival, Walter Reed, June 2023" />
             <div class="sc-body">
               <span class="sc-plat">Instagram</span>
               <h3>Home Rule Music Festival</h3>
@@ -3984,7 +3975,7 @@
             </div>
           </article>
           <article class="post-card">
-            <img src="assets/festival-crowd-live.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed, June 2023" />
+            <img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed, June 2023" />
             <div class="pc-body">
               <span class="pc-meta"><b>Facebook</b> · HR Records · Nov 10, 2026</span>
               <p>Thank you, DC — a six-part look back at the Home Rule Music Festival: performers on stage, a hometown crowd with its hands up on the grass, and the city dancing after dark.</p>
@@ -3992,7 +3983,7 @@
             </div>
           </article>
           <article class="post-card">
-            <img src="assets/festival-stage-live.svg" alt="The Home Rule Music Festival stage at Walter Reed — E.U. performing live, June 2023" />
+            <img src="assets/eu-stage-live-2023.svg" alt="The Home Rule Music Festival stage at Walter Reed — E.U. performing live, June 2023" />
             <div class="pc-body">
               <span class="pc-meta"><b>Instagram</b> · @hrmusicfest · Jun 21, 2025</span>
               <p>Soundcheck is underway — fest gates open in under one hour. The stage is set, the chairs are out, and the city is on its way to Walter Reed.</p>
@@ -4337,7 +4328,7 @@
               </div>
             </div>
           </div>
-          <div class="ribbon test" id="ribbonTest"><strong>TEST MODE</strong> — This is the sandbox. Everything on this page is sample data for trying things out. Nothing here is real.</div>
+          <div class="ribbon test" id="ribbonTest"><strong>Sample data</strong> — Figures shown here are samples for review.</div>
           <div class="ribbon live hidden" id="ribbonLive"><strong>LIVE MODE</strong> — This is the real service: real people, real donations, real events.</div>
         </header>
         <div class="wrap">
@@ -5048,7 +5039,7 @@
         <div class="visual-grid" style="padding-top:0" aria-label="The store shelves — tap one">
           <a class="vtile navy" href="#store-merch" aria-label="Sweatshirts and Merch — the Home Rule sweatshirts, hoodies, tees, caps and totes shelf. Every piece coming soon."><img src="assets/store-hoodies.svg" alt="" loading="lazy" style="object-position:center 32%" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◉</span><span class="v-word">Sweatshirts</span></span></a>
           <a class="vtile river" href="#store-records" aria-label="Records and Vinyl — the Home Rule Records shelf. Vinyl, bundles and slipmats from 702 Kennedy Street NW. Every piece coming soon."><img src="assets/store-vinyl-crop.svg" alt="" loading="lazy" /><span class="v-bar"><span class="v-ic" aria-hidden="true">◉</span><span class="v-word">Records</span></span></a>
-          <a class="vtile brick" href="#store-festival" aria-label="Festival Gear — the Home Rule Music Festival shelf. The festival tee, poster and day pack for June 19, 2027 at Walter Reed. Every piece coming soon."><img src="assets/festival-crowd-live.svg" alt="" loading="lazy" style="object-position:center 20%" /><span class="v-bar"><span class="v-ic" aria-hidden="true">♪</span><span class="v-word">Festival Gear</span></span></a>
+          <a class="vtile brick" href="#store-festival" aria-label="Festival Gear — the Home Rule Music Festival shelf. The festival tee, poster and day pack for June 19, 2027 at Walter Reed. Every piece coming soon."><img src="assets/festival-crowd-laughing-2023.svg" alt="" loading="lazy" style="object-position:center 20%" /><span class="v-bar"><span class="v-ic" aria-hidden="true">♪</span><span class="v-word">Festival Gear</span></span></a>
         </div>
 
         <!-- ============ SHELF 1 — SWEATSHIRTS & MERCH ============ -->
@@ -5161,12 +5152,12 @@
             <p>The Home Rule Music Festival comes back <strong>Saturday, June 19, 2027</strong> at The Parks at Walter Reed — free and outdoors. This is the gear shelf for that day. <a href="#festival">See the festival →</a></p>
           </div>
           <div class="vtile brick store-hero-tile" aria-label="The Home Rule Music Festival crowd — the festival gear shelf">
-            <img src="assets/festival-stage-live.svg" alt="E.U. performing live on the Home Rule Music Festival stage at The Parks at Walter Reed — the day the festival gear is made for" loading="lazy" />
+            <img src="assets/eu-stage-live-2023.svg" alt="E.U. performing live on the Home Rule Music Festival stage at The Parks at Walter Reed — the day the festival gear is made for" loading="lazy" />
             <span class="v-bar"><span class="v-ic" aria-hidden="true">♪</span><span class="v-word">Festival Gear</span></span>
           </div>
           <div class="store-grid">
             <article class="store-card">
-              <figure><img src="assets/festival-crowd-live.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed — the crowd the Festival Tee is made for" loading="lazy" style="object-position:center 25%" /><span class="sc-soon">Coming soon</span></figure>
+              <figure><img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed — the crowd the Festival Tee is made for" loading="lazy" style="object-position:center 25%" /><span class="sc-soon">Coming soon</span></figure>
               <div class="sc-body">
                 <span class="sc-tag">Festival · 2027</span>
                 <h4>The Festival Tee</h4>
@@ -5451,7 +5442,7 @@
         </div>
         <div class="gal-grid" id="gal-grid">
           <button type="button" class="gal-tile" data-cap="The fall stage, ready" data-sub="Alethia Tanner Park · October 2026">
-            <img src="assets/tanner-park-stage-2026.svg" alt="The Home Rule Music Festival stage at Alethia Tanner Park with festival banners on the towers and a tent in front" loading="lazy" />
+            <img src="assets/festival-tanner.svg" alt="The Home Rule Music Festival stage at Alethia Tanner Park with festival banners on the towers and a tent in front" loading="lazy" />
             <span class="gal-cap">The fall stage, ready<span>Alethia Tanner Park · October 2026</span></span>
           </button>
           <button type="button" class="gal-tile" data-cap="The next generation" data-sub="Festival stage · 2026">
@@ -5475,15 +5466,15 @@
             <span class="gal-cap">The Great Lawn, laughing<span>Walter Reed · June 2023</span></span>
           </button>
           <button type="button" class="gal-tile" data-cap="Golden hour over the crowd" data-sub="From the stage · 2021">
-            <img src="assets/stage-crowd-golden-hour-2021.svg" alt="View from the festival stage over the drum kit to the crowd at golden hour" loading="lazy" />
+            <img src="assets/festival-stage.svg" alt="View from the festival stage over the drum kit to the crowd at golden hour" loading="lazy" />
             <span class="gal-cap">Golden hour over the crowd<span>From the stage · 2021</span></span>
           </button>
           <button type="button" class="gal-tile" data-cap="Go-go in the street" data-sub="Rare Essence · Downtown DC">
-            <img src="assets/gogo-street-crowd-bw.svg" alt="Black-and-white photo of a go-go street performance — a huge downtown crowd around the band under a Rare Essence banner" loading="lazy" />
+            <img src="assets/festival-crowd.svg" alt="Black-and-white photo of a go-go street performance — a huge downtown crowd around the band under a Rare Essence banner" loading="lazy" />
             <span class="gal-cap">Go-go in the street<span>Rare Essence · Downtown DC</span></span>
           </button>
           <button type="button" class="gal-tile" data-cap="Go-go after dark" data-sub="Downtown stage · Night set">
-            <img src="assets/gogo-night-stage-downtown.svg" alt="A go-go band performing at night on a downtown DC stage, a dancer in a GO-GO shirt mid-move in front of the band" loading="lazy" />
+            <img src="assets/festival-downtown.svg" alt="A go-go band performing at night on a downtown DC stage, a dancer in a GO-GO shirt mid-move in front of the band" loading="lazy" />
             <span class="gal-cap">Go-go after dark<span>Downtown stage · Night set</span></span>
           </button>
           <button type="button" class="gal-tile" data-cap="Neighbors at Tanner Park" data-sub="Alethia Tanner Park · NoMa">
@@ -5499,7 +5490,7 @@
             <span class="gal-cap">Magnolias on the Great Lawn<span>The Parks at Walter Reed</span></span>
           </button>
           <button type="button" class="gal-tile" data-cap="The festival collage" data-sub="Home Rule Music Festival">
-            <img src="assets/home-rule-festival-collage.svg" alt="The official Home Rule Music Festival collage — the DC flag on stage, a trumpeter, a saxophonist, and smiling attendees" loading="lazy" />
+            <img src="assets/festival-collage.svg" alt="The official Home Rule Music Festival collage — the DC flag on stage, a trumpeter, a saxophonist, and smiling attendees" loading="lazy" />
             <span class="gal-cap">The festival collage<span>Home Rule Music Festival</span></span>
           </button>
           <button type="button" class="gal-tile" data-cap="Where it started" data-sub="HR Records · 702 Kennedy Street NW">
@@ -5518,7 +5509,7 @@
         <span class="lb-count" id="lb-count"></span>
         <button type="button" class="lb-btn" id="lb-close" aria-label="Close the photo viewer">✕</button>
       </div>
-      <img id="lb-img" src="assets/tanner-park-stage-2026.svg" alt="" />
+      <img id="lb-img" src="assets/festival-tanner.svg" alt="" />
       <p class="lb-cap" id="lb-cap"></p>
       <div class="lb-row">
         <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous photo">‹ Prev</button>
@@ -5629,17 +5620,102 @@
       .sb-views a{background:#1a2f47;border:1.5px solid #47648a;color:#ffffff;border-radius:10px;padding:12px 8px;font-weight:800;font-size:16.5px;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none}
       .sb-views a:hover,.sb-views a:focus-visible{background:#23405f;border-color:#e8b64c}
       #guide-flagged{margin:8px 0 0;padding-left:20px;font-size:16px}
+      /* ---- Dashboard home — the simple backend landing ----
+         Six big tiles, almost no words. Everything that used to lead
+         the backend now sits one tap behind a tile. */
+      .be-dash{margin:0 0 30px}
+      .be-dash-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+      .be-dash-head h2{font-size:clamp(30px,5vw,40px);font-weight:900}
+      .be-dash-who{margin:4px 0 0;font-size:16px;color:var(--ink-soft);font-weight:600}
+      .be-dash-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+      .dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+      .dash-tile{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;color:var(--ink);min-height:118px;font-family:inherit}
+      button.dash-tile{cursor:pointer}
+      button.dash-tile:hover,.dash-tile:focus-within{border-color:var(--gold)}
+      .dt-top{display:flex;align-items:center;gap:10px;font-family:"Newsreader",Georgia,serif;font-weight:900;font-size:24px;line-height:1.1}
+      .dt-top svg,.dt-head svg{width:26px;height:26px;flex:none;color:var(--accent)}
+      .dt-head{display:flex;align-items:center;gap:10px;background:none;border:none;padding:0;font-family:"Newsreader",Georgia,serif;font-weight:900;font-size:24px;line-height:1.1;color:var(--ink);min-height:44px;cursor:pointer;text-align:left}
+      .dt-big{display:block;font-size:19px;font-weight:800;margin-top:12px}
+      .dt-sub{display:block;color:var(--ink-soft);font-size:15.5px;margin-top:8px;font-weight:600}
+      .dt-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:14px}
+      .dt-num b{display:block;font-family:"Newsreader",Georgia,serif;font-size:28px;font-weight:900;line-height:1}
+      .dt-num small{display:block;color:var(--ink-soft);font-size:13px;font-weight:700;margin-top:3px}
+      .dt-rows{margin-top:10px;display:grid;gap:9px}
+      .dt-row{display:flex;align-items:center;gap:10px;font-size:15px;flex-wrap:wrap}
+      .dt-plat{font-weight:800;min-width:74px}
+      .dt-fol{color:var(--ink-soft);flex:1 1 auto}
+      .dt-on{color:var(--river);font-weight:800;font-size:13.5px;white-space:nowrap}
+      .dt-connect{flex:none;background:var(--brand-ink);color:#fff;border:2px solid var(--brand-ink);border-radius:999px;padding:7px 15px;font-weight:800;font-size:13.5px;min-height:40px}
+      @media (prefers-color-scheme: dark){ .dt-connect{background:#2a4a6e;border-color:#2a4a6e} }
+      .be-dash-sample{font-size:12.5px;color:var(--ink-soft);margin:12px 0 0}
     </style>
     <div class="panel" id="panel-backend" data-panel="backend" hidden>
       <section class="block" id="backend" style="border-top:none">
         <div class="wrap">
+          <!-- Dashboard home — the simple backend landing: six big tiles,
+               almost no words. Every screen that used to lead the backend
+               is still here, one tap behind a tile. -->
+          <div class="be-dash" id="be-dash">
+            <div class="be-dash-head">
+              <div>
+                <h2>Dashboard</h2>
+                <p class="be-dash-who" id="dash-who">Charvis Campbell — Home Rule</p>
+              </div>
+              <div class="be-dash-actions">
+                <button class="btn btn-red" id="dash-view-customer" type="button">View as customer</button>
+                <button class="btn btn-navy" id="dash-signout" type="button">Sign out</button>
+              </div>
+            </div>
+            <div class="dash-grid">
+              <button type="button" class="dash-tile" data-dash-go="be-analytics">
+                <span class="dt-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-9"/></svg>Analytics</span>
+                <span class="dt-nums">
+                  <span class="dt-num"><b>214</b><small>Visits today</small></span>
+                  <span class="dt-num"><b>949</b><small>Clicks</small></span>
+                  <span class="dt-num"><b>23</b><small>New sign-ups</small></span>
+                  <span class="dt-num"><b>68</b><small>Newsletter clicks</small></span>
+                </span>
+              </button>
+              <div class="dash-tile">
+                <button type="button" class="dt-head" data-dash-go="be-social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Social</button>
+                <div class="dt-rows">
+                  <div class="dt-row"><span class="dt-plat">TikTok</span><span class="dt-fol">4,300 followers</span><button type="button" class="dt-connect" data-dash-go="be-social">Connect</button></div>
+                  <div class="dt-row"><span class="dt-plat">Instagram</span><span class="dt-fol">@hrmusicandfilm · 860 &nbsp;·&nbsp; @hrmusicfest · 1,782</span><span class="dt-on">Connected</span></div>
+                  <div class="dt-row"><span class="dt-plat">Facebook</span><span class="dt-fol">1,900 followers</span><button type="button" class="dt-connect" data-dash-go="be-social">Connect</button></div>
+                  <div class="dt-row"><span class="dt-plat">YouTube</span><span class="dt-fol">640 followers</span><button type="button" class="dt-connect" data-dash-go="be-social">Connect</button></div>
+                </div>
+              </div>
+              <button type="button" class="dash-tile" data-dash-crm="crm">
+                <span class="dt-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>CRM</span>
+                <span class="dt-big">Home Rule Connect</span>
+                <span class="dt-sub">3,418 contacts</span>
+              </button>
+              <button type="button" class="dash-tile" data-dash-go="be-guide">
+                <span class="dt-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>My Website</span>
+                <span class="dt-sub">Build · Edit · Take something off</span>
+              </button>
+              <div class="dash-tile">
+                <button type="button" class="dt-head" data-dash-crm="outreach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>Email people</button>
+                <div class="dt-rows">
+                  <div class="dt-row"><span class="dt-plat">Gmail</span><span class="dt-on">Connected</span></div>
+                  <div class="dt-row"><span class="dt-plat">Google Drive</span><span class="dt-on">Connected</span></div>
+                </div>
+              </div>
+              <button type="button" class="dash-tile" data-dash-crm="reports">
+                <span class="dt-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>Reports</span>
+                <span class="dt-sub">Morning-after · Money · Sponsor</span>
+              </button>
+            </div>
+            <p class="be-dash-sample">Sample data</p>
+          </div>
+
           <div class="sec-head">
             <h2>Home Rule Connect</h2>
             <p>This is <strong>Home Rule Connect</strong> — the back door of this website, where Home Rule keeps its members, its numbers, and its events. The shell is brand-able: it carries Home Rule's name here, and the same Connect could carry another name later.</p>
-            <p>Signed in as <b id="be-who">Charvis Campbell — Home Rule</b> (demo). Change the safe things here and they change on the site, right away.</p>
+            <p>Signed in as <b id="be-who">Charvis Campbell — Home Rule</b>. Change the safe things here and they change on the site, right away.</p>
             <p>Test copy — changes here are just for trying things out.</p>
             <p style="margin-top:16px"><button class="btn btn-navy" id="be-signout" type="button">Sign out</button> <button class="btn btn-red" id="be-view-customer" type="button">View as customer</button></p>
-            <p style="color:var(--ink-soft);font-size:14.5px;max-width:46em"><strong>View as customer</strong> shows the site exactly as a visitor sees it — you stay signed in, and one tap on <strong>Back to Backend</strong> (or the gold Backend button in the top band) brings you right back here.</p>
+            <p style="color:var(--ink-soft);font-size:14.5px;max-width:46em"><strong>View as customer</strong> shows the site exactly as a visitor sees it — you stay signed in, and one tap on <strong>Back to Backend</strong> (or the gold Dashboard button in the top band) brings you right back here.</p>
           </div>
 
           <div class="whats-live" role="note">
@@ -5720,8 +5796,8 @@
             <p>Pick the big Home photo, and which gallery photo comes first. Only photos already on this site — nothing new is uploaded in the demo.</p>
             <label>Home hero photo
               <select id="be-hero-select">
-                <option value="assets/festival-stage-live.svg">E.U. on stage — Walter Reed</option>
-                <option value="assets/festival-crowd-live.svg">The crowd on the Great Lawn</option>
+                <option value="assets/eu-stage-live-2023.svg">E.U. on stage — Walter Reed</option>
+                <option value="assets/festival-crowd-laughing-2023.svg">The crowd on the Great Lawn</option>
                 <option value="assets/festival-crowd-laughing-2023.svg">The laughing crowd — 2023</option>
               </select>
             </label>
@@ -5743,7 +5819,7 @@
           </div>
 
           <div class="be-card">
-            <h3>Add a sponsor (demo)</h3>
+            <h3>Add a sponsor</h3>
             <p>See exactly where a sponsor goes: the Home banner slot, the map pin spot, and the sponsor line on event &amp; venue cards fill in with the name — marked SAMPLE.</p>
             <label>Sponsor name
               <input type="text" id="be-sponsor-name" placeholder="e.g. Uptown Coffee" />
@@ -5768,7 +5844,7 @@
               <div class="card"><span class="be-sample">Sample</span><p class="be-stat" style="margin-top:8px">312</p><p>Players in games this month</p></div>
               <div class="card"><span class="be-sample">Sample</span><p class="be-stat" style="margin-top:8px">27</p><p>Events hosted with Home Rule</p></div>
             </div>
-            <p style="margin-top:14px"><a class="btn btn-navy" href="#crm">Open Home Rule Connect — reports &amp; people (demo)</a></p>
+            <p style="margin-top:14px"><a class="btn btn-navy" href="#crm">Open Home Rule Connect — reports &amp; people</a></p>
           </div>
 
           <div class="be-card" id="be-analytics">
@@ -5833,7 +5909,7 @@
                 <p>Followers <span class="be-sample">Sample</span><br /><b class="soc-num">2,600</b></p>
                 <p>Today's engagement <span class="be-sample">Sample</span><br /><b class="soc-num">148</b></p>
                 <p>Best engagement time <span class="be-sample">Sample</span><br /><b class="soc-num">Weekdays · 7 PM</b></p>
-                <button type="button" class="btn btn-navy soc-connect" data-soc-label="Instagram" style="min-height:48px">Connect Instagram (demo)</button>
+                <button type="button" class="btn btn-navy soc-connect" data-soc-label="Instagram" style="min-height:48px">Connect Instagram</button>
                 <p class="be-note soc-note" aria-live="polite"></p>
               </div>
               <div class="card soc-card">
@@ -5843,7 +5919,7 @@
                 <p>Followers <span class="be-sample">Sample</span><br /><b class="soc-num">1,900</b></p>
                 <p>Today's engagement <span class="be-sample">Sample</span><br /><b class="soc-num">96</b></p>
                 <p>Best engagement time <span class="be-sample">Sample</span><br /><b class="soc-num">Saturday · 12 PM</b></p>
-                <button type="button" class="btn btn-navy soc-connect" data-soc-label="Facebook" style="min-height:48px">Connect Facebook (demo)</button>
+                <button type="button" class="btn btn-navy soc-connect" data-soc-label="Facebook" style="min-height:48px">Connect Facebook</button>
                 <p class="be-note soc-note" aria-live="polite"></p>
               </div>
               <div class="card soc-card">
@@ -5853,7 +5929,7 @@
                 <p>Followers <span class="be-sample">Sample</span><br /><b class="soc-num">4,300</b></p>
                 <p>Today's engagement <span class="be-sample">Sample</span><br /><b class="soc-num">512</b></p>
                 <p>Best engagement time <span class="be-sample">Sample</span><br /><b class="soc-num">Friday · 8 PM</b></p>
-                <button type="button" class="btn btn-navy soc-connect" data-soc-label="TikTok" style="min-height:48px">Connect TikTok (demo)</button>
+                <button type="button" class="btn btn-navy soc-connect" data-soc-label="TikTok" style="min-height:48px">Connect TikTok</button>
                 <p class="be-note soc-note" aria-live="polite"></p>
               </div>
             </div>
@@ -5989,10 +6065,10 @@
         <h2 style="font-size:28px;margin-bottom:6px">Login</h2>
         <p style="color:var(--ink-soft);font-size:16px;margin:0 0 18px"><strong style="color:var(--ink)">Demo sign-in — no password.</strong> Pick a seat to try the site. Charvis and Omar open <strong style="color:var(--ink)">Home Rule Connect</strong>. <strong style="color:var(--ink)">Vendor</strong> opens the venue view; <strong style="color:var(--ink)">User</strong> is the visitor view. Here to play? Close this — players join in the room with a code and a name.</p>
         <div style="display:grid;gap:10px" id="signin-seats">
-          <button type="submit" class="btn btn-red" id="signin-charvis" style="min-height:56px;font-size:17px">Sign in as Charvis — Home Rule (demo)</button>
-          <button type="button" class="btn btn-navy" id="signin-omar" style="min-height:56px;font-size:17px">Sign in as Omar — Owner (demo)</button>
-          <button type="button" class="btn btn-navy" id="signin-vendor" style="min-height:56px;font-size:17px">Sign in as Vendor — venue (demo)</button>
-          <button type="button" class="btn btn-navy" id="signin-user" style="min-height:56px;font-size:17px">Sign in as User — visitor (demo)</button>
+          <button type="submit" class="btn btn-red" id="signin-charvis" style="min-height:56px;font-size:17px">Sign in as Charvis — Home Rule</button>
+          <button type="button" class="btn btn-navy" id="signin-omar" style="min-height:56px;font-size:17px">Sign in as Omar — Owner</button>
+          <button type="button" class="btn btn-navy" id="signin-vendor" style="min-height:56px;font-size:17px">Sign in as Vendor — venue</button>
+          <button type="button" class="btn btn-navy" id="signin-user" style="min-height:56px;font-size:17px">Sign in as User — visitor</button>
           <button type="button" class="btn btn-ghost" id="signin-signout" hidden style="border-color:var(--line);color:var(--ink);min-height:48px">Sign out</button>
           <button type="button" class="btn btn-ghost" id="signin-cancel" style="border-color:var(--line);color:var(--ink)">Cancel</button>
         </div>
@@ -7337,22 +7413,21 @@
                 greet: "Hi Omar — I'm your guide, and this is your test copy. Tell me what you want changed or shown, and I'll do it right here — test changes only; the live site stays untouched." }
       };
       /* The pinned band's Log in button mirrors the sign-in state: signed
-         out it opens this panel; signed in it reads Backend — <name> and
-         one tap returns to the backend. On very narrow screens the label
-         shortens to just Backend so the band never overflows. */
+         out it opens this panel; signed in as Charvis or Omar it reads
+         Dashboard and one tap lands on the Dashboard home. */
       var bandLogin = document.getElementById("band-login");
       function refreshBandLogin(){
         if (!bandLogin) return;
         if (window.__demoUser === "omar" || window.__demoUser === "charvis"){
           var nm = window.__demoUser === "omar" ? "Omar" : "Charvis";
-          bandLogin.textContent = window.innerWidth <= 380 ? "Backend" : "Backend — " + nm;
-          bandLogin.setAttribute("aria-label", "Back to your website backend — signed in as " + nm + " (demo)");
+          bandLogin.textContent = "Dashboard";
+          bandLogin.setAttribute("aria-label", "Go to your Dashboard — signed in as " + nm);
         } else if (window.__demoUser === "vendor"){
           bandLogin.textContent = window.innerWidth <= 380 ? "Vendor" : "Vendor view";
-          bandLogin.setAttribute("aria-label", "Signed in as Vendor (demo) — tap to sign out or switch seats");
+          bandLogin.setAttribute("aria-label", "Signed in as Vendor — tap to sign out or switch seats");
         } else if (window.__demoUser === "user"){
           bandLogin.textContent = window.innerWidth <= 380 ? "User" : "Signed in — User";
-          bandLogin.setAttribute("aria-label", "Signed in as User (demo) — tap to sign out or switch seats");
+          bandLogin.setAttribute("aria-label", "Signed in as User — tap to sign out or switch seats");
         } else {
           bandLogin.textContent = "Log in";
           bandLogin.setAttribute("aria-label", "Log in — website backend (demo sign-in)");
@@ -7364,8 +7439,8 @@
           if (window.__setCustPreview) window.__setCustPreview(false);
           if (window.__showPanel) window.__showPanel("backend");
           if (window.__refreshBackend) window.__refreshBackend();
-          var gc = document.getElementById("be-guide");
-          if (gc && window.__landOn) setTimeout(function(){ window.__landOn(gc); }, 80);
+          var dh = document.getElementById("be-dash");
+          if (dh && window.__landOn) setTimeout(function(){ window.__landOn(dh); }, 80);
         } else {
           /* Signed out, or in the User/Vendor seat: this panel is where
              seats switch and sign-out lives — one tap away. */
@@ -7381,13 +7456,17 @@
         modal.hidden = true;
         var who = document.getElementById("be-who");
         if (who) who.textContent = s.who;
+        var dwho = document.getElementById("dash-who");
+        if (dwho) dwho.textContent = s.who;
         var greet = document.getElementById("guide-greeting");
         if (greet) greet.textContent = s.greet;
         if (window.__showPanel) window.__showPanel("backend");
         if (window.__refreshBackend) window.__refreshBackend();
-        /* The backend opens INTO the conversation: land on the guide card. */
-        var guideCard = document.getElementById("be-guide");
-        if (guideCard && window.__landOn) setTimeout(function(){ window.__landOn(guideCard); }, 80);
+        /* The backend opens on the Dashboard home — six big tiles.
+           A door that asked for something on the way in (e.g. Create an
+           event) still lands on the guide, which opens on that ask. */
+        var landTarget = window.__pendingGuideAsk ? document.getElementById("be-guide") : document.getElementById("be-dash");
+        if (landTarget && window.__landOn) setTimeout(function(){ window.__landOn(landTarget); }, 80);
         /* A door asked for something on the way in (e.g. Create an event):
            the guide opens on that ask as soon as the seat lands. */
         if (window.__pendingGuideAsk){
@@ -7507,6 +7586,8 @@
           var s = DEMO_SEATS[saved];
           var who = document.getElementById("be-who");
           if (who && s) who.textContent = s.who;
+          var dwho = document.getElementById("dash-who");
+          if (dwho && s) dwho.textContent = s.who;
           var greet = document.getElementById("guide-greeting");
           if (greet && s) greet.textContent = s.greet;
         } else if (saved === "user" || saved === "vendor"){
@@ -8167,7 +8248,7 @@
          2026-12-01 DMV scrub. The DPR Senior Soulful Holiday Special is
          intentionally NOT listed — it was flagged verify-before-publishing. */
       var DMV_EVENTS = [
-        {name:"ZooLights", date:"Nov 20 – Dec 30, 2026 (select nights) · 5–9 PM", place:"Smithsonian's National Zoo · Woodley Park", placeId:"zoolights", line:"A million-plus LED lights and 100+ glowing animal lanterns at the Zoo.", detail:"$10; ages 2 & under free. Dec 16 is adults-only (21+). Source: Smithsonian (si.edu).", tags:["holiday","family"], img:"assets/festival-crowd-live.svg", code:"ZOO-LITE"},
+        {name:"ZooLights", date:"Nov 20 – Dec 30, 2026 (select nights) · 5–9 PM", place:"Smithsonian's National Zoo · Woodley Park", placeId:"zoolights", line:"A million-plus LED lights and 100+ glowing animal lanterns at the Zoo.", detail:"$10; ages 2 & under free. Dec 16 is adults-only (21+). Source: Smithsonian (si.edu).", tags:["holiday","family"], img:"assets/festival-crowd-laughing-2023.svg", code:"ZOO-LITE"},
         {name:"National Christmas Tree Lighting & Pathway of Peace", date:"Lighting Thu, Dec 3, 2026 · Tree open Dec 5 – Jan 1", place:"The Ellipse · President's Park", placeId:"nationaltree", line:"The 104th lighting of the national tree, then free nightly viewing with the Pathway of Peace.", detail:"Public viewing is free, with nightly light and music shows. Source: National Park Service.", tags:["holiday","family","free"], img:"assets/hero.svg", code:"TREE-PEACE"},
         {name:"U.S. Capitol Christmas Tree Lighting", date:"Wed, Dec 2, 2026 · 5 PM", place:"West Front Lawn · U.S. Capitol", placeId:"capitoltree", line:"A 76-ft Engelmann spruce from Idaho, lit by the Speaker — then lit dusk–11 PM nightly into January.", detail:"Free, no ticket. Source: Architect of the Capitol.", tags:["holiday","family","free"], img:"assets/hero.svg", code:"CAP-TREE"},
         {name:"CityCenterDC Holiday Tree Lighting", date:"Sat, Nov 14, 2026 · 5–7 PM · Tree through Jan 1", place:"The Park at CityCenter · Downtown", placeId:"citycenter", line:"Downtown's 75-ft tree lighting with the American Pops Orchestra, face painters, and balloon artists.", detail:"Free. Source: CityCenterDC / washington.org.", tags:["holiday","family","community","free"], img:"assets/festival-downtown.svg", code:"CC-TREE"},
@@ -8180,34 +8261,34 @@
         {name:"Garden of Lights", date:"Nov 20, 2026 – Jan 3, 2027 · Timed entry from 5 PM", place:"Brookside Gardens · Wheaton, MD", placeId:"brookside", line:"A half-mile walk through a million lights shaped as flowers and animals.", detail:"$13.99 Sun–Thu / $16.99 Fri–Sat; age 4 & under free. Source: Montgomery Parks.", tags:["holiday","family"], img:"assets/festival-collage.svg", code:"BROOK-LITE"},
         {name:"Winter Walk of Lights", date:"Nov 11, 2026 – Jan 3, 2027 · Nightly", place:"Meadowlark Botanical Gardens · Vienna, VA", placeId:"meadowlark", line:"A half-mile paved garden light trail with s'mores and fire pits.", detail:"$19–$24. Source: NOVA Parks.", tags:["holiday","family"], img:"assets/festival-tanner.svg", code:"WALK-VA"},
         {name:"Bull Run Festival of Lights", date:"Nov 14, 2026 – Jan 3, 2027 · Nightly", place:"Bull Run Regional Park · Centreville, VA", placeId:"bullrun", line:"2.5 miles of drive-through lights plus a Holiday Village and carnival.", detail:"$30–$45 per vehicle online. Source: NOVA Parks.", tags:["holiday","family"], img:"assets/festival-stage.svg", code:"BULL-LITE"},
-        {name:"Gaithersburg Winter Lights Festival", date:"Nov 27 – Dec 31, 2026 · Nightly from 6 PM (closed Dec 25)", place:"Seneca Creek State Park · Gaithersburg, MD", placeId:"senecacreek", line:"A 3.5-mile drive-through with 450 light displays.", detail:"$15 Mon–Thu / $25 Fri–Sun per vehicle online. Source: City of Gaithersburg.", tags:["holiday","family"], img:"assets/festival-crowd-live.svg", code:"GAITH-LITE"},
+        {name:"Gaithersburg Winter Lights Festival", date:"Nov 27 – Dec 31, 2026 · Nightly from 6 PM (closed Dec 25)", place:"Seneca Creek State Park · Gaithersburg, MD", placeId:"senecacreek", line:"A 3.5-mile drive-through with 450 light displays.", detail:"$15 Mon–Thu / $25 Fri–Sun per vehicle online. Source: City of Gaithersburg.", tags:["holiday","family"], img:"assets/festival-crowd-laughing-2023.svg", code:"GAITH-LITE"},
         {name:"Lights on the Bay", date:"Nov 23, 2026 – Jan 3, 2027 · 5–9 PM (Fri–Sat to 10)", place:"Sandy Point State Park · Annapolis, MD", placeId:"sandypoint", line:"Two miles of drive-through displays along the Chesapeake — a fundraiser for the SPCA.", detail:"$25/car; nightly kids' scavenger hunt. Source: Maryland listings / SPCA fundraiser.", tags:["holiday","family","community"], img:"assets/hero.svg", code:"BAY-LITE"},
-        {name:"Festival of Lights — Watkins Regional Park (40th season)", date:"Nov 27, 2026 – Jan 1, 2027 · 5–9:30 PM", place:"Watkins Regional Park · Upper Marlboro, MD", placeId:"watkins", line:"Three miles, five million lights, 90+ new displays, and a 52-ft musical tree.", detail:"$20/car. Source: M-NCPPC (pgparks.com).", tags:["holiday","family","community"], img:"assets/festival-stage-live.svg", code:"WATK-40"},
+        {name:"Festival of Lights — Watkins Regional Park (40th season)", date:"Nov 27, 2026 – Jan 1, 2027 · 5–9:30 PM", place:"Watkins Regional Park · Upper Marlboro, MD", placeId:"watkins", line:"Three miles, five million lights, 90+ new displays, and a 52-ft musical tree.", detail:"$20/car. Source: M-NCPPC (pgparks.com).", tags:["holiday","family","community"], img:"assets/eu-stage-live-2023.svg", code:"WATK-40"},
         {name:"Festival of Lights — Washington DC Temple", date:"Dec 2, 2026 – Jan 1, 2027 · 4:45–8:45 PM", place:"DC Temple Visitors' Center · Kensington, MD", placeId:"dctemple", line:"The 49th annual: 500,000+ lights, an international crèche display, and free concerts most evenings.", detail:"Free; timed parking pass after 4:30 PM. Source: DC Temple Visitors' Center.", tags:["holiday","family","community","free"], img:"assets/hero.svg", code:"TEMPLE-49"},
         {name:"ICE! — How the Grinch Stole Christmas! at Gaylord National", date:"Nov 14, 2026 – Jan 3, 2027", place:"Gaylord National Resort · National Harbor, MD", placeId:"gaylord", line:"Two million pounds of carved ice, ice slides, and snow tubing under the atrium.", detail:"Ticketed. Source: Gaylord Hotels / Marriott.", tags:["holiday","family"], img:"assets/festival-crowd.svg", code:"ICE-GAYLORD"},
-        {name:"Step Afrika!'s Magical Musical Holiday Step Show", date:"Dec 4–23, 2026", place:"Arena Stage · Southwest Waterfront", placeId:"arenastage", line:"Stepping, a DJ Nutcracker, and a go-go tribute for go-go's 50th — from DC's own Step Afrika!", detail:"Child tickets from $20. Source: Arena Stage.", tags:["family","holiday"], img:"assets/festival-stage-live.svg", code:"STEP-AF"},
+        {name:"Step Afrika!'s Magical Musical Holiday Step Show", date:"Dec 4–23, 2026", place:"Arena Stage · Southwest Waterfront", placeId:"arenastage", line:"Stepping, a DJ Nutcracker, and a go-go tribute for go-go's 50th — from DC's own Step Afrika!", detail:"Child tickets from $20. Source: Arena Stage.", tags:["family","holiday"], img:"assets/eu-stage-live-2023.svg", code:"STEP-AF"},
         {name:"The Washington Ballet's The Nutcracker", date:"Nov 28 – Dec 27, 2026", place:"Warner Theatre · Downtown", placeId:"warnertheatre", line:"The DC-set Nutcracker — with George Washington as the Nutcracker.", detail:"Ticketed. Source: The Washington Ballet listings.", tags:["family","holiday"], img:"assets/festival-stage.svg", code:"NUT-DC"},
         {name:"A Christmas Carol at Ford's Theatre", date:"Nov 19 – Dec 31, 2026", place:"Ford's Theatre · Penn Quarter", placeId:"fordtheatre", line:"Dickens' classic in the historic theatre — recommended ages 5+.", detail:"Ticketed. Source: Ford's Theatre listings.", tags:["family","holiday"], img:"assets/festival-tanner.svg", code:"FORD-CAROL"},
         {name:"Christmas Illuminations at Mount Vernon", date:"Dec 19–20, 2026 · 5:30–8:30 PM", place:"George Washington's Mount Vernon · VA", placeId:"mountvernon", line:"Fireworks over the Potomac, a winter market, Aladdin the Camel, and George & Martha Washington.", detail:"Fireworks about 8 PM. Source: Mount Vernon (mountvernon.org).", tags:["family","holiday","smallbiz"], img:"assets/festival-downtown.svg", code:"MV-XMAS"},
         {name:"DC Public Library Story Times", date:"Recurring · December 2026 (e.g. Wednesdays Dec 2, 9, 16, 30)", place:"Georgetown, MLK Jr., Cleveland Park, Tenley & more branches", placeId:"", line:"Baby & toddler and family story times: 20–30 minutes of books, songs, and rhymes for ages 0–5, with caregivers.", detail:"Free; some sessions need registration. Source: DC Public Library calendar.", tags:["family","community","free"], img:"assets/festival-collage.svg", code:"DCPL-STORY"},
         {name:"Sunday Storytime at Planet Word", date:"Sun, Dec 13, 2026 · 10–11 AM", place:"Planet Word Museum · Downtown", placeId:"planetword", line:"Free monthly storytime for ages 2–6 with DCPL children's librarians — songs and hands-on fun.", detail:"Free. Source: Planet Word listing.", tags:["family","community","free"], img:"assets/records-kamala.svg", code:"WORD-SUN"},
-        {name:"Garden Railway Exhibit", date:"Nov 28, 2026 – Jan 3, 2027 · 10 AM–3:45 PM", place:"Brookside Gardens South Conservatory · Wheaton, MD", placeId:"brookside", line:"Free G-scale model trains running through miniature Maryland landmarks.", detail:"Free; closed Dec 24–25 & Jan 1. Source: Montgomery Parks.", tags:["family","free"], img:"assets/festival-crowd-live.svg", code:"BROOK-RAIL"},
+        {name:"Garden Railway Exhibit", date:"Nov 28, 2026 – Jan 3, 2027 · 10 AM–3:45 PM", place:"Brookside Gardens South Conservatory · Wheaton, MD", placeId:"brookside", line:"Free G-scale model trains running through miniature Maryland landmarks.", detail:"Free; closed Dec 24–25 & Jan 1. Source: Montgomery Parks.", tags:["family","free"], img:"assets/festival-crowd-laughing-2023.svg", code:"BROOK-RAIL"},
         {name:"Story Time & Family Spaces — National Museum of American History", date:"Story Time Wed, Dec 16, 2026", place:"National Museum of American History · National Mall", placeId:"americanhistory", line:"Free Smithsonian family programming, plus the Wegmans Wonderplace and Spark!Lab hands-on spaces.", detail:"Free; museums closed only Dec 25. Source: Smithsonian (americanhistory.si.edu).", tags:["family","community","free"], img:"assets/annual-report-2025.svg", code:"HIST-STORY"},
         {name:"Alexandria Scottish Walk Holiday Parade", date:"Sat, Dec 5, 2026 · 10:30 AM–12:30 PM", place:"Old Town Alexandria, VA", placeId:"oldtownmkt", line:"The 55th parade: pipe bands, clans, and Scottie dogs through Old Town.", detail:"Free; the City of Alexandria is lead producer for 2026. Source: City of Alexandria.", tags:["community","family","holiday","free"], img:"assets/festival-crowd.svg", code:"OT-WALK"},
         {name:"Alexandria Holiday Boat Parade of Lights", date:"Sat, Dec 5, 2026 · Parade 5:30 PM · Festivities 2–8 PM", place:"Waterfront Park · Old Town Alexandria, VA", placeId:"oldtownmkt", line:"The 26th annual illuminated boat parade, from Old Town North to Ford's Landing.", detail:"Free. Source: City of Alexandria.", tags:["community","family","holiday","free"], img:"assets/festival-downtown.svg", code:"OT-BOAT"},
         {name:"Holiday Tree Lighting at Canal Park", date:"Sun, Dec 6, 2026 · 5–9 PM", place:"Canal Park · Navy Yard", placeId:"canalpark", line:"Navy Yard's neighborhood tree lighting — music, treats, giveaways, and the first 100 guests skate free.", detail:"Free. Source: Navy Yard BID.", tags:["community","family","holiday","free"], img:"assets/festival-tanner.svg", code:"CANAL-TREE"},
         {name:"FRESHFARM Dupont Circle Market", date:"Sundays year-round · 8:30 AM–1:30 PM", place:"20th Street NW · Dupont Circle", placeId:"dupontcircle", line:"50+ local farmers and producers within 200 miles — SNAP/EBT welcome, with matching.", detail:"2026 season runs Jan 4 – Dec 27. Source: FRESHFARM (freshfarm.org).", tags:["community","family","smallbiz"], img:"assets/festival-collage.svg", code:"FRESH-DUP"},
-        {name:"Eastern Market — Weekends & the Holiday Season", date:"Year-round · Outdoor market Sat & Sun 9 AM–4 PM", place:"225 7th Street SE · Capitol Hill", placeId:"easternmarket", line:"DC's 1873 public market: food merchants in the South Hall, artists, farmers, and flea vendors outside.", detail:"South Hall Tue–Sat 8–6, Sun 8–5; closed Mondays. Source: Eastern Market.", tags:["community","family","smallbiz"], img:"assets/festival-crowd-live.svg", code:"EMKT-WKND"},
+        {name:"Eastern Market — Weekends & the Holiday Season", date:"Year-round · Outdoor market Sat & Sun 9 AM–4 PM", place:"225 7th Street SE · Capitol Hill", placeId:"easternmarket", line:"DC's 1873 public market: food merchants in the South Hall, artists, farmers, and flea vendors outside.", detail:"South Hall Tue–Sat 8–6, Sun 8–5; closed Mondays. Source: Eastern Market.", tags:["community","family","smallbiz"], img:"assets/festival-crowd-laughing-2023.svg", code:"EMKT-WKND"},
         {name:"Old Town Farmers' Market — Alexandria", date:"Saturdays year-round · 7 AM–Noon", place:"100 block of N. Royal St · Alexandria, VA (2026 temporary location)", placeId:"oldtownmkt", line:"Operating since 1753 — 70+ vendors, rain or shine, while Market Square is renovated.", detail:"Source: City of Alexandria.", tags:["community","family","smallbiz"], img:"assets/festival-stage.svg", code:"OT-MKT"},
         {name:"DowntownDC Holiday Market (22nd season)", date:"Nov 13 – Dec 23, 2026 · From noon daily", place:"F Street NW, 7th–9th · Penn Quarter", placeId:"holidaymarket", line:"119–121 vendors — about 90% BIPOC, LGBTQIA+, and woman-owned small businesses, per the BID.", detail:"Free entry; closed Thanksgiving. Source: DowntownDC BID.", tags:["smallbiz","holiday","family","community","free"], img:"assets/festival-downtown.svg", code:"MKT-FST"},
         {name:"Heurich House Christmas Markt", date:"Dec 3–6, 2026", place:"Heurich House Museum Castle Garden · Dupont Circle", placeId:"heurich", line:"DC's only multi-day holiday market of all local makers — 40+ DMV makers, German-style.", detail:"From $13, kids $2. Source: Heurich House Museum.", tags:["smallbiz","holiday","family"], img:"assets/festival-collage.svg", code:"MARKT-DC"},
         {name:"USDA Great American Christmas Market", date:"Dec 2–3, 2026 · 3–9 PM", place:"USDA Whitten Building front lawn · National Mall", placeId:"usda", line:"A free market of U.S. farmers, ranchers, artisans, and makers — trees, wreaths, carolers, farm animals.", detail:"Free. Source: USDA (ams.usda.gov).", tags:["smallbiz","holiday","family","community","free"], img:"assets/hero.svg", code:"USDA-MKT"},
-        {name:"BZB Holiday Gift & Art Show — 36th Annual", date:"Nov 27–28, Dec 5, 18–19, 23–24, 2026 · 10 AM–7 PM", place:"Shiloh Family Life Center · Shaw", placeId:"bzb", line:"'Shop Til Ya Drop': 80+ pop-up shops — Black-owned businesses, independent artists and designers.", detail:"Source: BZB International.", tags:["smallbiz","holiday","family"], img:"assets/festival-stage-live.svg", code:"BZB-36"},
+        {name:"BZB Holiday Gift & Art Show — 36th Annual", date:"Nov 27–28, Dec 5, 18–19, 23–24, 2026 · 10 AM–7 PM", place:"Shiloh Family Life Center · Shaw", placeId:"bzb", line:"'Shop Til Ya Drop': 80+ pop-up shops — Black-owned businesses, independent artists and designers.", detail:"Source: BZB International.", tags:["smallbiz","holiday","family"], img:"assets/eu-stage-live-2023.svg", code:"BZB-36"},
         {name:"Afrikrea / ANKA Fashion & Beauty Holiday Market", date:"Dec 4–6, 2026 · 12–7 PM", place:"5333 Wisconsin Ave NW · Friendship Heights", placeId:"afrikrea", line:"About 18–20 Black and African designers from 10 countries — fashion, beauty, jewelry, accessories.", detail:"Free entry. Source: Afrikrea / ANKA listings.", tags:["smallbiz","holiday","family","free"], img:"assets/festival-crowd.svg", code:"ANKA-DC"},
         {name:"THE BLK MRKT District Holiday Market", date:"Fri, Nov 27, 2026 · 12–5 PM", place:"Bryant St Market · Edgewood / Bryant Street", placeId:"blkmrkt", line:"A Black Friday market of Black-owned brands: clothing, skincare, art, home goods, fragrance.", detail:"Source: Organizer listing (Eventbrite).", tags:["smallbiz","holiday","family"], img:"assets/festival-stage.svg", code:"BLK-MRKT"},
         {name:"NMWA Makers' Market & Free Community Day", date:"Sun, Dec 6, 2026 · Market 10 AM–4 PM", place:"National Museum of Women in the Arts · Downtown", placeId:"nmwa", line:"A holiday market of women and gender-expansive makers in the Great Hall — plus free admission and Open Studio art-making.", detail:"Museum free 10 AM–5 PM that day. Source: NMWA via washington.org.", tags:["smallbiz","holiday","family","community","free"], img:"assets/annual-report-2025.svg", code:"NMWA-MAKER"},
         {name:"Dacha Navy Yard Holiday Market", date:"Sat, Dec 5, 2026 · Noon–5 PM", place:"Dacha Beer Garden (Navy Yard) · 79 Potomac Ave SE", placeId:"", line:"Local vendors, live music, and ornament decorating — paired with the morning Jolly Jog.", detail:"Source: Navy Yard BID listing.", tags:["smallbiz","holiday","family","community"], img:"assets/festival-tanner.svg", code:"DACHA-NY"},
-        {name:"Home Rule Music Festival — Next Edition", date:"Sat, June 19, 2027 · All day", place:"The Parks at Walter Reed", placeId:"festival-grounds", line:"Home Rule's own festival: free, outdoors, hometown — jazz, go-go, and a record fair on the Great Lawn.", detail:"The Foundation's biggest day of the year. Fall edition: October, Alethia Tanner Park.", tags:["community","family","free"], img:"assets/festival-stage-live.svg", code:"HR-FEST", hr:true}
+        {name:"Home Rule Music Festival — Next Edition", date:"Sat, June 19, 2027 · All day", place:"The Parks at Walter Reed", placeId:"festival-grounds", line:"Home Rule's own festival: free, outdoors, hometown — jazz, go-go, and a record fair on the Great Lawn.", detail:"The Foundation's biggest day of the year. Fall edition: October, Alethia Tanner Park.", tags:["community","family","free"], img:"assets/eu-stage-live-2023.svg", code:"HR-FEST", hr:true}
       ];
       window.__dmvEvents = DMV_EVENTS;
       var TAGLABELS = {holiday:"Holiday", family:"Family-friendly", community:"Community", smallbiz:"Small business", free:"Free"};
@@ -8368,11 +8449,11 @@
         bias:[38.78,-77.18], lionfox:[38.93,-76.99], nightflight:[38.72,-76.95], furnace:[38.82,-77.05], "venue-u":[38.917,-77.028],
         "venue-k":[38.965,-77.02]
       };
-      var PHOTO = {history:"assets/hero.svg", music:"assets/records-kamala.svg", venues:"assets/festival-stage-live.svg",
-        sponsors:"assets/festival-collage.svg", places:"assets/festival-crowd-live.svg", events:"assets/festival-downtown.svg",
+      var PHOTO = {history:"assets/hero.svg", music:"assets/records-kamala.svg", venues:"assets/eu-stage-live-2023.svg",
+        sponsors:"assets/festival-collage.svg", places:"assets/festival-crowd-laughing-2023.svg", events:"assets/festival-downtown.svg",
         trails:"assets/festival-tanner.svg", universities:"assets/annual-report-2025.svg"};
       function photoFor(pl){
-        if (pl.hr) return "assets/festival-stage-live.svg";
+        if (pl.hr) return "assets/eu-stage-live-2023.svg";
         var cats = (pl.cat || "").split(" ");
         for (var i = 0; i < cats.length; i++){ if (PHOTO[cats[i]]) return PHOTO[cats[i]]; }
         return "assets/hero.svg";
@@ -8993,8 +9074,42 @@
         setCustPreview(false);
         if (window.__showPanel) window.__showPanel("backend");
         if (window.__refreshBackend) window.__refreshBackend();
-        var gc = $("be-guide");
-        if (gc && window.__landOn) setTimeout(function(){ window.__landOn(gc); }, 80);
+        var dh = $("be-dash");
+        if (dh && window.__landOn) setTimeout(function(){ window.__landOn(dh); }, 80);
+      });
+
+      /* Dashboard home — the tiles. A tile either scrolls to the backend
+         card it names (Analytics, Social, My Website) or opens Home Rule
+         Connect on the tab it names (CRM, Email → Outreach, Reports).
+         Nothing new is built behind them — the same screens as always. */
+      document.querySelectorAll("[data-dash-go]").forEach(function(el){
+        el.addEventListener("click", function(){
+          var t = $(el.getAttribute("data-dash-go"));
+          if (t && window.__landOn) window.__landOn(t);
+        });
+      });
+      document.querySelectorAll("[data-dash-crm]").forEach(function(el){
+        el.addEventListener("click", function(){
+          var tab = el.getAttribute("data-dash-crm");
+          if (window.__showPanel) window.__showPanel("manager");
+          if (tab !== "crm" && window.showTab) window.showTab(tab);
+          var crm = $("crm");
+          if (crm && window.__landOn) setTimeout(function(){ window.__landOn(crm); }, 60);
+        });
+      });
+      var dashSignOut = $("dash-signout");
+      if (dashSignOut) dashSignOut.addEventListener("click", function(){
+        if (window.__demoSignOut) window.__demoSignOut();
+        else {
+          window.__demoUser = null;
+          if (window.__refreshBandLogin) window.__refreshBandLogin();
+        }
+        if (window.__showPanel) window.__showPanel("map");
+      });
+      var dashViewCust = $("dash-view-customer");
+      if (dashViewCust) dashViewCust.addEventListener("click", function(){
+        setCustPreview(true);
+        if (window.__showPanel) window.__showPanel("map");
       });
 
       /* Social numbers — nothing is connected in this test copy, so a
@@ -9987,9 +10102,9 @@
         if (s) s.srcset = src;
       }
       var PHOTOS = [
-        {key:"stage", words:["stage","e.u","eu ","band"], src:"assets/festival-stage-live.svg", label:"E.U. on stage at Walter Reed"},
+        {key:"stage", words:["stage","e.u","eu ","band"], src:"assets/eu-stage-live-2023.svg", label:"E.U. on stage at Walter Reed"},
         {key:"laugh", words:["laugh","laughing"], src:"assets/festival-crowd-laughing-2023.svg", label:"the laughing crowd"},
-        {key:"crowd", words:["crowd","lawn","people"], src:"assets/festival-crowd-live.svg", label:"the crowd on the Great Lawn"}
+        {key:"crowd", words:["crowd","lawn","people"], src:"assets/festival-crowd-laughing-2023.svg", label:"the crowd on the Great Lawn"}
       ];
       function addEvent(name, when){
         var card = document.querySelector("#panel-events .ev-card");

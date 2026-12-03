@@ -8,6 +8,7 @@
 <script src="gt.js"></script>
 <script>
 const BG = GT.img('/demo/gametraq/play/assets/nasa-langley.jpg');
+const ROCKLOGOS = ['logo-easyday', 'logo-ledos', 'logo-hr-records', 'logo-wpfw', 'logo-whur', 'logo-events-dc', 'logo-capitalbop', 'logo-hrmf'].map(f => GT.img('/demo/gametraq/play/assets/' + f + '.png'));
 const FACTS = ['Katherine Johnson calculated the flight path for John Glenn\'s 1962 orbit — Glenn asked for her numbers by name.',
   'Dorothy Vaughan became NASA Langley\'s first Black supervisor, and taught her team the FORTRAN computer language.',
   'Mary Jackson became NASA\'s first Black female engineer in 1958.', 'NASA Langley in Hampton, Virginia, opened in 1917 as America\'s first civilian aeronautics lab.',
@@ -15,7 +16,7 @@ const FACTS = ['Katherine Johnson calculated the flight path for John Glenn\'s 1
 let st, aim = null, fire = false;
 function rock(size, x, y) { const a = Math.random() * 7, sp = GT.rand(30, 70) * (GT.hard ? 1.35 : 1) * (1 + st.wave * .08) * (4 - size) / 2;
   const pts = Array.from({ length: 10 }, (_, i) => .7 + Math.random() * .35);
-  return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, size, r: size * 14 + 6, rot: 0, vr: GT.rand(-1, 1), pts }; }
+  return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, size, r: size * 14 + 6, rot: 0, vr: GT.rand(-1, 1), pts, logo: (Math.random() * ROCKLOGOS.length) | 0 }; }
 function wave() {
   st.wave++; st.rocks = []; const n = 3 + st.wave;
   for (let i = 0; i < n; i++) { let x, y; do { x = Math.random() * GT.W; y = 70 + Math.random() * (GT.H - 70); } while (Math.hypot(x - st.s.x, y - st.s.y) < 160); st.rocks.push(rock(3, x, y)); }
@@ -62,6 +63,7 @@ GT.boot({
       const gr = c.createRadialGradient(-r.r * .3, -r.r * .3, 2, 0, 0, r.r); gr.addColorStop(0, '#9a8f84'); gr.addColorStop(1, '#4a423b'); c.fillStyle = gr;
       c.beginPath(); r.pts.forEach((k, i) => { const a = i / r.pts.length * 7; c[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r.r * k, Math.sin(a) * r.r * k); }); c.closePath(); c.fill();
       c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.arc(r.r * .25, r.r * .1, r.r * .2, 0, 7); c.fill(); c.restore(); });
+    st.rocks.forEach(r => { if (r.size < 2) return; const im = ROCKLOGOS[r.logo % ROCKLOGOS.length]; if (!im.complete || !im.naturalWidth) return; const d = r.r * 1.02, box = d - 9, ar = im.naturalWidth / im.naturalHeight; const iw = ar >= 1 ? Math.min(box, box * ar) : box * ar, ih = iw / ar; c.save(); c.beginPath(); c.arc(r.x, r.y, d / 2, 0, 7); c.fillStyle = 'rgba(247,243,234,.95)'; c.fill(); c.clip(); c.drawImage(im, r.x - iw / 2, r.y - ih / 2, iw, ih); c.restore(); });
     st.sats.forEach(t => { c.save(); c.translate(t.x, t.y); c.rotate(t.t * .5); c.fillStyle = '#ffd23f'; c.fillRect(-6, -6, 12, 12); c.fillStyle = '#2a5bd7'; c.fillRect(-22, -4, 14, 8); c.fillRect(8, -4, 14, 8);
       c.strokeStyle = '#ffd23f'; c.beginPath(); c.arc(0, 0, 18 + Math.sin(t.t * 5) * 3, 0, 7); c.stroke(); c.restore(); });
     c.fillStyle = '#ffd23f'; st.shots.forEach(b => { c.beginPath(); c.arc(b.x, b.y, 2.5, 0, 7); c.fill(); });

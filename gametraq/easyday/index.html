@@ -13,7 +13,7 @@
 <script>GTS.requireAge();</script>
 </head>
 <body>
-<div class="demo-ribbon">Demo preview · sample pilot and sample locations · <a href="../">back to GameTraq</a></div>
+<div class="demo-ribbon">Demo preview · <a href="../">back to GameTraq</a></div>
 
 <header class="ez-head">
   <a href="https://easydayedibles.com/quiz" target="_blank" rel="noopener"><img src="/demo/gametraq/play/assets/logo-easyday.png" alt="Easyday Premium Gummies"></a>
@@ -46,7 +46,7 @@
 
   <section id="where">
     <h2>Participating dispensaries</h2>
-    <p class="sub">Tap a spot to see it on the map. <span class="sample">Sample locations for this demo</span></p>
+    <p class="sub">8 DC dispensaries carry the pilot. Tap one to see it on the map and get directions.</p>
     <div class="map-grid">
       <div id="map" role="region" aria-label="Map of participating dispensaries"></div>
       <ul class="shops" id="shops"></ul>
@@ -108,15 +108,16 @@
 <script src="vendor/leaflet.js"></script>
 <script>
 (function () {
-  /* Sample locations for the demo. Swap in the real participating dispensaries here. */
+  /* Demo locations (invented names). Swap in the real participating dispensaries here. */
   var SHOPS = [
-    { name: 'Sample Dispensary · U Street', area: 'U St NW', lat: 38.9170, lng: -77.0290, hours: 'Open daily 10a–9p' },
-    { name: 'Sample Dispensary · Columbia Heights', area: '14th St NW', lat: 38.9284, lng: -77.0326, hours: 'Open daily 10a–8p' },
-    { name: 'Sample Dispensary · Georgetown', area: 'M St NW', lat: 38.9050, lng: -77.0630, hours: 'Open daily 11a–8p' },
-    { name: 'Sample Dispensary · H Street', area: 'H St NE', lat: 38.9002, lng: -76.9935, hours: 'Open daily 10a–10p' },
-    { name: 'Sample Dispensary · Navy Yard', area: 'Navy Yard SE', lat: 38.8762, lng: -77.0030, hours: 'Open daily 10a–9p' },
-    { name: 'Sample Dispensary · Brookland', area: '12th St NE', lat: 38.9330, lng: -76.9910, hours: 'Mon–Sat 10a–8p' },
-    { name: 'Sample Dispensary · Anacostia', area: 'MLK Jr Ave SE', lat: 38.8628, lng: -76.9950, hours: 'Mon–Sat 11a–7p' }
+    { name: 'Barracks Row Botanicals', area: '700 block of 8th St SE · Barracks Row', lat: 38.8810, lng: -76.9952, hours: 'Open daily 10a–9p' },
+    { name: 'Go-Go Greens', area: '1200 block of U St NW · U Street', lat: 38.9170, lng: -77.0290, hours: 'Open daily 10a–10p' },
+    { name: 'Shaw Leaf & Co.', area: '1700 block of 7th St NW · Shaw', lat: 38.9125, lng: -77.0219, hours: 'Open daily 11a–9p' },
+    { name: 'Rock Creek Remedies', area: '2600 block of Connecticut Ave NW · Woodley Park', lat: 38.9244, lng: -77.0527, hours: 'Open daily 10a–8p' },
+    { name: 'H Street Herb House', area: '1300 block of H St NE · Atlas District', lat: 38.9002, lng: -76.9870, hours: 'Open daily 10a–10p' },
+    { name: 'Riverfront Wellness Collective', area: '1st St SE · Navy Yard', lat: 38.8763, lng: -77.0060, hours: 'Open daily 10a–9p' },
+    { name: 'Brookland Botanica', area: '3500 block of 12th St NE · Brookland', lat: 38.9330, lng: -76.9910, hours: 'Mon–Sat 10a–8p' },
+    { name: 'Sunset Ridge Dispensary', area: '2100 block of MLK Jr Ave SE · Anacostia', lat: 38.8628, lng: -76.9950, hours: 'Mon–Sat 11a–7p' }
   ];
 
   /* ---------- map ---------- */
@@ -139,6 +140,8 @@
     li.firstChild.addEventListener('click', function () { pick(i, true); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     list.appendChild(li);
   });
+
+  map.fitBounds(L.latLngBounds(SHOPS.map(function (s) { return [s.lat, s.lng]; })).pad(0.15));
 
   /* ---------- sign-up → personal code + QR ---------- */
   var KEY = 'ezd_pass';

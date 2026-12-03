@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+ <linearGradient id="rim" x1="0.2" y1="0" x2="0.6" y2="1">
+  <stop offset="0" stop-color="#e3dc2b"/><stop offset=".45" stop-color="#b7c96a"/><stop offset=".75" stop-color="#8fbcd2"/><stop offset="1" stop-color="#7aa9ea"/></linearGradient>
+ <linearGradient id="rimR" x1="1" y1="0" x2="0.6" y2="1">
+  <stop offset="0" stop-color="#f6c94a" stop-opacity=".9"/><stop offset=".6" stop-color="#b9a9e0" stop-opacity=".0"/></linearGradient>
+ <linearGradient id="sky" x1="0.3" y1="0" x2="0.5" y2="1">
+  <stop offset="0" stop-color="#dfe235"/><stop offset=".5" stop-color="#a9cc8e"/><stop offset="1" stop-color="#93b8dc"/></linearGradient>
+ <clipPath id="inner"><circle cx="200" cy="200" r="129"/></clipPath>
+ <path id="top" d="M41.2,219.5 A160,160 0 0 1 280.0,61.4"/>
+ <path id="bot" d="M106.7,349.3 A176,176 0 0 0 349.3,106.7"/>
+</defs>
+<circle cx="200" cy="200" r="197" fill="url(#rim)"/>
+<circle cx="200" cy="200" r="197" fill="url(#rimR)"/>
+<path d="M283.0,56.2 A166,166 0 1 1 35.6,223.1" fill="none" stroke="#f05a28" stroke-width="40"/>
+<text font-family="Inter" font-weight="900" font-size="50" fill="#fff" letter-spacing="2"><textPath href="#top" startOffset="50%" text-anchor="middle">EASYDAY</textPath></text>
+<text font-family="Inter" font-weight="800" font-size="29" fill="#fff"><textPath href="#bot" startOffset="50%" text-anchor="middle">Premium Gummies</textPath></text>
+<circle cx="200" cy="200" r="129" fill="url(#sky)"/>
+<g clip-path="url(#inner)">
+ <circle cx="152" cy="268" r="58" fill="#f05a28"/>
+ <path d="M60,262 L345,266 L345,274 L60,302 Z" fill="#0b8a8c"/>
+ <path d="M60,302 L345,274 L345,345 L60,345 Z" fill="#f26c3f"/>
+ <g fill="#fff">
+  <path d="M292,272 C284,226 262,190 224,162 L232,154 C272,184 298,222 304,270 Z"/>
+  <path d="M228.0,160.0 Q194.6,145.8 156.5,166.1 Q187.6,170.7 228.0,160.0Z"/><path d="M228.0,160.0 Q205.7,127.3 161.6,125.7 Q187.2,147.3 228.0,160.0Z"/><path d="M228.0,160.0 Q225.2,124.1 191.7,104.5 Q202.2,132.6 228.0,160.0Z"/><path d="M228.0,160.0 Q246.2,131.6 232.0,102.1 Q224.7,128.0 228.0,160.0Z"/><path d="M228.0,160.0 Q265.6,146.0 272.4,110.5 Q247.6,129.4 228.0,160.0Z"/><path d="M228.0,160.0 Q273.5,171.2 303.7,144.5 Q267.4,146.0 228.0,160.0Z"/><path d="M228.0,160.0 Q256.2,195.4 292.7,192.2 Q264.7,172.4 228.0,160.0Z"/><path d="M228.0,160.0 Q200.2,160.6 179.5,187.5 Q202.8,180.9 228.0,160.0Z"/><path d="M228.0,160.0 Q204.1,170.8 197.5,200.9 Q214.9,186.5 228.0,160.0Z"/>
+ </g>
+</g>
+<circle cx="200" cy="200" r="136" fill="none" stroke="#0b8a8c" stroke-width="14"/>
+</svg>

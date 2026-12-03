@@ -1,9 +1,10 @@
-/* GameTraq home — one-screen layout (see home.js). Only applies once
-   home.js has marked the dashboard with .gt-home. */
+/* GameTraq home — one-screen layout (see home.js). Shared by DC Stories
+   (GameTraq tab) and the standalone GameTraq pages, so both look the same.
+   Only applies once home.js has marked the dashboard with .gt-home. */
+:is(#gtdash,#games).gt-home{background:radial-gradient(120% 60% at 50% -10%,#16304d 0%,rgba(11,22,36,0) 60%),#0b1624}
 :is(#gtdash,#games).gt-home .wrap{display:flex;flex-direction:column;gap:14px}
 :is(#gtdash,#games).gt-home .wrap > *{margin-top:0 !important;margin-bottom:0 !important}
 :is(#gtdash,#games).gt-home .wrap > .gd-slot{display:contents}
-:is(#gtdash,#games).gt-home .wrap{gap:12px}
 /* replaced by the strips — hidden, not removed */
 :is(#gtdash,#games).gt-home .wrap > .gd-continue,
 :is(#gtdash,#games).gt-home .wrap > .gd-tonight,
@@ -12,17 +13,20 @@
 :is(#gtdash,#games).gt-home .wrap > .gd-filters,
 :is(#gtdash,#games).gt-home .wrap > #gd-grid{display:none !important}
 
-/* 1. slim top bar */
-:is(#gtdash,#games).gt-home .gd-top{flex-wrap:nowrap;padding:10px 12px;gap:10px;border-radius:14px}
-:is(#gtdash,#games).gt-home .gd-logo{width:40px;height:40px;border-radius:11px}
+/* ---------- 1. top bar ---------- */
+:is(#gtdash,#games).gt-home .gd-top{flex-wrap:nowrap;padding:10px 12px;gap:10px;border-radius:16px;background:rgba(8,18,32,.85);border:1px solid #24394f;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+:is(#gtdash,#games).gt-home .gd-brand{min-width:0;flex:0 1 auto;gap:10px}
+:is(#gtdash,#games).gt-home .gd-logo{width:42px;height:42px;border-radius:12px}
+:is(#gtdash,#games).gt-home .gd-logo.gd-logo-hr{background:#0b1624;box-shadow:0 0 0 1px #2f4762;padding:0;overflow:hidden}
+:is(#gtdash,#games).gt-home .gd-logo.gd-logo-hr img{width:100%;height:100%;object-fit:contain;display:block}
 :is(#gtdash,#games).gt-home .gd-brand small{display:none}
-:is(#gtdash,#games).gt-home .gd-brand b{font-size:22px}
-:is(#gtdash,#games).gt-home .gd-profile{gap:8px}
+:is(#gtdash,#games).gt-home .gd-brand b{font-size:22px;white-space:nowrap}
+:is(#gtdash,#games).gt-home .gd-profile{gap:8px;flex:none}
 :is(#gtdash,#games).gt-home .gd-profile-txt{display:none}
 :is(#gtdash,#games).gt-home .gd-avatar{width:38px;height:38px;font-size:16px}
 :is(#gtdash,#games).gt-home .gd-signin{min-height:40px;padding:8px 14px;font-size:14.5px}
-:is(#gtdash,#games).gt-home .gh-pts{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:6px 11px;border-radius:999px;border:2px solid #c98f1b;background:transparent;color:#fff;font:800 14px/1 "Archivo",sans-serif;cursor:pointer;white-space:nowrap}
-:is(#gtdash,#games).gt-home .gh-pts span{color:#e8b64c}
+.gt-home .gh-pts{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 12px;border-radius:999px;border:0;background:linear-gradient(180deg,#d9a12a,#b9801a);color:#1a1205;font:800 14px/1 "Archivo",sans-serif;cursor:pointer;white-space:nowrap;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.gt-home .gh-pts span{color:#3a2604}
 @media (max-width:400px){
   :is(#gtdash,#games).gt-home .gd-top{padding:9px 10px;gap:8px}
   :is(#gtdash,#games).gt-home .gd-logo{width:36px;height:36px}
@@ -31,27 +35,22 @@
   :is(#gtdash,#games).gt-home .gd-avatar{display:none}
   :is(#gtdash,#games).gt-home .gd-profile{gap:6px}
   :is(#gtdash,#games).gt-home .gd-signin{padding:8px 10px;font-size:13.5px;min-height:38px}
-  :is(#gtdash,#games).gt-home .gh-pts{padding:5px 9px;font-size:13px;min-height:36px}
-  .gt-home .gh-head h3{font-size:17px}
-  .gt-home .gh-note{display:none}
+  .gt-home .gh-pts{padding:5px 10px;font-size:13px;min-height:36px}
 }
-@media (max-width:350px){
-  :is(#gtdash,#games).gt-home .gd-brand > span:not(.gd-logo){display:none}
-}
-:is(#gtdash,#games).gt-home .gd-brand{min-width:0;flex:0 1 auto}
-:is(#gtdash,#games).gt-home .gd-brand b{white-space:nowrap}
-:is(#gtdash,#games).gt-home .gd-profile{flex:none}
-.gt-home .gh-head h3,.gt-home .gh-livepill,.gt-home .gh-more{white-space:nowrap}
+@media (max-width:350px){:is(#gtdash,#games).gt-home .gd-brand > span:not(.gd-logo){display:none}}
 @media (min-width:900px){:is(#gtdash,#games).gt-home .gd-profile-txt{display:block}}
 
-/* 2. join + host */
+/* ---------- 2. join + host ---------- */
 :is(#gtdash,#games).gt-home .gd-actions{display:grid;grid-template-columns:1fr;gap:8px;margin:0}
-:is(#gtdash,#games).gt-home .gd-join{padding:12px 12px 12px;border-radius:16px}
-:is(#gtdash,#games).gt-home .gd-join h3{font-size:18px;margin:0 0 9px}
-:is(#gtdash,#games).gt-home .gd-join > p:not(.gj-note){display:none}
+:is(#gtdash,#games).gt-home .gd-join{padding:14px 14px 13px;border-radius:18px;border:2px solid #c98f1b;background:linear-gradient(160deg,#1b3350 0%,#132539 55%,#10213a 100%);box-shadow:0 10px 28px rgba(0,0,0,.28)}
+:is(#gtdash,#games).gt-home .gd-join h3{font:800 20px/1.15 "Archivo",sans-serif;margin:0;color:#fff}
+:is(#gtdash,#games).gt-home .gd-join h3 span{color:#e8b64c}
+:is(#gtdash,#games).gt-home .gd-join > p:not(.gj-note):not(.gh-jsub){display:none}
+.gt-home .gh-jsub{margin:3px 0 10px;font-size:13.5px;color:#9db4c9}
 :is(#gtdash,#games).gt-home .gd-join .gj-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr) auto;gap:8px}
-:is(#gtdash,#games).gt-home .gd-join .gj-row input{min-width:0;width:100%;min-height:46px;padding-top:8px;padding-bottom:8px}
-:is(#gtdash,#games).gt-home .gd-join .gj-btn{min-height:46px;padding:10px 16px;white-space:nowrap}
+:is(#gtdash,#games).gt-home .gd-join .gj-row input{min-width:0;width:100%;min-height:48px;padding-top:8px;padding-bottom:8px;border-radius:12px;background:#0a1626;border:1.5px solid #34506e}
+:is(#gtdash,#games).gt-home .gd-join .gj-row input:focus{border-color:#e8b64c;outline:none;box-shadow:0 0 0 3px rgba(232,182,76,.25)}
+:is(#gtdash,#games).gt-home .gd-join .gj-btn{min-height:48px;padding:10px 18px;white-space:nowrap;border-radius:12px;box-shadow:0 6px 16px rgba(179,57,46,.4)}
 @media (max-width:520px){
   :is(#gtdash,#games).gt-home .gd-join .gj-row{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) auto;gap:6px}
   :is(#gtdash,#games).gt-home .gd-join .gj-row input{padding-left:10px;padding-right:8px;font-size:16px}
@@ -62,55 +61,78 @@
   :is(#gtdash,#games).gt-home .gd-join .gj-btn{grid-column:1 / -1;width:100%}
 }
 :is(#gtdash,#games).gt-home .gd-join .gj-note:empty{display:none}
-:is(#gtdash,#games).gt-home .gd-host{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:9px 16px;border-radius:14px;min-height:0}
+:is(#gtdash,#games).gt-home .gd-host{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-radius:14px;min-height:0;background:linear-gradient(90deg,#1f6f6b,#1a5e5b)}
 :is(#gtdash,#games).gt-home .gd-host > span:not(.gh-go){display:none}
 :is(#gtdash,#games).gt-home .gd-host b{font-size:16px}
+:is(#gtdash,#games).gt-home .gd-host b::before{content:"+";display:inline-block;margin-right:8px;font-weight:900;opacity:.9}
 :is(#gtdash,#games).gt-home .gd-host .gh-go{font-size:14.5px}
 
-/* section heads */
+/* ---------- section heads ---------- */
 .gt-home .gh-sec{min-width:0}
-.gt-home .gh-head{display:flex;align-items:center;gap:10px;margin:0 0 7px}
-.gt-home .gh-head h3{margin:0;font:800 19px/1.15 "Archivo",sans-serif;color:#fff}
+.gt-home .gh-head{display:flex;align-items:center;gap:10px;margin:2px 0 9px}
+.gt-home .gh-head h3{margin:0;font:800 20px/1.15 "Archivo",sans-serif;color:#fff;white-space:nowrap;padding-left:11px;position:relative}
+.gt-home .gh-head h3::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;border-radius:4px;background:#e8b64c}
+.gt-home .gh-live .gh-head h3::before{background:#ff6b5e}
 .gt-home .gh-note{margin-left:auto;font-size:13px;color:#9db4c9}
-.gt-home .gh-more{margin-left:auto;background:none;border:0;color:#7fd6c7;font:800 15px/1 "Archivo",sans-serif;padding:8px 2px;cursor:pointer;min-height:40px}
-.gt-home .gh-livepill{display:inline-flex;align-items:center;gap:6px;background:#7c231b;color:#fff;border-radius:999px;padding:4px 10px;font:800 12px/1.2 "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.gt-home .gh-livepill i,.gt-home .gh-when i{width:8px;height:8px;border-radius:50%;background:#ff6b5e;display:inline-block;animation:gtpulse 1.8s ease-out infinite}
-@media (prefers-reduced-motion: reduce){.gt-home .gh-livepill i,.gt-home .gh-when i{animation:none}}
+.gt-home .gh-more{margin-left:auto;background:none;border:0;color:#7fd6c7;font:800 15px/1 "Archivo",sans-serif;padding:8px 2px;cursor:pointer;min-height:40px;white-space:nowrap}
+.gt-home .gh-livepill{display:inline-flex;align-items:center;gap:6px;background:#7c231b;color:#fff;border-radius:999px;padding:4px 10px;font:800 12px/1.2 "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.gt-home .gh-livepill i,.gt-home .gh-when i,.gt-home .gh-tag i{width:8px;height:8px;border-radius:50%;background:#ff6b5e;display:inline-block;flex:none;animation:gtpulse 1.8s ease-out infinite}
+.gt-home .gh-tag i{background:#fff}
+.gt-home .gh-livepill i{background:#ffb3aa}
+@media (prefers-reduced-motion: reduce){.gt-home .gh-livepill i,.gt-home .gh-when i,.gt-home .gh-tag i{animation:none}}
+.gt-home .gh-arrows{display:none}
+@media (min-width:900px) and (hover:hover){
+  .gt-home .gh-arrows{display:inline-flex;gap:6px;margin-left:8px}
+  .gt-home .gh-arrows button{width:36px;height:36px;border-radius:50%;border:1.5px solid #34506e;background:#132539;color:#fff;font:800 20px/1 "Archivo",sans-serif;cursor:pointer}
+  .gt-home .gh-arrows button:hover{border-color:#e8b64c}
+}
+@media (max-width:400px){
+  .gt-home .gh-head h3{font-size:17.5px}
+  .gt-home .gh-note{display:none}
+}
 
-/* swipe strips */
-.gt-home .gh-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+/* ---------- swipe strips ---------- */
+.gt-home .gh-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
 .gt-home .gh-strip::-webkit-scrollbar{display:none}
 .gt-home .gh-strip > *{scroll-snap-align:start;flex:none}
 
-/* 3. live now cards */
-.gt-home .gh-ev{width:min(72%,280px);display:flex;flex-direction:column;gap:3px;background:#132539;border:1px solid #2a3f58;border-radius:16px;padding:11px 12px}
-.gt-home .gh-ev.is-live{border:2px solid #b3392e;background:linear-gradient(180deg,#2a1a22,#132539 60%)}
-.gt-home .gh-when{display:flex;align-items:center;gap:6px;font:800 12.5px/1.2 "Archivo",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#e8b64c}
+/* ---------- 3. happening-now cards ---------- */
+.gt-home .gh-ev{width:min(74%,290px);display:flex;flex-direction:column;gap:4px;background:#132539;border:1px solid #2a3f58;border-radius:16px;padding:12px 13px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.gt-home .gh-ev.is-live{border:1.5px solid #c0473b;background:linear-gradient(170deg,#3a1d24 0%,#1d2335 45%,#132539 100%)}
+.gt-home .gh-when{display:flex;align-items:center;gap:6px;font:800 12px/1.2 "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8b64c}
 .gt-home .gh-ev.is-live .gh-when{color:#ff8a7e}
-.gt-home .gh-ev b{font:800 16px/1.2 "Archivo",sans-serif;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gt-home .gh-where{font-size:14px;color:#c9d8e6}
-.gt-home .gh-prize{font-size:13.5px;color:#9db4c9;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.gt-home .gh-ev b{font:800 16.5px/1.2 "Archivo",sans-serif;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.gt-home .gh-where{display:block;font-size:13.5px;line-height:1.3;color:#c9d8e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt-home .gh-prize{display:block;font-size:13.5px;line-height:1.3;color:#e9d6a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt-home .gh-where svg,.gt-home .gh-prize svg{width:14px;height:14px;fill:currentColor;opacity:.85;vertical-align:-2px;margin-right:5px}
 .gt-home .gh-ev .gh-btn{margin-top:auto}
 
-/* 4. play now tiles */
-.gt-home .gh-game{width:min(44%,190px);display:flex;flex-direction:column;gap:7px;background:#132539;border:1px solid #2a3f58;border-radius:16px;padding:8px 8px 10px}
-.gt-home .gh-art{position:relative;display:block;aspect-ratio:4/3;border-radius:11px;overflow:hidden;background:#0b1624}
-.gt-home .gh-art img{width:100%;height:100%;object-fit:cover;display:block}
-.gt-home .gh-tag{position:absolute;left:6px;top:6px;background:rgba(11,22,36,.85);color:#fff;border-radius:999px;padding:3px 8px;font:800 10.5px/1.2 "Archivo",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+/* ---------- 4. game tiles ---------- */
+.gt-home .gh-game{width:min(44%,200px);display:flex;flex-direction:column;gap:8px;background:#132539;border:1px solid #2a3f58;border-radius:16px;padding:7px 7px 9px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.gt-home .gh-art{position:relative;display:block;aspect-ratio:1/1;border-radius:11px;overflow:hidden;background:#0b1624}
+.gt-home .gh-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+@media (hover:hover){.gt-home .gh-game:hover .gh-art img{transform:scale(1.05)}}
+.gt-home .gh-tag{position:absolute;left:6px;top:6px;display:inline-flex;align-items:center;gap:5px;background:rgba(11,22,36,.82);color:#fff;border-radius:999px;padding:4px 8px;font:800 10.5px/1.2 "Archivo",sans-serif;letter-spacing:.05em;text-transform:uppercase;z-index:1}
 .gt-home .gh-tag.hot{background:#b3392e}
-.gt-home .gh-game b{font:800 15.5px/1.2 "Archivo",sans-serif;color:#fff;padding:0 2px;min-height:2.4em}
+.gt-home .gh-gtxt{display:flex;flex-direction:column;gap:1px;padding:0 3px;min-height:2.6em}
+.gt-home .gh-gtxt b{font:800 15.5px/1.2 "Archivo",sans-serif;color:#fff}
+.gt-home .gh-gtxt small{font-size:12.5px;color:#9db4c9;line-height:1.3}
+.gt-home .gh-game .gh-btn{margin-top:auto}
 
-/* buttons */
-.gt-home .gh-btn{display:block;width:100%;margin-top:6px;min-height:42px;border:0;border-radius:12px;background:#b3392e;color:#fff;font:800 15px/1.1 "Archivo",sans-serif;cursor:pointer;padding:10px 8px}
+/* ---------- buttons ---------- */
+.gt-home .gh-btn{display:block;width:100%;margin-top:8px;min-height:42px;border:0;border-radius:12px;background:#b3392e;color:#fff;font:800 15px/1.1 "Archivo",sans-serif;cursor:pointer;padding:10px 8px;transition:filter .15s ease,transform .1s ease}
+.gt-home .gh-btn:active{transform:scale(.98)}
+@media (hover:hover){.gt-home .gh-btn:hover{filter:brightness(1.1)}}
 .gt-home .gh-btn.navy{background:#2a4a6e}
-.gt-home .gh-btn.ghost{background:transparent;border:2px solid #3d5a7a;color:#dce8f3}
-.gt-home .gh-btn:focus-visible,.gt-home .gh-pts:focus-visible,.gt-home .gh-more:focus-visible{outline:3px solid #e8b64c;outline-offset:2px}
+.gt-home .gh-btn.ghost{background:transparent;border:1.5px solid #3d5a7a;color:#dce8f3}
+.gt-home .gh-btn:focus-visible,.gt-home .gh-pts:focus-visible,.gt-home .gh-more:focus-visible,.gt-home .gh-arrows button:focus-visible{outline:3px solid #e8b64c;outline-offset:2px}
 
-/* map further down: shorter intro */
+/* ---------- further down ---------- */
 :is(#gtdash,#games).gt-home .gtmap-head p{display:none}
+:is(#gtdash,#games).gt-home .gtmap-head h3{font:800 20px/1.15 "Archivo",sans-serif}
 
-/* wide screens: strips show more at once */
+/* wide screens: more at once */
 @media (min-width:900px){
   .gt-home .gh-ev{width:280px}
-  .gt-home .gh-game{width:200px}
+  .gt-home .gh-game{width:190px}
 }

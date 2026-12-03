@@ -44,7 +44,9 @@
 
     /* 2. join card wording */
     var jh = actions.querySelector(".gd-join h3");
-    if (jh) jh.textContent = "Got a code? Jump in.";
+    if (jh) jh.innerHTML = 'Got a code? <span>Jump in.</span>';
+    var jf = actions.querySelector(".gd-join");
+    if (jf && !jf.querySelector(".gh-jsub")){ var js = document.createElement("p"); js.className = "gh-jsub"; js.textContent = "The host shows the code in the room."; jh.parentNode.insertBefore(js, jh.nextSibling); }
 
     /* 3. Live now strip */
     var codeIn = document.getElementById("gd-code"), nameIn = document.getElementById("gd-join-name");
@@ -58,7 +60,7 @@
 
     var live = document.createElement("div");
     live.className = "gh-sec gh-live";
-    live.innerHTML = '<div class="gh-head"><h3>Live now around DC</h3>' +
+    live.innerHTML = '<div class="gh-head"><h3>Happening around DC</h3>' +
       (liveN ? '<span class="gh-livepill"><i></i>' + liveN + " live</span>" : "") +
       '<button type="button" class="gh-more" data-go="map">Map →</button></div>' +
       '<div class="gh-strip" role="list"></div>';
@@ -71,8 +73,8 @@
       var prize = r.g.prize && r.g.prize !== "—" ? r.g.prize : "";
       c.innerHTML = '<span class="gh-when">' + (isLive ? "<i></i>Live now · " : "") + esc(r.g.time || "Tonight") + "</span>" +
         "<b>" + esc(r.g.name) + "</b>" +
-        '<span class="gh-where">' + esc(r.pl.name) + "</span>" +
-        (prize ? '<span class="gh-prize">🏆 ' + esc(prize) + "</span>" : "") +
+        '<span class="gh-where"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>' + esc(r.pl.name) + "</span>" +
+        (prize ? '<span class="gh-prize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm10 4v3a2 2 0 0 0 1-1.7V7h-1zM6 7v1.3A2 2 0 0 0 7 10V7H6z"/></svg>' + esc(prize) + "</span>" : "") +
         '<button type="button" class="gh-btn' + (code ? "" : " ghost") + '">' + (code ? "Join · " + esc(code) : "See it on the map") + "</button>";
       c.querySelector(".gh-btn").addEventListener("click", function(){
         if (code && codeIn){
@@ -91,34 +93,58 @@
     /* 4. Play now strip — built from the page's own game cards + playable duels */
     var play = document.createElement("div");
     play.className = "gh-sec gh-play";
-    play.innerHTML = '<div class="gh-head"><h3>Play now</h3><span class="gh-note">No code needed for solo games</span></div><div class="gh-strip" role="list"></div>';
+    play.innerHTML = '<div class="gh-head"><h3>Play a game</h3><span class="gh-note">Solo games need no code</span></div><div class="gh-strip" role="list"></div>';
     var pstrip = play.querySelector(".gh-strip");
-    function tile(img, title, tag, btnText, orig, hot){
+    function tile(img, title, sub, tag, btnText, act, hot){
       var t = document.createElement("div");
       t.className = "gh-game"; t.setAttribute("role", "listitem");
-      t.innerHTML = '<span class="gh-art">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" />' : "") +
-        (tag ? '<span class="gh-tag' + (hot ? " hot" : "") + '">' + esc(tag) + "</span>" : "") + "</span>" +
-        "<b>" + esc(title) + "</b>" +
+      t.innerHTML = '<span class="gh-art"><img src="' + esc(img) + '" alt="" loading="lazy" />' +
+        '<span class="gh-tag' + (hot ? " hot" : "") + '">' + (hot ? "<i></i>" : "") + esc(tag) + "</span></span>" +
+        '<span class="gh-gtxt"><b>' + esc(title) + "</b><small>" + esc(sub) + "</small></span>" +
         '<button type="button" class="gh-btn' + (hot ? "" : " navy") + '">' + esc(btnText) + "</button>";
-      t.querySelector(".gh-btn").addEventListener("click", function(){ orig.click(); });
+      t.querySelector(".gh-btn").addEventListener("click", act);
       pstrip.appendChild(t);
     }
-    var duelArt = "";
-    wrap.querySelectorAll("#gd-grid .gd-card").forEach(function(card){
-      var img = card.querySelector(".gc-art img"), h = card.querySelector("h3"), btn = card.querySelector(".gc-btn"), tag = card.querySelector(".gc-tag");
-      if (!h || !btn) return;
-      var hot = !!(tag && !tag.classList.contains("soon") && !tag.classList.contains("duel"));
-      var label = btn.textContent.replace(/[▶↓]/g, "").trim();
-      if (/^Play /.test(label)) label = "▶ Play";
-      if (/duel/i.test(label)) { label = "Pick a duel"; duelArt = img ? img.getAttribute("src") : ""; }
-      if (/cabinet/i.test(label)) label = "▶ Open";
-      if (/join with a code/i.test(label)) label = "Join with code";
-      tile(img ? img.getAttribute("src") : "", h.textContent, tag ? tag.textContent.trim() : "", label, btn, hot);
-    });
-    wrap.querySelectorAll("#gd-duels .gd-duel").forEach(function(d){
-      var go = d.querySelector(".du-go.play"); if (!go) return;
-      var name = d.querySelector("b"); if (!name) return;
-      tile(duelArt, name.textContent.replace(/ — .*/, ""), "Play right now", "▶ Play", d, true);
+    /* One list for both DC Stories and the standalone pages. Each button
+       hands off to the page's own button for that game when it has one. */
+    function pageBtn(test){
+      var hit = null;
+      wrap.querySelectorAll("#gd-grid .gc-btn").forEach(function(b){ if (!hit && test(b.getAttribute("href") || "", b)) hit = b; });
+      return hit;
+    }
+    function via(btn, fallbackHref){
+      return function(){ if (btn) btn.click(); else if (fallbackHref) location.href = fallbackHref; };
+    }
+    function joinFocus(){ land(joinForm || codeIn); setTimeout(function(){ if (codeIn) codeIn.focus({preventScroll:true}); }, 450); }
+    var T = "/gametraq/tiles/";
+    var P = location.pathname.indexOf("/demo/gametraq") === 0 ? "/demo/gametraq/play/" : "/gametraq/play/";
+    var triviaBtn = pageBtn(function(h){ return /bar-trivia|#trivia$/.test(h); });
+    var cabBtn = pageBtn(function(h, b){ return /cabinet/i.test(b.textContent); });
+    var duelBtn = pageBtn(function(h){ return h === "#gd-duels"; });
+    tile(T + "dc-trivia.jpg", "DC Trivia", "Solo · 2 min · points", "Play now", "▶ Play", via(triviaBtn, P + "bar-trivia.html"), true);
+    tile(T + "pool.jpg", "Pool", "Eight-ball · solo", "Play now", "▶ Play", via(null, P + "corner-pocket.html"), true);
+    tile(T + "checkers.jpg", "Checkers", "Classic · vs computer", "Play now", "▶ Play", via(null, P + "checkers.html"), true);
+    tile(T + "snake.jpg", "The Cabinet", "Snake, Breakout & more", "Play now", "▶ Open", via(cabBtn, P), true);
+    tile(T + "bar-trivia.jpg", "Trivia Night", "Teams · at venues", "In the room", "Join with code", joinFocus, false);
+    tile(T + "poker.jpg", "Poker Night", "Tables · at venues", "In the room", "Join with code", joinFocus, false);
+    tile(T + "tic-tac-toe.jpg", "Head-to-head", "Challenge a friend", "1-on-1", "Pick a duel", via(duelBtn, null) , false);
+
+    /* same HR Music & Film mark in the top bar everywhere */
+    var logo = top.querySelector(".gd-logo");
+    if (logo && !logo.classList.contains("gd-logo-hr")){
+      logo.classList.add("gd-logo-hr");
+      logo.innerHTML = '<img src="/gametraq/assets/hrmf-logo.svg" alt="" />';
+    }
+
+    /* desktop: arrows to page through the strips */
+    [live, play].forEach(function(sec){
+      var st = sec.querySelector(".gh-strip"), head = sec.querySelector(".gh-head");
+      var nav = document.createElement("span"); nav.className = "gh-arrows";
+      nav.innerHTML = '<button type="button" aria-label="Scroll back">‹</button><button type="button" aria-label="Scroll forward">›</button>';
+      var bs = nav.querySelectorAll("button");
+      bs[0].addEventListener("click", function(){ st.scrollBy({left:-st.clientWidth * .8, behavior:"smooth"}); });
+      bs[1].addEventListener("click", function(){ st.scrollBy({left: st.clientWidth * .8, behavior:"smooth"}); });
+      head.appendChild(nav);
     });
 
     /* 5. order: top, join, live, play, map, duels, points, info */
@@ -127,7 +153,7 @@
     wrap.insertBefore(live, anchor.nextSibling);
     wrap.insertBefore(play, live.nextSibling);
     if (map){
-      var mh = map.querySelector(".gtmap-head h3"); if (mh) mh.textContent = "The map — every room tonight";
+      var mh = map.querySelector(".gtmap-head h3"); if (mh) mh.textContent = "Find a game near you";
       wrap.insertBefore(map, play.nextSibling);
     }
     var duels = document.getElementById("gd-duels");

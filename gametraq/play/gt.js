@@ -128,7 +128,7 @@
   // ---------- start screen ----------
   function buildStart() {
     const saved = store.get(saveKey(), null);
-    let h = `<img class="hrmf-mark" src="../assets/hrmf-logo.png" alt="Home Rule Music &amp; Film"><div class="kicker">${esc(G.kicker || 'GameTraq · Home Rule')}</div><div class="ttl">${G.title}</div>`;
+    let h = `<img class="hrmf-mark" src="../assets/hrmf-logo.svg" alt="Home Rule Music &amp; Film"><div class="kicker">${esc(G.kicker || 'GameTraq · Home Rule')}</div><div class="ttl">${G.title}</div>`;
     if (G.sub) h += `<div class="sub">${G.sub}</div>`;
     h += `<div class="howto"><b>Goal:</b> ${G.goal}<ul>${G.how.map(x => '<li>' + x + '</li>').join('')}</ul></div>`;
     (G.options || []).forEach(o => {
@@ -194,7 +194,7 @@
     const earned = Math.max(0, Math.round(score / (G.pointsDiv || 10)));
     p.points += earned; store.set('gt_profile', p);
     const show = () => {
-      ovOver.innerHTML = `<img class="hrmf-mark" src="../assets/hrmf-logo.png" alt="Home Rule Music &amp; Film"><div class="kicker">${esc(G.title.replace(/<[^>]+>/g, ' '))}</div><div class="ttl">${o.title || (o.win ? 'CLEARED!' : 'GAME OVER')}</div>
+      ovOver.innerHTML = `<img class="hrmf-mark" src="../assets/hrmf-logo.svg" alt="Home Rule Music &amp; Film"><div class="kicker">${esc(G.title.replace(/<[^>]+>/g, ' '))}</div><div class="ttl">${o.title || (o.win ? 'CLEARED!' : 'GAME OVER')}</div>
         ${o.msg ? `<div class="sub">${o.msg}</div>` : ''}<div class="score-big">${score.toLocaleString()}</div>
         <div class="sub">${isBest ? '<b style="color:#ffd23f">New best!</b> · ' : 'Best ' + Math.max(prev, score).toLocaleString() + ' · '}+${earned} GameTraq points · balance ${p.points.toLocaleString()}</div>
         <button class="big" type="button" data-act="again">▶ PLAY AGAIN</button><button class="big alt" type="button" data-act="menu">CHANGE LEVEL</button>

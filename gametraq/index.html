@@ -1371,61 +1371,117 @@ body.in-game #board, body.in-game #new-games-19, body.in-game .tonight-panel, bo
 body.in-game .ezd-banner { display:none; }
 </style>
 <script>if(/[?&]owner=1\b/.test(location.search))document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('owner')});</script>
+<div id="gt-hub" style="position:sticky;top:0;z-index:1200;background:#0d2136;border-bottom:2px solid #f5b921;font-family:Archivo,Inter,system-ui,sans-serif;color:#ffffff;">
+  <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;flex-wrap:wrap;">
+    <strong style="font-size:1.05rem;letter-spacing:.02em;white-space:nowrap;">GameTraq</strong>
+    <span id="gtHubPoints" style="background:#12293f;border:1.5px solid #f5b921;color:#ffe9a8;border-radius:999px;padding:3px 10px;font-weight:800;font-size:.9rem;white-space:nowrap;">&#11088; <span id="gtHubPointsVal">0</span></span>
+    <span style="flex:1 1 auto;"></span>
+    <button id="gtHubLogin" type="button" style="background:#12293f;border:1.5px solid #dbe7f3;color:#ffffff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem;cursor:pointer;">&#128100; Log in</button>
+    <button id="gtHubJoinBtn" type="button" style="background:#f5b921;border:0;color:#0d2136;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer;">Join with a code</button>
+    <button id="gtHubHostBtn" type="button" style="background:#e63329;border:0;color:#ffffff;border-radius:999px;padding:7px 12px;font-weight:800;font-size:.9rem;cursor:pointer;">Host a game</button>
+  </div>
+  <div id="gtHubJoin" hidden style="max-width:960px;margin:0 auto;padding:2px 12px 12px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+      <label style="font-size:.9rem;font-weight:700;">Your name<br /><input id="gtJoinName" type="text" autocomplete="name" placeholder="e.g. Dee" style="margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid #dbe7f3;background:#12293f;color:#fff;font-size:1rem;min-width:150px;" /></label>
+      <label style="font-size:.9rem;font-weight:700;">Room code<br /><input id="gtJoinCode" type="text" maxlength="5" placeholder="e.g. UST42" style="margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid #dbe7f3;background:#12293f;color:#fff;font-size:1rem;width:120px;text-transform:uppercase;" /></label>
+      <button id="gtJoinGo" type="button" style="background:#f5b921;border:0;color:#0d2136;border-radius:10px;padding:11px 18px;font-weight:800;font-size:1rem;cursor:pointer;">Join the room</button>
+    </div>
+    <p id="gtJoinMsg" role="alert" style="margin:8px 0 0;font-size:.95rem;min-height:1.2em;"></p>
+    <p style="margin:4px 0 0;font-size:.85rem;color:#dbe7f3;">Sample rooms to try: UST42 &middot; HST7 &middot; WLT8</p>
+  </div>
+  <div id="gtHubHost" hidden style="max-width:960px;margin:0 auto;padding:2px 12px 12px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+      <label style="font-size:.9rem;font-weight:700;">Your name<br /><input id="gtHostName" type="text" autocomplete="name" placeholder="e.g. Dee" style="margin-top:4px;padding:10px;border-radius:10px;border:1.5px solid #dbe7f3;background:#12293f;color:#fff;font-size:1rem;min-width:150px;" /></label>
+      <button id="gtHostGo" type="button" style="background:#e63329;border:0;color:#ffffff;border-radius:10px;padding:11px 18px;font-weight:800;font-size:1rem;cursor:pointer;">Create my room</button>
+    </div>
+    <p id="gtHostMsg" role="alert" style="margin:8px 0 0;font-size:.95rem;min-height:1.2em;"></p>
+    <p style="margin:4px 0 0;font-size:.85rem;color:#dbe7f3;">You get a room code to share &mdash; players type it in Join with a code.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var SAMPLE = { UST42: 1, HST7: 1, WLT8: 1 };
+  function $(id) { return document.getElementById(id); }
+  function hosted() { try { return JSON.parse(localStorage.getItem('gtHubRooms') || '{}'); } catch (e) { return {}; } }
+  function toggle(which) {
+    var j = $('gtHubJoin'), h = $('gtHubHost');
+    if (which === 'join') { j.hidden = !j.hidden; h.hidden = true; if (!j.hidden) $('gtJoinName').focus(); }
+    else { h.hidden = !h.hidden; j.hidden = true; if (!h.hidden) $('gtHostName').focus(); }
+  }
+  $('gtHubJoinBtn').addEventListener('click', function () { toggle('join'); });
+  $('gtHubHostBtn').addEventListener('click', function () { toggle('host'); });
+  $('gtHubLogin').addEventListener('click', function () {
+    var p = $('profileId'), s = $('signInBtn');
+    if (p && !p.hidden) { p.click(); } else if (s) { s.click(); }
+  });
+  function syncPoints() {
+    var v = $('pointsPillVal'), h = $('gtHubPointsVal');
+    if (v && h && h.textContent !== v.textContent) h.textContent = v.textContent;
+  }
+  syncPoints(); setInterval(syncPoints, 1500);
+  $('gtJoinGo').addEventListener('click', function () {
+    var name = $('gtJoinName').value.trim(), code = $('gtJoinCode').value.trim().toUpperCase(), msg = $('gtJoinMsg');
+    if (!name) { msg.style.color = '#ffb3ab'; msg.textContent = 'Type your name first.'; return; }
+    if (!code) { msg.style.color = '#ffb3ab'; msg.textContent = 'Type the room code.'; return; }
+    if (!SAMPLE[code] && !hosted()[code]) { msg.style.color = '#ffb3ab'; msg.textContent = "That code doesn't match a room. Check the code and try again."; return; }
+    msg.style.color = '#9fe8b1'; msg.textContent = "You're in, " + name + ' — room ' + code + '. Watch for your name on the board when the host starts.';
+  });
+  $('gtHostGo').addEventListener('click', function () {
+    var name = $('gtHostName').value.trim(), msg = $('gtHostMsg');
+    if (!name) { msg.style.color = '#ffb3ab'; msg.textContent = 'Type your name first.'; return; }
+    var base = name.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 3) || 'GTQ';
+    while (base.length < 3) base += 'X';
+    var code = base + Math.floor(10 + Math.random() * 89);
+    var rooms = hosted(); rooms[code] = name;
+    try { localStorage.setItem('gtHubRooms', JSON.stringify(rooms)); } catch (e) {}
+    msg.style.color = '#9fe8b1'; msg.textContent = 'Room created, ' + name + ' — your code is ' + code + '. Share it; players join with Join with a code.';
+  });
+})();
+</script>
+
 <div class="fbar" id="fbarTop" aria-label="Home Rule Music Festival and sponsors"></div>
 <script>GTS.mountBar(document.getElementById("fbarTop"));</script>
 
     <div class="wrap gt-page">
       <section id="new-designs" style="background:#0d2136;color:#ffffff;padding:22px 12px 30px;">
       <h2 style="font-size:1.75rem;line-height:1.2;margin:0 auto 8px;max-width:680px;text-align:center;">NEW DESIGNS — play the new versions first</h2>
-      <p style="font-size:1.125rem;line-height:1.45;margin:0 auto 22px;max-width:680px;text-align:center;color:#dbe7f3;">These are the redesigned games, rebuilt full-screen for your phone. The ones marked playable run right here on this page.</p>
+      <p style="font-size:1.125rem;line-height:1.45;margin:0 auto 22px;max-width:680px;text-align:center;color:#dbe7f3;">These are the redesigned games, rebuilt full-screen for your phone. Tap Play and the game opens full-screen on its own page.</p>
 
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">1. Snake — Metro Trail</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play in the screen below and steer with the big pad.</p>
-        <iframe src="new/snake.html" title="Snake — new design" style="width:100%;max-width:430px;height:920px;display:block;margin:0 auto;border:0;border-radius:10px;background:#101216;" allow="autoplay"></iframe>
-      </div>
+      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">1. Snake — Metro Trail</h3>
+        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play; the game opens full-screen. Steer with the big pad.</p>
+        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/snake.jpg" alt="Snake — Metro Trail — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Snake — Metro Trail</span></div>
+        <p style="margin:12px 0 2px;"><a href="new/snake.html" style="display:block;text-align:center;background:#e63329;color:#ffffff;font-weight:800;font-size:1.1rem;padding:14px;border-radius:12px;text-decoration:none;">&#9654; Play Snake</a></p></div>
 
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">2. Maze Muncher — Market Muncher</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play in the screen below and steer with the big pad.</p>
-        <iframe src="new/maze-muncher.html" title="Maze Muncher — new design" loading="lazy" style="width:100%;max-width:430px;height:920px;display:block;margin:0 auto;border:0;border-radius:10px;background:#101216;" allow="autoplay"></iframe>
-      </div>
+      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">2. Maze Muncher — Market Muncher</h3>
+        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play; the game opens full-screen. Steer with the big pad.</p>
+        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/maze-muncher.jpg" alt="Maze Muncher — Market Muncher — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Maze Muncher — Market Muncher</span></div>
+        <p style="margin:12px 0 2px;"><a href="new/maze-muncher.html" style="display:block;text-align:center;background:#e63329;color:#ffffff;font-weight:800;font-size:1.1rem;padding:14px;border-radius:12px;text-decoration:none;">&#9654; Play Maze Muncher</a></p></div>
 
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">3. HR Record Shooter</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — aim with the pad, shoot with the big FIRE button.</p>
-        <iframe src="new/hr-record-shooter.html" title="HR Record Shooter — new design" loading="lazy" style="width:100%;max-width:430px;height:920px;display:block;margin:0 auto;border:0;border-radius:10px;background:#101216;" allow="autoplay"></iframe>
-      </div>
+      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">3. HR Record Shooter</h3>
+        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play; the game opens full-screen. Aim with the pad, shoot with the big FIRE button.</p>
+        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:repeating-radial-gradient(circle at 50% 50%, #23252c 0 14px, #151310 15px 28px, #23252c 29px 42px), radial-gradient(circle at 50% 50%, #f2a33c 0 12%, #151310 13% 100%);background-color:#151310;"><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">HR Record Shooter</span></div>
+        <p style="margin:12px 0 2px;"><a href="new/hr-record-shooter.html" style="display:block;text-align:center;background:#e63329;color:#ffffff;font-weight:800;font-size:1.1rem;padding:14px;border-radius:12px;text-decoration:none;">&#9654; Play HR Record Shooter</a></p></div>
 
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">4. DC Street Racer</h3>
+      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">4. DC Street Racer</h3>
         <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming.</p>
-        <iframe src="new/dc-street-racer.html" title="DC Street Racer — new design" loading="lazy" style="width:100%;max-width:430px;height:920px;display:block;margin:0 auto;border:0;border-radius:10px;background:#101216;"></iframe>
-      </div>
+        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/street-racer.jpg" alt="DC Street Racer — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">DC Street Racer</span></div></div>
 
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">5. Sky Invaders — Monument Skies</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — drag the pad to move; your cannon fires on its own.</p>
-        <iframe src="new/sky-invaders.html" title="Sky Invaders — new design" loading="lazy" style="width:100%;max-width:430px;height:920px;display:block;margin:0 auto;border:0;border-radius:10px;background:#101216;" allow="autoplay"></iframe>
-      </div>
+      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">5. Sky Invaders — Monument Skies</h3>
+        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play; the game opens full-screen. Drag the pad to move; your cannon fires on its own.</p>
+        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/sky-invaders.jpg" alt="Sky Invaders — Monument Skies — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Sky Invaders — Monument Skies</span></div>
+        <p style="margin:12px 0 2px;"><a href="new/sky-invaders.html" style="display:block;text-align:center;background:#e63329;color:#ffffff;font-weight:800;font-size:1.1rem;padding:14px;border-radius:12px;text-decoration:none;">&#9654; Play Sky Invaders</a></p></div>
 
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">6. Wheelie City</h3>
+      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">6. Wheelie City</h3>
         <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming.</p>
-        <iframe src="new/wheelie-city.html" title="Wheelie City — new design" loading="lazy" style="width:100%;max-width:430px;height:920px;display:block;margin:0 auto;border:0;border-radius:10px;background:#101216;"></iframe>
-      </div>
+        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/wheelie-city.jpg" alt="Wheelie City — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Wheelie City</span></div></div>
 
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">7. Jet Fighter</h3>
+      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">7. Jet Fighter</h3>
         <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming.</p>
-        <iframe src="new/jet-fighter.html" title="Jet Fighter — new design" loading="lazy" style="width:100%;max-width:430px;height:920px;display:block;margin:0 auto;border:0;border-radius:10px;background:#101216;"></iframe>
-      </div>
+        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#0b1e4b 0%,#274b9f 55%,#f2a33c 130%);background-color:#122a5e;"><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Jet Fighter</span></div></div>
 
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">8. One-Bullet Disc Shot</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming. You can try the aim pad and the one shot in the picture below.</p>
-        <iframe src="new/one-bullet-disc-shot.html" title="One-Bullet Disc Shot — new design" loading="lazy" style="width:100%;max-width:430px;height:920px;display:block;margin:0 auto;border:0;border-radius:10px;background:#101216;"></iframe>
-      </div>
+      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">8. One-Bullet Disc Shot</h3>
+        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming.</p>
+        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:repeating-radial-gradient(circle at 50% 50%, #f4efe6 0 18px, #e63329 19px 36px, #f4efe6 37px 54px, #e63329 55px 72px);background-color:#e63329;"><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">One-Bullet Disc Shot</span></div></div>
       </section>
 
 <header class="slim-head" id="top">

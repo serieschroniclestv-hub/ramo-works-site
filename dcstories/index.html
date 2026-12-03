@@ -7163,8 +7163,7 @@
       /* ---------- BANNER STRIP — every venue's banner, live ---------- */
       function renderBanners(){
         var strip = document.getElementById("banner-strip");
-        if (!strip) return;
-        strip.innerHTML = "";
+          strip.innerHTML = "";
         PLACES.forEach(function(p){
           if (!p.banner || !p.games || !p.games.length) return;
           var g = p.games[0];
@@ -10800,20 +10799,22 @@
          sidebar, and the sign-in panel all drive it. */
       html.tabs-cleared .tabbar{display:none}
       @media print{ html.tabs-cleared .tabbar{display:block} }
-      /* PHONE TAB STRIP (Omar, 2026-12-03 — "super big, doesn't
-         disappear when I want it to, make it dynamic"): the 3x3 grid
-         was ~200px, a third of the screen. On phones the nine views
-         are now ONE swipeable row of pills (~61px). The current view's
-         pill is always scrolled into sight; a soft fade on the right
-         edge says "more this way". */
+      /* PHONE TAB GRID, COMPACT (Omar, 2026-12-03, second pass — "I
+         want to see all of them and click them, but they go away"):
+         the swipe strip hid six of the nine views off-screen, and the
+         original 3x3 grid was ~200px of chunky boxes. Middle ground:
+         all nine views on screen at once in a tight 3x3 grid of slim
+         chips (36px rows, one-line labels, GameTraq's NEW is a corner
+         tag), so the whole menu is ~140px. It still tucks away on
+         scroll-down and after a tap (see DYNAMIC below). */
       @media (max-width:760px){
-        .tabbar .wrap{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;padding:8px 12px;scroll-snap-type:x proximity;scroll-padding-inline:12px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 34px),transparent)}
-        .tabbar .wrap.at-end{-webkit-mask-image:none;mask-image:none}
-        .tabbar .wrap::-webkit-scrollbar{display:none}
-        .tabbtn{flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;height:44px;min-height:44px;padding:0 16px;border-radius:999px;font-size:15.5px;line-height:1;white-space:nowrap;scroll-snap-align:start}
+        .tabbar .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:36px;gap:6px;padding:8px 10px}
+        .tabbtn{position:relative;height:36px;min-height:0;min-width:0;flex-direction:row;align-items:center;justify-content:center;padding:0 6px;border-width:1.5px;border-radius:9px;font-size:13.5px;line-height:1;letter-spacing:-.005em;white-space:nowrap;overflow:visible}
         .tabbtn small{display:none}
-        .tabbtn.tab-gt .gt-new{margin:0;font-size:9.5px;padding:3px 7px;letter-spacing:.05em}
+        .tabbtn.tab-gt .gt-new{position:absolute;top:-6px;right:-3px;margin:0;font-size:8px;line-height:1;padding:3px 5px;letter-spacing:.06em;box-shadow:0 1px 3px rgba(0,0,0,.35)}
       }
+      @media (max-width:400px){ .tabbar .wrap{gap:5px;padding:8px} .tabbtn{font-size:12.5px;padding:0 3px} }
+      @media (max-width:340px){ .tabbtn{font-size:11.5px} }
       /* DYNAMIC (phone + desktop): the strip stays in the page flow
          (sticky, never fixed — no spacer, nothing can jump) right
          under the slim band. Scroll DOWN and it tucks up behind the
@@ -10848,7 +10849,6 @@
       var tb = document.querySelector(".tabbar");
       if (!bar || !tb) return;
       var root = document.documentElement;
-      var strip = tb.querySelector(".wrap");
       function measure(){ root.style.setProperty("--bandh", bar.offsetHeight + "px"); }
       measure();
       root.classList.add("tabs-dyn");
@@ -10880,25 +10880,15 @@
         ticking = true;
         requestAnimationFrame(onScroll);
       }, {passive:true});
-      /* Keep the current view's pill in sight on the phone strip, and
-         drop the right-edge fade once the strip is at its end. */
-      if (!strip) return;
-      function showCurrent(smooth){
-        var cur = tb.querySelector('.tabbtn[aria-selected="true"]');
-        if (!cur || strip.scrollWidth <= strip.clientWidth) return;
-        var left = Math.max(0, cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2);
-        try { strip.scrollTo({left: left, behavior: smooth ? "smooth" : "auto"}); }
-        catch(e){ strip.scrollLeft = left; }
-      }
-      function edge(){ strip.classList.toggle("at-end", strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4); }
-      strip.addEventListener("scroll", edge, {passive:true});
-      if (window.MutationObserver){
-        new MutationObserver(function(){ showCurrent(true); })
-          .observe(strip, {subtree:true, attributes:true, attributeFilter:["aria-selected"]});
-      }
-      window.addEventListener("load", function(){ showCurrent(false); edge(); });
-      window.addEventListener("resize", edge);
-      showCurrent(false); edge();
+      /* "They go away": after a tap on a view, once the page has
+         landed, the grid tucks up out of the way (unless we're at the
+         top of the page, where it always stays). */
+      tb.addEventListener("click", function(e){
+        if (!e.target.closest(".tabbtn")) return;
+        setTimeout(function(){
+          if ((window.pageYOffset || 0) > 90){ root.classList.add("tabs-tucked"); ref = window.pageYOffset; }
+        }, 650);
+      });
     })();
     </script>
 

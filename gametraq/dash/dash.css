@@ -206,3 +206,7 @@
 #gtdash .gd-chip,#gtdash .gtmap-chip{font-size:16px;min-height:50px}
 #gtdash .gd-card .gc-btn{font-size:18px;min-height:56px}
 #gtdash .gtmap-detail .gtd-btn{font-size:17px;min-height:54px}
+
+/* Home Rule Music & Film logo as the dashboard mark */
+#gtdash .gd-logo.gd-logo-hr{background:#0b1624;padding:0;overflow:hidden;box-shadow:0 0 0 1px #2a3a52}
+#gtdash .gd-logo.gd-logo-hr img{width:100%;height:100%;object-fit:contain;display:block}

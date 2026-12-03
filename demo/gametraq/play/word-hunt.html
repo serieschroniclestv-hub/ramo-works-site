@@ -69,7 +69,7 @@ function lineCells(a, b) {
 function cellAt(x, y) { const e = document.elementFromPoint(x, y); return e && e.classList.contains('l') ? +e.dataset.i : null; }
 function paint(cells) { gEl.querySelectorAll('.l').forEach(l => l.classList.toggle('sel', cells.includes(+l.dataset.i))); }
 GT.boot({
-  id: 'word-hunt', title: 'Word<br>Hunt', kicker: 'GameTraq · DC words', canvas: false, bg: 'assets/fourteenth-u.jpg',
+  id: 'word-hunt', hudChip: true, title: 'Word<br>Hunt', kicker: 'GameTraq · DC words', canvas: false, bg: 'assets/fourteenth-u.jpg',
   sub: 'Find the DC words hidden in the grid.',
   goal: 'Find every word on the list before you run out of patience — faster finds score more.',
   how: ['Drag your finger across the letters of a word.', 'Words run across, down or on a slant.', 'Each find shows a DC fact.'],

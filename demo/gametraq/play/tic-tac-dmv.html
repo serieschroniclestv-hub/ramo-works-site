@@ -65,7 +65,7 @@ function nextRound() {
   if (st.turn === 'B' && GT.opts.mode !== 'pass') setTimeout(() => GT.running && cpuMove(), 650);
 }
 GT.boot({
-  id: 'tic-tac-dmv', title: 'Tic-Tac-<br>DMV', kicker: 'GameTraq · stars vs stripes', canvas: false, bg: 'assets/capitol-night-2.jpg',
+  id: 'tic-tac-dmv', hudChip: true, title: 'Tic-Tac-<br>DMV', kicker: 'GameTraq · stars vs stripes', canvas: false, bg: 'assets/capitol-night-2.jpg',
   sub: 'The DC flag, as a game: stars vs stripes.',
   goal: 'Win 2 of 3 rounds by getting three in a row.',
   how: ['You are Stars. Tap a square to place a star.', 'Three in a row — across, down or corner to corner — wins the round.', 'Best of three takes the match.'],

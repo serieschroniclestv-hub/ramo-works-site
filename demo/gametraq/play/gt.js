@@ -86,7 +86,7 @@
   // ---------- shell state ----------
   let G = null, root, stage, canvas, ctx2d, hud, padEl, knob, music, toastEl, ovStart, ovPause, ovOver, ovQ;
   let W = 0, H = 0, dpr = 1, running = false, paused = false, over = false, last = 0, score = 0, lives = 0, diff = 'easy', opts = {};
-  let started = false, saveTick = 0, hudStr = '', pointers = new Map(), toastT = 0, asking = false;
+  let started = false, saveTick = 0, hudStr = '', hudChipHTML = '', pointers = new Map(), toastT = 0, asking = false;
   const profile = () => store.get('gt_profile', { points: 0, best: {}, played: {} });
   const saveKey = () => 'gt_save_' + G.id;
 
@@ -106,7 +106,17 @@
     it.push(['BEST', (profile().best[G.id] || 0).toLocaleString()]);
     return it.map(([l, v]) => `<div class="it"><small>${l}</small>${v}</div>`).join('');
   }
-  function refreshHud() { const s = hudItems(); if (s !== hudStr) { hud.innerHTML = s; hudStr = s; } }
+  function refreshHud() { const s = hudItems(); if (s !== hudStr) { hudStr = s; hud.innerHTML = s + hudChipHTML; } }
+  // Narrow-screen sponsor chip: games that opt in (G.hudChip) keep ONE sponsor logo in the
+  // HUD row when the in-field chip has no room. Same sponsors, same 15s cycle as GTS.autoChip;
+  // gt.css only shows it at <=430px and hides the in-field chip there, so exactly one badge shows.
+  function startHudChip() {
+    if (!window.GTS || !GTS.logos) return;
+    const draw = () => { const L = GTS.logos(); if (!L.length) return; const s = L[(Date.now() / 15000 | 0) % L.length];
+      hudChipHTML = `<span class="hud-chip" role="img" aria-label="Sponsored by ${esc(s.alt || 'a sponsor')}"><img src="${s.img.src}" alt=""></span>`;
+      if (hud) hud.innerHTML = hudStr + hudChipHTML; };
+    draw(); setInterval(() => { if (!document.hidden) draw(); }, 15000);
+  }
 
   function frame(t) {
     const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
@@ -275,6 +285,7 @@
       [ovPause, ovOver, ovQ].forEach(o => o.hidden = true);
       root.append(ovStart, ovPause, ovOver, ovQ);
       if (G.credit) { const c = el('div', 'credit', G.credit); root.appendChild(c); }
+      if (G.hudChip) { root.classList.add('has-hudchip'); startHudChip(); }
 
       ovStart.addEventListener('click', onStartClick);
       ovPause.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'leave') { persist(); location.href = './'; } else unpause(); });

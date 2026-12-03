@@ -1,5 +1,5 @@
 {
- "about": "Draft bonus questions for GameTraq games, tagged by place and game. Same shape as TRIVIA_BANK (cat, q, a, c) plus place, games and status. Status 'draft' means a person must check the answer before it can pay chips. Drafted Dec 3 2026 from Omar's voice notes.",
+ "about": "Draft bonus questions for GameTraq games, tagged by place and game. Same shape as TRIVIA_BANK (cat, q, a, c) plus place, games and status. Status 'draft' means a person must check the answer before it can pay chips. Drafted Dec 3 2026 from Omar's voice notes. Facts can come from anywhere in the DMV (DC, Maryland, Virginia) and any era. games:['any'] means the question fits any game.",
  "bonus_rules": {
   "easy_points": 100,
   "hard_points": 200,
@@ -574,6 +574,281 @@
     "Howard",
     "American",
     "Gallaudet"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Maryland",
+   "games": [
+    "any"
+   ],
+   "q": "Harriet Tubman was born into slavery in which Maryland county?",
+   "a": [
+    "Dorchester County",
+    "Montgomery County",
+    "Prince George's County",
+    "Frederick County"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Maryland",
+   "games": [
+    "any"
+   ],
+   "q": "Frederick Douglass was born in which Maryland county?",
+   "a": [
+    "Talbot County",
+    "Howard County",
+    "Baltimore County",
+    "Charles County"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Maryland",
+   "games": [
+    "hr-record-shooter",
+    "memory-reaction"
+   ],
+   "q": "The 1814 attack that inspired \"The Star-Spangled Banner\" was on which Baltimore fort?",
+   "a": [
+    "Fort Washington",
+    "Fort McHenry",
+    "Fort Stevens",
+    "Fort Meade"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Maryland",
+   "games": [
+    "any"
+   ],
+   "q": "Thurgood Marshall, the first Black justice on the U.S. Supreme Court, grew up in which city?",
+   "a": [
+    "Annapolis",
+    "Baltimore",
+    "Washington",
+    "Richmond"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Maryland",
+   "games": [
+    "dc-maze",
+    "checkers"
+   ],
+   "q": "Benjamin Banneker, who helped survey the boundary of the new capital in 1791, was from which state?",
+   "a": [
+    "Virginia",
+    "Maryland",
+    "Pennsylvania",
+    "Delaware"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Maryland",
+   "games": [
+    "dc-street-racer"
+   ],
+   "q": "The Baltimore and Ohio (B&O) Railroad, one of the first in the U.S., began in which city?",
+   "a": [
+    "Baltimore",
+    "Washington",
+    "Frederick",
+    "Annapolis"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Maryland",
+   "games": [
+    "any"
+   ],
+   "q": "The Commanders' stadium in Landover sits in which Maryland county?",
+   "a": [
+    "Montgomery",
+    "Anne Arundel",
+    "Prince George's",
+    "Howard"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Virginia",
+   "games": [
+    "road-hopper",
+    "dc-maze"
+   ],
+   "q": "Alexandria was part of the District of Columbia until it went back to Virginia in which decade?",
+   "a": [
+    "1790s",
+    "1840s",
+    "1860s",
+    "1900s"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Virginia",
+   "games": [
+    "rock-breaker"
+   ],
+   "q": "Ella Fitzgerald, who played the Howard Theatre, was born in which Virginia city?",
+   "a": [
+    "Norfolk",
+    "Richmond",
+    "Newport News",
+    "Roanoke"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Virginia",
+   "games": [
+    "rock-breaker"
+   ],
+   "q": "Hampton University, founded in 1868, is in which part of Virginia?",
+   "a": [
+    "Northern Virginia",
+    "Hampton Roads",
+    "Shenandoah Valley",
+    "Southwest Virginia"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Virginia",
+   "games": [
+    "hr-record-shooter"
+   ],
+   "q": "Missy Elliott, Timbaland and Pharrell Williams all come from which part of Virginia?",
+   "a": [
+    "Hampton Roads",
+    "Richmond",
+    "Charlottesville",
+    "Arlington"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "Virginia",
+   "games": [
+    "any"
+   ],
+   "q": "The Pentagon is in which Virginia county?",
+   "a": [
+    "Fairfax",
+    "Loudoun",
+    "Arlington",
+    "Prince William"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "DMV",
+   "games": [
+    "any"
+   ],
+   "q": "Which river forms the line between DC and Virginia?",
+   "a": [
+    "Anacostia",
+    "Potomac",
+    "Rappahannock",
+    "Patuxent"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "DMV",
+   "games": [
+    "any"
+   ],
+   "q": "In 1608, which English explorer sailed up the Potomac River?",
+   "a": [
+    "Henry Hudson",
+    "John Smith",
+    "Walter Raleigh",
+    "Francis Drake"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "DMV",
+   "games": [
+    "dc-street-racer"
+   ],
+   "q": "Which Metro line runs out to Dulles Airport?",
+   "a": [
+    "Orange",
+    "Blue",
+    "Silver",
+    "Green"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "DMV",
+   "games": [
+    "any"
+   ],
+   "q": "In what year did the Washington Capitals win their first Stanley Cup?",
+   "a": [
+    "2010",
+    "2016",
+    "2018",
+    "2021"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DMV Trivia",
+   "place": "DMV",
+   "games": [
+    "any"
+   ],
+   "q": "In what year did the Washington Nationals win the World Series?",
+   "a": [
+    "2012",
+    "2019",
+    "2022",
+    "2024"
    ],
    "c": 1,
    "status": "draft"

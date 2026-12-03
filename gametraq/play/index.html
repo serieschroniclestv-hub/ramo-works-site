@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GameTraq Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14171d;--red:#d21f3c;--gold:#ffd23f;--green:#1f7a4a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif}
+header{padding:calc(env(safe-area-inset-top) + 22px) 16px 10px;max-width:980px;margin:auto}
+.k{font:800 11px Inter;letter-spacing:.22em;color:var(--gold)}h1{font:900 clamp(30px,8vw,46px)/1 Archivo,sans-serif;margin:6px 0 6px;text-transform:uppercase}
+p{margin:0;opacity:.85;font-size:14px;max-width:640px}
+.pts{margin-top:10px;font:900 13px Orbitron,monospace;color:var(--gold)}
+main{max-width:980px;margin:auto;padding:10px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+h2{grid-column:1/-1;font:800 11px Inter;letter-spacing:.2em;opacity:.8;margin:14px 0 0}
+a.g{display:block;position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:#222 center/cover;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+a.g::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.9))}
+a.g span{position:absolute;z-index:1;left:10px;right:10px;bottom:10px}
+a.g b{display:block;font:900 17px/1.05 Archivo,sans-serif;text-transform:uppercase}
+a.g small{display:block;font-size:11px;opacity:.85;margin-top:3px}
+a.g i{position:absolute;z-index:1;top:8px;right:8px;font:900 10px Orbitron;font-style:normal;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:6px;color:var(--gold)}
+footer{max-width:980px;margin:auto;padding:0 16px 30px;font-size:11px;opacity:.6}
+</style></head><body>
+<header><div class="k">GameTraq · Home Rule</div><h1>Pick a game</h1>
+<p>Built from the approved pictures. Music is a stand-in go-go beat until Home Rule's tracks are added.</p>
+<div class="pts" id="pts"></div></header>
+<main id="m"></main>
+<footer>Street and stage photos: see /demo/gametraq/play/assets/CREDITS.json. U Street Hold'em (poker) and Jet Fighter are not in this build.</footer>
+<script>
+const G = [
+  ['Tap & think', [
+    ['memory-match', 'Memory Match', 'Historic DMV places', 'u-street-metro'], ['tic-tac-dmv', 'Tic-Tac-DMV', 'Stars vs stripes', 'capitol-night-2'],
+    ['word-hunt', 'Word Hunt', 'DC words', 'fourteenth-u'], ['bar-trivia', 'DC Bar Trivia', '10 questions, fast', 'fourteenth-retail'],
+    ['sign-match', 'DMV Sign Match', 'Clear the stack', 'penn-11th'], ['build-the-block', 'Build the Block', 'Presented by Ledo Pizza', 'rowhouses'],
+    ['checkers', 'Park Table Checkers', 'Every square a neighborhood', 'sheridan'], ['in-the-pocket', 'In the Pocket', 'Go-go drum patterns', 'stage-band']]],
+  ['Action', [
+    ['breakout', 'Go-Go Breakout', 'Break the sponsor wall', 'stage-band'], ['rat-leap', 'Rat Leap', 'Jump the alley rats', 'rowhouses'],
+    ['cross-mass', 'Cross Mass', 'Four real DC crossings', 'mass-2501'], ['langley-launch', 'Langley Launch', 'NASA Langley · Hidden Figures', 'nasa-langley'],
+    ['monument-skies', 'Monument Skies', 'Saucers over the Mall', 'monument-night'], ['record-archer', 'Record Archer', 'Home Rule Music Festival', 'stage-group'],
+    ['corner-pocket', 'Corner Pocket', 'Daily pool challenge', 'fourteenth-retail'], ['dc-rat-race', 'DC Rat Race', 'Capitol Hill · Eastern Market', 'capitol-night-2'],
+    ['dc-stories-maze', 'DC Stories Maze', 'U Street · don\'t get towed', 'u-street-metro'], ['wheelie-city', 'Wheelie City', 'Ride around DC', 'fourteenth-u'],
+    ['street-racer', 'DC Street Racer', 'Drive around DC', 'adams-18th']]]
+];
+let best = {}, pts = 0; try { const p = JSON.parse(localStorage.getItem('gt_profile') || '{}'); best = p.best || {}; pts = p.points || 0; } catch (e) { }
+document.getElementById('pts').textContent = pts ? `Your GameTraq points: ${pts.toLocaleString()}` : '';
+const m = document.getElementById('m');
+G.forEach(([sec, list]) => {
+  const h = document.createElement('h2'); h.textContent = sec.toUpperCase(); m.appendChild(h);
+  list.forEach(([id, name, sub, img]) => {
+    const a = document.createElement('a'); a.className = 'g'; a.href = id + '.html'; a.style.backgroundImage = `url(/demo/gametraq/play/assets/${img}.jpg)`;
+    const sp = document.createElement('span'), b = document.createElement('b'), s = document.createElement('small'); b.textContent = name; s.textContent = sub; sp.append(b, s); a.appendChild(sp);
+    if (best[id]) { const i = document.createElement('i'); i.textContent = 'BEST ' + Number(best[id]).toLocaleString(); a.appendChild(i); }
+    m.appendChild(a);
+  });
+});
+</script></body></html>

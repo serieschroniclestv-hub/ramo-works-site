@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Go-Go Breakout — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+const LOGOS = ['logo-ledos', 'logo-hr-records', 'logo-wpfw', 'logo-whur', 'logo-events-dc', 'logo-capitalbop'].map(f => GT.img(`/demo/gametraq/play/assets/${f}.png`));
+const BG = GT.img('/demo/gametraq/play/assets/stage-band.jpg');
+const ROWS = 6, COLS = 6, ROWCOL = ['#d21f3c', '#e06a1a', '#c98a00', '#1f7a4a', '#2a5bd7', '#8a3ab9'];
+let st, g = {}, target = null;
+function geo() {
+  const W = GT.W, H = GT.H, top = 80, bw = Math.min(W - 16, 560) / COLS;
+  g = { bw, bh: Math.min(34, bw * .55), bx: (W - bw * COLS) / 2, by: top, pw: Math.min(W * .26, 130) * (GT.hard ? .8 : 1), py: H - Math.min(H * .22, 150) - 42 };
+}
+function serve() { st.ball = { x: st.px, y: g.py - 14, vx: 0, vy: 0, stuck: true }; }
+function launch() { if (!st.ball.stuck) return; const sp = st.speed; st.ball.stuck = false; st.ball.vx = sp * GT.rand(-.5, .5); st.ball.vy = -sp; }
+function rowsCleared() { let n = 0; for (let r = 0; r < ROWS; r++) if (st.bricks.slice(r * COLS, r * COLS + COLS).every(b => !b)) n++; return n; }
+GT.boot({
+  id: 'breakout', title: 'Go-Go<br>Breakout', kicker: 'GameTraq · brick breaker', bg: '/demo/gametraq/play/assets/stage-band.jpg', lives: 3, pad: 'steer', padLabel: 'DRAG TO MOVE · TAP TO SERVE', layers0: 1,
+  sub: 'Break the wall. Every cleared row adds a layer to the beat.',
+  goal: 'Clear every brick in the wall. The ball speeds up as you go.',
+  how: ['Drag on the pad to slide the paddle. Tap the pad to serve.', 'Each row you clear brings in another drum to the go-go beat.', 'Miss the ball and you lose a heart. You have 3.'],
+  easy: 'Wide paddle, slower ball', hard: 'Narrow paddle, faster ball',
+  start(diff, opts, saved) {
+    geo();
+    if (saved) st = saved;
+    else { st = { bricks: Array(ROWS * COLS).fill(1), px: GT.W / 2, speed: diff === 'hard' ? 420 : 320, level: 1, rows: 0 }; serve(); }
+    GT.audio.layers(1 + st.rows);
+  },
+  resize() { if (st) geo(); },
+  padDown() { launch(); },
+  padMove(x, y, f) { target = f * GT.W; },
+  padUp() { target = null; },
+  key(k, down) { if (!down) return; if (k === 'ArrowLeft') st.px -= 40; if (k === 'ArrowRight') st.px += 40; if (k === ' ') launch(); },
+  update(dt) {
+    if (target != null) st.px += (target - st.px) * Math.min(1, dt * 18);
+    st.px = GT.clamp(st.px, g.pw / 2, GT.W - g.pw / 2);
+    const b = st.ball;
+    if (b.stuck) { b.x = st.px; b.y = g.py - 14; return; }
+    const steps = 3;
+    for (let s = 0; s < steps; s++) {
+      b.x += b.vx * dt / steps; b.y += b.vy * dt / steps;
+      if (b.x < 8) { b.x = 8; b.vx = Math.abs(b.vx); } if (b.x > GT.W - 8) { b.x = GT.W - 8; b.vx = -Math.abs(b.vx); }
+      if (b.y < 70) { b.y = 70; b.vy = Math.abs(b.vy); }
+      if (b.vy > 0 && b.y > g.py - 8 && b.y < g.py + 10 && Math.abs(b.x - st.px) < g.pw / 2 + 8) {
+        const off = (b.x - st.px) / (g.pw / 2), sp = Math.hypot(b.vx, b.vy);
+        b.vx = sp * off * .8; b.vy = -Math.sqrt(sp * sp - b.vx * b.vx); GT.sfx('tap');
+      }
+      const c = Math.floor((b.x - g.bx) / g.bw), r = Math.floor((b.y - g.by) / g.bh);
+      if (c >= 0 && c < COLS && r >= 0 && r < ROWS && st.bricks[r * COLS + c]) {
+        st.bricks[r * COLS + c] = 0; GT.add(10 * (ROWS - r) * st.level); GT.sfx('hit');
+        const cx = g.bx + (c + .5) * g.bw, cy = g.by + (r + .5) * g.bh;
+        if (Math.abs(b.x - cx) / g.bw > Math.abs(b.y - cy) / g.bh) b.vx *= -1; else b.vy *= -1;
+        const sp = Math.hypot(b.vx, b.vy), k = (sp + 6) / sp; b.vx *= k; b.vy *= k;
+        const nr = rowsCleared();
+        if (nr > st.rows) { st.rows = nr; GT.audio.layers(1 + nr); GT.add(100); GT.fact(nr < 4 ? 'Row cleared — another drum joins the beat.' : 'The whole pocket is rolling!', 1.8, 'ROW ' + nr); }
+        if (st.bricks.every(x => !x)) { st.level++; st.speed += 40; st.bricks = Array(ROWS * COLS).fill(1); st.rows = 0; GT.audio.layers(1); GT.add(500); GT.sfx('win'); GT.fact('Wall cleared! The next wall comes faster.', 2.5, 'LEVEL ' + st.level); serve(); return; }
+        break;
+      }
+    }
+    if (b.y > GT.H + 20) { if (GT.loseLife() > 0) serve(); }
+  },
+  draw(c, W, H) {
+    GT.cover(c, BG, 0, 0, W, H) || (c.fillStyle = '#222', c.fillRect(0, 0, W, H));
+    c.fillStyle = 'rgba(10,8,20,.62)'; c.fillRect(0, 0, W, H);
+    for (let r = 0; r < ROWS; r++) for (let k = 0; k < COLS; k++) {
+      if (!st.bricks[r * COLS + k]) continue;
+      const x = g.bx + k * g.bw, y = g.by + r * g.bh;
+      c.fillStyle = ROWCOL[r]; GT.rr(c, x + 2, y + 2, g.bw - 4, g.bh - 4, 6); c.fill();
+      if ((r + k) % 3 === 0) { // sponsor logo bricks
+        c.fillStyle = '#fff'; GT.rr(c, x + 5, y + 5, g.bw - 10, g.bh - 10, 4); c.fill();
+        const im = LOGOS[(r * 2 + k) % LOGOS.length];
+        if (im.complete && im.naturalWidth) { const h = g.bh - 12, w = Math.min(g.bw - 14, h * im.naturalWidth / im.naturalHeight); c.drawImage(im, x + g.bw / 2 - w / 2, y + 6, w, h); }
+      }
+    }
+    // paddle
+    c.fillStyle = '#ffd23f'; GT.rr(c, st.px - g.pw / 2, g.py, g.pw, 14, 7); c.fill();
+    c.fillStyle = '#14171d'; c.font = '900 9px Orbitron, monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GO-GO', st.px, g.py + 7);
+    // ball as a little record
+    const b = st.ball; c.fillStyle = '#111'; c.beginPath(); c.arc(b.x, b.y, 8, 0, 7); c.fill(); c.fillStyle = '#d21f3c'; c.beginPath(); c.arc(b.x, b.y, 3, 0, 7); c.fill();
+    if (b.stuck) { c.fillStyle = '#fff'; c.font = '800 12px Inter, sans-serif'; c.fillText('TAP THE PAD TO SERVE', W / 2, g.py - 40); }
+  },
+  hud: () => [['LEVEL', st.level], ['BEAT', (1 + Math.min(3, st.rows)) + '/4']],
+  save: () => st
+});
+window.GT_TEST_PLAY = () => { launch(); };
+</script></body></html>

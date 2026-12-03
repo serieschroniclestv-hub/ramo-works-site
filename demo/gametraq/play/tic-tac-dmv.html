@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Tic-Tac-DMV — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+<style>
+#ttt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 64px) 16px 20px;background:#f4efe6}
+#ttt .turn{font:900 16px Orbitron,monospace;color:#14171d;letter-spacing:.06em}
+#ttt .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:min(88vw,62vh,440px);aspect-ratio:1;background:#fff;border:4px solid #14171d;border-radius:14px;overflow:hidden}
+#ttt .c{border:3px solid #14171d;display:grid;place-items:center;cursor:pointer;background:#fff}
+#ttt .c:nth-child(-n+3){border-top:0}#ttt .c:nth-child(3n+1){border-left:0}#ttt .c:nth-child(3n){border-right:0}#ttt .c:nth-child(n+7){border-bottom:0}
+#ttt .c.win{background:#fff3c4}
+.star{width:62%;aspect-ratio:1;background:#d21f3c;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.bars{width:66%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;gap:12%}.bars i{display:block;height:20%;background:#d21f3c;border-radius:3px}
+#ttt .who{display:flex;gap:18px;color:#14171d;font:800 13px Inter,sans-serif}
+#ttt .who span{display:flex;align-items:center;gap:6px}#ttt .who .star,#ttt .who .bars{width:22px}
+.land #ttt{flex-direction:row}
+</style></head><body>
+<script src="gt.js"></script>
+<script>
+const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let st, root;
+const mark = v => v === 'S' ? '<div class="star"></div>' : v === 'B' ? '<div class="bars"><i></i><i></i></div>' : '';
+function winner(b) { for (const l of LINES) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[1]] === b[l[2]]) return [b[l[0]], l]; return b.every(Boolean) ? ['draw', []] : null; }
+function render(line = []) {
+  const cpu = GT.opts.mode !== 'pass';
+  root.innerHTML = `<div class="who"><span><div class="star"></div> STARS ${st.wins.S}</span><span>ROUND ${Math.min(3, st.round)} OF 3</span><span><div class="bars"><i></i><i></i></div> STRIPES ${st.wins.B}</span></div>
+    <div class="turn">${st.turn === 'S' ? 'STARS' : 'STRIPES'}${cpu && st.turn === 'B' ? ' (CPU) THINKING…' : ' — YOUR MOVE'}</div>
+    <div class="grid">${st.b.map((v, i) => `<div class="c ${line.includes(i) ? 'win' : ''}" data-i="${i}">${mark(v)}</div>`).join('')}</div>`;
+}
+function cpuMove() {
+  const b = st.b, free = b.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+  const find = who => { for (const i of free) { const t = b.slice(); t[i] = who; if (winner(t) && winner(t)[0] === who) return i; } return -1; };
+  let i = find('B');
+  if (i < 0) { i = find('S'); if (i >= 0 && !GT.hard && Math.random() < .45) i = -1; } // Easy CPU sometimes misses a block
+  if (i < 0 && GT.hard && !b[4]) i = 4;
+  if (i < 0) i = GT.pick(free);
+  play(i);
+}
+function play(i) {
+  if (st.b[i] || st.done) return;
+  st.b[i] = st.turn; GT.sfx('tap');
+  const w = winner(st.b);
+  if (w) {
+    st.done = true; render(w[1]);
+    if (w[0] !== 'draw') { st.wins[w[0]]++; if (w[0] === 'S') GT.add(300); GT.sfx(w[0] === 'S' || GT.opts.mode === 'pass' ? 'point' : 'bad'); }
+    else GT.add(100);
+    const msg = w[0] === 'draw' ? 'Draw!' : (w[0] === 'S' ? 'Stars' : 'Stripes') + ' take round ' + st.round;
+    GT.fact(msg, 1.6, 'ROUND ' + st.round);
+    setTimeout(nextRound, 1500); return;
+  }
+  st.turn = st.turn === 'S' ? 'B' : 'S'; render();
+  if (st.turn === 'B' && GT.opts.mode !== 'pass') setTimeout(() => GT.running && cpuMove(), 550);
+}
+function nextRound() {
+  if (st.wins.S >= 2 || st.wins.B >= 2 || st.round >= 3) {
+    const s = st.wins.S, b = st.wins.B, cpu = GT.opts.mode !== 'pass';
+    const msg = s > b ? 'Stars win the match ' + s + '–' + b : s < b ? 'Stripes win the match ' + b + '–' + s : 'Match tied ' + s + '–' + b;
+    if (s > b) GT.add(500);
+    GT.gameOver({ win: s > b || !cpu, title: s > b ? (cpu ? 'YOU WIN!' : 'STARS WIN!') : s < b ? (cpu ? 'CPU WINS' : 'STRIPES WIN!') : 'TIED', msg,
+      bonus: { head: 'BONUS', pts: 100, q: 'The three stars and two red stripes on the DC flag come from whose family coat of arms?', a: ['George Washington', 'Frederick Douglass', 'Pierre L\'Enfant'], correct: 0 } });
+    return;
+  }
+  st.round++; st.b = Array(9).fill(''); st.done = false; st.turn = st.round % 2 ? 'S' : 'B'; render();
+  if (st.turn === 'B' && GT.opts.mode !== 'pass') setTimeout(() => GT.running && cpuMove(), 650);
+}
+GT.boot({
+  id: 'tic-tac-dmv', title: 'Tic-Tac-<br>DMV', kicker: 'GameTraq · stars vs stripes', canvas: false, bg: 'assets/capitol-night-2.jpg',
+  sub: 'The DC flag, as a game: stars vs stripes.',
+  goal: 'Win 2 of 3 rounds by getting three in a row.',
+  how: ['You are Stars. Tap a square to place a star.', 'Three in a row — across, down or corner to corner — wins the round.', 'Best of three takes the match.'],
+  easy: 'CPU misses some blocks', hard: 'CPU plays sharp',
+  options: [{ key: 'mode', label: 'OPPONENT', choices: [{ v: 'cpu', label: 'VS CPU', desc: 'Play the computer' }, { v: 'pass', label: 'PASS & PLAY', desc: 'Two players, one phone' }] }],
+  intro: 'The DC flag\'s three stars and two stripes come from George Washington\'s family coat of arms.',
+  start(diff, opts, saved) {
+    if (!root) { root = document.createElement('div'); root.id = 'ttt'; GT.stage.appendChild(root);
+      root.addEventListener('click', e => { const c = e.target.closest('.c'); if (!c || !GT.running) return; if (GT.opts.mode !== 'pass' && st.turn === 'B') return; play(+c.dataset.i); }); }
+    st = saved || { b: Array(9).fill(''), turn: 'S', round: 1, wins: { S: 0, B: 0 }, done: false };
+    st.done = false; if (winner(st.b)) { st.b = Array(9).fill(''); }
+    render();
+    if (st.turn === 'B' && GT.opts.mode !== 'pass') setTimeout(cpuMove, 600);
+  },
+  hud: () => [['ROUND', Math.min(3, st.round) + '/3']],
+  save: () => st
+});
+</script></body></html>

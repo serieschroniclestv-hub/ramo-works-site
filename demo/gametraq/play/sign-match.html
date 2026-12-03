@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>DMV Sign Match — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+// Tiles: [label, sub, background, text color]
+const FACES = [
+  ['U ST', 'NW', '#0f6b3a', '#fff'], ['14TH', 'ST NW', '#0f6b3a', '#fff'], ['GA AVE', 'NW', '#0f6b3a', '#fff'], ['H ST', 'NE', '#0f6b3a', '#fff'],
+  ['M', 'METRO', '#14171d', '#fff'], ['★★★', 'DC FLAG', '#fff', '#d21f3c'], ['STOP', '', '#d21f3c', '#fff'], ['ONE', 'WAY →', '#14171d', '#fff'],
+  ['MD', '★ STATE', '#ffd23f', '#14171d'], ['VA', 'STATE', '#1d3e8a', '#fff'], ['DC', 'WARD 1', '#d21f3c', '#fff'], ['CIRC', 'BUS', '#c98a00', '#fff'],
+  ['BIKE', 'LANE', '#1f7a4a', '#fff'], ['I-295', '', '#1d3e8a', '#fff'], ['K ST', 'NW', '#0f6b3a', '#fff'], ['RIVER', 'ANACOSTIA', '#5a3a1a', '#fff'],
+  ['MASS', 'AVE NW', '#0f6b3a', '#fff'], ['RFK', 'EXIT', '#0f6b3a', '#fff'], ['NO', 'PARKING', '#fff', '#d21f3c'], ['SLOW', 'SCHOOL', '#ffd23f', '#14171d'],
+  ['GOGO', 'BEAT', '#14171d', '#ffd23f'], ['7TH', 'ST NW', '#0f6b3a', '#fff']
+];
+// layouts in half-tile units: [layer, x, y]
+function layout(hard) {
+  const p = [];
+  const rect = (l, cols, rows, ox, oy) => { for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) p.push([l, ox + x * 2, oy + y * 2]); };
+  if (!hard) { rect(0, 6, 4, 0, 0); rect(1, 4, 4, 2, 0); rect(2, 2, 2, 4, 2); }                    // 24+16+4 = 44 tiles
+  else { rect(0, 6, 7, 0, 0); rect(1, 6, 5, 0, 2); rect(2, 4, 3, 2, 4); rect(3, 2, 2, 4, 5); rect(4, 1, 1, 5, 6); } // 42+30+12+4+1 = 89 → drop 1
+  if (hard) p.pop();
+  return p;
+}
+const over = (a, b) => Math.abs(a[1] - b[1]) < 2 && Math.abs(a[2] - b[2]) < 2;
+function freeIn(tiles, i, gone) {
+  const t = tiles[i];
+  for (let j = 0; j < tiles.length; j++) { if (gone[j] || j === i) continue; const u = tiles[j]; if (u[0] === t[0] + 1 && over(t, u)) return false; }
+  let L = true, R = true;
+  for (let j = 0; j < tiles.length; j++) { if (gone[j] || j === i) continue; const u = tiles[j]; if (u[0] !== t[0] || Math.abs(u[2] - t[2]) >= 2) continue; if (u[1] === t[1] - 2) L = false; if (u[1] === t[1] + 2) R = false; }
+  return L || R;
+}
+// assign faces by simulating a full clear, so the deal is always solvable
+function deal(tiles) {
+  for (let tries = 0; tries < 50; tries++) {
+    const gone = tiles.map(() => false), face = tiles.map(() => -1); let left = tiles.length, ok = true, k = 0;
+    const kinds = GT.shuffle([...Array(FACES.length).keys()]);
+    while (left) {
+      const free = tiles.map((_, i) => i).filter(i => !gone[i] && freeIn(tiles, i, gone));
+      if (free.length < 2) { ok = false; break; }
+      GT.shuffle(free); const f = kinds[(k++ >> 1) % kinds.length];
+      face[free[0]] = face[free[1]] = f; gone[free[0]] = gone[free[1]] = true; left -= 2;
+    }
+    if (ok) return face;
+  }
+}
+let st, sel = -1, geo = {}, hintT = 0, hintPair = [];
+function computeGeo() {
+  const tiles = st.tiles, maxX = Math.max(...tiles.map(t => t[1])) + 2, maxY = Math.max(...tiles.map(t => t[2])) + 2;
+  const W = GT.W, H = GT.H, top = 70, bot = 20;
+  const u = Math.min((W - 24) / (maxX + 1.2), (H - top - bot) / (maxY * 1.3 + 1.2));
+  geo = { u, tw: u * 2, th: u * 2.6, ox: (W - maxX * u) / 2, oy: top + ((H - top - bot) - maxY * u * 1.3) / 2, lift: u * .32 };
+}
+function tileRect(t) { return [geo.ox + t[1] * geo.u - t[0] * geo.lift, geo.oy + t[2] * geo.u * 1.3 - t[0] * geo.lift, geo.tw - 2, geo.th - 2]; }
+function freeTiles() { return st.tiles.map((_, i) => i).filter(i => !st.gone[i] && freeIn(st.tiles, i, st.gone)); }
+function hasMove() { const f = freeTiles(); for (let a = 0; a < f.length; a++) for (let b = a + 1; b < f.length; b++) if (st.face[f[a]] === st.face[f[b]]) return [f[a], f[b]]; return null; }
+function reshuffle() {
+  const live = st.tiles.map((_, i) => i).filter(i => !st.gone[i]);
+  const sub = live.map(i => st.tiles[i]), f = deal(sub);
+  if (f) live.forEach((i, k) => st.face[i] = f[k]);
+  GT.add(-50); GT.fact('No matches left — the stack was reshuffled (−50).', 2.5, 'RESHUFFLE');
+}
+GT.boot({
+  id: 'sign-match', title: 'DMV Sign<br>Match', kicker: 'GameTraq · tile match', bg: 'assets/penn-11th.jpg',
+  sub: 'Clear the stack of DMV street signs, two at a time.',
+  goal: 'Clear every tile from the stack.',
+  how: ['Tap two matching signs to clear them.', 'A tile is free only if nothing sits on it and its left or right side is open.', 'Stuck? The stack reshuffles for −50.'],
+  easy: '44 tiles', hard: '88 tiles, taller stack',
+  start(diff, opts, saved) {
+    sel = -1;
+    if (saved) st = saved;
+    else { const tiles = layout(diff === 'hard'); st = { tiles, face: deal(tiles), gone: tiles.map(() => false), t: 0, pairs: 0 }; }
+    computeGeo();
+  },
+  resize() { if (st) computeGeo(); },
+  update(dt) { st.t += dt; if (hintT > 0) hintT -= dt; },
+  down(x, y) {
+    const order = st.tiles.map((t, i) => i).filter(i => !st.gone[i]).sort((a, b) => st.tiles[b][0] - st.tiles[a][0] || st.tiles[b][2] - st.tiles[a][2]);
+    for (const i of order) {
+      const [rx, ry, rw, rh] = tileRect(st.tiles[i]);
+      if (x >= rx && x <= rx + rw && y >= ry && y <= ry + rh) { pick(i); return; }
+    }
+  },
+  draw(c, W, H) {
+    c.fillStyle = '#1b2a22'; c.fillRect(0, 0, W, H);
+    const g = c.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, Math.max(W, H)); g.addColorStop(0, '#2f5a43'); g.addColorStop(1, '#0d1712'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const free = new Set(freeTiles());
+    const order = st.tiles.map((t, i) => i).filter(i => !st.gone[i]).sort((a, b) => st.tiles[a][0] - st.tiles[b][0] || st.tiles[a][2] - st.tiles[b][2] || st.tiles[a][1] - st.tiles[b][1]);
+    for (const i of order) {
+      const [x, y, w, h] = tileRect(st.tiles[i]), f = FACES[st.face[i]];
+      c.fillStyle = '#6b5a3c'; GT.rr(c, x + geo.lift * .8, y + geo.lift * .8, w, h, 6); c.fill();
+      c.fillStyle = '#f4efe6'; GT.rr(c, x, y, w, h, 6); c.fill();
+      c.fillStyle = f[2]; GT.rr(c, x + 3, y + 3, w - 6, h - 6, 4); c.fill();
+      if (f[2] === '#fff') { c.strokeStyle = '#d21f3c'; c.lineWidth = 2; c.stroke(); }
+      c.fillStyle = f[3]; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = `900 ${Math.min(w * .3, f[0].length > 4 ? w * .22 : w * .3)}px Archivo, sans-serif`; c.fillText(f[0], x + w / 2, y + h * (f[1] ? .42 : .5));
+      if (f[1]) { c.font = `800 ${w * .13}px Inter, sans-serif`; c.fillText(f[1], x + w / 2, y + h * .7); }
+      if (!free.has(i)) { c.fillStyle = 'rgba(0,0,0,.32)'; GT.rr(c, x, y, w, h, 6); c.fill(); }
+      if (i === sel || (hintT > 0 && hintPair.includes(i))) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; GT.rr(c, x, y, w, h, 6); c.stroke(); }
+    }
+  },
+  hud: () => [['LEFT', st.gone.filter(g => !g).length], ['TIME', Math.floor(st.t) + 's']],
+  save: () => st
+});
+function pick(i) {
+  if (!freeIn(st.tiles, i, st.gone)) { GT.sfx('bad'); return; }
+  if (sel === -1 || sel === i) { sel = sel === i ? -1 : i; GT.sfx('tap'); return; }
+  if (st.face[sel] === st.face[i]) {
+    st.gone[sel] = st.gone[i] = true; sel = -1; st.pairs++; GT.add(20 + (GT.hard ? 10 : 0)); GT.sfx('point');
+    if (st.gone.every(Boolean)) { GT.add(Math.max(0, 900 - Math.round(st.t) * 2)); GT.gameOver({ win: true, title: 'STACK CLEARED!', msg: `${st.pairs} pairs in ${Math.round(st.t)}s` }); return; }
+    if (!hasMove()) reshuffle();
+  } else { sel = i; GT.sfx('tap'); }
+}
+window.GT_TEST_PLAY = () => { const m = hasMove(); if (m) { pick(m[0]); pick(m[1]); } hintPair = hasMove() || []; hintT = 2; };
+</script></body></html>

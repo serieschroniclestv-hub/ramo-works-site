@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Corner Pocket — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+const TL = 1000, TW = 500, R = 14, PR = 27, SHOTS = 12;
+const POCKETS = [[0, 0], [TL / 2, -6], [TL, 0], [0, TW], [TL / 2, TW + 6], [TL, TW]];
+const COLORS = ['#fff', '#f1c40f', '#2a5bd7', '#d21f3c', '#8a3ab9', '#e06a1a', '#1f7a4a', '#7a2a1a', '#111', '#f1c40f'];
+const LOGO = GT.img('assets/logo-hr-records.png');
+let st, T = {}, drag = null;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function today() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function rack() {
+  const day = today(); let h = 0; for (const ch of day) h = h * 31 + ch.charCodeAt(0) | 0; const r = rng(h);
+  const balls = [{ n: 0, x: 250, y: TW / 2 + (r() - .5) * 80, vx: 0, vy: 0 }];
+  const ax = 700 + r() * 60, order = [1, 2, 3, 4, 9, 5, 6, 7, 8]; let k = 0;
+  for (let col = 0; col < 5 && k < 9; col++) for (let row = 0; row <= Math.min(col, 4 - col) && k < 9; row++) {
+    const cnt = Math.min(col, 4 - col) + 1; balls.push({ n: order[k++], x: ax + col * R * 1.75, y: TW / 2 + (row - (cnt - 1) / 2) * R * 2.05, vx: 0, vy: 0 }); }
+  return { balls, day };
+}
+function geo() {
+  const W = GT.W, H = GT.H, port = H > W, top = 70, bot = 14, rail = 26;
+  const aw = W - 16, ah = H - top - bot;
+  const s = port ? Math.min(aw / (TW + rail * 2), ah / (TL + rail * 2)) : Math.min(aw / (TL + rail * 2), ah / (TW + rail * 2));
+  T = { port, s, rail, cx: W / 2, cy: top + ah / 2 };
+}
+// table coords -> screen
+function toS(x, y) { const { s, cx, cy, port } = T, dx = (x - TL / 2) * s, dy = (y - TW / 2) * s; return port ? [cx - dy, cy + dx] : [cx + dx, cy + dy]; }
+function toT(sx, sy) { const { s, cx, cy, port } = T, a = (sx - cx) / s, b = (sy - cy) / s; return port ? [TL / 2 + b, TW / 2 - a] : [TL / 2 + a, TW / 2 + b]; }
+const moving = () => st.balls.some(b => Math.hypot(b.vx, b.vy) > 2);
+function step(dt) {
+  const bs = st.balls;
+  for (const b of bs) { b.x += b.vx * dt; b.y += b.vy * dt; const sp = Math.hypot(b.vx, b.vy); if (sp > 0) { const ns = Math.max(0, sp - 260 * dt); b.vx *= ns / sp; b.vy *= ns / sp; }
+    for (const [px, py] of POCKETS) if (Math.hypot(b.x - px, b.y - py) < PR) { b.pocket = true; }
+    if (!b.pocket) { if (b.x < R) { b.x = R; b.vx = Math.abs(b.vx) * .8; } if (b.x > TL - R) { b.x = TL - R; b.vx = -Math.abs(b.vx) * .8; } if (b.y < R) { b.y = R; b.vy = Math.abs(b.vy) * .8; } if (b.y > TW - R) { b.y = TW - R; b.vy = -Math.abs(b.vy) * .8; } } }
+  for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
+    const a = bs[i], b = bs[j]; if (a.pocket || b.pocket) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+    if (d < R * 2 && d > 0) { const nx = dx / d, ny = dy / d, ov = R * 2 - d; a.x -= nx * ov / 2; a.y -= ny * ov / 2; b.x += nx * ov / 2; b.y += ny * ov / 2;
+      const p = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny; if (p > 0) { a.vx -= p * nx * .96; a.vy -= p * ny * .96; b.vx += p * nx * .96; b.vy += p * ny * .96; if (p > 80) GT.sfx('tap'); } } }
+  for (const b of bs.filter(b => b.pocket)) {
+    if (b.n === 0) { st.scratch = true; b.pocket = false; b.x = 250; b.y = TW / 2; b.vx = b.vy = 0; b.hidden = true; continue; }
+    st.potted.push(b.n); st.shotPots++; GT.add(100 + (st.shotPots - 1) * 50); GT.sfx('point');
+  }
+  st.balls = bs.filter(b => !b.pocket);
+}
+function shotDone() {
+  const cue = st.balls.find(b => b.n === 0);
+  if (st.scratch) { GT.add(-25); GT.fact('Scratch! −25. The cue ball goes back to the spot.', 1.8, 'SCRATCH'); GT.sfx('bad'); cue.hidden = false;
+    while (st.balls.some(b => b !== cue && Math.hypot(b.x - cue.x, b.y - cue.y) < R * 2.2)) cue.x -= R; }
+  else if (st.shotPots >= 2) GT.fact(`${st.shotPots} in one shot! Combo bonus.`, 1.6, 'NICE');
+  st.scratch = false; st.shotPots = 0; st.rolling = false;
+  if (st.balls.length === 1) { GT.add((SHOTS - st.shots) * 75); GT.gameOver({ win: true, title: 'TABLE CLEARED!', msg: `Daily challenge ${st.day} · ${st.shots} shots` }); return; }
+  if (st.shots >= SHOTS) GT.gameOver({ title: 'OUT OF SHOTS', msg: `Daily challenge ${st.day} · ${st.potted.length} of 9 sunk` });
+}
+function strike(dx, dy, pow) { const cue = st.balls.find(b => b.n === 0), d = Math.hypot(dx, dy) || 1, v = 250 + pow * 1250; cue.vx = dx / d * v; cue.vy = dy / d * v; st.shots++; st.rolling = true; GT.sfx('hit'); }
+GT.boot({
+  id: 'corner-pocket', title: 'Corner<br>Pocket', kicker: 'GameTraq · daily pool challenge', bg: 'assets/fourteenth-retail.jpg',
+  sub: 'Everyone gets the same rack today. 12 shots. Clear it.',
+  goal: 'Sink all 9 balls in 12 shots. Everyone plays the same rack each day.',
+  how: ['Touch the table and pull back away from where you want to shoot.', 'Pull farther for more power. Let go to shoot.', 'Each ball is +100, with a bonus for 2 or more in one shot.', 'Sink the cue ball and it\'s a scratch: −25.'],
+  easy: 'Long aiming guide', hard: 'Short aiming guide',
+  start(diff, opts, saved) {
+    drag = null; geo();
+    if (saved) { st = saved; st.balls.forEach(b => { b.vx = b.vy = 0; b.hidden = false; }); st.rolling = false; }
+    else { const r = rack(); st = { balls: r.balls, day: r.day, shots: 0, potted: [], shotPots: 0, scratch: false, rolling: false }; }
+  },
+  resize() { geo(); },
+  down(x, y) { if (st.rolling) return; drag = { s: toT(x, y), c: toT(x, y) }; },
+  move(x, y) { if (drag) drag.c = toT(x, y); },
+  up() { if (!drag) return; const dx = drag.s[0] - drag.c[0], dy = drag.s[1] - drag.c[1], pow = Math.min(1, Math.hypot(dx, dy) / 260); drag = null; if (pow > .05) strike(dx, dy, pow); },
+  update(dt) { if (!st.rolling) return; for (let i = 0; i < 6; i++) step(dt / 6); if (!moving()) shotDone(); },
+  draw(c, W, H) {
+    c.fillStyle = '#1a120c'; c.fillRect(0, 0, W, H);
+    const { s, rail } = T, [x0, y0] = toS(-rail, -rail), [x1, y1] = toS(TL + rail, TW + rail);
+    const L = Math.min(x0, x1), Tp = Math.min(y0, y1), Wd = Math.abs(x1 - x0), Ht = Math.abs(y1 - y0);
+    c.fillStyle = '#6b3f1f'; GT.rr(c, L, Tp, Wd, Ht, 18 * s); c.fill();
+    const [f0x, f0y] = toS(0, 0), [f1x, f1y] = toS(TL, TW), fl = Math.min(f0x, f1x), ft = Math.min(f0y, f1y), fw = Math.abs(f1x - f0x), fh = Math.abs(f1y - f0y);
+    const gr = c.createRadialGradient(fl + fw / 2, ft + fh / 2, 10, fl + fw / 2, ft + fh / 2, Math.max(fw, fh) * .7); gr.addColorStop(0, '#1f8a55'); gr.addColorStop(1, '#0f5a35'); c.fillStyle = gr; c.fillRect(fl, ft, fw, fh);
+    if (LOGO.complete && LOGO.naturalWidth) { c.globalAlpha = .13; const ls = Math.min(fw, fh) * .45; c.drawImage(LOGO, fl + fw / 2 - ls / 2, ft + fh / 2 - ls / 2, ls, ls); c.globalAlpha = 1; }
+    c.fillStyle = '#0a0a0a'; POCKETS.forEach(([px, py]) => { const [sx, sy] = toS(px, py); c.beginPath(); c.arc(sx, sy, PR * s, 0, 7); c.fill(); });
+    const cue = st.balls.find(b => b.n === 0);
+    if (drag && cue && !st.rolling) { const dx = drag.s[0] - drag.c[0], dy = drag.s[1] - drag.c[1], d = Math.hypot(dx, dy);
+      if (d > 4) { const len = GT.hard ? 120 : 520, [ax, ay] = toS(cue.x, cue.y), [bx, by] = toS(cue.x + dx / d * len, cue.y + dy / d * len);
+        c.setLineDash([6, 6]); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.setLineDash([]);
+        const pull = Math.min(260, d), [cx1, cy1] = toS(cue.x - dx / d * (R + 6 + pull * .4), cue.y - dy / d * (R + 6 + pull * .4)), [cx2, cy2] = toS(cue.x - dx / d * (R + 300 + pull * .4), cue.y - dy / d * (R + 300 + pull * .4));
+        c.strokeStyle = '#d9b77a'; c.lineWidth = 7 * s + 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx1, cy1); c.lineTo(cx2, cy2); c.stroke();
+        c.fillStyle = '#fff'; c.font = '800 12px Inter'; c.textAlign = 'center'; c.fillText('POWER ' + Math.round(Math.min(1, d / 260) * 100) + '%', W / 2, Tp - 6 > 70 ? Tp - 6 : Tp + Ht + 14); } }
+    st.balls.forEach(b => { if (b.hidden) return; const [x, y] = toS(b.x, b.y), r = R * s;
+      c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(x + 2, y + 3, r, 0, 7); c.fill();
+      c.fillStyle = COLORS[b.n]; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+      if (b.n === 9) { c.fillStyle = '#fff'; c.fillRect(x - r, y - r * .45, r * 2, r * .9); c.fillStyle = '#f1c40f'; c.fillRect(x - r * .9, y - r * .45, r * 1.8, r * .9); c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.fillStyle = '#fff'; c.fillRect(x - r, y - r, r * 2, r * .55); c.fillRect(x - r, y + r * .45, r * 2, r * .55); c.restore(); }
+      if (b.n) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r * .5, 0, 7); c.fill(); c.fillStyle = '#111'; c.font = `900 ${r * .7}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(b.n, x, y + .5); }
+      c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.arc(x - r * .35, y - r * .35, r * .25, 0, 7); c.fill(); });
+  },
+  hud: () => [['SHOTS', (SHOTS - st.shots) + ' LEFT'], ['SUNK', st.potted.length + '/9']],
+  save: () => st
+});
+window.GT_TEST_PLAY = () => { const cue = st.balls.find(b => b.n === 0); strike(1, 0, .8); };
+</script></body></html>

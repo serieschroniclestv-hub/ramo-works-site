@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>DC Rat Race — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script src="maze.js"></script>
+<script>
+// Capitol Hill around Eastern Market, seen from above. # = rowhouse block, . = crumb, o = half-smoke, ' ' = open street
+const MAP = [
+  '###############',
+  '#......#......#',
+  '#o##.#.#.#.##o#',
+  '#.............#',
+  '#.##.##.##.##.#',
+  '#....#...#....#',
+  '####.#.#.#.####',
+  '#......#......#',
+  '#.###.###.###.#',
+  '#.###.###.###.#',
+  '#.............#',
+  '#.##.#####.##.#',
+  '#o...#...#...o#',
+  '###.#.#.#.#.###',
+  '#...#.....#...#',
+  '#......P......#',
+  '###############'
+];
+const ROWS_NAMES = { 1: 'E CAPITOL ST', 3: 'A ST SE', 7: 'C ST SE', 10: 'PENNSYLVANIA AVE SE', 12: 'D ST SE', 15: 'E ST SE' };
+const COLS_NAMES = { 1: '4TH ST', 4: '6TH ST', 7: '7TH ST', 10: '8TH ST', 13: '11TH ST' };
+const W = 15, H = MAP.length;
+let st, g = {}, sw = null;
+const wall = (c, r) => c < 0 || r < 0 || c >= W || r >= H || MAP[r][c] === '#';
+const open = (c, r) => !wall(c, r);
+function fresh() {
+  const crumbs = {};
+  MAP.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '.') crumbs[c + ',' + r] = 1; if (ch === 'o') crumbs[c + ',' + r] = 2; }));
+  return crumbs;
+}
+function place() {
+  st.p = { x: 7, y: 15, dir: [0, 0], next: null, sp: 4.6 };
+  const sp = (GT.hard ? 4.2 : 3.4) * (1 + (st.level - 1) * .06);
+  st.rats = [[6, 5, 'Splash'], [7, 5, 'Scrap'], [8, 5, 'Ember'], [7, 3, 'Nibbles']].slice(0, GT.hard ? 4 : 3).map(([x, y, n], i) => ({ x, y, dir: [0, 0], sp, n, delay: i * 2.2, scared: false }));
+  st.fright = 0;
+}
+function geo() { const Wd = GT.W, Ht = GT.H, top = 66, bot = Math.min(Ht * .22, 150) + 22; const t = Math.min((Wd - 12) / W, (Ht - top - bot) / H); g = { t, ox: (Wd - t * W) / 2, oy: top + ((Ht - top - bot) - t * H) / 2 }; }
+const chase = Maze.chooser(open, e => { const p = st.p; if (e.n === 'Splash') return [p.x + p.dir[0] * 3, p.y + p.dir[1] * 3]; if (e.n === 'Ember' && Math.hypot(e.x - p.x, e.y - p.y) < 4) return [1, 15]; return [p.x, p.y]; }, GT.hard ? .08 : .3);
+GT.boot({
+  id: 'dc-rat-race', title: 'DC Rat<br>Race', kicker: 'GameTraq · Capitol Hill · Eastern Market', bg: 'assets/capitol-night-2.jpg', lives: 3, pad: 'steer', padLabel: 'DRAG TO STEER',
+  sub: 'Clear the crumbs on Capitol Hill before the rats catch you.',
+  goal: 'Pick up every crumb on the map. Grab a half-smoke to turn the chase around.',
+  how: ['Drag on the pad (or swipe) to turn at the next corner.', 'Rats chase you. If one catches you, you lose a heart. You have 3.', 'Eat a half-smoke: for a few seconds the rats run from you — catch them for points.'],
+  easy: '3 rats, slower', hard: '4 rats, faster and smarter',
+  intro: 'Eastern Market has been Capitol Hill\'s public market since 1873.',
+  start(diff, opts, saved) {
+    geo();
+    if (saved) st = saved; else { st = { crumbs: fresh(), level: 1, eaten: 0 }; place(); }
+  },
+  resize() { geo(); },
+  padMove(x, y) { Maze.steer(st.p, x, y); },
+  down(x, y) { sw = [x, y]; }, up(x, y) { if (!sw) return; const dx = x - sw[0], dy = y - sw[1]; sw = null; if (Math.hypot(dx, dy) > 20) Maze.steer(st.p, dx, dy); },
+  key(k, d) { if (d) Maze.key(st.p, k); },
+  update(dt) {
+    const p = st.p;
+    Maze.move(p, dt, open, null, (e, c, r) => {
+      const k = c + ',' + r, v = st.crumbs[k]; if (!v) return;
+      delete st.crumbs[k];
+      if (v === 1) { GT.add(10); if (Math.random() < .3) GT.sfx('tap'); }
+      else { GT.add(50); st.fright = GT.hard ? 5 : 7; st.chain = 0; st.rats.forEach(r => { r.scared = true; r.dir = [-r.dir[0], -r.dir[1]]; }); GT.sfx('point'); GT.fact('Half-smoke! The rats run from you now.', 1.5, 'HALF-SMOKE'); }
+      if (!Object.keys(st.crumbs).length) { st.level++; GT.add(500); GT.sfx('win'); GT.fact('Block cleared! The rats get faster.', 2.5, 'LEVEL ' + st.level); st.crumbs = fresh(); place(); }
+    });
+    if (st.fright > 0) { st.fright -= dt; if (st.fright <= 0) st.rats.forEach(r => r.scared = false); }
+    for (const r of st.rats) {
+      if (r.delay > 0) { r.delay -= dt; continue; }
+      if (r.home) { r.home -= dt; if (r.home <= 0) { r.home = 0; r.x = 7; r.y = 5; r.scared = false; } continue; }
+      const base = r.sp * (r.scared ? .55 : 1);
+      const sp0 = r.sp; r.sp = base; Maze.move(r, dt, open, chase); r.sp = sp0;
+      if (Math.hypot(r.x - p.x, r.y - p.y) < .6) {
+        if (r.scared) { st.chain = (st.chain || 0) + 1; GT.add(200 * st.chain); GT.sfx('point'); r.home = 3; r.x = -5; r.y = -5; }
+        else { GT.sfx('die'); if (GT.loseLife() > 0) place(); return; }
+      }
+    }
+  },
+  draw(c, Wd, Ht) {
+    c.fillStyle = '#1c1f24'; c.fillRect(0, 0, Wd, Ht);
+    const { t, ox, oy } = g, now = performance.now() / 1000;
+    // streets
+    c.fillStyle = '#3a3d42'; c.fillRect(ox, oy, t * W, t * H);
+    // rowhouse blocks from above: roofs in brick, slate and tar
+    for (let r = 0; r < H; r++) for (let k = 0; k < W; k++) if (wall(k, r)) {
+      const x = ox + k * t, y = oy + r * t, hsh = (k * 7 + r * 13) % 5;
+      c.fillStyle = ['#7a4a3a', '#5a5f66', '#8a5a40', '#4d4f52', '#6e3f33'][hsh]; c.fillRect(x, y, t + .5, t + .5);
+      c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x, y + t * .5, t, 1); c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(x + t * .15, y + t * .15, t * .25, t * .2);
+      if (hsh === 2) { c.fillStyle = '#2e6b3f'; c.beginPath(); c.arc(x + t * .7, y + t * .65, t * .22, 0, 7); c.fill(); }
+    }
+    // Eastern Market roof in the middle
+    c.fillStyle = '#9c3b2a'; c.fillRect(ox + 6 * t, oy + 8 * t, t * 3, t * 2); c.fillStyle = '#c4553a'; c.fillRect(ox + 6.2 * t, oy + 8.2 * t, t * 2.6, t * .5); c.fillStyle = '#fff'; c.font = `800 ${t * .3}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('EASTERN', ox + 7.5 * t, oy + 9 * t); c.fillText('MARKET', ox + 7.5 * t, oy + 9.4 * t);
+    // street names
+    c.fillStyle = 'rgba(255,255,255,.35)'; c.font = `700 ${Math.max(7, t * .3)}px Inter`;
+    Object.entries(ROWS_NAMES).forEach(([r, n]) => c.fillText(n, ox + W * t / 2, oy + (+r + .5) * t + t * .32));
+    Object.entries(COLS_NAMES).forEach(([k, n]) => { c.save(); c.translate(ox + (+k + .5) * t + t * .32, oy + H * t * .3); c.rotate(-Math.PI / 2); c.fillText(n, 0, 0); c.restore(); });
+    // crumbs + half-smokes
+    for (const k in st.crumbs) { const [cc, rr] = k.split(',').map(Number), x = ox + (cc + .5) * t, y = oy + (rr + .5) * t;
+      if (st.crumbs[k] === 1) { c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x, y, t * .1, 0, 7); c.fill(); }
+      else { const b = 1 + Math.sin(now * 6) * .1; c.fillStyle = '#e8c58a'; GT.rr(c, x - t * .38 * b, y - t * .14, t * .76 * b, t * .28, t * .14); c.fill(); c.fillStyle = '#b0472a'; GT.rr(c, x - t * .3 * b, y - t * .08, t * .6 * b, t * .16, t * .08); c.fill(); } }
+    // rats
+    st.rats.forEach(r => { const x = ox + (r.x + .5) * t, y = oy + (r.y + .5) * t; if (r.x < 0) return;
+      const ang = Math.atan2(r.dir[1], r.dir[0] || (r.dir[1] ? 0 : 1)), flash = r.scared && st.fright < 2 && Math.floor(now * 8) % 2;
+      c.save(); c.translate(x, y); c.rotate(ang);
+      c.strokeStyle = '#c99590'; c.lineWidth = t * .07; c.beginPath(); c.moveTo(-t * .3, 0); c.quadraticCurveTo(-t * .55, t * .2 * Math.sin(now * 10), -t * .7, 0); c.stroke();
+      c.fillStyle = r.scared ? (flash ? '#fff' : '#3d5bd9') : '#6b5e52'; c.beginPath(); c.ellipse(0, 0, t * .36, t * .24, 0, 0, 7); c.fill();
+      c.beginPath(); c.ellipse(t * .3, 0, t * .17, t * .13, 0, 0, 7); c.fill();
+      c.fillStyle = '#c99590'; c.beginPath(); c.arc(t * .22, -t * .17, t * .08, 0, 7); c.arc(t * .22, t * .17, t * .08, 0, 7); c.fill();
+      c.fillStyle = '#000'; c.beginPath(); c.arc(t * .36, -t * .07, t * .035, 0, 7); c.arc(t * .36, t * .07, t * .035, 0, 7); c.fill();
+      c.restore(); });
+    // the muncher
+    const p = st.p, x = ox + (p.x + .5) * t, y = oy + (p.y + .5) * t, mouth = .25 + .25 * Math.abs(Math.sin(now * 12)), a = Math.atan2(p.dir[1], p.dir[0] || (p.dir[1] ? 0 : 1));
+    c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(x, y); c.arc(x, y, t * .42, a + mouth, a + Math.PI * 2 - mouth); c.closePath(); c.fill();
+    c.fillStyle = '#d21f3c'; c.beginPath(); c.arc(x, y, t * .42, a + Math.PI * .55, a + Math.PI * 1.45); c.lineTo(x, y); c.fill(); // DC red cap
+  },
+  hud: () => [['LEVEL', st.level], ['CRUMBS', Object.keys(st.crumbs).length]],
+  save: () => st
+});
+window.GT_TEST_PLAY = () => { st.p.next = [1, 0]; };
+window.GT_TEST_MAP = () => { const all = []; MAP.forEach((row, r) => [...row].forEach((ch, c) => { if (ch !== '#') all.push(c + ',' + r); })); const seen = Maze.reachable(W, H, open, 7, 15); return { open: all.length, reach: seen.size, rows: MAP.map(r => r.length) }; };
+</script></body></html>

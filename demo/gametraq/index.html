@@ -1270,6 +1270,192 @@
 .fbar-mark span{display:block;font-family:Inter,system-ui,sans-serif;font-size:7px;letter-spacing:.3em;color:#ffd23f;margin-top:2px}
 .logo-lockup h1{font-size:1.5rem;line-height:1.05}
 </style>
+<link rel="stylesheet" href="../../gametraq/dash/dash.css?v=1" />
+<section id="gtdash" aria-label="GameTraq dashboard">
+  <div class="wrap">
+
+    <!-- app bar: brand + your profile -->
+    <div class="gd-top">
+      <div class="gd-brand">
+        <span class="gd-logo" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M7 10 h16 a6 6 0 0 1 6 6 v3 a4.5 4.5 0 0 1-7.8 3 L19 19 H11 l-2.2 3 A4.5 4.5 0 0 1 1 19 v-3 a6 6 0 0 1 6-6 Z" fill="none" stroke="#fff" stroke-width="2.2" transform="translate(0,1) scale(0.94)"/><line x1="8.5" y1="12.5" x2="8.5" y2="18.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><line x1="5.5" y1="15.5" x2="11.5" y2="15.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="20.5" cy="13.5" r="1.7" fill="#e8b64c"/><circle cx="24" cy="17" r="1.7" fill="#fff"/></svg></span>
+        <span><small>Ramo Works presents</small><b>Game<span>Traq</span></b></span>
+      </div>
+      <div class="gd-profile">
+        <span class="gd-avatar" id="gd-avatar" aria-hidden="true">?</span>
+        <span class="gd-profile-txt"><b id="gd-player-name">Playing as guest</b><small id="gd-player-sub">No account needed — code + name, you're in</small></span>
+        <button type="button" class="gd-signin" id="gd-signin">Sign in</button>
+        <button type="button" class="gd-signin ghost" id="gd-edit" hidden>Edit profile</button>
+      </div>
+    </div>
+    <!-- the page's own profile + settings panel moves in here (dash.js) -->
+    <div class="gd-slot" id="gd-profile-slot"></div>
+
+    <!-- your points -->
+    <div class="gd-points" id="gd-points" role="button" tabindex="0" aria-label="Your points — tap for missions and history">
+      <div class="gp-num"><small>Your points</small><b><span id="gd-points-val">0</span> <span>pts</span></b></div>
+      <p class="gp-note">One points total, one leaderboard — trivia, the cabinet, every game in the room feeds the same board.</p>
+      <a href="#board">Leaderboard ↓</a>
+    </div>
+    <!-- the page's own points panel moves in here (dash.js) -->
+    <div class="gd-slot" id="gd-points-slot"></div>
+
+    <!-- continue / jump back in -->
+    <div class="gd-continue">
+      <div class="gc-in">
+        <p class="gc-kicker">Jump back in</p>
+        <h3>DC Bar Trivia — tonight's round</h3>
+        <div class="gc-meta"><span>Solo or in the room</span><span>On your phone</span><span>Points count</span></div>
+        <a class="gd-playbtn" href="play/bar-trivia.html">▶ Play now</a>
+      </div>
+      <img src="../../gametraq/dash/game-trivia.svg" alt="Illustration of a trivia night in a DC bar — friends at a table cheering under a big glowing question mark, the Capitol dome through the window" />
+    </div>
+
+    <!-- join (biggest) + host -->
+    <div class="gd-actions">
+      <form class="gd-join" id="gd-join">
+        <h3>Join with a code</h3>
+        <p>The host shows a code in the room. Type it, add your name — you're on the board.</p>
+        <div class="gj-row">
+          <input id="gd-code" type="text" inputmode="text" autocomplete="off" placeholder="CODE" maxlength="10" aria-label="Game code" />
+          <input id="gd-join-name" type="text" autocomplete="off" placeholder="Your name" maxlength="30" aria-label="Your name" />
+          <button type="submit" class="gj-btn">Join game</button>
+        </div>
+        <p class="gj-note" id="gd-join-note" aria-live="polite"></p>
+      </form>
+      <a class="gd-host" href="#gd-hostform" id="gd-host">
+        <b>Host a game</b>
+        <span>Run the night at your venue or your house party — you pick the game, the prize, the seats.</span>
+        <span class="gh-go">Set up your night →</span>
+      </a>
+    </div>
+    <form class="gd-hostform" id="gd-hostform" hidden>
+      <h3>Host a game</h3>
+      <p>Type your name — you get a room code to share. Players type it in Join with a code.</p>
+      <div class="gj-row">
+        <input id="gd-host-name" type="text" autocomplete="name" placeholder="Your name" maxlength="30" aria-label="Your name" />
+        <button type="submit" class="gj-btn">Create my room</button>
+      </div>
+      <p class="gj-note" id="gd-host-note" aria-live="polite"></p>
+    </form>
+
+    <!-- tonight / live rooms -->
+    <div class="gd-tonight" aria-label="Tonight in the room">
+      <div class="gt-head">
+        <h3>Tonight in the room</h3>
+        <span class="live-pill" id="gd-live-pill" hidden><i></i><span id="gd-live-n"></span></span>
+      </div>
+      <div id="gd-tonight-list"></div>
+      <p class="gt-foot">Every room tonight, live ones first — <a href="#gtmap">open them on the GameTraq Map ↓</a></p>
+    </div>
+
+    <!-- GameTraq Map — tonight's game rooms, tappable -->
+    <div class="gtmap" id="gtmap">
+      <div class="gtmap-head">
+        <div>
+          <h3>GameTraq Map — find your room</h3>
+          <p>Every room with a game on it, on one map. Red pins are live right now. Tap a pin and the games, the prize, the seats left, and the join code open right underneath.</p>
+        </div>
+        <button type="button" class="gtmap-surprise" id="gt-surprise">★ Surprise me — pick my room</button>
+      </div>
+      <div class="gtmap-filters" role="group" aria-label="Filter the GameTraq map">
+        <button type="button" class="gtmap-chip" data-gtmap="all" aria-pressed="true">All rooms</button>
+        <button type="button" class="gtmap-chip" data-gtmap="live" aria-pressed="false">● Live now</button>
+        <button type="button" class="gtmap-chip" data-gtmap="trivia" aria-pressed="false">Trivia</button>
+        <button type="button" class="gtmap-chip" data-gtmap="sports" aria-pressed="false">Sports</button>
+        <button type="button" class="gtmap-chip" data-gtmap="cards" aria-pressed="false">Cards</button>
+        <button type="button" class="gtmap-chip" data-gtmap="arcade" aria-pressed="false">Arcade</button>
+      </div>
+      <div class="gtmap-board" id="gtmap-board">
+        <svg class="rivers" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M22,-5 C30,25 14,45 24,70 C30,85 26,95 30,105 L44,105 C38,80 44,60 36,38 C30,20 36,5 34,-5 Z" fill="#1f6f6b" opacity=".38"/>
+          <path d="M100,58 C78,64 66,72 58,105 L72,105 C78,84 88,72 100,68 Z" fill="#1f6f6b" opacity=".30"/>
+          <g stroke="#e8b64c" stroke-width=".7" opacity=".28" fill="none"><path d="M-5,30 L105,22"/><path d="M-5,55 L105,48"/><path d="M15,-5 L30,105"/><path d="M55,-5 L62,105"/><path d="M-5,80 L105,74"/></g>
+        </svg>
+        <p class="gtmap-empty" id="gtmap-empty" hidden>No rooms match that tap right now — try “All rooms” to see every game tonight.</p>
+      </div>
+      <div class="gtmap-detail" id="gtmap-detail" aria-live="polite">
+        <p class="gtd-hint">Tap a pin on the map — its games for tonight open here, with the prize, the seats left, and how to join.</p>
+      </div>
+    </div>
+
+    <!-- the games -->
+    <h3 class="gd-h">Pick your game</h3>
+    <p class="gd-sub">Tap a kind, tap a game. That's it.</p>
+    <div class="gd-filters" role="group" aria-label="Kinds of games">
+      <button type="button" class="gd-chip" data-gfilter="all" aria-pressed="true">All games</button>
+      <button type="button" class="gd-chip" data-gfilter="trivia" aria-pressed="false">Trivia</button>
+      <button type="button" class="gd-chip" data-gfilter="cards" aria-pressed="false">Cards &amp; tables</button>
+      <button type="button" class="gd-chip" data-gfilter="arcade" aria-pressed="false">Arcade</button>
+      <button type="button" class="gd-chip" data-gfilter="duel" aria-pressed="false">1-on-1</button>
+    </div>
+    <div class="gd-grid" id="gd-grid">
+      <article class="gd-card" data-kind="trivia">
+        <div class="gc-art"><img src="../../gametraq/dash/game-trivia.svg" alt="Illustration of a trivia night — a team cheering at a bar table under a glowing question-mark screen" loading="lazy" /><span class="gc-tag"><i></i>Play right now</span></div>
+        <div class="gc-body">
+          <h3>DC Bar Trivia</h3>
+          <p>DC questions, bar-night style — go-go, neighborhoods, the city's firsts.</p>
+          <div class="gc-meta"><span>Solo</span><span>On your phone</span><span>Points count</span></div>
+          <a class="gc-btn" href="play/bar-trivia.html">▶ Play DC Bar Trivia</a>
+        </div>
+      </article>
+      <article class="gd-card" data-kind="trivia">
+        <div class="gc-art"><img src="../../gametraq/dash/festival-crowd-laughing-2023.svg" alt="A packed crowd at a Home Rule night, hands up under the stage lights" loading="lazy" /><span class="gc-tag soon">In the room</span></div>
+        <div class="gc-body">
+          <h3>Trivia Night</h3>
+          <p>The hosted room game — a new genre every day, teams on one board, prizes at the venue.</p>
+          <div class="gc-meta"><span>Teams</span><span>At venues</span><span>Code to join</span></div>
+          <a class="gc-btn navy" href="#gd-join">Join with a code</a>
+        </div>
+      </article>
+      <article class="gd-card" data-kind="cards">
+        <div class="gc-art"><img src="../../gametraq/dash/game-poker.svg" alt="Illustration of a poker table from above — aces fanned out between stacks of red and gold chips under a brass lamp" loading="lazy" /><span class="gc-tag soon">In the room</span></div>
+        <div class="gc-body">
+          <h3>Poker Night</h3>
+          <p>Cards, chips, and a table at a partner venue. Seats and the prize are set by the host.</p>
+          <div class="gc-meta"><span>Table game</span><span>At venues</span><span>Code to join</span></div>
+          <a class="gc-btn navy" href="#gd-join">Join with a code</a>
+        </div>
+      </article>
+      <article class="gd-card" data-kind="arcade">
+        <div class="gc-art"><img src="../../gametraq/dash/game-arcade.svg" alt="Illustration of glowing arcade cabinets — snake, maze and brick-breaker screens — with a player at the controls" loading="lazy" /><span class="gc-tag"><i></i>Play right now</span></div>
+        <div class="gc-body">
+          <h3>The Cabinet</h3>
+          <p>Snake, Maze Muncher, Breakout, Memory Match and more — solo, right here, no code.</p>
+          <div class="gc-meta"><span>Solo</span><span>Right here</span><span>Points count</span></div>
+          <a class="gc-btn teal" href="#games">▶ Open the cabinet</a>
+        </div>
+      </article>
+      <article class="gd-card" data-kind="duel cards">
+        <div class="gc-art"><img src="../../gametraq/dash/game-duels.svg" alt="Illustration of a head-to-head game table — a chess board mid-game, a row of dominoes, playing cards and racked pool balls" loading="lazy" /><span class="gc-tag duel">1-on-1</span></div>
+        <div class="gc-body">
+          <h3>Head-to-head</h3>
+          <p>Tonk, Spades, Chess, Dominoes, Checkers, Pool — pick your game, challenge a friend.</p>
+          <div class="gc-meta"><span>2 players</span><span>Challenge</span><span>Winner takes the board</span></div>
+          <a class="gc-btn navy" href="#gd-duels">Pick your duel ↓</a>
+        </div>
+      </article>
+    </div>
+
+    <div id="gd-duels" style="margin-top:22px">
+      <h3 class="gd-h" style="margin-top:0;font-size:clamp(21px,3.4vw,26px)">1-on-1 — challenge a friend</h3>
+      <div class="gd-duels">
+            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#b3392e" aria-hidden="true">♥</span><span><b>Tonk</b><span>Fast cards — knock before you're caught holding points.</span></span><span class="du-go">Challenge →</span></a>
+            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#14304d" aria-hidden="true">♠</span><span><b>Spades</b><span>Partners, bids, and books — the cookout classic.</span></span><span class="du-go">Challenge →</span></a>
+            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#1f6f6b" aria-hidden="true">♞</span><span><b>Chess</b><span>The quiet duel. Your move says everything.</span></span><span class="du-go">Challenge →</span></a>
+            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#3d2b52" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="11" y="4" width="16" height="30" rx="3" fill="#fff"/><line x1="11" y1="19" x2="27" y2="19" stroke="#3d2b52" stroke-width="2"/><circle cx="19" cy="11" r="2.6" fill="#3d2b52"/><circle cx="15" cy="27" r="2.4" fill="#3d2b52"/><circle cx="23" cy="27" r="2.4" fill="#3d2b52"/></svg></span><span><b>Dominoes</b><span>Bones on the table — first to empty their hand.</span></span><span class="du-go">Challenge →</span></a>
+            <a class="gd-duel" href="play/checkers.html"><span class="du-glyph" style="background:#8a5a12" aria-hidden="true"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="12" fill="#fff"/><circle cx="19" cy="19" r="7.5" fill="none" stroke="#8a5a12" stroke-width="2.5"/></svg></span><span><b>Checkers</b><span>Jump your way to the king row.</span></span><span class="du-go play">Play now ▶</span></a>
+            <a class="gd-duel" href="play/corner-pocket.html"><span class="du-glyph" style="background:#7c231b" aria-hidden="true">8</span><span><b>Pool — eight-ball</b><span>Run the table, call the 8, sink it clean.</span></span><span class="du-go play">Play now ▶</span></a>
+      </div>
+    </div>
+
+    <details class="gd-info">
+      <summary><span class="qmark" aria-hidden="true">?</span> How GameTraq works</summary>
+      <p>Two ways in: play solo right here (DC Bar Trivia, the Cabinet and every game below — points land on the one leaderboard), or join a room game at a venue with the host's code and your name. No app to download, no account to make. Hosting? A venue or a house party sets the game, the prize and the seats — see Host a game above. Placement points in room games run 10 / 8 / 6 / 4 / 2 / 1, and they all feed the same board as everything else here.</p>
+    </details>
+  </div>
+</section>
+<script src="../../gametraq/dash/dash.js?v=1" defer></script>
+<!-- ================= /GAMETRAQ DASHBOARD ================= -->
 <div id="gt-hub" style="position:sticky;top:0;z-index:1200;background:#0d2136;border-bottom:2px solid #f5b921;font-family:Archivo,Inter,system-ui,sans-serif;color:#ffffff;">
   <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;flex-wrap:wrap;">
     <strong style="font-size:1.05rem;letter-spacing:.02em;white-space:nowrap;">GameTraq</strong>

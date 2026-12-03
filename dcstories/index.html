@@ -10800,11 +10800,32 @@
          sidebar, and the sign-in panel all drive it. */
       html.tabs-cleared .tabbar{display:none}
       @media print{ html.tabs-cleared .tabbar{display:block} }
+      /* PHONE TAB STRIP (Omar, 2026-12-03 — "super big, doesn't
+         disappear when I want it to, make it dynamic"): the 3x3 grid
+         was ~200px, a third of the screen. On phones the nine views
+         are now ONE swipeable row of pills (~61px). The current view's
+         pill is always scrolled into sight; a soft fade on the right
+         edge says "more this way". */
       @media (max-width:760px){
-        .tabbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:58px;gap:6px;padding:8px 10px}
-        .tabbtn{height:100%;min-height:0;font-size:15px;line-height:1.22;padding:4px 6px;border-radius:10px}
-        .tabbtn.tab-gt .gt-new{font-size:9px;padding:2px 7px;margin-top:3px;letter-spacing:.05em}
+        .tabbar .wrap{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;padding:8px 12px;scroll-snap-type:x proximity;scroll-padding-inline:12px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 34px),transparent)}
+        .tabbar .wrap.at-end{-webkit-mask-image:none;mask-image:none}
+        .tabbar .wrap::-webkit-scrollbar{display:none}
+        .tabbtn{flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;height:44px;min-height:44px;padding:0 16px;border-radius:999px;font-size:15.5px;line-height:1;white-space:nowrap;scroll-snap-align:start}
+        .tabbtn small{display:none}
+        .tabbtn.tab-gt .gt-new{margin:0;font-size:9.5px;padding:3px 7px;letter-spacing:.05em}
       }
+      /* DYNAMIC (phone + desktop): the strip stays in the page flow
+         (sticky, never fixed — no spacer, nothing can jump) right
+         under the slim band. Scroll DOWN and it tucks up behind the
+         band; a deliberate scroll UP (60px) brings it straight back;
+         near the top it is always there. iPhone bounce/rubber-band
+         is ignored, so it can't pop back on its own. Without JS the
+         bar is simply in-flow, as before. */
+      html.tabs-dyn .tabbar{position:sticky;top:var(--bandh,69px);z-index:39;transition:transform .28s ease,box-shadow .28s ease}
+      html.tabs-dyn.tabs-scrolled .tabbar{box-shadow:0 8px 20px rgba(5,12,20,.28)}
+      html.tabs-dyn.tabs-tucked .tabbar{transform:translateY(calc(-100% - 4px));box-shadow:none}
+      @media (prefers-reduced-motion: reduce){ html.tabs-dyn .tabbar{transition:none} }
+      @media print{ html.tabs-dyn .tabbar{position:static;transform:none;box-shadow:none} }
       /* DC Stories — its own page opening */
       .dcs-open{background:var(--brand-ink);color:#fff;padding:26px 0 30px;border-bottom:3px solid var(--gold)}
       @media (prefers-color-scheme: dark){ .dcs-open{background:#081220} }
@@ -10817,6 +10838,69 @@
       .dcs-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #5b7a9c;border-radius:999px;color:#eaf2fa;text-decoration:none;font-weight:700;font-size:14.5px}
       .dcs-jump a:hover{border-color:#e8b64c;color:#fff}
     </style>
+    <script>
+    (function(){
+      "use strict";
+      /* Dynamic tab strip — see "DYNAMIC" above. Hide after 12px of
+         downward scroll; show only after a deliberate 60px upward
+         scroll or near the top; overscroll bounce is clamped away. */
+      var bar = document.querySelector(".appbar");
+      var tb = document.querySelector(".tabbar");
+      if (!bar || !tb) return;
+      var root = document.documentElement;
+      var strip = tb.querySelector(".wrap");
+      function measure(){ root.style.setProperty("--bandh", bar.offsetHeight + "px"); }
+      measure();
+      root.classList.add("tabs-dyn");
+      window.addEventListener("resize", measure);
+      window.addEventListener("load", measure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+      var ref = window.pageYOffset || 0, holdUntil = 0, ticking = false;
+      document.addEventListener("click", function(e){
+        if (e.target.closest && e.target.closest('a[href^="#"], .tabbtn')) holdUntil = Date.now() + 600;
+      }, true);
+      function onScroll(){
+        ticking = false;
+        var max = Math.max(0, root.scrollHeight - window.innerHeight);
+        var y = Math.min(Math.max(window.pageYOffset || 0, 0), max);
+        var tucked = root.classList.contains("tabs-tucked");
+        root.classList.toggle("tabs-scrolled", y > 90);
+        if (y <= 90){ root.classList.remove("tabs-tucked"); ref = y; return; }
+        if (Date.now() < holdUntil){ ref = y; return; }
+        if (!tucked){
+          if (y < ref) ref = y;
+          else if (y - ref > 12){ root.classList.add("tabs-tucked"); ref = y; }
+        } else {
+          if (y > ref) ref = y;
+          else if (ref - y > 60){ root.classList.remove("tabs-tucked"); ref = y; }
+        }
+      }
+      window.addEventListener("scroll", function(){
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }, {passive:true});
+      /* Keep the current view's pill in sight on the phone strip, and
+         drop the right-edge fade once the strip is at its end. */
+      if (!strip) return;
+      function showCurrent(smooth){
+        var cur = tb.querySelector('.tabbtn[aria-selected="true"]');
+        if (!cur || strip.scrollWidth <= strip.clientWidth) return;
+        var left = Math.max(0, cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2);
+        try { strip.scrollTo({left: left, behavior: smooth ? "smooth" : "auto"}); }
+        catch(e){ strip.scrollLeft = left; }
+      }
+      function edge(){ strip.classList.toggle("at-end", strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4); }
+      strip.addEventListener("scroll", edge, {passive:true});
+      if (window.MutationObserver){
+        new MutationObserver(function(){ showCurrent(true); })
+          .observe(strip, {subtree:true, attributes:true, attributeFilter:["aria-selected"]});
+      }
+      window.addEventListener("load", function(){ showCurrent(false); edge(); });
+      window.addEventListener("resize", edge);
+      showCurrent(false); edge();
+    })();
+    </script>
 
     <style>
       /* ============================================================

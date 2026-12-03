@@ -114,6 +114,8 @@
   .pz{position:absolute;bottom:14px;z-index:4;color:#fff;font:800 11px Inter,sans-serif;letter-spacing:.16em;opacity:.8;text-shadow:0 1px 3px #000}
   .dyk2{position:absolute;z-index:4;background:rgba(8,12,24,.82);border:1px solid #ffd23f;border-radius:12px;padding:6px 10px;color:#fff;font-size:11px;line-height:1.35;font-weight:600}
   .dyk2 b{color:#ffd23f;font-family:Orbitron,monospace;letter-spacing:.08em;font-size:9px;display:block;margin-bottom:2px}
+  .hearts{color:#ff4d5e;letter-spacing:2px} .hearts i{font-style:normal;opacity:.3}
+  .hop{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;z-index:4;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:3px 10px;color:#fff;font:900 10px Inter,sans-serif;letter-spacing:.14em;white-space:nowrap}
   .heat{position:absolute;left:14px;top:108px;z-index:4;width:130px;color:#fff;font-size:9px;font-weight:900;letter-spacing:.14em;text-shadow:0 1px 3px #000}
   .heat div{height:8px;border-radius:5px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.5);margin-top:3px;overflow:hidden}
   .heat i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#e4002b)}
@@ -344,9 +346,14 @@
             <g stroke="#e4002b" stroke-width="3" fill="none"><path d="M188,392 h-8 v10 M252,392 h8 v10 M188,456 h-8 v-10 M252,456 h8 v-10"/></g>
             <g transform="translate(220,378)"><rect x="-34" y="-11" width="68" height="18" rx="9" fill="#e4002b"/><text x="0" y="2" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="900" fill="#fff">RIVAL RIDE</text></g>
             <g stroke="#ffd23f" stroke-width="2" opacity=".55" stroke-dasharray="2 6" stroke-linecap="round"><path d="M178,660 L214,452"/></g>
-            <g transform="translate(182,640)"><circle r="9" fill="#111" stroke="#ffd23f" stroke-width="1.2"/><circle r="3.4" fill="#e4002b"/><circle r="0.9" fill="#fff"/></g><g transform="translate(195,566)"><circle r="7.5" fill="#111" stroke="#ffd23f" stroke-width="1.2"/><circle r="2.9" fill="#e4002b"/><circle r="0.8" fill="#fff"/></g><g transform="translate(207,494)"><circle r="6" fill="#111" stroke="#ffd23f" stroke-width="1.2"/><circle r="2.3" fill="#e4002b"/><circle r="0.6" fill="#fff"/></g>
+            <g transform="translate(186,618)"><circle r="9" fill="#111" stroke="#ffd23f" stroke-width="1.2"/><circle r="3.4" fill="#e4002b"/><circle r="0.9" fill="#fff"/></g><g transform="translate(195,566)"><circle r="7.5" fill="#111" stroke="#ffd23f" stroke-width="1.2"/><circle r="2.9" fill="#e4002b"/><circle r="0.8" fill="#fff"/></g><g transform="translate(207,494)"><circle r="6" fill="#111" stroke="#ffd23f" stroke-width="1.2"/><circle r="2.3" fill="#e4002b"/><circle r="0.6" fill="#fff"/></g>
             <g transform="translate(300,470)"><circle r="20" fill="#7c3aed" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" font-family="Orbitron,monospace" font-size="13" font-weight="900" fill="#fff">×3</text></g>
             <text x="300" y="504" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="900" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke">SPREAD SHOT</text>
+            <path d="M222,458 Q236,505 232,552" stroke="#c084fc" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/>
+            <g transform="translate(232,560)"><circle r="13" fill="#7c3aed" opacity=".35"/><circle r="8" fill="#c084fc" stroke="#fff" stroke-width="2"/></g>
+            <ellipse cx="178" cy="672" rx="40" ry="11" fill="#e4002b" fill-opacity=".18" stroke="#ff4d5e" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="178" y="677" text-anchor="middle" font-family="Orbitron,monospace" font-size="13" font-weight="900" fill="#ff4d5e" stroke="#000" stroke-width="2.5" paint-order="stroke">!</text>
+            <text x="178" y="654" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="900" fill="#fff" stroke="#000" stroke-width="2.5" paint-order="stroke">INCOMING · DODGE OR HOP</text>
             <g transform="translate(175,735) scale(1.15)">
       <ellipse cx="0" cy="30" rx="50" ry="7" fill="#000" opacity=".45"/>
       <rect x="-46" y="16" width="14" height="16" rx="3" fill="#111"/><rect x="32" y="16" width="14" height="16" rx="3" fill="#111"/>
@@ -363,22 +370,23 @@
       <path d="M-46,-20 Q0,-28 46,-20" stroke="#fff" stroke-width="1.5" opacity=".25" fill="none"/>
     </g>
           </svg>
-          <div class="hudline" style="top:44px"><span><small>SCORE</small>3,150</span><span><small>COMBO</small>×4</span><span><small>BEST</small>5,900</span></div>
+          <div class="hudline" style="top:44px"><span><small>SCORE</small>3,150</span><span><small>COMBO</small>×4</span><span><small>LIFE</small><b class="hearts">♥♥<i>♥</i></b></span></div>
           <div class="street-chip" style="top:76px">14TH ST NW · RIVAL CHASE</div>
           <div class="mini-music" style="top:40px" aria-label="Music on or off">♪</div>
           <div class="heat"><small>RECORD HEAT</small><div><i style="width:62%"></i></div></div>
+          <div class="hop">↑ SWIPE UP = HOP</div>
           <div class="pz" style="left:22px">◀ HOLD LEFT</div>
           <div class="pz" style="right:22px">HOLD RIGHT ▶</div>
         </div>
       </div>
-      <div class="caption">Your car flings records by itself; you just steer to aim. Hit rival rides, potholes and cones; miss the everyday cars</div>
+      <div class="caption">Rival rides fire back: a red ring shows where it lands, so steer out or swipe up to hop over it. Your car flings records by itself; you just steer to aim. Hit rival rides, potholes and cones; miss the everyday cars</div>
     </div>
   </section>
 
   <section class="notes" aria-label="How this game plays">
     <article class="note"><h2>Controls</h2><p><strong>The screen is the control.</strong> Hold the left side to steer left, the right side to steer right. No pad, no buttons. Tap with two fingers to pause. Shooting is automatic, so steering is still the only thing you do.</p></article>
     <article class="note"><h2>Sideways or upright</h2><p>The game turns with the phone. Sideways gives the widest view of the street; upright keeps the photo on top and the road below.</p></article>
-    <article class="note"><h2>Shooting (new)</h2><p><strong>No buttons.</strong> Your car flings spinning HR records by itself; you aim by steering. Hit <strong>rival rides</strong> (they swerve at you and spin out when hit), <strong>potholes</strong> (you fill them) and <strong>cones</strong> for points and a combo. Hitting an everyday car costs points, so aim matters. Records <strong>heat up</strong> if you spray nonstop, then pause. Pickups: <strong>Spread Shot</strong>, <strong>Shield</strong>, <strong>Magnet</strong> (pulls in coins). A <strong>tow truck boss</strong> guards the end of each stretch. No blood, no explosions: hit cars just spin out.</p></article>
+    <article class="note"><h2>Shooting (new)</h2><p><strong>No buttons.</strong> Your car flings spinning HR records by itself; you aim by steering. Hit <strong>rival rides</strong> (they swerve at you and spin out when hit), <strong>potholes</strong> (you fill them) and <strong>cones</strong> for points and a combo. Hitting an everyday car costs points, so aim matters. Records <strong>heat up</strong> if you spray nonstop, then pause. Pickups: <strong>Spread Shot</strong>, <strong>Shield</strong>, <strong>Magnet</strong> (pulls in coins). A <strong>tow truck boss</strong> guards the end of each stretch. <strong>Rivals fire back</strong> from the second stretch on: a red ring flashes on the road where their shot will land, so you steer out of it or <strong>swipe up to hop</strong> over it (a close dodge earns a Near Miss bonus). Getting hit spins you out and breaks your combo; three hits ends the run. Easy mode: fewer, slower shots. No blood, no explosions: hit cars just spin out.</p></article>
     <article class="note"><h2>Around DC</h2><p>Howard U → 14th &amp; U → 18th St → Embassy Row → Foggy Bottom → Penn Ave → the Capitol. Each stretch is a real photo with a landmark fact and a bonus question. More neighborhoods and MD/VA stretches can be added later.</p></article>
   </section>
 

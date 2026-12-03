@@ -1322,6 +1322,28 @@
     var gf = document.getElementById("guestForm"), sf = document.getElementById("signedInForm"), sl = document.getElementById("signedInLabel");
     if (gf && sf){ gf.hidden = true; sf.hidden = false; if (sl) sl.textContent = "\u265f " + cur.name + " — on the leaderboard"; }
   }
+  function applyGuest(){
+    var pid = document.getElementById("profileId"), sib = document.getElementById("signInBtn");
+    var nm = document.getElementById("profileName"), av = document.getElementById("profileAvatar");
+    if (pid) pid.hidden = true;
+    if (sib) sib.hidden = false;
+    if (nm) { nm.hidden = true; nm.textContent = "Player"; }
+    if (av) { av.innerHTML = ""; av.textContent = "?"; }
+    var gf = document.getElementById("guestForm"), sf = document.getElementById("signedInForm");
+    if (gf) gf.hidden = false;
+    if (sf) sf.hidden = true;
+    ["displayName", "gd-join-name", "gtJoinName", "gtHostName", "profileNameInput"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    var gn = document.getElementById("gd-player-name"), gs = document.getElementById("gd-player-sub");
+    var ga = document.getElementById("gd-avatar"), gsi = document.getElementById("gd-signin"), ge = document.getElementById("gd-edit");
+    if (gn) gn.textContent = "Playing as guest";
+    if (gs) gs.textContent = "No account needed — code + name, you're in";
+    if (ga) { ga.innerHTML = ""; ga.textContent = "?"; }
+    if (gsi) gsi.hidden = false;
+    if (ge) ge.hidden = true;
+  }
   function wireGT(){
     applyGT();
     var lb = document.getElementById("lbSignInBtn");
@@ -1333,14 +1355,12 @@
     var so = document.getElementById("signOutBtn");
     if (so) so.addEventListener("click", function(){
       window.__hrSession.clear();
-      var pid = document.getElementById("profileId"), sib = document.getElementById("signInBtn");
-      if (pid) pid.hidden = true;
-      if (sib) sib.hidden = false;
+      applyGuest();
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireGT);
   else wireGT();
-  window.addEventListener("storage", function(e){ if (e.key === KEY) applyGT(); });
+  window.addEventListener("storage", function(e){ if (e.key === KEY) { if (read()) applyGT(); else applyGuest(); } });
 })();
 </script>
 </head>
@@ -1625,90 +1645,6 @@
 
 <div style="background:#f5b921;color:#1a1200;font-weight:900;font-size:.95rem;text-align:center;padding:10px 12px;letter-spacing:.02em;">DEMO — GameTraq screen-size fixes for review. Not live yet.</div>
 <div style="background:#0d2136;color:#fff;font-weight:700;font-size:.95rem;text-align:center;padding:10px 12px;">GameTraq — by <a href="https://ramoworks.com/" style="color:#f5b921;text-decoration:underline;">Ramo Works</a></div>
-    <section id="new-designs" style="background:#0d2136;color:#ffffff;padding:22px 12px 30px;">
-      <h2 style="font-size:1.75rem;line-height:1.2;margin:0 auto 8px;max-width:680px;text-align:center;">NEW DESIGNS — play the new versions first</h2>
-      <p style="font-size:1.125rem;line-height:1.45;margin:0 auto 22px;max-width:680px;text-align:center;color:#dbe7f3;">These are the redesigned games, rebuilt full-screen for your phone. Tap Play and the game opens full-screen on its own page.</p>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">1. Snake — Metro Trail</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play; the game opens full-screen. Steer with the big pad.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="/gametraq/tiles/snake.jpg" alt="Snake — Metro Trail — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Snake — Metro Trail</span></div>
-        <p style="margin:12px 0 2px;"><a href="new/snake.html" style="display:block;text-align:center;background:#e63329;color:#ffffff;font-weight:800;font-size:1.1rem;padding:14px;border-radius:12px;text-decoration:none;">&#9654; Play Snake</a></p></div>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">2. Maze Muncher — Market Muncher</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play; the game opens full-screen. Steer with the big pad.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/maze-muncher.jpg" alt="Maze Muncher — Market Muncher — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Maze Muncher — Market Muncher</span></div>
-        <p style="margin:12px 0 2px;"><a href="new/maze-muncher.html" style="display:block;text-align:center;background:#e63329;color:#ffffff;font-weight:800;font-size:1.1rem;padding:14px;border-radius:12px;text-decoration:none;">&#9654; Play Maze Muncher</a></p></div>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">3. HR Record Shooter</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play; the game opens full-screen. Aim with the pad, shoot with the big FIRE button.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:repeating-radial-gradient(circle at 50% 50%, #23252c 0 14px, #151310 15px 28px, #23252c 29px 42px), radial-gradient(circle at 50% 50%, #f2a33c 0 12%, #151310 13% 100%);background-color:#151310;"><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">HR Record Shooter</span></div>
-        <p style="margin:12px 0 2px;"><a href="new/hr-record-shooter.html" style="display:block;text-align:center;background:#e63329;color:#ffffff;font-weight:800;font-size:1.1rem;padding:14px;border-radius:12px;text-decoration:none;">&#9654; Play HR Record Shooter</a></p></div>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">4. DC Street Racer</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/street-racer.jpg" alt="DC Street Racer — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">DC Street Racer</span></div></div>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">5. Sky Invaders — Monument Skies</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#ffe9a8;">Playable — tap Play; the game opens full-screen. Drag the pad to move; your cannon fires on its own.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/sky-invaders.jpg" alt="Sky Invaders — Monument Skies — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Sky Invaders — Monument Skies</span></div>
-        <p style="margin:12px 0 2px;"><a href="new/sky-invaders.html" style="display:block;text-align:center;background:#e63329;color:#ffffff;font-weight:800;font-size:1.1rem;padding:14px;border-radius:12px;text-decoration:none;">&#9654; Play Sky Invaders</a></p></div>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">6. Wheelie City</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/wheelie-city.jpg" alt="Wheelie City — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Wheelie City</span></div></div>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">7. Jet Fighter</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#0b1e4b 0%,#274b9f 55%,#f2a33c 130%);background-color:#122a5e;"><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Jet Fighter</span></div></div>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">8. One-Bullet Disc Shot</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — playable preview coming.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:repeating-radial-gradient(circle at 50% 50%, #f4efe6 0 18px, #e63329 19px 36px, #f4efe6 37px 54px, #e63329 55px 72px);background-color:#e63329;"><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">One-Bullet Disc Shot</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;text-align:center;">
-        <h3 style="font-size:1.5rem;margin:0 0 4px;">STILL TO APPROVE — 13 more pictures</h3>
-        <p style="font-size:1.125rem;margin:0;color:#dbe7f3;">Every game has a picture now, Omar. These 13 are drawn to the same standard as the ones above and are waiting on your verdict — open each one and tap Looks right or Needs changes inside it.</p>
-      </div>
-
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">9. Memory Match — Venue Pairs</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/memory-match.jpg" alt="Memory Match — Venue Pairs — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Memory Match — Venue Pairs</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">10. Go-Go Breakout</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/breakout.jpg" alt="Go-Go Breakout — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Go-Go Breakout</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">11. DC Flag Tic-Tac-Toe</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/tic-tac-toe.jpg" alt="DC Flag Tic-Tac-Toe — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">DC Flag Tic-Tac-Toe</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">12. DC Stories Maze</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/dc-stories-maze.jpg" alt="DC Stories Maze — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">DC Stories Maze</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">13. Rock Breaker — Potomac Space Lab</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/rock-breaker.jpg" alt="Rock Breaker — Potomac Space Lab — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Rock Breaker — Potomac Space Lab</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">14. Cross the Avenue</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/road-hopper.jpg" alt="Cross the Avenue — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Cross the Avenue</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">15. Rat Leap — Alley Dash</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/rat-leap.jpg" alt="Rat Leap — Alley Dash — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Rat Leap — Alley Dash</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">16. DMV Sign Match</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/tile-match.jpg" alt="DMV Sign Match — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">DMV Sign Match</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">17. Capital Word Hunt</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/word-hunt.jpg" alt="Capital Word Hunt — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Capital Word Hunt</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">18. Build the Block</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/block-fit.jpg" alt="Build the Block — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Build the Block</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">19. Corner Pocket DC</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/pool.jpg" alt="Corner Pocket DC — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Corner Pocket DC</span></div></div>
-      <div style="max-width:680px;margin:0 auto 26px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">20. Park Table Checkers</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/checkers.jpg" alt="Park Table Checkers — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">Park Table Checkers</span></div></div>
-      <div style="max-width:680px;margin:0 auto 6px;background:#12293f;border:2px solid #f5b921;border-radius:14px;padding:14px;"><h3 style="font-size:1.5rem;margin:0 0 4px;">21. DC Bar Trivia</h3>
-        <p style="font-size:1.125rem;margin:0 0 10px;color:#dbe7f3;">New design — picture for approval. The playable version gets built after your verdict.</p>
-        <div style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#274b9f 0%,#12293f 60%,#0d2136 100%);background-color:#12293f;"><img src="tiles/bar-trivia.jpg" alt="DC Bar Trivia — picture" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;" /><span style="position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(0deg, rgba(5,6,10,0.88) 0%, rgba(5,6,10,0.55) 55%, rgba(5,6,10,0) 100%);color:#fff;font-weight:900;font-size:1.12rem;letter-spacing:.03em;text-transform:uppercase;">DC Bar Trivia</span></div></div>
-    </section>
     <div class="wrap">
       <header class="slim-head" id="top">
         <p class="presents">Ramo Works presents</p>
@@ -1979,63 +1915,12 @@
       <section id="games">
         <h2>All games</h2>
         <div id="gamesBrowse">
-        <div class="featured-banner">
-          <div class="featured-art" aria-hidden="true"><img class="featured-img" src="/gametraq/tiles/bar-trivia.jpg" alt="" loading="eager" decoding="async"></div>
-          <div class="featured-body">
-            <span class="featured-tag">Featured · the real DC bank</span>
-            <h3>Bar Trivia — DC Edition</h3>
-            <p>294 real DC questions — the same bank the Bar Trivia room runs. Fastest right answers pay.</p>
-            <button class="play-btn featured-play" data-load="trivia" type="button">▶ Play</button>
-          </div>
-        </div>
 
-        <div class="cat-row">
-          <h3 class="cat-title">Quick Play</h3>
-          <p class="cat-desc">Five-minute fun for your next break.</p>
-          <div class="cat-track">
-          <button class="mini-tile" data-load="snake" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="/gametraq/tiles/snake.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Snake</span></button>          <button class="mini-tile" data-load="reaction" type="button"><span class="mini-art" style="background:#1e3a8a"><img class="mini-img" src="/gametraq/tiles/memory-reaction.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Memory Reaction</span></button>          <button class="mini-tile" data-load="memory" type="button"><span class="mini-art" style="background:#4c1d95"><img class="mini-img" src="/gametraq/tiles/memory-match.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Memory Match</span></button>          <button class="mini-tile" data-load="corridor" type="button"><span class="mini-art" style="background:#4db2f7"><img class="mini-img" src="/gametraq/tiles/duck-shooter.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Duck Shooter</span></button>          <button class="mini-tile" data-load="ratleap" type="button"><span class="mini-art" style="background:#2a1440"><img class="mini-img" src="/gametraq/tiles/rat-leap.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Rat Leap</span></button>
-          </div>
-        </div>
 
-        <div class="cat-row">
-          <h3 class="cat-title">Arcade Action</h3>
-          <p class="cat-desc">Fast hands, faster screens.</p>
-          <div class="cat-track">
-          <button class="mini-tile" data-load="sky" type="button"><span class="mini-art" style="background:#0f172a"><img class="mini-img" src="/gametraq/tiles/sky-invaders.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Sky Invaders</span></button>          <button class="mini-tile" data-load="breakout" type="button"><span class="mini-art" style="background:#111827"><img class="mini-img" src="/gametraq/tiles/breakout.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Breakout</span></button>          <button class="mini-tile" data-load="rock" type="button"><span class="mini-art" style="background:#1c1917"><img class="mini-img" src="/gametraq/tiles/rock-breaker.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Rock Breaker</span></button>          <button class="mini-tile" data-load="racer" type="button"><span class="mini-art" style="background:#0b1e3a"><img class="mini-img" src="/gametraq/tiles/street-racer.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Street Racer</span></button>          <button class="mini-tile" data-load="biker" type="button"><span class="mini-art" style="background:#b45309"><img class="mini-img" src="/gametraq/tiles/wheelie-city.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Wheelie City</span></button>          <button class="mini-tile" data-load="hopper" type="button"><span class="mini-art" style="background:#292524"><img class="mini-img" src="/gametraq/tiles/road-hopper.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Road Hopper</span></button>
-          </div>
-        </div>
 
-        <div class="cat-row">
-          <h3 class="cat-title">Classics</h3>
-          <p class="cat-desc">The timeless ones everybody knows.</p>
-          <div class="cat-track">
-          <button class="mini-tile" data-load="muncher" type="button"><span class="mini-art" style="background:#0a0c2e"><img class="mini-img" src="/gametraq/tiles/maze-muncher.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Maze Muncher</span></button>          <button class="mini-tile" data-load="dcmaze" type="button"><span class="mini-art" style="background:#1a1033"><img class="mini-img" src="/gametraq/tiles/dc-stories-maze.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">DC Stories Maze</span></button>          <button class="mini-tile" data-load="snake" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="/gametraq/tiles/snake.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Snake</span></button>          <button class="mini-tile" data-load="breakout" type="button"><span class="mini-art" style="background:#111827"><img class="mini-img" src="/gametraq/tiles/breakout.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Breakout</span></button>
-          </div>
-        </div>
 
-        <div class="cat-row">
-          <h3 class="cat-title">Card &amp; Table</h3>
-          <p class="cat-desc">Pull up a chair.</p>
-          <div class="cat-track">
-          <button class="mini-tile" data-load="poker" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="/gametraq/tiles/poker.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Poker</span></button>          <button class="mini-tile" data-load="trivia" type="button"><span class="mini-art" style="background:#4c1d95"><img class="mini-img" src="/gametraq/tiles/bar-trivia.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Bar Trivia</span></button>          <button class="mini-tile" data-load="tictac" type="button"><span class="mini-art" style="background:#111827"><img class="mini-img" src="/gametraq/tiles/tic-tac-toe.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Tic-Tac-Toe</span></button>
-          </div>
-        </div>
 
-        <div class="cat-row">
-          <h3 class="cat-title">Puzzle &amp; Brain</h3>
-          <p class="cat-desc">Slow down and think it through.</p>
-          <div class="cat-track">
-          <button class="mini-tile" data-load="mahjong" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="/gametraq/tiles/tile-match.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Tile Match</span></button>          <button class="mini-tile" data-load="wordhunt" type="button"><span class="mini-art" style="background:#1e3a8a"><img class="mini-img" src="/gametraq/tiles/word-hunt.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Word Hunt</span></button>          <button class="mini-tile" data-load="blockfit" type="button"><span class="mini-art" style="background:#111827"><img class="mini-img" src="/gametraq/tiles/block-fit.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Block Fit</span></button>          <button class="mini-tile" data-load="memory" type="button"><span class="mini-art" style="background:#4c1d95"><img class="mini-img" src="/gametraq/tiles/memory-match.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Memory Match</span></button>          <button class="mini-tile" data-load="checkers" type="button"><span class="mini-art" style="background:#9a6a35"><img class="mini-img" src="/gametraq/tiles/checkers.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Checkers</span></button>
-          </div>
-        </div>
 
-        <div class="cat-row">
-          <h3 class="cat-title">Sports</h3>
-          <p class="cat-desc">Sideways games — turn your phone.</p>
-          <div class="cat-track">
-          <button class="mini-tile" data-load="pool" type="button"><span class="mini-art" style="background:#14532d"><img class="mini-img" src="/gametraq/tiles/pool.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Pool</span></button>          <button class="mini-tile" data-load="racer" type="button"><span class="mini-art" style="background:#0b1e3a"><img class="mini-img" src="/gametraq/tiles/street-racer.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Street Racer</span></button>          <button class="mini-tile" data-load="biker" type="button"><span class="mini-art" style="background:#b45309"><img class="mini-img" src="/gametraq/tiles/wheelie-city.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Wheelie City</span></button>          <button class="mini-tile" data-load="hopper" type="button"><span class="mini-art" style="background:#292524"><img class="mini-img" src="/gametraq/tiles/road-hopper.jpg" alt="" loading="lazy" decoding="async"></span><span class="mini-name">Road Hopper</span></button>
-          </div>
-        </div>
 
         <p class="tap-hint">Tap a game for how it works and live rooms — or hit Play to jump straight in.</p>
         <div class="view-toggle" role="group" aria-label="Games view">
@@ -2043,30 +1928,14 @@
           <button type="button" id="viewListBtn" aria-pressed="false">☰ List</button>
         </div>
         <div class="game-grid" id="gameGrid">
-          <article class="game-card g-trivia active" data-game="trivia" data-cats="brain quick group live" data-search="bar trivia dc edition questions go-go play trivia">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/dc-trivia.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Trivia</span></div>
-            <h3>Trivia</h3>
-            <p>Same trivia as the Bar Trivia host room — same questions, same points, one leaderboard. The host runs the night in Bar Trivia; you play here.</p>
-            <p class="card-note">The one live shared leaderboard lands when the shared backend connects — until then, your standing sits on this page's board.</p>
-            <button class="play-btn" data-load="trivia" type="button">Play Trivia</button>
-          </article>
-
+          <div class="grid-cat-head" style="grid-column:1/-1;margin:16px 0 0;">
+            <h3 class="cat-title">Quick Play</h3>
+            <p class="cat-desc">Five-minute fun for your next break.</p>
+          </div>
           <article class="game-card g-snake" data-game="snake" data-cats="arcade quick" data-search="snake arcade classic play snake">
             <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/snake.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Snake</span></div>
             <h3>Snake</h3>
             <button class="play-btn" data-load="snake" type="button">Play Snake</button>
-          </article>
-
-          <article class="game-card g-memory" data-game="memory" data-cats="brain quick" data-search="memory match cards pairs play memory">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/memory-match.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Memory Match</span></div>
-            <h3>Memory Match</h3>
-            <button class="play-btn" data-load="memory" type="button">Play Memory Match</button>
-          </article>
-
-          <article class="game-card g-breakout" data-game="breakout" data-cats="arcade" data-search="breakout paddle bricks arcade play breakout">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/breakout.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Breakout</span></div>
-            <h3>Breakout</h3>
-            <button class="play-btn" data-load="breakout" type="button">Play Breakout</button>
           </article>
 
           <article class="game-card g-reaction" data-game="reaction" data-cats="quick arcade" data-search="memory reaction pattern simon remember pads sequence play reaction">
@@ -2075,18 +1944,80 @@
             <button class="play-btn" data-load="reaction" disabled type="button">Full-screen version in the works</button>
           </article>
 
-          <article class="game-card g-tictac" data-game="tictac" data-cats="brain quick 2player" data-search="tic tac toe showdown head to head play tic tac toe">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/tic-tac-toe.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Tic-Tac-Toe</span></div>
-            <h3>Tic-Tac-Toe</h3>
-            <button class="play-btn" data-load="tictac" type="button">Play Tic-Tac-Toe</button>
+          <article class="game-card g-memory" data-game="memory" data-cats="brain quick" data-search="memory match cards pairs play memory">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/memory-match.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Memory Match</span></div>
+            <h3>Memory Match</h3>
+            <button class="play-btn" data-load="memory" type="button">Play Memory Match</button>
           </article>
 
-          <article class="game-card g-poker" data-game="poker" data-cats="cards brain 2player group live" data-search="poker texas holdem omaha cards tournament play poker">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/poker.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Poker</span></div>
-            <h3>Poker</h3>
-            <button class="play-btn" data-load="poker" disabled type="button">Full-screen version in the works</button>
+          <article class="game-card g-corridor" data-game="corridor" data-cats="arcade quick" data-search="duck shooter hunt tap shooting ducks play duck shooter">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/duck-shooter.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Duck Shooter</span></div>
+            <h3>Duck Shooter</h3>
+            <button class="play-btn" data-load="corridor" disabled type="button">Full-screen version in the works</button>
           </article>
 
+          <article class="game-card g-ratleap" data-game="ratleap" data-cats="arcade quick" data-search="rat leap alley jump rats runner endless tap jump play rat leap">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/rat-leap.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Rat Leap</span></div>
+            <h3>Rat Leap</h3>
+            <button class="play-btn" data-load="ratleap" type="button">Play Rat Leap</button>
+          </article>
+
+          <article class="game-card g-inpocket" data-game="inpocket" data-cats="quick arcade" data-search="in the pocket go-go drums rhythm beat play in the pocket">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="play/assets/stage-band.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">In the Pocket</span></div>
+            <h3>In the Pocket</h3>
+            <button class="play-btn" data-load="inpocket" type="button">Play In the Pocket</button>
+          </article>
+
+          <div class="grid-cat-head" style="grid-column:1/-1;margin:16px 0 0;">
+            <h3 class="cat-title">Arcade Action</h3>
+            <p class="cat-desc">Fast hands, faster screens.</p>
+          </div>
+          <article class="game-card g-sky" data-game="sky" data-cats="arcade quick" data-search="sky invaders space shooter rows aliens waves play sky invaders">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/sky-invaders.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Sky Invaders</span></div>
+            <h3>Sky Invaders</h3>
+            <button class="play-btn" data-load="sky" type="button">Play Sky Invaders</button>
+          </article>
+
+          <article class="game-card g-breakout" data-game="breakout" data-cats="arcade" data-search="breakout paddle bricks arcade play breakout">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/breakout.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Breakout</span></div>
+            <h3>Breakout</h3>
+            <button class="play-btn" data-load="breakout" type="button">Play Breakout</button>
+          </article>
+
+          <article class="game-card g-rock" data-game="rock" data-cats="arcade quick" data-search="rock breaker asteroids ship space rocks shooter play rock breaker">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/rock-breaker.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Rock Breaker</span></div>
+            <h3>Rock Breaker</h3>
+            <button class="play-btn" data-load="rock" type="button">Play Rock Breaker</button>
+          </article>
+
+          <article class="game-card g-shooter" data-game="shooter" data-cats="arcade quick" data-search="hr record shooter vinyl records shooting gallery play hr record shooter">
+            <div class="tile-art" aria-hidden="true"><div class="tile-img" style="position:relative;height:210px;border-radius:10px;overflow:hidden;background:repeating-radial-gradient(circle at 50% 50%, #23252c 0 14px, #151310 15px 28px, #23252c 29px 42px), radial-gradient(circle at 50% 50%, #f2a33c 0 12%, #151310 13% 100%);background-color:#151310;"></div><span class="ta-bar">HR Record Shooter</span></div>
+            <h3>HR Record Shooter</h3>
+            <button class="play-btn" data-load="shooter" type="button">Play HR Record Shooter</button>
+          </article>
+
+          <article class="game-card g-recordarcher" data-game="recordarcher" data-cats="arcade quick" data-search="record archer archery bow arrow festival play record archer">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="play/assets/stage-group.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Record Archer</span></div>
+            <h3>Record Archer</h3>
+            <button class="play-btn" data-load="recordarcher" type="button">Play Record Archer</button>
+          </article>
+
+          <article class="game-card g-monumentskies" data-game="monumentskies" data-cats="arcade quick" data-search="monument skies saucers mall ufo shooter play monument skies">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="play/assets/monument-night.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Monument Skies</span></div>
+            <h3>Monument Skies</h3>
+            <button class="play-btn" data-load="monumentskies" type="button">Play Monument Skies</button>
+          </article>
+
+          <article class="game-card g-ratrace" data-game="ratrace" data-cats="arcade quick" data-search="dc rat race capitol hill eastern market chase play dc rat race">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="play/assets/capitol-night-2.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">DC Rat Race</span></div>
+            <h3>DC Rat Race</h3>
+            <button class="play-btn" data-load="ratrace" type="button">Play DC Rat Race</button>
+          </article>
+
+          <div class="grid-cat-head" style="grid-column:1/-1;margin:16px 0 0;">
+            <h3 class="cat-title">Classics</h3>
+            <p class="cat-desc">The timeless ones everybody knows.</p>
+          </div>
           <article class="game-card g-muncher" data-game="muncher" data-cats="arcade quick" data-search="maze muncher maze chomp ghosts dots pellet arcade play maze muncher">
             <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/maze-muncher.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Maze Muncher</span></div>
             <h3>Maze Muncher</h3>
@@ -2099,46 +2030,34 @@
             <button class="play-btn" data-load="dcmaze" type="button">Play DC Maze</button>
           </article>
 
-          <article class="game-card g-rock" data-game="rock" data-cats="arcade quick" data-search="rock breaker asteroids ship space rocks shooter play rock breaker">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/rock-breaker.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Rock Breaker</span></div>
-            <h3>Rock Breaker</h3>
-            <button class="play-btn" data-load="rock" type="button">Play Rock Breaker</button>
+          <div class="grid-cat-head" style="grid-column:1/-1;margin:16px 0 0;">
+            <h3 class="cat-title">Card &amp; Table</h3>
+            <p class="cat-desc">Pull up a chair.</p>
+          </div>
+          <article class="game-card g-poker" data-game="poker" data-cats="cards brain 2player group live" data-search="poker texas holdem omaha cards tournament play poker">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/poker.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Poker</span></div>
+            <h3>Poker</h3>
+            <button class="play-btn" data-load="poker" disabled type="button">Full-screen version in the works</button>
           </article>
 
-          <article class="game-card g-sky" data-game="sky" data-cats="arcade quick" data-search="sky invaders space shooter rows aliens waves play sky invaders">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/sky-invaders.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Sky Invaders</span></div>
-            <h3>Sky Invaders</h3>
-            <button class="play-btn" data-load="sky" type="button">Play Sky Invaders</button>
+          <article class="game-card g-trivia active" data-game="trivia" data-cats="brain quick group live" data-search="bar trivia dc edition questions go-go play trivia">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/dc-trivia.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Trivia</span></div>
+            <h3>Trivia</h3>
+            <p>Same trivia as the Bar Trivia host room — same questions, same points, one leaderboard. The host runs the night in Bar Trivia; you play here.</p>
+            <p class="card-note">The one live shared leaderboard lands when the shared backend connects — until then, your standing sits on this page's board.</p>
+            <button class="play-btn" data-load="trivia" type="button">Play Trivia</button>
           </article>
 
-          <article class="game-card g-corridor" data-game="corridor" data-cats="arcade quick" data-search="duck shooter hunt tap shooting ducks play duck shooter">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/duck-shooter.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Duck Shooter</span></div>
-            <h3>Duck Shooter</h3>
-            <button class="play-btn" data-load="corridor" disabled type="button">Full-screen version in the works</button>
+          <article class="game-card g-tictac" data-game="tictac" data-cats="brain quick 2player" data-search="tic tac toe showdown head to head play tic tac toe">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/tic-tac-toe.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Tic-Tac-Toe</span></div>
+            <h3>Tic-Tac-Toe</h3>
+            <button class="play-btn" data-load="tictac" type="button">Play Tic-Tac-Toe</button>
           </article>
 
-          <article class="game-card g-hopper" data-game="hopper" data-cats="arcade quick" data-search="road hopper frogger crossing traffic logs river hop play road hopper">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/road-hopper.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Road Hopper</span></div>
-            <h3>Road Hopper</h3>
-            <button class="play-btn" data-load="hopper" disabled type="button">Full-screen version in the works</button>
-          </article>
-          <article class="game-card g-ratleap" data-game="ratleap" data-cats="arcade quick" data-search="rat leap alley jump rats runner endless tap jump play rat leap">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/rat-leap.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Rat Leap</span></div>
-            <h3>Rat Leap</h3>
-            <button class="play-btn" data-load="ratleap" type="button">Play Rat Leap</button>
-          </article>
-
-          <article class="game-card g-racer" data-game="racer" data-cats="arcade sports" data-search="street racer racing car drive sideways landscape speed traffic play street racer">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/street-racer.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Street Racer</span></div>
-            <h3>Street Racer</h3>
-            <button class="play-btn" data-load="racer" type="button">Play Street Racer</button>
-          </article>
-
-          <article class="game-card g-biker" data-game="biker" data-cats="arcade sports" data-search="wheelie city bike bicycle ride wheelie city streets play wheelie city">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/wheelie-city.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Wheelie City</span></div>
-            <h3>Wheelie City</h3>
-            <button class="play-btn" data-load="biker" type="button">Play Wheelie City</button>
-          </article>
+          <div class="grid-cat-head" style="grid-column:1/-1;margin:16px 0 0;">
+            <h3 class="cat-title">Puzzle &amp; Brain</h3>
+            <p class="cat-desc">Slow down and think it through.</p>
+          </div>
           <article class="game-card g-mahjong" data-game="mahjong" data-cats="brain" data-search="tile match mahjong tiles pairs puzzle play tile match">
             <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/tile-match.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Tile Match</span></div>
             <h3>Tile Match</h3>
@@ -2157,23 +2076,57 @@
             <button class="play-btn" data-load="blockfit" type="button">Play Block Fit</button>
           </article>
 
+          <article class="game-card g-checkers" data-game="checkers" data-cats="brain" data-search="checkers board kings jump play checkers">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/checkers.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Checkers</span></div>
+            <h3>Checkers</h3>
+            <button class="play-btn" data-load="checkers" type="button">Play Checkers</button>
+          </article>
+
+          <article class="game-card g-signmatch" data-game="signmatch" data-cats="brain quick" data-search="dmv sign match signs stack matching play sign match">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="play/assets/penn-11th.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">DMV Sign Match</span></div>
+            <h3>DMV Sign Match</h3>
+            <button class="play-btn" data-load="signmatch" type="button">Play DMV Sign Match</button>
+          </article>
+
+          <article class="game-card g-crossmass" data-game="crossmass" data-cats="brain quick" data-search="cross mass crossings traffic dc streets play cross mass">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="play/assets/mass-2501.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Cross Mass</span></div>
+            <h3>Cross Mass</h3>
+            <button class="play-btn" data-load="crossmass" type="button">Play Cross Mass</button>
+          </article>
+
+          <div class="grid-cat-head" style="grid-column:1/-1;margin:16px 0 0;">
+            <h3 class="cat-title">Sports</h3>
+            <p class="cat-desc">Sideways games — turn your phone.</p>
+          </div>
           <article class="game-card g-pool" data-game="pool" data-cats="arcade sports" data-search="pool 8 ball billiards table shoot pockets sideways play pool">
             <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/pool.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Pool</span></div>
             <h3>Pool</h3>
             <button class="play-btn" data-load="pool" type="button">Play Pool</button>
           </article>
 
-          <article class="game-card g-checkers" data-game="checkers" data-cats="brain" data-search="checkers board kings jump play checkers">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/checkers.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Checkers</span></div>
-            <h3>Checkers</h3>
-            <button class="play-btn" data-load="checkers" type="button">Play Checkers</button>
+          <article class="game-card g-racer" data-game="racer" data-cats="arcade sports" data-search="street racer racing car drive sideways landscape speed traffic play street racer">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/street-racer.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Street Racer</span></div>
+            <h3>Street Racer</h3>
+            <button class="play-btn" data-load="racer" type="button">Play Street Racer</button>
+          </article>
+
+          <article class="game-card g-biker" data-game="biker" data-cats="arcade sports" data-search="wheelie city bike bicycle ride wheelie city streets play wheelie city">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/wheelie-city.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Wheelie City</span></div>
+            <h3>Wheelie City</h3>
+            <button class="play-btn" data-load="biker" type="button">Play Wheelie City</button>
+          </article>
+
+          <article class="game-card g-hopper" data-game="hopper" data-cats="arcade quick" data-search="road hopper frogger crossing traffic logs river hop play road hopper">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/road-hopper.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Road Hopper</span></div>
+            <h3>Road Hopper</h3>
+            <button class="play-btn" data-load="hopper" disabled type="button">Full-screen version in the works</button>
           </article>
         </div>
 
         <div class="search-row" style="margin-top:20px;">
           <label class="sr-only" for="gameSearch" style="position:absolute;left:-9999px;">Search games</label>
           <input type="search" id="gameSearch" placeholder="Search games — try “poker”, “trivia”, “snake”…" aria-label="Search games by name" />
-          <span class="search-note" id="searchNote" aria-live="polite">21 games · sorted by most played tonight</span>
+          <span class="search-note" id="searchNote" aria-live="polite">28 games · sorted by most played tonight</span>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter games">
           <button class="filter-btn active" data-filter="all" type="button">All games</button>
@@ -2395,7 +2348,14 @@
         wordhunt: "Word Hunt",
         blockfit: "Block Fit",
         pool: "Pool",
-        checkers: "Checkers"
+        checkers: "Checkers",
+        signmatch: "DMV Sign Match",
+        inpocket: "In the Pocket",
+        crossmass: "Cross Mass",
+        monumentskies: "Monument Skies",
+        recordarcher: "Record Archer",
+        ratrace: "DC Rat Race",
+        shooter: "HR Record Shooter"
       };
       var currentGame = "trivia";
       var GT_CANON = {
@@ -2406,7 +2366,11 @@
         sky: "new/sky-invaders.html", ratleap: "play/rat-leap.html",
         racer: "play/street-racer.html", biker: "play/wheelie-city.html",
         wordhunt: "play/word-hunt.html", blockfit: "play/build-the-block.html",
-        pool: "play/corner-pocket.html", checkers: "play/checkers.html"
+        pool: "play/corner-pocket.html", checkers: "play/checkers.html",
+        signmatch: "play/sign-match.html", inpocket: "play/in-the-pocket.html",
+        crossmass: "play/cross-mass.html", monumentskies: "play/monument-skies.html",
+        recordarcher: "play/record-archer.html", ratrace: "play/dc-rat-race.html",
+        shooter: "new/hr-record-shooter.html"
       };
       function gtSelectGame(name) {
         currentGame = name;
@@ -2566,7 +2530,14 @@
         wordhunt: { how: "Five DC words hide in the letter grid. Tap letters in a straight line — across, down, or diagonal — to spell one.", fair: "Single player" },
         blockfit: { how: "Tap a piece, then tap the board to drop it. Fill a whole row or column to clear it. Game over when nothing fits.", fair: "Single player" },
         pool: { how: "Sideways pool: drag on the table to aim, let go to shoot. Pot all six balls in 12 shots — a scratch costs 25.", fair: "Single player" },
-        checkers: { how: "Red moves up against the house bot. Jumps are mandatory when you have one; reach the far side to king a piece.", fair: "Single player vs the house bot" }
+        checkers: { how: "Red moves up against the house bot. Jumps are mandatory when you have one; reach the far side to king a piece.", fair: "Single player vs the house bot" },
+        signmatch: { how: "Match the same signs to clear the stack before it fills the board.", fair: "Single player" },
+        inpocket: { how: "Ride the go-go pocket — tap the drum patterns right on the beat.", fair: "Single player" },
+        crossmass: { how: "Four real DC crossings — read the traffic and get across clean.", fair: "Single player" },
+        monumentskies: { how: "Saucers over the Mall — blast them out of the sky before they land.", fair: "Single player" },
+        recordarcher: { how: "Draw, aim and loose — put your arrows in the record's gold center. Closer to gold pays more.", fair: "Single player" },
+        ratrace: { how: "Race the alleys of Capitol Hill and Eastern Market — fast feet, no getting caught.", fair: "Single player" },
+        shooter: { how: "Aim with the pad, shoot with the big FIRE button — shatter the flying records before they get away.", fair: "Single player" }
       };
       var ACH_DEFS = [
         { game: "trivia", name: "First Round", desc: "Finish a trivia round", test: function () { return !!bests.trivia; } },
@@ -2805,6 +2776,11 @@
           var ok = catOk && (!q || hay.indexOf(q) !== -1);
           card.style.display = ok ? "" : "none";
           if (ok) shown++;
+        });
+        document.querySelectorAll("#gameGrid .grid-cat-head").forEach(function (h) {
+          var any = false, nx = h.nextElementSibling;
+          while (nx && !nx.classList.contains("grid-cat-head")) { if (nx.classList.contains("game-card") && nx.style.display !== "none") { any = true; break; } nx = nx.nextElementSibling; }
+          h.style.display = any ? "" : "none";
         });
         document.getElementById("searchNote").textContent = shown + (shown === 1 ? " game" : " games") + (q ? " matching “" + q + "”" : " · sorted by most played tonight");
         var vp = document.getElementById("venuePokerToggle"), vt = document.getElementById("venueTriviaToggle");

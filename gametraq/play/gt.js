@@ -208,7 +208,7 @@
         ${o.msg ? `<div class="sub">${o.msg}</div>` : ''}<div class="score-big">${score.toLocaleString()}</div>
         <div class="sub">${isBest ? '<b style="color:#ffd23f">New best!</b> · ' : 'Best ' + Math.max(prev, score).toLocaleString() + ' · '}+${earned} GameTraq points · balance ${p.points.toLocaleString()}</div>
         <button class="big" type="button" data-act="again">▶ PLAY AGAIN</button><button class="big alt" type="button" data-act="menu">CHANGE LEVEL</button>
-        ${window.GTS ? GTS.badgeHTML() : ''}<a class="note" href="./" style="color:#fff">← All games</a>`;
+        ${window.GTS ? GTS.badgeHTML() : ''}<a class="note" href="/gametraq" style="color:#fff">← GameTraq home</a>`;
       ovOver.hidden = false;
     };
     if (o.bonus) setTimeout(() => GT.ask(o.bonus).then(show), 500); else setTimeout(show, 450);
@@ -268,8 +268,8 @@
       if (G.canvas !== false) { canvas = el('canvas'); stage.appendChild(canvas); ctx2d = canvas.getContext('2d'); }
       hud = el('div', 'hud'); root.appendChild(hud);
       music = el('button', 'mbtn' + (Audio.on ? '' : ' off'), '♪'); music.type = 'button'; music.setAttribute('aria-label', 'Music on or off'); root.appendChild(music);
-      const back = el('button', 'bbtn', '←'); back.type = 'button'; back.setAttribute('aria-label', 'Back to all games'); root.appendChild(back);
-      back.addEventListener('click', e => { e.stopPropagation(); persist(); location.href = './'; });
+      const back = el('button', 'bbtn', '←'); back.type = 'button'; back.setAttribute('aria-label', 'Back to GameTraq home'); root.appendChild(back);
+      back.addEventListener('click', e => { e.stopPropagation(); persist(); location.href = '/gametraq'; });
       toastEl = el('div', 'toast'); toastEl.hidden = true; root.appendChild(toastEl);
       if (G.pad === 'steer' || G.pad === 'jump') {
         padEl = el('div', 'pad', G.padLabel || (G.pad === 'jump' ? 'TAP TO JUMP' : 'DRAG TO STEER'));
@@ -290,7 +290,7 @@
       if (G.credit) { const c = el('div', 'credit', G.credit); root.appendChild(c); }
 
       ovStart.addEventListener('click', onStartClick);
-      ovPause.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'leave') { persist(); location.href = './'; } else unpause(); });
+      ovPause.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'leave') { persist(); location.href = '/gametraq'; } else unpause(); });
       ovOver.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'again') begin(null); else { ovOver.hidden = true; buildStart(); } });
       music.addEventListener('click', e => { e.stopPropagation(); Audio.unlock(); const on = Audio.toggle(); music.classList.toggle('off', !on); if (on && (!GT.running || G.noMusic)) Audio.stop(); });
       hud.addEventListener('pointerdown', () => pause());

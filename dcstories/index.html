@@ -7187,8 +7187,7 @@
       /* ---------- BANNER STRIP — every venue's banner, live ---------- */
       function renderBanners(){
         var strip = document.getElementById("banner-strip");
-        if (!strip) return;
-        strip.innerHTML = "";
+          strip.innerHTML = "";
         PLACES.forEach(function(p){
           if (!p.banner || !p.games || !p.games.length) return;
           var g = p.games[0];
@@ -10824,11 +10823,34 @@
          sidebar, and the sign-in panel all drive it. */
       html.tabs-cleared .tabbar{display:none}
       @media print{ html.tabs-cleared .tabbar{display:block} }
+      /* PHONE TAB GRID, COMPACT (Omar, 2026-12-03, second pass — "I
+         want to see all of them and click them, but they go away"):
+         the swipe strip hid six of the nine views off-screen, and the
+         original 3x3 grid was ~200px of chunky boxes. Middle ground:
+         all nine views on screen at once in a tight 3x3 grid of slim
+         chips (36px rows, one-line labels, GameTraq's NEW is a corner
+         tag), so the whole menu is ~140px. It still tucks away on
+         scroll-down and after a tap (see DYNAMIC below). */
       @media (max-width:760px){
-        .tabbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:58px;gap:6px;padding:8px 10px}
-        .tabbtn{height:100%;min-height:0;font-size:15px;line-height:1.22;padding:4px 6px;border-radius:10px}
-        .tabbtn.tab-gt .gt-new{font-size:9px;padding:2px 7px;margin-top:3px;letter-spacing:.05em}
+        .tabbar .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:36px;gap:6px;padding:8px 10px}
+        .tabbtn{position:relative;height:36px;min-height:0;min-width:0;flex-direction:row;align-items:center;justify-content:center;padding:0 6px;border-width:1.5px;border-radius:9px;font-size:13.5px;line-height:1;letter-spacing:-.005em;white-space:nowrap;overflow:visible}
+        .tabbtn small{display:none}
+        .tabbtn.tab-gt .gt-new{position:absolute;top:-6px;right:-3px;margin:0;font-size:8px;line-height:1;padding:3px 5px;letter-spacing:.06em;box-shadow:0 1px 3px rgba(0,0,0,.35)}
       }
+      @media (max-width:400px){ .tabbar .wrap{gap:5px;padding:8px} .tabbtn{font-size:12.5px;padding:0 3px} }
+      @media (max-width:340px){ .tabbtn{font-size:11.5px} }
+      /* DYNAMIC (phone + desktop): the strip stays in the page flow
+         (sticky, never fixed — no spacer, nothing can jump) right
+         under the slim band. Scroll DOWN and it tucks up behind the
+         band; a deliberate scroll UP (60px) brings it straight back;
+         near the top it is always there. iPhone bounce/rubber-band
+         is ignored, so it can't pop back on its own. Without JS the
+         bar is simply in-flow, as before. */
+      html.tabs-dyn .tabbar{position:sticky;top:var(--bandh,69px);z-index:39;transition:transform .28s ease,box-shadow .28s ease}
+      html.tabs-dyn.tabs-scrolled .tabbar{box-shadow:0 8px 20px rgba(5,12,20,.28)}
+      html.tabs-dyn.tabs-tucked .tabbar{transform:translateY(calc(-100% - 4px));box-shadow:none}
+      @media (prefers-reduced-motion: reduce){ html.tabs-dyn .tabbar{transition:none} }
+      @media print{ html.tabs-dyn .tabbar{position:static;transform:none;box-shadow:none} }
       /* DC Stories — its own page opening */
       .dcs-open{background:var(--brand-ink);color:#fff;padding:26px 0 30px;border-bottom:3px solid var(--gold)}
       @media (prefers-color-scheme: dark){ .dcs-open{background:#081220} }
@@ -10841,6 +10863,58 @@
       .dcs-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #5b7a9c;border-radius:999px;color:#eaf2fa;text-decoration:none;font-weight:700;font-size:14.5px}
       .dcs-jump a:hover{border-color:#e8b64c;color:#fff}
     </style>
+    <script>
+    (function(){
+      "use strict";
+      /* Dynamic tab strip — see "DYNAMIC" above. Hide after 12px of
+         downward scroll; show only after a deliberate 60px upward
+         scroll or near the top; overscroll bounce is clamped away. */
+      var bar = document.querySelector(".appbar");
+      var tb = document.querySelector(".tabbar");
+      if (!bar || !tb) return;
+      var root = document.documentElement;
+      function measure(){ root.style.setProperty("--bandh", bar.offsetHeight + "px"); }
+      measure();
+      root.classList.add("tabs-dyn");
+      window.addEventListener("resize", measure);
+      window.addEventListener("load", measure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+      var ref = window.pageYOffset || 0, holdUntil = 0, ticking = false;
+      document.addEventListener("click", function(e){
+        if (e.target.closest && e.target.closest('a[href^="#"], .tabbtn')) holdUntil = Date.now() + 600;
+      }, true);
+      function onScroll(){
+        ticking = false;
+        var max = Math.max(0, root.scrollHeight - window.innerHeight);
+        var y = Math.min(Math.max(window.pageYOffset || 0, 0), max);
+        var tucked = root.classList.contains("tabs-tucked");
+        root.classList.toggle("tabs-scrolled", y > 90);
+        if (y <= 90){ root.classList.remove("tabs-tucked"); ref = y; return; }
+        if (Date.now() < holdUntil){ ref = y; return; }
+        if (!tucked){
+          if (y < ref) ref = y;
+          else if (y - ref > 12){ root.classList.add("tabs-tucked"); ref = y; }
+        } else {
+          if (y > ref) ref = y;
+          else if (ref - y > 60){ root.classList.remove("tabs-tucked"); ref = y; }
+        }
+      }
+      window.addEventListener("scroll", function(){
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }, {passive:true});
+      /* "They go away": after a tap on a view, once the page has
+         landed, the grid tucks up out of the way (unless we're at the
+         top of the page, where it always stays). */
+      tb.addEventListener("click", function(e){
+        if (!e.target.closest(".tabbtn")) return;
+        setTimeout(function(){
+          if ((window.pageYOffset || 0) > 90){ root.classList.add("tabs-tucked"); ref = window.pageYOffset; }
+        }, 650);
+      });
+    })();
+    </script>
 
     <style>
       /* ============================================================

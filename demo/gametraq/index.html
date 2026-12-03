@@ -1261,7 +1261,89 @@
         body.in-game .ck-board, body.in-game .wh-grid { width: 100%; }
       }
     </style>
-  </head>
+  
+<script>
+/* ---------- ONE sign-in for DC Stories + GameTraq — shared session ----------
+   Both live on ramoworks.com, so identity lives in ONE localStorage record,
+   "hr.session" ({name, seat}). Sign in or out on either side and both sides
+   agree; points stay GameTraq-side as before — only the person is shared.
+   Older records (hr-demo-seat, gametraq_username) are adopted on first load
+   so nobody gets signed out by the change. */
+(function(){
+  "use strict";
+  var KEY = "hr.session";
+  var SEAT_NAMES = { charvis: "Charvis Campbell", omar: "Omar" };
+  function g(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function s(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function d(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function read(){
+    try { var v = JSON.parse(g(KEY) || "null"); return (v && (v.name || v.seat)) ? v : null; }
+    catch(e){ return null; }
+  }
+  function write(name, seat){
+    if (name || seat) s(KEY, JSON.stringify({ name: name || "", seat: seat || null, ts: Date.now() }));
+    else d(KEY);
+  }
+  if (!read()){
+    var seat = g("hr-demo-seat");
+    var uname = (g("gametraq_username") || "").trim();
+    var name = SEAT_NAMES[seat] || uname || "";
+    if (name || seat) write(name, seat);
+  }
+  window.__hrSession = {
+    get: read,
+    set: function(name, seat){
+      var cur = read();
+      write((name || "").trim(), seat !== undefined ? seat : (cur ? cur.seat : g("hr-demo-seat")));
+      var n = (name || "").trim();
+      if (n) s("gametraq_username", n);
+    },
+    clear: function(){ d(KEY); d("hr-demo-seat"); d("gametraq_username"); }
+  };
+  /* GameTraq page only (these elements exist nowhere else): reflect the
+     shared person in the page's own profile + leaderboard bars, and let
+     the leaderboard join / sign-out speak for the one session. */
+  function applyGT(){
+    var pid = document.getElementById("profileId");
+    if (!pid) return;
+    var cur = read();
+    if (!cur || !cur.name) return;
+    var sib = document.getElementById("signInBtn");
+    var nm = document.getElementById("profileName"), av = document.getElementById("profileAvatar");
+    var inp = document.getElementById("profileNameInput");
+    if (nm) nm.textContent = cur.name;
+    if (av && !av.querySelector("img")) av.textContent = cur.name.charAt(0).toUpperCase();
+    pid.hidden = false; if (sib) sib.hidden = true;
+    if (inp && !inp.value) inp.value = cur.name;
+    ["gd-join-name", "gtJoinName", "gtHostName", "displayName"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && !el.value) el.value = cur.name;
+    });
+    var gf = document.getElementById("guestForm"), sf = document.getElementById("signedInForm"), sl = document.getElementById("signedInLabel");
+    if (gf && sf){ gf.hidden = true; sf.hidden = false; if (sl) sl.textContent = "\u265f " + cur.name + " — on the leaderboard"; }
+  }
+  function wireGT(){
+    applyGT();
+    var lb = document.getElementById("lbSignInBtn");
+    if (lb) lb.addEventListener("click", function(){
+      var el = document.getElementById("displayName");
+      var v = el ? el.value.trim() : "";
+      if (v) window.__hrSession.set(v);
+    });
+    var so = document.getElementById("signOutBtn");
+    if (so) so.addEventListener("click", function(){
+      window.__hrSession.clear();
+      var pid = document.getElementById("profileId"), sib = document.getElementById("signInBtn");
+      if (pid) pid.hidden = true;
+      if (sib) sib.hidden = false;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireGT);
+  else wireGT();
+  window.addEventListener("storage", function(e){ if (e.key === KEY) applyGT(); });
+})();
+</script>
+</head>
   <body class="a11y-large a11y-contrast a11y-motion">
 <style>
 .fbar{position:relative;height:54px;background:#0d2136;border-bottom:2px solid #c98a00;overflow:hidden;font-family:Archivo,Inter,system-ui,sans-serif}
@@ -3230,6 +3312,7 @@
           var nm = ((nameInput && nameInput.value) || "").trim() || "Player";
           try {
             localStorage.setItem("gametraq_username", nm);
+            if (window.__hrSession) window.__hrSession.set(nm);
             var ci = document.getElementById("profileCityInput");
             localStorage.setItem("gametraq_city", ci ? ci.value.trim() : "");
           } catch (e) {}

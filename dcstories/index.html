@@ -1515,7 +1515,89 @@
         .story{padding:22px 18px}
       }
     </style>
-  </head>
+  
+<script>
+/* ---------- ONE sign-in for DC Stories + GameTraq — shared session ----------
+   Both live on ramoworks.com, so identity lives in ONE localStorage record,
+   "hr.session" ({name, seat}). Sign in or out on either side and both sides
+   agree; points stay GameTraq-side as before — only the person is shared.
+   Older records (hr-demo-seat, gametraq_username) are adopted on first load
+   so nobody gets signed out by the change. */
+(function(){
+  "use strict";
+  var KEY = "hr.session";
+  var SEAT_NAMES = { charvis: "Charvis Campbell", omar: "Omar" };
+  function g(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function s(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function d(k){ try { localStorage.removeItem(k); } catch(e){} }
+  function read(){
+    try { var v = JSON.parse(g(KEY) || "null"); return (v && (v.name || v.seat)) ? v : null; }
+    catch(e){ return null; }
+  }
+  function write(name, seat){
+    if (name || seat) s(KEY, JSON.stringify({ name: name || "", seat: seat || null, ts: Date.now() }));
+    else d(KEY);
+  }
+  if (!read()){
+    var seat = g("hr-demo-seat");
+    var uname = (g("gametraq_username") || "").trim();
+    var name = SEAT_NAMES[seat] || uname || "";
+    if (name || seat) write(name, seat);
+  }
+  window.__hrSession = {
+    get: read,
+    set: function(name, seat){
+      var cur = read();
+      write((name || "").trim(), seat !== undefined ? seat : (cur ? cur.seat : g("hr-demo-seat")));
+      var n = (name || "").trim();
+      if (n) s("gametraq_username", n);
+    },
+    clear: function(){ d(KEY); d("hr-demo-seat"); d("gametraq_username"); }
+  };
+  /* GameTraq page only (these elements exist nowhere else): reflect the
+     shared person in the page's own profile + leaderboard bars, and let
+     the leaderboard join / sign-out speak for the one session. */
+  function applyGT(){
+    var pid = document.getElementById("profileId");
+    if (!pid) return;
+    var cur = read();
+    if (!cur || !cur.name) return;
+    var sib = document.getElementById("signInBtn");
+    var nm = document.getElementById("profileName"), av = document.getElementById("profileAvatar");
+    var inp = document.getElementById("profileNameInput");
+    if (nm) nm.textContent = cur.name;
+    if (av && !av.querySelector("img")) av.textContent = cur.name.charAt(0).toUpperCase();
+    pid.hidden = false; if (sib) sib.hidden = true;
+    if (inp && !inp.value) inp.value = cur.name;
+    ["gd-join-name", "gtJoinName", "gtHostName", "displayName"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && !el.value) el.value = cur.name;
+    });
+    var gf = document.getElementById("guestForm"), sf = document.getElementById("signedInForm"), sl = document.getElementById("signedInLabel");
+    if (gf && sf){ gf.hidden = true; sf.hidden = false; if (sl) sl.textContent = "\u265f " + cur.name + " — on the leaderboard"; }
+  }
+  function wireGT(){
+    applyGT();
+    var lb = document.getElementById("lbSignInBtn");
+    if (lb) lb.addEventListener("click", function(){
+      var el = document.getElementById("displayName");
+      var v = el ? el.value.trim() : "";
+      if (v) window.__hrSession.set(v);
+    });
+    var so = document.getElementById("signOutBtn");
+    if (so) so.addEventListener("click", function(){
+      window.__hrSession.clear();
+      var pid = document.getElementById("profileId"), sib = document.getElementById("signInBtn");
+      if (pid) pid.hidden = true;
+      if (sib) sib.hidden = false;
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireGT);
+  else wireGT();
+  window.addEventListener("storage", function(e){ if (e.key === KEY) applyGT(); });
+})();
+</script>
+</head>
   <body>
     <div class="appbar">
       <div class="wrap bar-row">
@@ -7558,6 +7640,16 @@
           if (seat) localStorage.setItem("hr-demo-seat", seat);
           else localStorage.removeItem("hr-demo-seat");
         } catch(e){}
+        /* One sign-in: the seat IS the shared session (hr.session), so
+           GameTraq shows the same person — and a sign-out here signs
+           out everywhere. */
+        if (window.__hrSession){
+          if (seat){
+            var sName = (DEMO_SEATS[seat] && DEMO_SEATS[seat].who) ? DEMO_SEATS[seat].who.split(" — ")[0] : "";
+            if (!sName){ var curS = window.__hrSession.get(); sName = curS ? (curS.name || "") : ""; }
+            window.__hrSession.set(sName, seat);
+          } else window.__hrSession.clear();
+        }
       }
       function demoSignOut(){
         window.__demoUser = null;
@@ -8611,12 +8703,38 @@
         } else if (nameEl.textContent === "Playing as guest"){
           nameEl.textContent = "Player";
         }
-        subEl.textContent = "Signed in for this visit · points ride on your card";
+        subEl.textContent = "Signed in · points ride on your card";
         signinBtn.hidden = true;
         editBtn.hidden = false;
         editor.hidden = true;
+        if (window.__hrSession) window.__hrSession.set(nameEl.textContent);
         renderAvatar();
       });
+
+      /* One sign-in: if this visitor is already known — a DC Stories
+         seat, or the shared hr.session from GameTraq — the GameTraq bar
+         shows them signed in; no second sign-in. Re-checked when the
+         games tab opens and when another tab changes the session. */
+      function syncFromSession(){
+        var s = window.__hrSession ? window.__hrSession.get() : null;
+        if (s && s.name){
+          signedIn = true;
+          nameEl.textContent = s.name;
+          subEl.textContent = "Signed in · points ride on your card";
+          signinBtn.hidden = true;
+          editBtn.hidden = false;
+          if (nameInput && !nameInput.value) nameInput.value = s.name;
+          if (joinName && !joinName.value) joinName.value = s.name;
+          renderAvatar();
+        } else if (signedIn && !window.__demoUser){
+          signedIn = false;
+          nameEl.textContent = "Playing as guest";
+          subEl.textContent = "No account needed — code + name, you're in";
+          signinBtn.hidden = false;
+          editBtn.hidden = true;
+          renderAvatar();
+        }
+      }
 
       /* Join with a code — the code + your name puts you on the room's board,
          then the round itself is one tap away. */
@@ -8713,8 +8831,10 @@
       window.addEventListener("load", fillDashboard);
       if (document.readyState === "complete") fillDashboard();
       var gamesTab = document.querySelector('[data-tab="games"]');
-      if (gamesTab) gamesTab.addEventListener("click", function(){ setTimeout(fillDashboard, 60); });
+      if (gamesTab) gamesTab.addEventListener("click", function(){ setTimeout(fillDashboard, 60); syncFromSession(); });
+      window.addEventListener("storage", function(e){ if (e.key === "hr.session") syncFromSession(); });
       renderAvatar();
+      syncFromSession();
     })();
     </script>
 

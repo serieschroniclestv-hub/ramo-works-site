@@ -75,10 +75,24 @@
          phone widths the wordmark's sub-line steps aside to make room. */
       .band-login{flex:none;background:var(--gold);color:#1c2733;border:2px solid var(--gold);border-radius:9px;padding:9px 15px;font-weight:800;font-size:16px;min-height:44px;white-space:nowrap}
       .band-login:hover{background:#e0a52e;border-color:#e0a52e}
+      /* Band Sign out — visible whenever a seat is signed in, right
+         beside Dashboard in the same slim row (Omar, 2026-12-03: sign
+         out used to live only inside the backend, so there was no
+         visible way back to the plain visitor view). One tap signs
+         out; the band returns to Log in. */
+      .band-signout{flex:none;background:transparent;color:#eaf3fb;border:1px solid #5b7ea3;border-radius:8px;padding:7px 10px;font-weight:700;font-size:13px;min-height:38px;white-space:nowrap}
+      .band-signout[hidden]{display:none}
+      .band-signout:hover{color:#fff;border-color:#e8b64c}
       @media (max-width:560px){ .brandmark .bm-sub{display:none} }
-      @media (max-width:460px){ .band-login{font-size:13.5px;padding:9px 8px} .appbar .bar-row{gap:5px} }
-      /* tab bar — the whole site in five taps, no book-length scroll */
-      .tabbar{background:var(--panel-2);border-bottom:1px solid var(--line);position:sticky;top:67px;z-index:39}
+      @media (max-width:460px){ .band-login{font-size:13.5px;padding:9px 8px} .appbar .bar-row{gap:5px} .band-signout{font-size:12.5px;padding:6px 7px;min-height:36px} }
+      /* Signed in, the band carries one more control — give the
+         wordmark a little room back on phone widths so the single
+         slim row never overflows. */
+      @media (max-width:560px){ .appbar.signed-in .brandmark .bm-name{font-size:19px} .appbar.signed-in .hdr-mark-img{width:38px;height:38px} }
+      /* tab bar — plain in-flow content under the band: it scrolls away
+         with the page and never overlaps or clips anything. Only the
+         slim .appbar band above it is pinned. */
+      .tabbar{background:var(--panel-2);border-bottom:1px solid var(--line);position:static}
       .tabbar .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
       .tabbtn{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px solid transparent;background:transparent;color:var(--ink-soft);border-radius:10px;padding:8px 4px;font-weight:800;font-size:18px;min-height:52px;line-height:1.15}
       .tabbtn small{font-weight:600;font-size:11.5px;letter-spacing:.02em}
@@ -1069,7 +1083,7 @@
       .fest-banner a{flex:none;font-weight:800;color:#7c231b;font-size:14px;white-space:nowrap}
       .fest-banner .fb-close{flex:none;background:transparent;border:none;color:#1c2733;font-size:21px;font-weight:700;line-height:1;width:38px;height:38px;min-height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
       .fest-banner .fb-close:hover{background:rgba(28,39,51,.14)}
-      /* top strip styles retained */
+      
       .test-strip{background:#7c231b;color:#fff;border-bottom:3px solid var(--gold)}
       .test-strip-in{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
       .test-strip .ts-tag{flex:none;background:#fff;color:#7c231b;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;border-radius:999px;padding:4px 11px}
@@ -1498,7 +1512,8 @@
       <div class="wrap bar-row">
         <img class="hdr-mark-img" src="assets/logo-hr-mark.svg" alt="" />
         <a class="brandmark" href="#top"><span class="bm-name">HOME RULE</span><span class="bm-sub">Music &amp; Film Preservation Foundation</span></a>
-        <button type="button" class="band-login" id="band-login" aria-label="Log in — website backend (demo sign-in)">Log in</button>
+        <button type="button" class="band-login" id="band-login" aria-label="Log in — website backend">Log in</button>
+        <button type="button" class="band-signout" id="band-signout" hidden aria-label="Sign out — back to the plain visitor view">Sign out</button>
         <button type="button" class="sidebar-btn" id="sidebar-open" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu — About Us, Meet Us, Our People, Black Fire, GameTraq">☰<span class="sb-word">Menu</span></button>
       </div>
     </div>
@@ -1515,11 +1530,6 @@
         <button class="tabbtn" role="tab" data-tab="gallery" aria-selected="false" aria-controls="panel-gallery">Gallery<small>Festival photos</small></button>
       </div>
     </nav>
-    <!-- Holds the tab bar's place in the flow while the bar itself is a
-         fixed strip that slides away on scroll (see the collapsing-tab-bar
-         pass at the end of the body). Height is set by that script. -->
-    <div class="tabbar-spacer" aria-hidden="true"></div>
-
     <!-- Customer preview strip — only while a signed-in seat is viewing
          the site as a customer (Backend → View as customer). -->
     <style>#cust-preview[hidden]{display:none !important}</style>
@@ -6063,12 +6073,12 @@
     <div id="signin-modal" hidden style="position:fixed;inset:0;z-index:80;background:rgba(8,18,32,.72);align-items:center;justify-content:center;padding:20px">
       <form id="signin-form" style="background:var(--card);color:var(--ink);border-radius:14px;padding:28px;max-width:440px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.4)">
         <h2 style="font-size:28px;margin-bottom:6px">Login</h2>
-        <p style="color:var(--ink-soft);font-size:16px;margin:0 0 18px"><strong style="color:var(--ink)">Demo sign-in — no password.</strong> Pick a seat to try the site. Charvis and Omar open <strong style="color:var(--ink)">Home Rule Connect</strong>. <strong style="color:var(--ink)">Vendor</strong> opens the venue view; <strong style="color:var(--ink)">User</strong> is the visitor view. Here to play? Close this — players join in the room with a code and a name.</p>
+        <p style="color:var(--ink-soft);font-size:16px;margin:0 0 18px"><strong style="color:var(--ink)">Demo sign-in — no password.</strong> Pick a seat to try the site — all four are always here, so you can switch views in one tap. Charvis and Omar open <strong style="color:var(--ink)">Home Rule Connect</strong>. <strong style="color:var(--ink)">Host</strong> opens the business/venue view; <strong style="color:var(--ink)">User</strong> is the visitor/player view. Here to play? Close this — players join in the room with a code and a name.</p>
         <div style="display:grid;gap:10px" id="signin-seats">
-          <button type="submit" class="btn btn-red" id="signin-charvis" style="min-height:56px;font-size:17px">Sign in as Charvis — Home Rule</button>
+          <button type="submit" class="btn btn-red" id="signin-charvis" style="min-height:56px;font-size:17px">Log in as Charvis — Home Rule</button>
           <button type="button" class="btn btn-navy" id="signin-omar" style="min-height:56px;font-size:17px">Sign in as Omar — Owner</button>
-          <button type="button" class="btn btn-navy" id="signin-vendor" style="min-height:56px;font-size:17px">Sign in as Vendor — venue</button>
-          <button type="button" class="btn btn-navy" id="signin-user" style="min-height:56px;font-size:17px">Sign in as User — visitor</button>
+          <button type="button" class="btn btn-navy" id="signin-vendor" style="min-height:56px;font-size:17px">Sign in as Host — business/venue</button>
+          <button type="button" class="btn btn-navy" id="signin-user" style="min-height:56px;font-size:17px">Sign in as User — visitor/player</button>
           <button type="button" class="btn btn-ghost" id="signin-signout" hidden style="border-color:var(--line);color:var(--ink);min-height:48px">Sign out</button>
           <button type="button" class="btn btn-ghost" id="signin-cancel" style="border-color:var(--line);color:var(--ink)">Cancel</button>
         </div>
@@ -7389,7 +7399,7 @@
       /* ---------- Menus clear the tab grid (Omar's rule) ----------
          While ANY menu or dropdown is open — this sign-in panel, the
          sidebar, the Foundation menu — the main tab grid leaves
-         entirely (bar and spacer, no ghost space) and returns when
+         entirely (no ghost space) and returns when
          the menu closes. Every menu drives this one switch. */
       window.__tabsClear = function(on){
         document.documentElement.classList.toggle("tabs-cleared", !!on);
@@ -7416,18 +7426,25 @@
          out it opens this panel; signed in as Charvis or Omar it reads
          Dashboard and one tap lands on the Dashboard home. */
       var bandLogin = document.getElementById("band-login");
+      var bandSignOut = document.getElementById("band-signout");
       function refreshBandLogin(){
         if (!bandLogin) return;
+        /* Signed in (any seat): a visible Sign out sits in the band
+           beside the seat button. Signed out: it hides and the band
+           is back to the plain Log in. */
+        if (bandSignOut) bandSignOut.hidden = !window.__demoUser;
+        var appbarEl = document.querySelector(".appbar");
+        if (appbarEl) appbarEl.classList.toggle("signed-in", !!window.__demoUser);
         if (window.__demoUser === "omar" || window.__demoUser === "charvis"){
           var nm = window.__demoUser === "omar" ? "Omar" : "Charvis";
           bandLogin.textContent = "Dashboard";
-          bandLogin.setAttribute("aria-label", "Go to your Dashboard — signed in as " + nm);
+          bandLogin.setAttribute("aria-label", "Go to your Dashboard — signed in as " + nm + "");
         } else if (window.__demoUser === "vendor"){
-          bandLogin.textContent = window.innerWidth <= 380 ? "Vendor" : "Vendor view";
-          bandLogin.setAttribute("aria-label", "Signed in as Vendor — tap to sign out or switch seats");
+          bandLogin.textContent = window.innerWidth <= 380 ? "Host" : "Host view";
+          bandLogin.setAttribute("aria-label", "Signed in as Host — tap to switch seats");
         } else if (window.__demoUser === "user"){
-          bandLogin.textContent = window.innerWidth <= 380 ? "User" : "Signed in — User";
-          bandLogin.setAttribute("aria-label", "Signed in as User — tap to sign out or switch seats");
+          bandLogin.textContent = window.innerWidth <= 380 ? "User" : "User view";
+          bandLogin.setAttribute("aria-label", "Signed in as User — tap to switch seats");
         } else {
           bandLogin.textContent = "Log in";
           bandLogin.setAttribute("aria-label", "Log in — website backend (demo sign-in)");
@@ -7442,10 +7459,19 @@
           var dh = document.getElementById("be-dash");
           if (dh && window.__landOn) setTimeout(function(){ window.__landOn(dh); }, 80);
         } else {
-          /* Signed out, or in the User/Vendor seat: this panel is where
-             seats switch and sign-out lives — one tap away. */
+          /* Signed out, or in the User/Host seat: this panel is where
+             seats switch — one tap away. */
           modal.hidden = false;
         }
+      });
+      /* Band Sign out — one tap back to the plain logged-out player
+         view, from any seat, without opening anything. */
+      if (bandSignOut) bandSignOut.addEventListener("click", function(){
+        demoSignOut();
+        modal.hidden = true;
+        var bp = document.getElementById("panel-backend");
+        if (bp && !bp.hidden && window.__showPanel) window.__showPanel("map");
+        window.scrollTo(0, 0);
       });
       function enterBackend(seat){
         var s = DEMO_SEATS[seat] || DEMO_SEATS.charvis;
@@ -7482,12 +7508,12 @@
       });
       document.getElementById("signin-omar").addEventListener("click", function(){ enterBackend("omar"); });
 
-      /* ---------- Demo seats: User (visitor) and Vendor (venue) ----------
+      /* ---------- Demo seats: User (visitor) and Host (business/venue) ----------
          Neither opens the Backend. User stays on the customer view;
-         Vendor lands on the venue view — the partner-venues section,
-         where a vendor reads their side of the deal and works the real
-         join form that puts a pin on the map. Both seats switch and
-         sign out from this same panel, in one tap. */
+         Host lands on the venue view — the partner-venues section,
+         where a host reads their side of the deal and works the real
+         join form that puts a pin on the map. Both seats switch from
+         this same panel, in one tap; sign-out also lives in the band. */
       function refreshSeatButtons(){
         var so = document.getElementById("signin-signout");
         if (so) so.hidden = !window.__demoUser;
@@ -7538,10 +7564,11 @@
       });
 
       /* ---------- Personal links: ?seat= shapes this panel ----------
-         ?seat=omar / ?seat=charvis: that seat leads ("Log in as …"),
-         with the other seats below for fast switching.
-         ?seat=vendor: the Vendor seat leads, with User below it.
-         No parameter (everyone else's link): the User seat only. */
+         ?seat=omar / ?seat=charvis / ?seat=vendor: that seat leads
+         ("Log in as …", moved to the top, in red). ALL four seats
+         stay listed no matter which link opened the panel, so
+         switching between areas is always one tap — nobody has to
+         sign out first to see another view. */
       (function arrangeSeats(){
         var param = null;
         try { param = new URLSearchParams(window.location.search).get("seat"); } catch(e){}
@@ -7552,25 +7579,16 @@
         var bU = document.getElementById("signin-user");
         if (!grid || !bU) return;
         var lead = (param === "omar" || param === "charvis" || param === "vendor") ? param : null;
-        if (!lead){
-          if (bC) bC.hidden = true;
-          if (bO) bO.hidden = true;
-          if (bV) bV.hidden = true;
-          return;
-        }
+        if (!lead) return;
         var leadBtn = lead === "omar" ? bO : (lead === "charvis" ? bC : bV);
+        [bC, bO, bV, bU].forEach(function(b){
+          if (b && b !== leadBtn){ b.classList.remove("btn-red"); b.classList.add("btn-navy"); }
+        });
         if (leadBtn){
           grid.insertBefore(leadBtn, grid.firstChild);
           leadBtn.classList.remove("btn-navy");
           leadBtn.classList.add("btn-red");
-          leadBtn.textContent = lead === "omar" ? "Log in as Omar" : (lead === "charvis" ? "Log in as Charvis" : "Log in as Vendor");
-        }
-        if (lead === "vendor"){
-          if (bC) bC.hidden = true;
-          if (bO) bO.hidden = true;
-        } else {
-          var other = lead === "omar" ? bC : bO;
-          if (other){ other.classList.remove("btn-red"); other.classList.add("btn-navy"); }
+          leadBtn.textContent = lead === "omar" ? "Log in as Omar — Owner" : (lead === "charvis" ? "Log in as Charvis — Home Rule" : "Log in as Host — business/venue");
         }
       })();
 
@@ -7931,23 +7949,13 @@
          No ring or box is drawn on the target — that highlight read as a
          stuck yellow block around headings on phones. */
 
-      /* Height of whatever is actually pinned right now: the app bar always,
-         plus the tab bar only while it is sticky (desktop). On phones the
-         tab grid scrolls away, so landings clear just the slim band — the
-         old fixed 140px left targets hidden under the pinned grid, which
-         read as "the tap highlights but nothing moves." */
+      /* Height of the one pinned element: the slim app bar. The tab grid
+         is plain in-flow content — it scrolls away with the page and
+         never covers a landing, so it adds nothing here. */
       function pinnedOffset(){
         var off = 10;
         var bar = document.querySelector(".appbar");
         if (bar) off += bar.offsetHeight;
-        var tb = document.querySelector(".tabbar");
-        if (tb){
-          var pos = window.getComputedStyle(tb).position;
-          /* Desktop: the sticky row always covers its height. Phone: the
-             grid is a fixed overlay that only covers while it's awake
-             (shown during scroll) — count it only then. */
-          if (pos === "sticky" || (pos === "fixed" && document.documentElement.classList.contains("tabs-awake"))) off += tb.offsetHeight;
-        }
         return off;
       }
       window.__pinnedOffset = pinnedOffset;
@@ -10763,19 +10771,19 @@
 
     <style>
       /* ============================================================
-         COLLAPSING TAB BAR · EVEN TABS · DC STORIES PAGE OPENING
-         (Omar, 2026-12-02 — this pass is last in source order and
+         TAB BAR IN FLOW · EVEN TABS · DC STORIES PAGE OPENING
+         (Omar, 2026-12-03 — this pass is last in source order and
          supersedes the tab-bar rules in the FINAL PASS block above)
-         1) COLLAPSE: the tab bar is a fixed strip directly under the
-            slim band. Scroll down and it slides up out of the way;
-            scroll up and it slides straight back; at the top of the
-            page it is always shown. Only the slim HOME RULE band —
-            sticky, untouched — stays pinned at all times. A spacer
-            of the bar's own height holds its place in the flow, so
-            the page never jumps. The script below adds .tabs-live
-            only after measuring both bars, so with no JS the bar
-            keeps its previous in-flow/sticky behaviour — it can
-            never be stuck hidden.
+         1) IN FLOW: the tab grid is plain page content sitting
+            directly under the slim band — position:static, no
+            transform, no visibility toggling, no spacer, no scroll
+            script. It pushes content down, scrolls away naturally
+            with the page, and is simply there again at the top. It
+            can never overlap or clip a heading. The earlier
+            fixed-strip + scroll-direction mechanism kept failing on
+            a real phone (the grid stayed pinned and covered the
+            page), so it is gone entirely. Only the slim HOME RULE
+            band (.appbar, sticky) stays pinned.
          2) EVEN TABS (phone): one fixed height for every grid row
             and one type size, so all nine buttons are the same box;
             long labels ("Places & Events", "The Foundation") wrap
@@ -10784,19 +10792,13 @@
          3) DC STORIES opens as its own page: poster hero, its name,
             and a plain "what DC Stories is" intro before the
             stories (see .dcs-open in panel-stories). */
-      html.tabs-live .tabbar{position:fixed;top:var(--bandh,69px);left:0;right:0;z-index:39;transform:translateY(-115%);visibility:hidden;transition:transform .34s ease,visibility 0s linear .34s;box-shadow:0 10px 24px rgba(5,12,20,.28)}
-      html.tabs-live.tabs-awake .tabbar{transform:translateY(0);visibility:visible;transition:transform .34s ease,visibility 0s}
-      @media (prefers-reduced-motion: reduce){ html.tabs-live .tabbar{transition:none} }
-      .tabbar-spacer{display:none}
-      html.tabs-live .tabbar-spacer{display:block}
-      @media print{ html.tabs-live .tabbar{position:static;transform:none;visibility:visible;box-shadow:none} html.tabs-live .tabbar-spacer{display:none} }
-      /* Any menu/dropdown open = the main tab grid leaves entirely — bar
-         and spacer both gone, no dim ghost and no reserved space — and
-         comes back the moment the menu closes. window.__tabsClear() (in
-         the sign-in script) toggles html.tabs-cleared; the Foundation
-         menu, the sidebar, and the sign-in panel all drive it. */
+      .tabbar{position:static;top:auto;transform:none;visibility:visible}
+      /* Any menu/dropdown open = the main tab grid leaves entirely —
+         no dim ghost and no reserved space — and comes back the
+         moment the menu closes. window.__tabsClear() (in the sign-in
+         script) toggles html.tabs-cleared; the Foundation menu, the
+         sidebar, and the sign-in panel all drive it. */
       html.tabs-cleared .tabbar{display:none}
-      html.tabs-cleared .tabbar-spacer{display:none}
       @media print{ html.tabs-cleared .tabbar{display:block} }
       @media (max-width:760px){
         .tabbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:58px;gap:6px;padding:8px 10px}
@@ -10815,63 +10817,6 @@
       .dcs-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #5b7a9c;border-radius:999px;color:#eaf2fa;text-decoration:none;font-weight:700;font-size:14.5px}
       .dcs-jump a:hover{border-color:#e8b64c;color:#fff}
     </style>
-    <script>
-    (function(){
-      "use strict";
-      /* Collapsing tab bar — direction-based, no timers. The earlier
-         timer version failed on a real phone: momentum scrolling and
-         banner layout shifts kept scroll events arriving forever, so
-         the hide timer never elapsed and the grid sat pinned. Here
-         the state follows scroll DIRECTION with an 8px hysteresis:
-         any real downward scroll hides the bar, any real upward
-         scroll brings it back, and near the top it is always shown.
-         A short hold after an in-page link tap keeps the bar from
-         sliding over a landing the tap just made. */
-      var bar = document.querySelector(".appbar");
-      var tb = document.querySelector(".tabbar");
-      var spacer = document.querySelector(".tabbar-spacer");
-      if (!bar || !tb || !spacer) return;
-      var root = document.documentElement;
-      function measure(){
-        root.style.setProperty("--bandh", bar.offsetHeight + "px");
-        spacer.style.height = tb.offsetHeight + "px";
-      }
-      measure();
-      root.classList.add("tabs-live", "tabs-awake");
-      measure();
-      window.addEventListener("resize", measure);
-      window.addEventListener("load", measure);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-      var anchorY = window.pageYOffset || 0;
-      var holdUntil = 0;
-      var ticking = false;
-      document.addEventListener("click", function(e){
-        if (e.target.closest && e.target.closest('a[href^="#"], .tabbtn')) holdUntil = Date.now() + 600;
-      }, true);
-      function onScroll(){
-        ticking = false;
-        var y = window.pageYOffset || 0;
-        if (y <= 90){
-          root.classList.add("tabs-awake");
-          anchorY = y;
-          return;
-        }
-        if (Date.now() < holdUntil){ anchorY = y; return; }
-        if (y - anchorY > 8){
-          root.classList.remove("tabs-awake");
-          anchorY = y;
-        } else if (anchorY - y > 8){
-          root.classList.add("tabs-awake");
-          anchorY = y;
-        }
-      }
-      window.addEventListener("scroll", function(){
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(onScroll);
-      }, {passive:true});
-    })();
-    </script>
 
     <style>
       /* ============================================================

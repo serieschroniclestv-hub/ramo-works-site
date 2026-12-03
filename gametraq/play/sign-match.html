@@ -87,6 +87,11 @@ GT.boot({
   draw(c, W, H) {
     c.fillStyle = '#1b2a22'; c.fillRect(0, 0, W, H);
     const g = c.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, Math.max(W, H)); g.addColorStop(0, '#2f5a43'); g.addColorStop(1, '#0d1712'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // sponsor plates in the open table space above or below the tile stack (never on the tiles)
+    if (window.GTS && GTS.drawLogo && st.tiles.length) { let t0 = 1e9, t1 = -1e9; st.tiles.forEach(t => { const [, y, , h] = tileRect(t); t0 = Math.min(t0, y); t1 = Math.max(t1, y + h); });
+      const up = t0 - 104, dn = H - t1 - 12, room = Math.max(up, dn);
+      if (room >= 44) { const n = 3, gap = 10, w = Math.min(110, (W - 40 - gap * 2) / n), h = Math.min(42, room - 16), y0 = dn >= up ? t1 + (dn - h) / 2 : 100 + (up - h) / 2, x0 = (W - (w * n + gap * 2)) / 2;
+        for (let i = 0; i < n; i++) GTS.drawLogo(c, i + 3, x0 + i * (w + gap), y0, w, h, { pad: 5, alpha: .92 }); } }
     const free = new Set(freeTiles());
     const order = st.tiles.map((t, i) => i).filter(i => !st.gone[i]).sort((a, b) => st.tiles[a][0] - st.tiles[b][0] || st.tiles[a][2] - st.tiles[b][2] || st.tiles[a][1] - st.tiles[b][1]);
     for (const i of order) {

@@ -69,6 +69,10 @@ GT.boot({
     // festival tag
     c.fillStyle = '#d21f3c'; GT.rr(c, 12, 62, Math.min(W - 24, 300), 22, 6); c.fill(); c.fillStyle = '#fff'; c.font = '900 10px Orbitron'; c.textAlign = 'left'; c.textBaseline = 'middle';
     c.fillText('HOME RULE MUSIC FESTIVAL · ROUND ' + st.round, 20, 73);
+    // stage-side sponsor screens (drawn behind the record, so they never hide it)
+    if (window.GTS && GTS.drawLogo) { const w = Math.min(96, W * .22), h = w * .52, y = 96;
+      [[10, 0], [W - 10 - w, 1]].forEach(([x, k]) => { c.fillStyle = '#0b0b10'; GT.rr(c, x - 4, y - 4, w + 8, h + 8, 6); c.fill();
+        GTS.drawLogo(c, (st.round || 1) * 2 + k, x, y, w, h, { pad: 5, r: 3 }); }); }
     // record target
     c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.arc(g.tx + 4, g.ty + 6, g.R, 0, 7); c.fill();
     c.fillStyle = '#111'; c.beginPath(); c.arc(g.tx, g.ty, g.R, 0, 7); c.fill();

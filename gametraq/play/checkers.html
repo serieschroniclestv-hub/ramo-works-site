@@ -99,6 +99,12 @@ GT.boot({
     c.fillStyle = '#3c2a1a'; c.fillRect(0, 0, W, H);
     const { x: bx, y: by, c: s } = g, ms = moves(st.b, 1);
     c.fillStyle = '#7a5a3a'; GT.rr(c, bx - 10, by - 10, s * 8 + 20, s * 8 + 20, 14); c.fill();
+    // sponsor plates in the free space beside the board (never on it)
+    if (window.GTS && GTS.drawLogo) { const B = s * 8, below = H - (by + B + 10), side = bx - 10;
+      if (below >= 46) { const n = 3, gap = 10, w = Math.min(120, (B - gap * (n - 1)) / n), h = Math.min(44, below - 22), y0 = by + B + 10 + (below - h) / 2, x0 = bx + (B - (w * n + gap * (n - 1))) / 2;
+        for (let i = 0; i < n; i++) GTS.drawLogo(c, i + (st.round || 0), x0 + i * (w + gap), y0, w, h, { pad: 5, edge: 'rgba(0,0,0,.25)' }); }
+      else if (side >= 70) { const w = Math.min(130, side - 20), h = Math.min(56, w * .5);
+        for (let i = 0; i < 2; i++) { GTS.drawLogo(c, i * 2, (side - w) / 2, by + B * (i ? .62 : .18), w, h, { pad: 5 }); GTS.drawLogo(c, i * 2 + 1, bx + B + 10 + (side - w) / 2, by + B * (i ? .62 : .18), w, h, { pad: 5 }); } } }
     for (let i = 0; i < 64; i++) {
       const x = i % 8, y = i / 8 | 0, dark = (x + y) % 2, px = bx + x * s, py = by + y * s;
       c.fillStyle = dark ? '#1f4d34' : '#efe4cc'; c.fillRect(px, py, s, s);

@@ -95,6 +95,11 @@ GT.boot({
       c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x, y + t * .5, t, 1); c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(x + t * .15, y + t * .15, t * .25, t * .2);
       if (hsh === 2) { c.fillStyle = '#2e6b3f'; c.beginPath(); c.arc(x + t * .7, y + t * .65, t * .22, 0, 7); c.fill(); }
     }
+    // sponsor billboards on a few long rowhouse roofs (3 cells wide)
+    if (window.GTS && GTS.drawLogo) { const bills = [];
+      for (let r = 0; r < H && bills.length < 5; r++) for (let k = 0; k + 2 < W; k++)
+        if (wall(k, r) && wall(k + 1, r) && wall(k + 2, r) && !bills.some(b => Math.abs(b[1] - r) < 4)) { bills.push([k, r]); break; }
+      bills.forEach(([k, r], i) => GTS.drawLogo(c, i, ox + k * t + 1, oy + r * t + t * .1, t * 3 - 2, t * .8, { pad: 1.5, r: 2 })); }
     // Eastern Market roof in the middle
     c.fillStyle = '#9c3b2a'; c.fillRect(ox + 6 * t, oy + 8 * t, t * 3, t * 2); c.fillStyle = '#c4553a'; c.fillRect(ox + 6.2 * t, oy + 8.2 * t, t * 2.6, t * .5); c.fillStyle = '#fff'; c.font = `800 ${t * .3}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('EASTERN', ox + 7.5 * t, oy + 9 * t); c.fillText('MARKET', ox + 7.5 * t, oy + 9.4 * t);
     // street names

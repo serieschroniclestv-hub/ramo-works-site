@@ -112,8 +112,10 @@ function drawVehicle(c, v) {
   const body = v.k === 'bus' ? '#d7dbe0' : v.k === 'circ' ? '#c0392b' : v.col;
   const gr = c.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, body); gr.addColorStop(1, shade(body)); c.fillStyle = gr; GT.rr(c, x, y, w, h, v.k === 'car' ? h * .3 : 5); c.fill();
   if (v.k === 'bus') { c.fillStyle = '#c0392b'; c.fillRect(x, y + h * .62, w, h * .12); c.fillStyle = '#1d3e8a'; c.fillRect(x, y + h * .75, w, h * .08);
-    c.fillStyle = '#14171d'; c.font = `900 ${h * .26}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('METROBUS', x + w / 2, y + h * .35); }
-  if (v.k === 'circ') { c.fillStyle = '#f1c40f'; c.fillRect(x, y + h * .65, w, h * .1); c.fillStyle = '#fff'; c.font = `900 ${h * .24}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CIRCULATOR', x + w / 2, y + h * .35); }
+    c.fillStyle = '#14171d'; c.font = `900 ${h * .26}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('METROBUS', x + w * (window.GTS ? .3 : .5), y + h * .35);
+    if (window.GTS && GTS.drawLogo) { if (v.ad == null) v.ad = Math.random() * 40 | 0; GTS.drawLogo(c, v.ad, x + w * .56, y + h * .06, w * .4, h * .52, { pad: 2, r: 3 }); } }
+  if (v.k === 'circ') { c.fillStyle = '#f1c40f'; c.fillRect(x, y + h * .65, w, h * .1); c.fillStyle = '#fff'; c.font = `900 ${h * .24}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('CIRCULATOR', x + w * (window.GTS ? .31 : .5), y + h * .35);
+    if (window.GTS && GTS.drawLogo) { if (v.ad == null) v.ad = Math.random() * 40 | 0; GTS.drawLogo(c, v.ad, x + w * .6, y + h * .08, w * .36, h * .5, { pad: 2, r: 3 }); } }
   if (v.k === 'car') { c.fillStyle = 'rgba(160,210,240,.85)'; const f = L.dir > 0; GT.rr(c, x + w * (f ? .55 : .2), y + h * .15, w * .25, h * .7, 3); c.fill(); }
   c.fillStyle = '#ffe9a6'; const fx = L.dir > 0 ? x + w - 3 : x; c.fillRect(fx, y + h * .15, 3, h * .2); c.fillRect(fx, y + h * .65, 3, h * .2);
 }

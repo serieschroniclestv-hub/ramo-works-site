@@ -51,6 +51,88 @@
       '<img src="' + PRESENTING.logo + '" alt="Easyday Premium Gummies"><span><small>Presented by</small><b>Easyday Premium Gummies</b><em>' + PRESENTING.cta + ' →</em></span></a>';
   }
 
+
+  /* ---------- sponsor logos INSIDE the games ----------
+     GTS.drawLogo(ctx, i, x, y, w, h, opts) paints sponsor i (wraps around the
+     list) on a light sticker plate, fitted inside the box — for canvas games.
+     GTS.logoChip(i, label) returns a small "Sponsored by [logo]" element for
+     the DOM games. Both only ever sit in free space or on game scenery. */
+  var LOGOS = null;
+  function logos() {
+    if (!LOGOS) {
+      var seen = {};
+      LOGOS = SPONSORS.filter(function (s) { if (!s.logo || seen[s.logo]) return false; seen[s.logo] = 1; return true; })
+        .map(function (s) { var im = new Image(); im.decoding = 'async'; im.src = s.logo; return { img: im, alt: s.alt || '' }; });
+    }
+    return LOGOS;
+  }
+  function pick(i) { var L = logos(); return L[((i | 0) % L.length + L.length) % L.length]; }
+  function drawLogo(c, i, x, y, w, h, o) {
+    o = o || {}; var L = pick(i), im = L.img;
+    if (!im.complete || !im.naturalWidth || w < 8 || h < 8) return false;
+    var pad = o.pad == null ? Math.max(2, Math.min(w, h) * .1) : o.pad;
+    var ar = im.naturalWidth / im.naturalHeight, bw = w - pad * 2, bh = bw / ar;
+    if (bh > h - pad * 2) { bh = h - pad * 2; bw = bh * ar; }
+    c.save();
+    if (o.alpha != null) c.globalAlpha = o.alpha;
+    if (o.rot) { c.translate(x + w / 2, y + h / 2); c.rotate(o.rot); x = -w / 2; y = -h / 2; }
+    if (o.plate !== false) {
+      var pw = o.fit ? bw + pad * 2 : w, ph = o.fit ? bh + pad * 2 : h, px = x + (w - pw) / 2, py = y + (h - ph) / 2, r = o.r == null ? Math.min(6, ph / 4) : o.r;
+      c.fillStyle = o.plate || '#f4f2ee';
+      c.beginPath(); c.moveTo(px + r, py); c.arcTo(px + pw, py, px + pw, py + ph, r); c.arcTo(px + pw, py + ph, px, py + ph, r);
+      c.arcTo(px, py + ph, px, py, r); c.arcTo(px, py, px + pw, py, r); c.closePath(); c.fill();
+      if (o.edge) { c.strokeStyle = o.edge; c.lineWidth = 1; c.stroke(); }
+    }
+    c.drawImage(im, x + (w - bw) / 2, y + (h - bh) / 2, bw, bh);
+    c.restore();
+    return true;
+  }
+  /* GTS.autoChip(root, label): keeps a "Sponsored by" chip in the open space
+     below (or else above) a DOM game's content. It is positioned absolutely,
+     so it never moves or shrinks the board, and it is skipped when there is
+     not enough room. The sponsor changes every 15 seconds. */
+  function autoChip(root, label) {
+    if (!root || root.__gtsChip) return; root.__gtsChip = 1;
+    var chip = null, queued = false, base = Math.random() * 10 | 0;
+    function place() {
+      queued = false; if (!root.isConnected) return;
+      if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
+      var r = root.getBoundingClientRect(), cs = getComputedStyle(root), top = 1e9, bot = -1e9;
+      for (var k = 0; k < root.children.length; k++) {
+        var e = root.children[k]; if (e === chip) continue;
+        var b = e.getBoundingClientRect(); if (!b.height || getComputedStyle(e).position === 'absolute') continue;
+        top = Math.min(top, b.top); bot = Math.max(bot, b.bottom);
+      }
+      if (bot < -1e8 || !r.height) return;
+      var freeDn = r.bottom - 10 - bot, freeUp = top - (r.top + parseFloat(cs.paddingTop || 0)), H = 38, y;
+      if (freeDn >= H + 8) y = bot - r.top + (freeDn - H) / 2;
+      else if (freeUp >= H + 8) y = parseFloat(cs.paddingTop || 0) + (freeUp - H) / 2;
+      else return;
+      chip = logoChip(base + (Date.now() / 15000 | 0), label);
+      chip.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);margin:0;z-index:1;top:' + Math.round(y) + 'px';
+      root.appendChild(chip);
+    }
+    function later() { if (!queued) { queued = true; requestAnimationFrame(place); } }
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i], mine = true, j;
+        for (j = 0; j < m.addedNodes.length; j++) if (m.addedNodes[j] !== chip) mine = false;
+        for (j = 0; j < m.removedNodes.length; j++) if (!(m.removedNodes[j].classList && m.removedNodes[j].classList.contains('gts-chip'))) mine = false;
+        if (!mine) { later(); return; }
+      }
+    }).observe(root, { childList: true });
+    window.addEventListener('resize', later);
+    setInterval(function () { if (!document.hidden) later(); }, 15000);
+    later();
+  }
+  function logoChip(i, label) {
+    var L = pick(i), d = document.createElement('div');
+    d.className = 'gts-chip';
+    d.innerHTML = '<small>' + (label || 'Sponsored by') + '</small><span><img alt=""></span>';
+    var img = d.querySelector('img'); img.src = L.img.src; img.alt = L.alt;
+    return d;
+  }
+
   /* ---------- 21+ check before leaving for Easyday's site ---------- */
   var OK_KEY = 'gt_age_ok', DAYS30 = 30 * 864e5;
   function passed() { try { var t = +localStorage.getItem(OK_KEY); return t && Date.now() - t < DAYS30; } catch (e) { return false; } }
@@ -81,7 +163,12 @@
     '.gts-badge em{font-style:normal;font-size:11px;font-weight:800;color:#ffd23f}' +
     /* small always-on logo while playing */
     '.gts-bug{position:absolute;z-index:31;right:52px;top:calc(var(--fest-h,54px) + 8px);width:34px;height:34px;border-radius:50%;opacity:.92;box-shadow:0 4px 12px rgba(0,0,0,.45)}' +
-    '.gts-bug img{width:100%;height:100%;display:block}';
+    '.gts-bug img{width:100%;height:100%;display:block}' +
+    /* in-game "Sponsored by" chip (DOM games) — sits in free space only */
+    '.gts-chip{display:inline-flex;align-items:center;gap:8px;margin:8px auto 0;padding:4px 6px 4px 10px;border-radius:999px;background:rgba(10,14,24,.82);border:1px solid rgba(255,255,255,.18);color:#e3e8ef;pointer-events:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25)}' +
+    '.gts-chip small{font:800 9.5px/1 Archivo,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}' +
+    '.gts-chip span{display:flex;align-items:center;justify-content:center;height:26px;min-width:44px;padding:2px 6px;border-radius:7px;background:#f4f2ee}' +
+    '.gts-chip img{height:22px;max-width:84px;object-fit:contain;display:block}';
 
   function addCSS() { var s = document.createElement('style'); s.id = 'gtsCSS'; s.textContent = CSS; document.head.appendChild(s); }
   function opts(from, to, label, pad) {
@@ -157,8 +244,10 @@
   window.GTS = {
     SPONSORS: SPONSORS, PRESENTING: PRESENTING,
     barHTML: barHTML, rotate: rotate, mountBar: mountBar, badgeHTML: badgeHTML,
+    logos: logos, drawLogo: drawLogo, logoChip: logoChip, autoChip: autoChip,
     ageOk: function () { return !!passed(); }, checkAge: gate,
     requireAge: function () { if (!passed()) gate(location.href, true); }
   };
   addCSS();
+  logos(); // start loading the logos before play begins
 })();

@@ -77,7 +77,7 @@ GT.boot({
   easy: '5 words · 8×8', hard: '8 words · 10×10, backwards slants',
   start(diff, opts, saved) {
     if (!root) {
-      root = document.createElement('div'); root.id = 'wh'; GT.stage.appendChild(root);
+      root = document.createElement('div'); root.id = 'wh'; GT.stage.appendChild(root); if (window.GTS && GTS.autoChip) GTS.autoChip(root, 'Sponsored by');
       root.addEventListener('pointerdown', e => { if (!GT.running) return; const c = cellAt(e.clientX, e.clientY); if (c == null) return; sel = { a: c, cells: [c] }; paint(sel.cells); });
       root.addEventListener('pointermove', e => { if (!sel) return; const c = cellAt(e.clientX, e.clientY); if (c == null) return; sel.cells = lineCells(sel.a, c); paint(sel.cells); });
       const up = () => { if (!sel) return; check(sel.cells); sel = null; paint([]); };

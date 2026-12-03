@@ -10,6 +10,8 @@
 .card.up .in,.card.done .in{transform:rotateY(180deg)}
 .card .f,.card .b{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .card .b{background:#14171d center/70% no-repeat;border:2px solid #c98a00;box-shadow:0 3px 0 #000}
+  /* sponsor sticker on every card back (the same sponsor on all backs, so it gives nothing away) */
+  .gts-backs .card .b::after{content:"";position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:56%;height:17%;border-radius:4px;background:#f4f2ee var(--gts-logo) center/82% 78% no-repeat;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .card .f{transform:rotateY(180deg);background:#0f6b3a;border:3px solid #fff;outline:2px solid #0f6b3a;color:#fff;padding:4px}
 .card .f .em{font:900 clamp(16px,5vw,26px) Archivo,sans-serif;line-height:1}
 .card .f .nm{font:800 clamp(8px,2.4vw,11px)/1.1 Inter,sans-serif;margin-top:3px;text-transform:uppercase}
@@ -65,7 +67,7 @@ GT.boot({
   easy: '6 pairs', hard: '10 pairs',
   options: [{ key: 'facts', label: 'DID YOU KNOW', choices: [{ v: 'on', label: 'ON', desc: 'History on each match' }, { v: 'off', label: 'OFF', desc: 'Just play' }] }],
   start(diff, opts, saved) {
-    if (!board) { board = document.createElement('div'); board.id = 'board'; GT.stage.appendChild(board);
+    if (!board) { board = document.createElement('div'); board.id = 'board'; GT.stage.appendChild(board); if (window.GTS && GTS.logos) { const L = GTS.logos(), pickL = L[Math.random() * L.length | 0]; board.style.setProperty('--gts-logo', 'url("' + pickL.img.src + '")'); board.classList.add('gts-backs'); } if (window.GTS && GTS.autoChip) GTS.autoChip(board, 'Sponsored by');
       board.addEventListener('click', e => { const c = e.target.closest('.card'); if (c && GT.running) flip(+c.dataset.i, c); }); }
     lock = false; open = [];
     if (saved) st = saved;

@@ -78,6 +78,11 @@ GT.boot({
     // road
     c.fillStyle = '#34363b'; c.fillRect(0, road, W, H - road); c.fillStyle = '#b5ad9c'; c.fillRect(0, road, W, 5);
     c.fillStyle = '#e8d38a'; const dash = 60, off = (st.d * 12) % dash; for (let x = -off; x < W; x += dash) c.fillRect(x, road + (H - road) * .55, 30, 4);
+    if (window.GTS && GTS.drawLogo) { const gap = 520, ph = Math.min(44, road * .1), pw = ph * 1.7, o2 = (st.d * 12) % gap;
+      for (let x = W * .6 - o2; x < W + pw; x += gap) { const n = Math.floor((st.d * 12 + x) / gap);
+        c.fillStyle = '#2b2b2b'; c.fillRect(x + pw / 2 - 2, road - ph * .5, 4, ph * .5);
+        c.fillStyle = '#d21f3c'; c.fillRect(x - 3, road - ph * 1.5 - 3, pw + 6, ph + 6);
+        GTS.drawLogo(c, n, x, road - ph * 1.5, pw, ph, { r: 2 }); } }
     // street sign
     c.fillStyle = '#1d6b3c'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.font = '800 11px Inter'; const tw = c.measureText(S.name).width + 20;
     GT.rr(c, W / 2 - tw / 2, 62, tw, 22, 5); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.name, W / 2, 73);

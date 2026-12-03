@@ -98,7 +98,9 @@ GT.boot({
     for (let r = 1; r < N; r += 2) for (let k = 1; k < N; k += 2) {
       const x = ox + (k - .2) * t, y = oy + (r - .2) * t, w = t * 1.4;
       for (let i = 0; i < 4; i++) { c.fillStyle = ['#7a4a3a', '#5a5f66', '#8a5a40', '#6e3f33'][(i + k + r) % 4]; c.fillRect(x + (i % 2) * w / 2 + 1, y + (i >> 1) * w / 2 + 1, w / 2 - 2, w / 2 - 2); }
-      c.fillStyle = '#2e6b3f'; c.beginPath(); c.arc(x + w * .5, y + w * .5, t * .16, 0, 7); c.fill(); }
+      c.fillStyle = '#2e6b3f'; c.beginPath(); c.arc(x + w * .5, y + w * .5, t * .16, 0, 7); c.fill();
+      // sponsor rooftop billboards on a few blocks
+      if (window.GTS && GTS.drawLogo && (k * 5 + r * 3) % 7 === 0) GTS.drawLogo(c, (k * 3 + r) >> 1, x + w * .06, y + w * .22, w * .88, w * .56, { pad: 2, r: 3, edge: 'rgba(0,0,0,.35)' }); }
     c.fillStyle = '#3a3d42';
     for (let i = 0; i < N; i += 2) { c.fillRect(ox, oy + (i + .2) * t, N * t, t * .6); c.fillRect(ox + (i + .2) * t, oy, t * .6, N * t); }
     c.strokeStyle = 'rgba(255,210,63,.35)'; c.setLineDash([t * .2, t * .2]); c.lineWidth = 1;

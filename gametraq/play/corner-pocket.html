@@ -78,9 +78,15 @@ GT.boot({
     const { s, rail } = T, [x0, y0] = toS(-rail, -rail), [x1, y1] = toS(TL + rail, TW + rail);
     const L = Math.min(x0, x1), Tp = Math.min(y0, y1), Wd = Math.abs(x1 - x0), Ht = Math.abs(y1 - y0);
     c.fillStyle = '#6b3f1f'; GT.rr(c, L, Tp, Wd, Ht, 18 * s); c.fill();
+    // sponsor stickers on the long rails (between the pockets) — the heart of GameTraq
+    if (window.GTS && GTS.drawLogo) { const len = 150 * s, thk = rail * s * .86, rot = T.port ? Math.PI / 2 : 0;
+      [[250, -rail / 2, 0], [750, -rail / 2, 1], [250, TW + rail / 2, 2], [750, TW + rail / 2, 3]].forEach(([px, py, k]) => {
+        const [sx, sy] = toS(px, py); GTS.drawLogo(c, k + (st.rack || 0), sx - len / 2, sy - thk / 2, len, thk, { rot, pad: 2, r: 4, fit: true }); }); }
     const [f0x, f0y] = toS(0, 0), [f1x, f1y] = toS(TL, TW), fl = Math.min(f0x, f1x), ft = Math.min(f0y, f1y), fw = Math.abs(f1x - f0x), fh = Math.abs(f1y - f0y);
     const gr = c.createRadialGradient(fl + fw / 2, ft + fh / 2, 10, fl + fw / 2, ft + fh / 2, Math.max(fw, fh) * .7); gr.addColorStop(0, '#1f8a55'); gr.addColorStop(1, '#0f5a35'); c.fillStyle = gr; c.fillRect(fl, ft, fw, fh);
     if (LOGO.complete && LOGO.naturalWidth) { c.globalAlpha = .13; const ls = Math.min(fw, fh) * .45; c.drawImage(LOGO, fl + fw / 2 - ls / 2, ft + fh / 2 - ls / 2, ls, ls); c.globalAlpha = 1; }
+    // sponsor printed on the felt at the head of the table (under the balls)
+    if (window.GTS && GTS.drawLogo) { const [hx, hy] = toS(140, TW / 2), lw = Math.min(fw, fh) * .5, lh = lw * .5; GTS.drawLogo(c, 4 + (st.rack || 0), hx - lw / 2, hy - lh / 2, lw, lh, { alpha: .38, fit: true }); }
     c.fillStyle = '#0a0a0a'; POCKETS.forEach(([px, py]) => { const [sx, sy] = toS(px, py); c.beginPath(); c.arc(sx, sy, PR * s, 0, 7); c.fill(); });
     const cue = st.balls.find(b => b.n === 0);
     if (drag && cue && !st.rolling) { const dx = drag.s[0] - drag.c[0], dy = drag.s[1] - drag.c[1], d = Math.hypot(dx, dy);

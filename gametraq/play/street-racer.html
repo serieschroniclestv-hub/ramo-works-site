@@ -96,6 +96,8 @@ GT.boot({
     c.fillStyle = 'rgba(40,42,48,.92)'; c.fillRect(g.rx, g.top, g.rw, H - g.top);
     c.fillStyle = '#e8d38a'; c.fillRect(g.rx + 3, g.top, 3, H); c.fillRect(g.rx + g.rw - 6, g.top, 3, H);
     c.fillStyle = 'rgba(255,255,255,.6)'; const off = (st.d * 10) % 50; for (let l = 1; l < 4; l++) for (let y = g.top - 50 + off; y < H; y += 50) c.fillRect(g.rx + l * g.lane - 1.5, y, 3, 24);
+    if (window.GTS && GTS.drawLogo) { const gap = 460, lw = Math.min(g.lane * 1.6, 150), lh = lw * .45, o2 = (st.d * 10) % gap;
+      for (let y = g.top - gap + o2; y < H; y += gap) { const n = Math.floor((st.d * 10 - y) / gap) + 99; GTS.drawLogo(c, n, g.rx + g.rw / 2 - lw / 2, y, lw, lh, { alpha: .34, fit: true }); } }
     c.fillStyle = '#1d6b3c'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.font = '800 11px Inter'; const tw = c.measureText(S.name).width + 20;
     GT.rr(c, W / 2 - tw / 2, 62, tw, 22, 5); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.name, W / 2, 73);
     c.fillStyle = 'rgba(255,255,255,.2)'; c.fillRect(W * .2, 90, W * .6, 4); c.fillStyle = '#ffd23f'; c.fillRect(W * .2, 90, W * .6 * (st.d - st.base) / LEN, 4);

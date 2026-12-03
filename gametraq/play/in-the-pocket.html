@@ -60,7 +60,7 @@ GT.boot({
   how: ['Watch and listen as the pads light up.', 'Tap the same pads in the same order.', 'A miss costs a heart. Every few rounds a new act takes the stage.'],
   easy: 'Slower patterns', hard: 'Faster patterns, double points',
   start(diff, opts, saved) {
-    if (!root) { root = document.createElement('div'); root.id = 'ip'; GT.stage.appendChild(root);
+    if (!root) { root = document.createElement('div'); root.id = 'ip'; GT.stage.appendChild(root); if (window.GTS && GTS.autoChip) GTS.autoChip(root, 'Sponsored by');
       root.addEventListener('pointerdown', e => { const p = e.target.closest('.pd'); if (p && GT.running) hit(+p.dataset.i); }); }
     st = saved || { seq: [], pos: 0, stage: 0 };
     if (saved) playSeq(); else grow();

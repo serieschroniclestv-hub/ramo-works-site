@@ -143,6 +143,11 @@ GT.boot({
     c.fillStyle = '#8c8577'; c.fillRect(0, ground, W, H - ground); c.fillStyle = '#6f695e';
     for (let x = -(st.d % 60); x < W; x += 60) c.fillRect(x, ground, 2, H - ground);
     c.fillStyle = '#b5ad9c'; c.fillRect(0, ground, W, 6);
+    if (window.GTS && GTS.drawLogo) { const gap = 560, ph = Math.min(52, ground * .12), pw = ph * 1.6, off = st.d % gap;
+      for (let x = W * .55 - off; x < W + pw; x += gap) { const n = Math.floor((st.d + x) / gap);
+        c.fillStyle = '#2b2b2b'; c.fillRect(x + pw / 2 - 2, ground - ph * .55, 4, ph * .55);
+        c.fillStyle = '#1d3e8a'; c.fillRect(x - 3, ground - ph * 1.55 - 3, pw + 6, ph + 6);
+        GTS.drawLogo(c, n, x, ground - ph * 1.55, pw, ph, { r: 2 }); } }
     st.scen.forEach(o => { if (o.k === 'vent') drawVent(c, o.x, ground); });
     // rats coming up from drains are clipped at street level
     st.rats.forEach(r => {

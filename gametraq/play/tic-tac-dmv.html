@@ -74,7 +74,7 @@ GT.boot({
   options: [{ key: 'mode', label: 'OPPONENT', choices: [{ v: 'cpu', label: 'VS CPU', desc: 'Play the computer' }, { v: 'pass', label: 'PASS & PLAY', desc: 'Two players, one phone' }] }],
   intro: 'The DC flag\'s three stars and two stripes come from George Washington\'s family coat of arms.',
   start(diff, opts, saved) {
-    if (!root) { root = document.createElement('div'); root.id = 'ttt'; GT.stage.appendChild(root);
+    if (!root) { root = document.createElement('div'); root.id = 'ttt'; GT.stage.appendChild(root); if (window.GTS && GTS.autoChip) GTS.autoChip(root, 'Sponsored by');
       root.addEventListener('click', e => { const c = e.target.closest('.c'); if (!c || !GT.running) return; if (GT.opts.mode !== 'pass' && st.turn === 'B') return; play(+c.dataset.i); }); }
     st = saved || { b: Array(9).fill(''), turn: 'S', round: 1, wins: { S: 0, B: 0 }, done: false };
     st.done = false; if (winner(st.b)) { st.b = Array(9).fill(''); }

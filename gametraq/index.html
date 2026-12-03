@@ -1242,7 +1242,7 @@
       }
     </style>
   </head>
-  <body class="a11y-large a11y-contrast a11y-motion">
+  <body>
 <style>
 .fbar{position:relative;height:54px;background:#0d2136;border-bottom:2px solid #c98a00;overflow:hidden;font-family:Archivo,Inter,system-ui,sans-serif}
 .fbar-card{position:absolute;inset:0;display:flex;align-items:center;gap:9px;padding:4px 12px;opacity:0;transition:opacity .6s ease;pointer-events:none}
@@ -1258,14 +1258,113 @@
 .fbar-mark span{display:block;font-family:Inter,system-ui,sans-serif;font-size:7px;letter-spacing:.3em;color:#ffd23f;margin-top:2px}
 .logo-lockup h1{font-size:1.5rem;line-height:1.05}
 </style>
+<style id="gt-polish">
+/* ===== GameTraq polish layer (2026-12 redesign) =====
+   One consistent look on top of the older layers: dark arcade theme,
+   one content column, calm shadows, compact grids. Owner-only content
+   (revenue plan, roadmap, analytics) shows only with ?owner=1. */
+:root, body {
+  --bg:#0b0d12; --bg-2:#11141b; --panel:#151922; --panel-2:#1b2030;
+  --ink:#f5f7fa; --ink-soft:#aab4c3; --line:#2a3140;
+  --red:#ff4a3d; --red-dark:#d92b20; --power:#e53224; --power-dark:#9c130a;
+  --amber:#ffb02e; --teal:#2fceac; --glow:rgba(255,74,61,.18);
+  color-scheme:dark;
+}
+body { background:radial-gradient(1200px 600px at 50% -200px,#1a1f2c 0%,var(--bg) 60%) fixed, var(--bg); color:var(--ink); }
+.gt-page { max-width:1180px; margin:0 auto; padding:0 24px 96px; }
+.owner-only { display:none !important; }
+body.owner .owner-only { display:block !important; }
+
+/* Header */
+.gt-page .slim-head { display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px 20px; padding:22px 0 6px; border-bottom:1px solid var(--line); }
+.gt-page .presents { grid-column:1 / -1; margin:0; font-size:.72rem; letter-spacing:.22em; color:var(--ink-soft); }
+.gt-page .logo-lockup { display:flex; align-items:center; gap:14px; min-width:0; }
+.gt-page .logo-lockup h1 { font-size:clamp(1.15rem,3.2vw,1.9rem); line-height:1.1; margin:0; overflow-wrap:anywhere; }
+.gt-page .slim-tag { grid-column:1 / -1; margin:0; color:var(--ink-soft); font-size:1rem; }
+.gt-page .head-right { grid-column:2; grid-row:2; display:flex; gap:8px; align-items:center; }
+.gt-page .head-actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 18px; }
+
+/* Buttons: one calm style, no offset "sticker" shadows */
+.gt-page .btn, .gt-page .play-btn, .gt-page .btn-screen, .gt-page .door-btn {
+  border-radius:12px; box-shadow:none; transform:none; font-weight:800; letter-spacing:.01em;
+  transition:background .15s, border-color .15s, transform .15s;
+}
+.gt-page .head-actions .btn { min-height:46px; padding:10px 20px; font-size:.95rem; }
+.gt-page .btn-red, .gt-page .play-btn { background:var(--power); border:1px solid var(--power); color:#fff; }
+.gt-page .btn-red:hover, .gt-page .play-btn:hover { background:var(--red); transform:translateY(-1px); }
+.gt-page .btn-ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.gt-page .btn-ghost:hover { border-color:var(--ink-soft); background:var(--panel); }
+.gt-page .points-pill, .gt-page .avatar-btn { border:1px solid var(--line); background:var(--panel); color:var(--ink); box-shadow:none; }
+
+/* Sections and headings */
+.gt-page section { padding:44px 0 4px; }
+.gt-page h2 { font-family:"Archivo Black",sans-serif; font-size:clamp(1.35rem,2.6vw,1.85rem); letter-spacing:-.01em; margin:0 0 6px; }
+.gt-page .section-sub, .gt-page section > p { color:var(--ink-soft); }
+.gt-page #new-games-19 > p a { color:var(--amber) !important; text-decoration:none; }
+
+/* Play now grid */
+.gt-page .ng19-grid { grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:14px; }
+.gt-page .ng19-tile { border-radius:14px; box-shadow:0 8px 20px rgba(0,0,0,.35); transition:transform .18s, box-shadow .18s; }
+.gt-page .ng19-tile:hover { transform:translateY(-3px); box-shadow:0 14px 28px rgba(0,0,0,.5); }
+
+/* More games grid: compact 3-4 across instead of 2 giant cards */
+.gt-page #gameGrid:not(.list-view) { grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; }
+.gt-page .game-card { background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:none; padding:12px; }
+.gt-page .game-card:hover { border-color:#3a4358; }
+.gt-page .game-card .tile-art { aspect-ratio:16/9; border-radius:10px; overflow:hidden; }
+.gt-page .game-card .tile-art img { width:100%; height:100%; object-fit:cover; }
+.gt-page .game-card h3 { font-size:1.15rem; margin:10px 0 4px; }
+.gt-page .game-card p { color:var(--ink-soft); font-size:.9rem; }
+.gt-page .game-card .card-note { display:none; }
+.gt-page .featured-banner { border-radius:16px; border:1px solid var(--line); box-shadow:none; overflow:hidden; }
+
+/* Panels, leaderboard, doors */
+.gt-page .panel-box, .gt-page .home-board, .gt-page .tonight-panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:none; }
+.gt-page .home-board { padding:16px 18px; }
+.gt-page .hb-sample { background:var(--panel-2); color:var(--ink-soft); border:1px solid var(--line); }
+.gt-page .door-btn { min-height:52px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:.95rem; }
+.gt-page .door-btn:hover { border-color:var(--ink-soft); }
+.gt-page .tonight-panel { margin-top:44px; }
+
+/* Footer */
+.gt-page footer { margin-top:64px; border-top:1px solid var(--line); padding:28px 0 24px; color:var(--ink-soft); }
+.gt-page footer a { color:var(--amber); }
+
+/* Bottom nav */
+.bottom-nav { background:rgba(11,13,18,.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); }
+.bottom-nav a { color:var(--ink-soft); font-weight:700; }
+.bottom-nav a:hover { color:var(--ink); }
+
+/* While a game is open, hide the browsing sections that moved */
+body.in-game #board, body.in-game #new-games-19, body.in-game .tonight-panel, body.in-game #analyticsSection { display:none !important; }
+
+@media (max-width:640px) {
+  .gt-page { padding:0 16px 96px; }
+  .gt-page .slim-head { grid-template-columns:1fr; }
+  .gt-page .head-right { grid-column:1; grid-row:auto; }
+  .gt-page .head-actions .btn { flex:1 1 30%; padding:10px 8px; font-size:.88rem; }
+  .gt-page .ng19-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .gt-page #gameGrid:not(.list-view) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .gt-page .game-card p { display:none; }
+  .gt-page section { padding-top:32px; }
+}
+.gt-page .game-card .play-btn { font-size:1rem; min-height:46px; padding:10px 14px; margin-top:auto; }
+.gt-page .game-card { display:flex; flex-direction:column; }
+.gt-page .game-card p { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.gt-page .presents { grid-column:1; grid-row:1; }
+.gt-page .head-right { grid-column:2; grid-row:1 / span 2; }
+.gt-page .slim-head { grid-template-columns:1fr auto !important; }
+@media (max-width:640px) { .gt-page .head-right { grid-row:1; } .gt-page .logo-lockup { grid-column:1 / -1; } .gt-page .game-card p { display:none; } .gt-page .game-card .play-btn { font-size:.9rem; } }
+</style>
+<script>if(/[?&]owner=1\b/.test(location.search))document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('owner')});</script>
 <div class="fbar" id="fbarTop" aria-label="Home Rule Music Festival and sponsors">
-  <div class="fbar-card fbar-on"><img class="fbar-logo" src="https://ramoworks.com/demo/gametraq/play/assets/logo-hrmf.png" alt="Home Rule"><div class="fbar-txt"><div class="fbar-t1">Home Rule Music Festival</div><div class="fbar-t2">June 19, 2027 · The Parks at Walter Reed</div><a class="fbar-link" href="https://ramoworks.com/dcstories">Learn more · Be a vendor · Become a sponsor</a></div></div>
-  <div class="fbar-card"><img class="fbar-logo" src="https://ramoworks.com/demo/gametraq/play/assets/logo-ledos.png" alt="Ledo Pizza"><div class="fbar-txt"><div class="fbar-kick">Ledo Pizza · Georgia Ave</div><div class="fbar-fact">Ledo Pizza has been Maryland’s square-pizza original since 1955 — they say corners are meant to be cut.</div></div></div>
+  <div class="fbar-card fbar-on"><img class="fbar-logo" src="/demo/gametraq/play/assets/logo-hrmf.png" alt="Home Rule"><div class="fbar-txt"><div class="fbar-t1">Home Rule Music Festival</div><div class="fbar-t2">June 19, 2027 · The Parks at Walter Reed</div><a class="fbar-link" href="https://ramoworks.com/dcstories">Learn more · Be a vendor · Become a sponsor</a></div></div>
+  <div class="fbar-card"><img class="fbar-logo" src="/demo/gametraq/play/assets/logo-ledos.png" alt="Ledo Pizza"><div class="fbar-txt"><div class="fbar-kick">Ledo Pizza · Georgia Ave</div><div class="fbar-fact">Ledo Pizza has been Maryland’s square-pizza original since 1955 — they say corners are meant to be cut.</div></div></div>
   <div class="fbar-card"><div class="fbar-mark">EATON HOTEL<span>WASHINGTON DC</span></div><div class="fbar-txt"><div class="fbar-kick">Eaton DC</div><div class="fbar-fact">Eaton DC — the downtown hotel built around art, radio and community.</div></div></div>
 </div>
 <script>(function(){var c=document.querySelectorAll('#fbarTop .fbar-card'),i=0;if(c.length<2)return;setInterval(function(){if(document.hidden)return;c[i].classList.remove('fbar-on');i=(i+1)%c.length;c[i].classList.add('fbar-on');},6000);})();</script>
 
-    <div class="wrap">
+    <div class="wrap gt-page">
       <header class="slim-head" id="top">
         <p class="presents">Ramo Works presents</p>
         <div class="logo-lockup">
@@ -1320,187 +1419,6 @@
           <button class="btn btn-ghost" id="playAllBtn" type="button" aria-expanded="true" aria-controls="gamesBrowse">▾ Play All Games</button>
         </div>
       </header>
-    </div>
-
-    <div class="wrap">
-<div class="home-board hb-collapsed" id="homeBoard">
-        <div class="hb-head" id="hbHead" role="button" tabindex="0" aria-expanded="false" aria-controls="homeBoardRows"><h3>🏆 Leaderboard</h3><span style="font-weight:800;">Top 10</span><span class="hb-sample" id="hbSampleTag">SAMPLE</span><button class="hb-toggle" id="hbToggle" type="button">See all 10 ▾</button></div>
-        <div id="homeBoardRows"></div>
-        <p class="hb-hint hb-hint-closed">Tap the leaderboard to see the full Top 10.</p><p class="hb-hint hb-hint-open">Tap again to close it back up.</p>
-
-      <div class="door-row" id="portalDoors">
-        <button class="door-btn" id="doorTrendingBtn" type="button">Music board — what's trending</button>
-        <button class="door-btn" id="doorSponsorBtn" type="button">Sponsor</button>
-        <button class="door-btn" id="doorMoreBtn" type="button">Help &amp; how the room is doing</button>
-      </div>
-
-      <section id="trending" hidden>
-        <h2>Trending in the room</h2>
-        <p class="section-sub">What players are sharing and playing right now. <span class="pill-open" style="background:var(--amber);color:#111;">Sample</span></p>
-        <div class="panel-box">
-          <div id="trendList">
-            <div class="trend-row"><span class="trend-rank">1</span><div class="trend-main"><b>"Da Butt" — E.U.</b><span>Shared by DC Dee · Spotify</span></div><span class="trend-count">▲ 412 plays</span></div>
-            <div class="trend-row"><span class="trend-rank">2</span><div class="trend-main"><b>"Bustin' Loose" — Chuck Brown &amp; the Soul Searchers</b><span>Shared by Marcus · Apple Music</span></div><span class="trend-count">▲ 365 plays</span></div>
-            <div class="trend-row"><span class="trend-rank">3</span><div class="trend-main"><b>"Wind It Up" — Rare Essence</b><span>Shared by Priya · Spotify</span></div><span class="trend-count">▲ 289 plays</span></div>
-            <div class="trend-row"><span class="trend-rank">4</span><div class="trend-main"><b>"Sexy Lady" — Junk Yard Band</b><span>Shared by Jordan · Apple Music</span></div><span class="trend-count">▲ 198 plays</span></div>
-            <div class="trend-row"><span class="trend-rank">5</span><div class="trend-main"><b>"Run Joe" — Chuck Brown</b><span>Shared by Sam · Spotify</span></div><span class="trend-count">▲ 154 plays</span></div>
-          </div>
-          <form id="shareForm" style="margin-top:16px;">
-            <label for="shareLink" style="font-weight:800;display:block;margin-bottom:8px;">Share a track — paste a Spotify or Apple Music link</label>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <input id="shareLink" type="url" placeholder="Paste the link here" style="flex:2;min-width:200px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
-              <input id="shareTitle" type="text" placeholder="Song title (optional)" style="flex:1;min-width:160px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
-              <button class="btn btn-red" type="submit" style="min-height:52px;">Share it</button>
-            </div>
-            <p class="hint" id="shareMsg" style="margin:8px 0 0;"></p>
-          </form>
-        </div>
-      </section>
-
-
-
-      <section id="make-money">
-        <h2>How GameTraq makes money</h2>
-        <p class="section-sub">Free for players, valuable for partners. Four clear ways this portal earns — starting now, not someday.</p>
-        <div class="rev-grid">
-          <article class="rev-card"><h3>1. Sponsorships</h3><p>A local business presents a game or owns a trivia round. Their name lives where people are already playing, plus social shout-outs and play counts reported back.</p><span class="price">Weekly &amp; monthly placements</span></article>
-          <article class="rev-card"><h3>2. Hosted trivia nights</h3><p>The real money night. Ramo Works hosts DC trivia at bars and private events — the portal is the demo, the room is the product. Bars keep the crowd, we bring the game.</p><span class="price">Per-night booking + licensing</span></article>
-          <article class="rev-card"><h3>3. Custom branded games</h3><p>A sponsor's own mini-game or trivia round, built for a launch, festival, or campaign and linked from their socials and QR codes at the venue.</p><span class="price">One-time build + run fee</span></article>
-          <article class="rev-card"><h3>4. Prize nights &amp; partners</h3><p>Gift cards, tabs, and merch from partners become prizes. Players compete harder, partners get foot traffic, and every prize night promotes the next one.</p><span class="price">Partner-funded prizes</span></article>
-        </div>
-      </section>
-
-      <section id="coming">
-        <h2>Coming to the portal</h2>
-        <p class="section-sub">The portal grows in public — every addition lands in the same shell, with the same hub, join grammar, points, and achievements, so the shelf can grow to a full classics library without ever feeling bolted together. Next in line — sponsors can claim naming rights before they launch. Further out: “My Bar Shelf,” your own saved collection of favorites, once the shelf grows past fifteen games.</p>
-        <div class="soon-grid">
-          <article class="soon-card"><span class="cat">Classics shelf · Same hub</span><h3>Gin Rummy &amp; Spades</h3><p>Tiered rooms by level so a beginner never sits against a shark, friends as their own lane, and bots always labelled as bots — launching with the same Join-with-Code, hub, grades, and achievements as everything else here.</p></article>
-          <article class="soon-card"><span class="cat">Classics shelf · Same hub</span><h3>Four in a Row, Dominoes &amp; Reversi</h3><p>One lobby grammar for the whole classics shelf: guided 60-second how-to, adjustable difficulty, and a running tally across games in the same room — win at one, carry the score to the next.</p></article>
-          <article class="soon-card"><span class="cat">Arcade shelf · Same hub</span><h3>Road Hopper &amp; Rock Breaker</h3><p>New arcade entries built to the standard from day one: instant restart, a grade and personal best on every run, and friends + tonight's-venue boards — no retrofit needed.</p></article>
-          <article class="soon-card"><span class="cat">In the works</span><h3>Go-Go Rhythm Tap</h3><p>Tap the beat to classic go-go rhythms. Built for DC, built for the culture — the most sponsor-ready game on the roadmap.</p></article>
-          <article class="soon-card"><span class="cat">In the works</span><h3>DC Stories Trail Game</h3><p>A map-based history hunt through real DC places — Chuck Brown, U Street, and beyond. The bridge between GameTraq and DC Stories.</p></article>
-          <article class="soon-card"><span class="cat">In the works</span><h3>Weekly Leaderboard Night</h3><p>One featured game, one week, one winner. Sponsored prizes, live shout-outs, and a reason for players to come back every Monday.</p></article>
-        </div>
-      </section>
-
-      <section id="sponsor" hidden>
-        <h2>Sponsor</h2>
-        <p class="section-sub">One quiet spot under the games — never in the way of playing.</p>
-        <article class="sponsor-card">
-          <span class="tag">SAMPLE SPONSOR</span>
-          <h3>U Street Social</h3>
-          <p>Trivia Tuesdays at 7 PM — the winner's dinner is on the house. This spot is free while we build it out; cartoon and video sponsor spots will live here later.</p>
-        </article>
-      </section>
-
-      <section id="more" hidden>
-        <h2>Help &amp; more</h2>
-                <div class="two-col">
-          <div class="panel-box">
-            <h3>How the room is doing <span class="pill-open" style="background:var(--amber);color:#111;">Sample data</span></h3>
-            <div class="stat-grid">
-              <div class="stat-box"><b>128</b><span>Players this week</span></div>
-              <div class="stat-box"><b>342</b><span>Games played</span></div>
-              <div class="stat-box"><b>Bar Trivia</b><span>Most played game</span></div>
-              <div class="stat-box"><b>Tuesday</b><span>Busiest night</span></div>
-            </div>
-          </div>
-          <div class="panel-box">
-            <h3>Ask for help</h3>
-            <div class="chat-log" id="chatLog"><div class="chat-msg bot">Hey — I'm the games helper. Ask me about joining a game, hosting, saving your game, points, or the music.</div></div>
-            <form id="chatForm" style="display:flex;gap:10px;flex-wrap:wrap;">
-              <input id="chatInput" type="text" placeholder="Type your question…" style="flex:1;min-width:180px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
-              <button class="btn btn-red" type="submit" style="min-height:52px;">Ask</button>
-            </form>
-            <p style="margin:12px 0 0;font-weight:600;">Still stuck? <a href="mailto:serieschroniclestv@gmail.com">Email support</a> — a person reads it.</p>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <div class="foot-row">
-          <div>
-            <div class="foot-brand">GAMETRAQ</div>
-            <div>SCTV Productions · Free games, built to grow.</div>
-          </div>
-          <div>
-            Sponsorships &amp; bookings: <a href="mailto:serieschroniclestv@gmail.com?subject=GameTraq">serieschroniclestv@gmail.com</a>
-          </div>
-        </div>
-      </footer>
-    <nav class="bottom-nav" aria-label="Main">
-      <a href="#top">Home</a>
-      <a href="#games">Games</a>
-      <a href="#homeBoard">Leaderboard</a>
-    </nav>
-    </div>
-    </div>
-
-    <div class="wrap">
-      <div class="tonight-panel">
-        <button class="tonight-bar" id="tonightBar" type="button" aria-expanded="false" aria-controls="tonightBody"><span class="tp-dot" aria-hidden="true"></span> Tonight — live &amp; coming up<span class="tp-sub">venue nights · trivia · live spots</span><span class="tp-chev" aria-hidden="true">▾</span></button>
-        <div class="tonight-body" id="tonightBody" hidden>
-<section id="venues">
-        <h2>Venue nights — poker &amp; trivia at your bar</h2>
-        <p class="section-sub">Like TouchTunes, but for games. A bar or restaurant drops in its name or address and goes live as a spot patrons can find. The host is a role, not a player — they can run the room without sitting in it, appoint the night's flow, and keep the room code + player list in one panel. Patrons open the portal, see tonight's rooms first, and join from their phones with the code — even mid-game, starting at the next hand or round.</p>
-        <div class="two-col">
-          <div class="panel-box">
-            <h3>Put your venue on the map</h3>
-            <p style="margin-top:0;">A few fields and you're live. Game-night poker runs alongside the football — a <strong>free-to-play tournament</strong>, play chips only, and <strong>the app runs the whole thing</strong>: it opens the game, seats players, deals, raises the blinds, and crowns the winner on everyone's phones. Nobody has to announce anything. The prize is yours to set — dinner on the house, a tab, merch — a house prize, never cash.</p>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <label style="font-weight:700;font-size:0.92rem;">Venue name
-                <input id="venueName" type="text" maxlength="48" placeholder="e.g. U Street Social" style="display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;" />
-              </label>
-              <label style="font-weight:700;font-size:0.92rem;">Address
-                <input id="venueAddr" type="text" maxlength="90" placeholder="Street address, neighborhood, or just “U Street NW, DC”" style="display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;" />
-              </label>
-              <label style="font-weight:700;font-size:0.92rem;">Game night
-                <select id="venueNight" style="display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;font-weight:600;">
-                  <option value="Monday — game night">Monday — football night</option>
-                  <option value="Sunday — game day">Sunday — game day</option>
-                  <option value="Thursday">Thursday</option>
-                  <option value="Friday">Friday</option>
-                  <option value="Saturday">Saturday</option>
-                  <option value="Tonight">Tonight (one-off)</option>
-                </select>
-              </label>
-              <label style="font-weight:700;font-size:0.92rem;">Tonight's prize — the house's prize for the winner
-                <input id="venuePrize" type="text" maxlength="70" placeholder="e.g. Winner's dinner is on the house" style="display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;" />
-              </label>
-              <p style="margin:0;font-size:0.92rem;color:var(--ink-soft);"><strong style="color:var(--ink);">Free to play</strong> — no entry fee, play chips only. Players join on their phones; the app hosts the tournament start to finish.</p>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;" role="group" aria-label="Tonight's games">
-                <button class="filter-btn active" id="venuePokerToggle" type="button">♠ Poker table — ON</button>
-                <button class="filter-btn active" id="venueTriviaToggle" type="button">? Trivia room — ON</button>
-              </div>
-              <button class="btn btn-red" id="venueGoLiveBtn" type="button">Go live tonight</button>
-              <p id="venueFormMsg" style="margin:0;font-size:0.9rem;" aria-live="polite"></p>
-            </div>
-          </div>
-          <div class="panel-box">
-            <h3>Live spots tonight</h3>
-            <p style="margin-top:0;">Tap a spot to see what's happening there. Patrons at the venue: tap <strong>I'm here — join</strong> and you're in tonight's game.</p>
-            <div id="venueList" style="display:flex;flex-direction:column;gap:12px;"></div>
-          </div>
-        </div>
-        <div class="panel-box" id="venuePage" style="margin-top:16px;" hidden>
-          <h3 id="venuePageTitle">Happening here tonight</h3>
-          <p id="venuePageMeta" style="margin-top:0;"></p>
-          <div id="venuePageGames" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;"></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <span style="font-weight:800;font-size:1.05rem;">Join code: <span id="venueJoinCode" style="color:var(--red);letter-spacing:0.12em;"></span></span>
-            <input id="joinCodeInput" type="text" maxlength="6" placeholder="Type code" style="min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;text-transform:uppercase;width:130px;" />
-            <button class="btn btn-red" id="joinCodeBtn" type="button" style="min-height:46px;">Join with code</button>
-            <a class="btn btn-ghost" id="venueMapsLink" href="#" target="_blank" rel="noopener" style="min-height:46px;">Find it on Maps</a>
-          </div>
-          <p id="joinMsg" style="margin:10px 0 0;" aria-live="polite"></p>
-        </div>
-      </section>
-        </div>
-      </div>
-    </div>
-
-    
-    <div class="wrap">
       <section id="join" style="padding-top:8px;">
         <div class="top-actions">
           <span class="resume-slot" id="saveRow" hidden></span>
@@ -1528,12 +1446,8 @@
           </div>
         </div>
       </section>
-
-
-      </div>
-
       <section id="new-games-19" aria-label="New playable games">
-        <h2>New — 19 playable games</h2>
+        <h2>Play now</h2>
         <p style="margin:0 0 12px;opacity:.85;">Fresh builds, playable right now — tap a tile and play. <a href="play/" style="color:inherit;font-weight:700;">See all 19 in one place →</a></p>
         <div class="ng19-grid">
           <a class="ng19-tile" href="play/memory-match.html" style="background-image:url('/demo/gametraq/play/assets/u-street-metro.jpg')"><span><b>Memory Match</b><small>Historic DMV places</small></span></a>
@@ -1567,7 +1481,7 @@
       </section>
 
       <section id="games">
-        <h2>All games</h2>
+        <h2>More games</h2>
         <div id="gamesBrowse">
         <div class="featured-banner">
           <div class="featured-art" aria-hidden="true"><img class="featured-img" src="tiles/bar-trivia.jpg" alt="" loading="eager" decoding="async"></div>
@@ -2441,6 +2355,160 @@
         </div>
       </section>
 
+      <section id="board" aria-label="Leaderboard">
+<div class="home-board hb-collapsed" id="homeBoard">
+        <div class="hb-head" id="hbHead" role="button" tabindex="0" aria-expanded="false" aria-controls="homeBoardRows"><h3>🏆 Leaderboard</h3><span style="font-weight:800;">Top 10</span><span class="hb-sample" id="hbSampleTag">SAMPLE</span><button class="hb-toggle" id="hbToggle" type="button">See all 10 ▾</button></div>
+        <div id="homeBoardRows"></div>
+        <p class="hb-hint hb-hint-closed">Tap the leaderboard to see the full Top 10.</p><p class="hb-hint hb-hint-open">Tap again to close it back up.</p>
+        </div>
+      <div class="door-row" id="portalDoors">
+        <button class="door-btn" id="doorTrendingBtn" type="button">Music board — what's trending</button>
+        <button class="door-btn" id="doorSponsorBtn" type="button">Sponsor</button>
+        <button class="door-btn" id="doorMoreBtn" type="button">Help &amp; how the room is doing</button>
+      </div>
+      </section>
+      <section id="trending" hidden>
+        <h2>Trending in the room</h2>
+        <p class="section-sub">What players are sharing and playing right now. <span class="pill-open" style="background:var(--amber);color:#111;">Sample</span></p>
+        <div class="panel-box">
+          <div id="trendList">
+            <div class="trend-row"><span class="trend-rank">1</span><div class="trend-main"><b>"Da Butt" — E.U.</b><span>Shared by DC Dee · Spotify</span></div><span class="trend-count">▲ 412 plays</span></div>
+            <div class="trend-row"><span class="trend-rank">2</span><div class="trend-main"><b>"Bustin' Loose" — Chuck Brown &amp; the Soul Searchers</b><span>Shared by Marcus · Apple Music</span></div><span class="trend-count">▲ 365 plays</span></div>
+            <div class="trend-row"><span class="trend-rank">3</span><div class="trend-main"><b>"Wind It Up" — Rare Essence</b><span>Shared by Priya · Spotify</span></div><span class="trend-count">▲ 289 plays</span></div>
+            <div class="trend-row"><span class="trend-rank">4</span><div class="trend-main"><b>"Sexy Lady" — Junk Yard Band</b><span>Shared by Jordan · Apple Music</span></div><span class="trend-count">▲ 198 plays</span></div>
+            <div class="trend-row"><span class="trend-rank">5</span><div class="trend-main"><b>"Run Joe" — Chuck Brown</b><span>Shared by Sam · Spotify</span></div><span class="trend-count">▲ 154 plays</span></div>
+          </div>
+          <form id="shareForm" style="margin-top:16px;">
+            <label for="shareLink" style="font-weight:800;display:block;margin-bottom:8px;">Share a track — paste a Spotify or Apple Music link</label>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input id="shareLink" type="url" placeholder="Paste the link here" style="flex:2;min-width:200px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
+              <input id="shareTitle" type="text" placeholder="Song title (optional)" style="flex:1;min-width:160px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
+              <button class="btn btn-red" type="submit" style="min-height:52px;">Share it</button>
+            </div>
+            <p class="hint" id="shareMsg" style="margin:8px 0 0;"></p>
+          </form>
+        </div>
+      </section>
+
+
+
+      <section id="make-money" class="owner-only">
+        <h2>How GameTraq makes money</h2>
+        <p class="section-sub">Free for players, valuable for partners. Four clear ways this portal earns — starting now, not someday.</p>
+        <div class="rev-grid">
+          <article class="rev-card"><h3>1. Sponsorships</h3><p>A local business presents a game or owns a trivia round. Their name lives where people are already playing, plus social shout-outs and play counts reported back.</p><span class="price">Weekly &amp; monthly placements</span></article>
+          <article class="rev-card"><h3>2. Hosted trivia nights</h3><p>The real money night. Ramo Works hosts DC trivia at bars and private events — the portal is the demo, the room is the product. Bars keep the crowd, we bring the game.</p><span class="price">Per-night booking + licensing</span></article>
+          <article class="rev-card"><h3>3. Custom branded games</h3><p>A sponsor's own mini-game or trivia round, built for a launch, festival, or campaign and linked from their socials and QR codes at the venue.</p><span class="price">One-time build + run fee</span></article>
+          <article class="rev-card"><h3>4. Prize nights &amp; partners</h3><p>Gift cards, tabs, and merch from partners become prizes. Players compete harder, partners get foot traffic, and every prize night promotes the next one.</p><span class="price">Partner-funded prizes</span></article>
+        </div>
+      </section>
+
+      <section id="coming" class="owner-only">
+        <h2>Coming to the portal</h2>
+        <p class="section-sub">The portal grows in public — every addition lands in the same shell, with the same hub, join grammar, points, and achievements, so the shelf can grow to a full classics library without ever feeling bolted together. Next in line — sponsors can claim naming rights before they launch. Further out: “My Bar Shelf,” your own saved collection of favorites, once the shelf grows past fifteen games.</p>
+        <div class="soon-grid">
+          <article class="soon-card"><span class="cat">Classics shelf · Same hub</span><h3>Gin Rummy &amp; Spades</h3><p>Tiered rooms by level so a beginner never sits against a shark, friends as their own lane, and bots always labelled as bots — launching with the same Join-with-Code, hub, grades, and achievements as everything else here.</p></article>
+          <article class="soon-card"><span class="cat">Classics shelf · Same hub</span><h3>Four in a Row, Dominoes &amp; Reversi</h3><p>One lobby grammar for the whole classics shelf: guided 60-second how-to, adjustable difficulty, and a running tally across games in the same room — win at one, carry the score to the next.</p></article>
+          <article class="soon-card"><span class="cat">Arcade shelf · Same hub</span><h3>Road Hopper &amp; Rock Breaker</h3><p>New arcade entries built to the standard from day one: instant restart, a grade and personal best on every run, and friends + tonight's-venue boards — no retrofit needed.</p></article>
+          <article class="soon-card"><span class="cat">In the works</span><h3>Go-Go Rhythm Tap</h3><p>Tap the beat to classic go-go rhythms. Built for DC, built for the culture — the most sponsor-ready game on the roadmap.</p></article>
+          <article class="soon-card"><span class="cat">In the works</span><h3>DC Stories Trail Game</h3><p>A map-based history hunt through real DC places — Chuck Brown, U Street, and beyond. The bridge between GameTraq and DC Stories.</p></article>
+          <article class="soon-card"><span class="cat">In the works</span><h3>Weekly Leaderboard Night</h3><p>One featured game, one week, one winner. Sponsored prizes, live shout-outs, and a reason for players to come back every Monday.</p></article>
+        </div>
+      </section>
+
+      <section id="sponsor" hidden>
+        <h2>Sponsor</h2>
+        <p class="section-sub">One quiet spot under the games — never in the way of playing.</p>
+        <article class="sponsor-card">
+          <span class="tag">SAMPLE SPONSOR</span>
+          <h3>U Street Social</h3>
+          <p>Trivia Tuesdays at 7 PM — the winner's dinner is on the house. This spot is free while we build it out; cartoon and video sponsor spots will live here later.</p>
+        </article>
+      </section>
+
+      <section id="more" hidden>
+        <h2>Help &amp; more</h2>
+                <div class="two-col">
+          <div class="panel-box">
+            <h3>How the room is doing <span class="pill-open" style="background:var(--amber);color:#111;">Sample data</span></h3>
+            <div class="stat-grid">
+              <div class="stat-box"><b>128</b><span>Players this week</span></div>
+              <div class="stat-box"><b>342</b><span>Games played</span></div>
+              <div class="stat-box"><b>Bar Trivia</b><span>Most played game</span></div>
+              <div class="stat-box"><b>Tuesday</b><span>Busiest night</span></div>
+            </div>
+          </div>
+          <div class="panel-box">
+            <h3>Ask for help</h3>
+            <div class="chat-log" id="chatLog"><div class="chat-msg bot">Hey — I'm the games helper. Ask me about joining a game, hosting, saving your game, points, or the music.</div></div>
+            <form id="chatForm" style="display:flex;gap:10px;flex-wrap:wrap;">
+              <input id="chatInput" type="text" placeholder="Type your question…" style="flex:1;min-width:180px;min-height:52px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:600;" />
+              <button class="btn btn-red" type="submit" style="min-height:52px;">Ask</button>
+            </form>
+            <p style="margin:12px 0 0;font-weight:600;">Still stuck? <a href="mailto:serieschroniclestv@gmail.com">Email support</a> — a person reads it.</p>
+          </div>
+        </div>
+      </section>
+      <div class="tonight-panel">
+        <button class="tonight-bar" id="tonightBar" type="button" aria-expanded="false" aria-controls="tonightBody"><span class="tp-dot" aria-hidden="true"></span> Tonight — live &amp; coming up<span class="tp-sub">venue nights · trivia · live spots</span><span class="tp-chev" aria-hidden="true">▾</span></button>
+        <div class="tonight-body" id="tonightBody" hidden>
+<section id="venues">
+        <h2>Venue nights — poker &amp; trivia at your bar</h2>
+        <p class="section-sub">Like TouchTunes, but for games. A bar or restaurant drops in its name or address and goes live as a spot patrons can find. The host is a role, not a player — they can run the room without sitting in it, appoint the night's flow, and keep the room code + player list in one panel. Patrons open the portal, see tonight's rooms first, and join from their phones with the code — even mid-game, starting at the next hand or round.</p>
+        <div class="two-col">
+          <div class="panel-box">
+            <h3>Put your venue on the map</h3>
+            <p style="margin-top:0;">A few fields and you're live. Game-night poker runs alongside the football — a <strong>free-to-play tournament</strong>, play chips only, and <strong>the app runs the whole thing</strong>: it opens the game, seats players, deals, raises the blinds, and crowns the winner on everyone's phones. Nobody has to announce anything. The prize is yours to set — dinner on the house, a tab, merch — a house prize, never cash.</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <label style="font-weight:700;font-size:0.92rem;">Venue name
+                <input id="venueName" type="text" maxlength="48" placeholder="e.g. U Street Social" style="display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;" />
+              </label>
+              <label style="font-weight:700;font-size:0.92rem;">Address
+                <input id="venueAddr" type="text" maxlength="90" placeholder="Street address, neighborhood, or just “U Street NW, DC”" style="display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;" />
+              </label>
+              <label style="font-weight:700;font-size:0.92rem;">Game night
+                <select id="venueNight" style="display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;font-weight:600;">
+                  <option value="Monday — game night">Monday — football night</option>
+                  <option value="Sunday — game day">Sunday — game day</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Tonight">Tonight (one-off)</option>
+                </select>
+              </label>
+              <label style="font-weight:700;font-size:0.92rem;">Tonight's prize — the house's prize for the winner
+                <input id="venuePrize" type="text" maxlength="70" placeholder="e.g. Winner's dinner is on the house" style="display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;" />
+              </label>
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-soft);"><strong style="color:var(--ink);">Free to play</strong> — no entry fee, play chips only. Players join on their phones; the app hosts the tournament start to finish.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" role="group" aria-label="Tonight's games">
+                <button class="filter-btn active" id="venuePokerToggle" type="button">♠ Poker table — ON</button>
+                <button class="filter-btn active" id="venueTriviaToggle" type="button">? Trivia room — ON</button>
+              </div>
+              <button class="btn btn-red" id="venueGoLiveBtn" type="button">Go live tonight</button>
+              <p id="venueFormMsg" style="margin:0;font-size:0.9rem;" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="panel-box">
+            <h3>Live spots tonight</h3>
+            <p style="margin-top:0;">Tap a spot to see what's happening there. Patrons at the venue: tap <strong>I'm here — join</strong> and you're in tonight's game.</p>
+            <div id="venueList" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </div>
+        <div class="panel-box" id="venuePage" style="margin-top:16px;" hidden>
+          <h3 id="venuePageTitle">Happening here tonight</h3>
+          <p id="venuePageMeta" style="margin-top:0;"></p>
+          <div id="venuePageGames" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <span style="font-weight:800;font-size:1.05rem;">Join code: <span id="venueJoinCode" style="color:var(--red);letter-spacing:0.12em;"></span></span>
+            <input id="joinCodeInput" type="text" maxlength="6" placeholder="Type code" style="min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--panel-2);color:var(--ink);font-family:inherit;font-size:1rem;text-transform:uppercase;width:130px;" />
+            <button class="btn btn-red" id="joinCodeBtn" type="button" style="min-height:46px;">Join with code</button>
+            <a class="btn btn-ghost" id="venueMapsLink" href="#" target="_blank" rel="noopener" style="min-height:46px;">Find it on Maps</a>
+          </div>
+          <p id="joinMsg" style="margin:10px 0 0;" aria-live="polite"></p>
+        </div>
+      </section>
+        </div>
+      </div>
       <style>
         .an-toggle { width: 100%; margin: 14px 0 0; }
         .an-wrap { margin-top: 10px; }
@@ -2459,13 +2527,31 @@
         .an-empty { color: var(--muted, #9aa3b2); padding: 14px 4px; }
         .an-h { margin: 16px 0 6px; font-size: 1.02rem; }
       </style>
-      <section class="panel-box" id="analyticsSection" aria-label="Analytics — owner view">
+      <section class="panel-box owner-only" id="analyticsSection" aria-label="Analytics — owner view">
         <button class="btn btn-ghost an-toggle" id="analyticsToggleBtn" type="button" aria-expanded="false" aria-controls="analyticsBody">📊 Analytics — owner view</button>
         <div class="an-wrap" id="analyticsBody" hidden>
           <p class="an-note">Every play recorded on this device: game, player, venue, time, duration, score and result. Shows plays recorded on this device — one shared live feed for every player lands when the GameTraq backend connects.</p>
           <div id="analyticsContent"></div>
         </div>
       </section>
+
+      <footer>
+        <div class="foot-row">
+          <div>
+            <div class="foot-brand">GAMETRAQ</div>
+            <div>SCTV Productions · Free games, built to grow.</div>
+          </div>
+          <div>
+            Sponsorships &amp; bookings: <a href="mailto:serieschroniclestv@gmail.com?subject=GameTraq">serieschroniclestv@gmail.com</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <nav class="bottom-nav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#games">Games</a>
+      <a href="#board">Leaderboard</a>
+    </nav>
 
 
 

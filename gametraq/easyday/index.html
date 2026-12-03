@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Easyday Free Gummy Pilot — DC · Home Rule GameTraq</title>
+<meta name="description" content="Demo: get a free Easyday gummy at a participating DC dispensary, then 20% off every visit with the same code. 21+ only.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="easyday.css">
+<script src="../sponsors.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script>GTS.requireAge();</script>
+</head>
+<body>
+<div class="demo-ribbon">Demo preview · sample pilot and sample locations · <a href="../">back to GameTraq</a></div>
+
+<header class="ez-head">
+  <a href="https://easydayedibles.com/quiz" target="_blank" rel="noopener"><img src="/demo/gametraq/play/assets/logo-easyday.png" alt="Easyday Premium Gummies"></a>
+  <a class="back" href="../">← Back to GameTraq</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Easyday · DC pilot · 21+</div>
+      <h1>Your first Easyday gummy is <em>on us.</em></h1>
+      <p class="lead">Get your personal code by email, show it at a participating DC dispensary, and pick up a free Easyday Premium Gummy. Like it? Keep the same code — it takes <b>20% off every Easyday purchase</b>, every visit.</p>
+      <a class="btn" href="#signup">Get my free gummy code →</a>
+    </div>
+    <div class="hero-art">
+      <img src="/demo/gametraq/play/assets/logo-easyday.png" alt="">
+      <div class="tag"><b>FREE</b>first gummy · then 20% off</div>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Three steps. One code that keeps working.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Enter your email</h3><p>Home Rule emails you a unique QR code made just for you.</p></div>
+      <div class="step"><div class="n">2</div><h3>Show it at the counter</h3><p>Take your QR code to any participating dispensary below and get your free Easyday gummy.</p></div>
+      <div class="step"><div class="n">3</div><h3>Keep your code</h3><p>Every time you come back, the same code takes 20% off your Easyday gummies.</p></div>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2>Participating dispensaries</h2>
+    <p class="sub">Tap a spot to see it on the map. <span class="sample">Sample locations for this demo</span></p>
+    <div class="map-grid">
+      <div id="map" role="region" aria-label="Map of participating dispensaries"></div>
+      <ul class="shops" id="shops"></ul>
+    </div>
+  </section>
+
+  <section id="signup">
+    <div class="signup">
+      <div>
+        <h2>Get your free gummy code</h2>
+        <p class="sub">We’ll email your personal QR code from Home Rule. Bring it to the counter — no app needed.</p>
+        <form id="ezForm" novalidate>
+          <label class="f" for="ezEmail">Your email</label>
+          <input id="ezEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label class="check"><input id="ezOk" type="checkbox"> I’m 21 or older and I’d like emails from Home Rule about the Easyday pilot. Unsubscribe anytime.</label>
+          <p class="err" id="ezErr" aria-live="polite"></p>
+          <button class="btn" type="submit">Send my free gummy code</button>
+          <p class="fine">One free gummy per person while the pilot lasts. Your 20% off works on Easyday products at participating dispensaries.</p>
+        </form>
+      </div>
+      <div class="result" id="ezResult" hidden>
+        <div class="pass">
+          <div class="kicker">Your personal code</div>
+          <div class="qr" id="ezQR"></div>
+          <div class="code" id="ezCode"></div>
+          <p class="hint">Show this at the counter for your free gummy. Then use it every visit for 20% off.</p>
+          <div class="row">
+            <a class="btn" id="ezOpen" href="#">Open my pass</a>
+            <button class="btn ghost" type="button" id="ezSave">Save QR image</button>
+          </div>
+        </div>
+        <div class="mail" aria-label="Email preview">
+          <div class="mh"><b>From:</b> Home Rule Music Festival<br><b>To:</b> <span id="ezTo"></span><br><b>Subject:</b> Your free Easyday gummy is waiting 🌴</div>
+          <div class="mb">
+            <h4>Your free gummy is ready.</h4>
+            Thanks for playing GameTraq! Here’s your personal Easyday code: <b id="ezCode2"></b>
+            <ol>
+              <li>Take this email (or your QR code) to a participating dispensary.</li>
+              <li>Show the QR code at the counter — your first Easyday gummy is free.</li>
+              <li>Keep this code. It takes 20% off Easyday gummies every time you come back.</li>
+            </ol>
+            Find a dispensary: <a href="./#where">ramoworks.com/gametraq/easyday</a><br>
+            — Home Rule Music Festival × Easyday Premium Gummies · 21+
+          </div>
+          <div class="note">Demo: this is the email your guest receives. Sending switches on once Home Rule’s email account is connected.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p style="text-align:center;margin:10px 0 0;">Want to know more about Easyday first? <a href="https://easydayedibles.com/quiz" target="_blank" rel="noopener">Visit easydayedibles.com</a></p>
+
+  <footer class="ez-foot">
+    <span>Home Rule Music Festival × Easyday Premium Gummies · For adults 21+ · Please enjoy responsibly.</span>
+    <span><a href="poster.html">Printable QR poster</a> · <a href="../">GameTraq</a></span>
+  </footer>
+</main>
+
+<script src="vendor/leaflet.js"></script>
+<script>
+(function () {
+  /* Sample locations for the demo. Swap in the real participating dispensaries here. */
+  var SHOPS = [
+    { name: 'Sample Dispensary · U Street', area: 'U St NW', lat: 38.9170, lng: -77.0290, hours: 'Open daily 10a–9p' },
+    { name: 'Sample Dispensary · Columbia Heights', area: '14th St NW', lat: 38.9284, lng: -77.0326, hours: 'Open daily 10a–8p' },
+    { name: 'Sample Dispensary · Georgetown', area: 'M St NW', lat: 38.9050, lng: -77.0630, hours: 'Open daily 11a–8p' },
+    { name: 'Sample Dispensary · H Street', area: 'H St NE', lat: 38.9002, lng: -76.9935, hours: 'Open daily 10a–10p' },
+    { name: 'Sample Dispensary · Navy Yard', area: 'Navy Yard SE', lat: 38.8762, lng: -77.0030, hours: 'Open daily 10a–9p' },
+    { name: 'Sample Dispensary · Brookland', area: '12th St NE', lat: 38.9330, lng: -76.9910, hours: 'Mon–Sat 10a–8p' },
+    { name: 'Sample Dispensary · Anacostia', area: 'MLK Jr Ave SE', lat: 38.8628, lng: -76.9950, hours: 'Mon–Sat 11a–7p' }
+  ];
+
+  /* ---------- map ---------- */
+  var list = document.getElementById('shops'), markers = [];
+  var map = L.map('map', { scrollWheelZoom: false }).setView([38.9020, -77.0180], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  function pick(i, fly) {
+    Array.prototype.forEach.call(list.querySelectorAll('button'), function (b, j) { b.classList.toggle('on', i === j); });
+    if (fly) map.flyTo([SHOPS[i].lat, SHOPS[i].lng], 15, { duration: .6 });
+    markers[i].openPopup();
+  }
+  SHOPS.forEach(function (s, i) {
+    var icon = L.divIcon({ className: '', html: '<div class="ez-pin"><span>' + (i + 1) + '</span></div>', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] });
+    var dir = 'https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng;
+    markers.push(L.marker([s.lat, s.lng], { icon: icon, title: s.name }).addTo(map)
+      .bindPopup('<b>' + s.name + '</b><br>' + s.area + '<br><small>' + s.hours + '</small><br><a href="' + dir + '" target="_blank" rel="noopener">Directions →</a>')
+      .on('click', function () { pick(i, false); }));
+    var li = document.createElement('li');
+    li.innerHTML = '<button type="button"><span class="pin">' + (i + 1) + '</span><span><b>' + s.name + '</b><small>' + s.area + ' · ' + s.hours + '</small></span></button>';
+    li.firstChild.addEventListener('click', function () { pick(i, true); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    list.appendChild(li);
+  });
+
+  /* ---------- sign-up → personal code + QR ---------- */
+  var KEY = 'ezd_pass';
+  function newCode() {
+    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(8), c = '';
+    crypto.getRandomValues(r);
+    for (var i = 0; i < 8; i++) c += A[r[i] % A.length];
+    return 'EZD-' + c.slice(0, 4) + '-' + c.slice(4);
+  }
+  function passURL(code) { return location.origin + '/gametraq/easyday/pass.html?c=' + encodeURIComponent(code); }
+  function qrSVG(text) { var q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
+  function show(p) {
+    document.getElementById('ezQR').innerHTML = qrSVG(passURL(p.code));
+    document.getElementById('ezCode').textContent = p.code;
+    document.getElementById('ezCode2').textContent = p.code;
+    document.getElementById('ezTo').textContent = p.email;
+    document.getElementById('ezOpen').href = 'pass.html?c=' + encodeURIComponent(p.code);
+    var r = document.getElementById('ezResult'); r.hidden = false;
+  }
+  document.getElementById('ezSave').addEventListener('click', function () {
+    var code = document.getElementById('ezCode').textContent, q = qrcode(0, 'M'); q.addData(passURL(code)); q.make();
+    var n = q.getModuleCount(), cell = 12, pad = 4 * cell, size = n * cell + pad * 2, cv = document.createElement('canvas');
+    cv.width = size; cv.height = size + 70; var x = cv.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#000';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+    x.font = '900 32px Inter, sans-serif'; x.textAlign = 'center'; x.fillText(code, size / 2, size + 30);
+    var a = document.createElement('a'); a.download = code + '.png'; a.href = cv.toDataURL('image/png'); a.click();
+  });
+  document.getElementById('ezForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('ezEmail').value.trim(), err = document.getElementById('ezErr');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
+    if (!document.getElementById('ezOk').checked) { err.textContent = 'Please confirm you’re 21+ and agree to the emails.'; return; }
+    err.textContent = '';
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (x) { }
+    var p = saved && saved.email === email.toLowerCase() ? saved : { email: email.toLowerCase(), code: newCode(), at: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (x) { }
+    show(p);
+    document.getElementById('ezResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  try { var s0 = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s0) { document.getElementById('ezEmail').value = s0.email; show(s0); } } catch (x) { }
+})();
+</script>
+</body>
+</html>

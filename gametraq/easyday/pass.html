@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Easyday pass — Home Rule GameTraq</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="easyday.css">
+<style>
+  .p-wrap { max-width:460px; margin:0 auto; padding:18px 18px 40px; }
+  .p-card { background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; box-shadow:0 20px 40px rgba(59,42,32,.08); }
+  .p-top { background:linear-gradient(135deg,var(--coral),var(--amber)); color:#fff; padding:18px 20px; display:flex; align-items:center; gap:14px; }
+  .p-top img { width:58px; height:58px; background:#fff; border-radius:50%; }
+  .p-top b { display:block; font-size:1.15rem; }
+  .p-top small { opacity:.9; }
+  .p-body { padding:20px; text-align:center; }
+  .p-body .qr { width:240px; height:240px; margin:0 auto 10px; }
+  .p-body .qr svg { width:100%; height:100%; }
+  .perks { text-align:left; list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .perks li { display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:12px; }
+  .perks .ic { flex:none; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-weight:900; background:var(--cream-2); }
+  .perks li.on { border-color:var(--teal); background:#effaf8; }
+  .perks li.on .ic { background:var(--teal); color:#fff; }
+  .perks li.used { opacity:.6; }
+  .perks li.used .ic { background:#ccc; color:#fff; }
+  .perks b { display:block; }
+  .perks small { color:var(--soft); }
+  .staff { margin-top:18px; border-top:1px dashed var(--line); padding-top:14px; }
+  .staff small { display:block; color:var(--soft); margin-bottom:8px; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; font-weight:800; }
+  .missing { text-align:center; padding:40px 10px; }
+</style>
+<script src="../sponsors.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script>GTS.requireAge();</script>
+</head>
+<body>
+<div class="demo-ribbon">Demo pass · not valid for real purchases yet</div>
+<div class="p-wrap">
+  <div class="p-card" id="card">
+    <div class="p-top">
+      <img src="/demo/gametraq/play/assets/logo-easyday.png" alt="Easyday">
+      <div><b>Easyday Free Gummy Pass</b><small>Home Rule × Easyday · DC pilot · 21+</small></div>
+    </div>
+    <div class="p-body">
+      <div class="qr" id="qr"></div>
+      <div class="code" id="code"></div>
+      <ul class="perks">
+        <li id="perkFree" class="on"><span class="ic">1</span><span><b id="freeT">Free Easyday gummy — ready</b><small id="freeS">Show this QR code at the counter.</small></span></li>
+        <li id="perkOff"><span class="ic">%</span><span><b>20% off every visit</b><small>Use this same code on Easyday gummies at participating dispensaries.</small></span></li>
+      </ul>
+      <div class="staff">
+        <small>For dispensary staff (demo)</small>
+        <button class="btn ghost" type="button" id="redeem">Mark free gummy as given</button>
+      </div>
+      <p style="margin:16px 0 0;font-size:.9rem;"><a href="./#where">Find a participating dispensary →</a></p>
+    </div>
+  </div>
+  <div class="missing" id="missing" hidden>
+    <h2>No pass found</h2>
+    <p class="sub">Get your free gummy code first.</p>
+    <a class="btn" href="./#signup">Get my code</a>
+  </div>
+</div>
+<script>
+(function () {
+  var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+  if (!/^EZD-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) { document.getElementById('card').hidden = true; document.getElementById('missing').hidden = false; return; }
+  var q = qrcode(0, 'M'); q.addData(location.origin + '/gametraq/easyday/pass.html?c=' + code); q.make();
+  document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  document.getElementById('code').textContent = code;
+  var KEY = 'ezd_redeemed_' + code;
+  function paint() {
+    var used = false; try { used = !!localStorage.getItem(KEY); } catch (e) { }
+    var free = document.getElementById('perkFree'), off = document.getElementById('perkOff'), btn = document.getElementById('redeem');
+    free.classList.toggle('on', !used); free.classList.toggle('used', used);
+    off.classList.toggle('on', used);
+    document.getElementById('freeT').textContent = used ? 'Free gummy — picked up ✓' : 'Free Easyday gummy — ready';
+    document.getElementById('freeS').textContent = used ? 'Enjoy! Your 20% off is now active.' : 'Show this QR code at the counter.';
+    btn.textContent = used ? 'Undo (demo reset)' : 'Mark free gummy as given';
+  }
+  document.getElementById('redeem').addEventListener('click', function () {
+    try { if (localStorage.getItem(KEY)) localStorage.removeItem(KEY); else localStorage.setItem(KEY, String(Date.now())); } catch (e) { }
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

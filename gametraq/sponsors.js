@@ -9,13 +9,14 @@
   var PRESENTING = {
     name: 'Easyday Premium Gummies',
     logo: A + 'logo-easyday.png',
-    url: 'https://easydayedibles.com/quiz',
-    line: 'Take the Easyday cannabis &amp; hemp history quiz',
-    cta: 'Learn more'
+    url: '/gametraq/easyday/',
+    site: 'https://easydayedibles.com/quiz',
+    line: 'Free gummy pilot at DC dispensaries',
+    cta: 'Get a free gummy'
   };
   var SPONSORS = [
     { logo: A + 'logo-hrmf.png', alt: 'Home Rule', t1: 'Home Rule Music Festival', t2: 'June 19, 2027 · The Parks at Walter Reed', link: 'https://ramoworks.com/dcstories', cta: 'Learn more · Be a vendor · Become a sponsor' },
-    { logo: PRESENTING.logo, alt: 'Easyday', t1: 'Easyday Premium Gummies', t2: 'Presenting sponsor · 21+', link: PRESENTING.url, cta: 'Learn more · Take the history quiz' },
+    { logo: PRESENTING.logo, alt: 'Easyday', t1: 'Easyday Premium Gummies', t2: 'Presenting sponsor · 21+', link: PRESENTING.url, cta: 'Learn more · Free gummy pilot' },
     { logo: A + 'logo-ledos.png', alt: 'Ledo Pizza', kick: 'Ledo Pizza · Georgia Ave', fact: 'Ledo Pizza has been Maryland’s square-pizza original since 1955 — they say corners are meant to be cut.' },
     { mark: 'EATON HOTEL<span>WASHINGTON DC</span>', kick: 'Eaton DC', fact: 'Eaton DC — the downtown hotel built around art, radio and community.' },
     { logo: A + 'logo-hr-records.png', alt: 'Home Rule Records', kick: 'Home Rule Records', fact: 'DC sounds, DC artists — the label behind the festival stage.' },
@@ -91,9 +92,12 @@
   }
   /* The age check only stands between a visitor and Easyday's own website.
      GameTraq itself stays open to everyone. */
-  function isEasyday(href) { return /(^|\/\/)(www\.)?easydayedibles\.com/i.test(href || ''); }
-  function go(url) { var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (e) { } } else location.href = url; }
-  function gate(url) {
+  function isEasyday(href) { return /(^|\/\/)(www\.)?easydayedibles\.com/i.test(href || '') || /\/gametraq\/easyday\/?($|[?#]|index\.html)/.test(href || ''); }
+  function go(url) {
+    if (!/^https?:\/\//.test(url) || url.indexOf(location.origin) === 0) { location.href = url; return; }  // our own pilot page: same tab
+    var w = window.open(url, '_blank'); if (w) { try { w.opener = null; } catch (e) { } } else location.href = url;
+  }
+  function gate(url, onPage) {
     if (document.getElementById('gtsGate')) return;
     var yr = new Date().getFullYear();
     var g = document.createElement('div');
@@ -102,7 +106,7 @@
       '<div class="g-card">' +
         '<div class="g-logos"><img src="' + PRESENTING.logo + '" alt="Easyday Premium Gummies"></div>' +
         '<h2 id="gtsGateTitle">Are you 21 or older?</h2>' +
-        '<p class="g-sub">You’re heading to Easyday Premium Gummies’ website. Their site is for adults 21 and older.</p>' +
+        '<p class="g-sub">' + (onPage ? 'This page is about Easyday Premium Gummies and is for adults 21 and older.' : 'You’re heading to Easyday Premium Gummies. This part is for adults 21 and older.') + '</p>' +
         '<div class="g-form">' +
           '<span class="g-lbl">YOUR BIRTH DATE</span>' +
           '<div class="g-dob"><select id="gtsM" aria-label="Birth month">' + opts(1, 12, 'MM', true) + '</select>' +
@@ -114,16 +118,18 @@
         '<button type="button" class="g-back" id="gtsBack">← Back to GameTraq</button>' +
       '</div>';
     function close() { g.remove(); document.documentElement.classList.remove('gts-locked'); }
+    function back() { if (onPage) location.href = '/gametraq/'; else close(); }
     function refuse() {
       g.classList.add('g-denied');
-      g.querySelector('#gtsGateTitle').textContent = 'Sorry — Easyday’s site is 21+';
-      g.querySelector('.g-sub').textContent = 'You can keep playing every GameTraq game. Easyday’s website is only for adults 21 and older.';
+      g.querySelector('#gtsGateTitle').textContent = 'Sorry — Easyday is 21+';
+      g.querySelector('.g-sub').textContent = 'You can keep playing every GameTraq game. The Easyday pages are only for adults 21 and older.';
       g.querySelector('#gtsMsg').textContent = '';
     }
-    document.body.appendChild(g);
+    if (!document.body) { document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(g); g.querySelector('#gtsM').focus(); }); }
+    else document.body.appendChild(g);
     document.documentElement.classList.add('gts-locked');
-    g.addEventListener('click', function (e) { if (e.target === g) close(); });
-    g.querySelector('#gtsBack').addEventListener('click', close);
+    if (!onPage) g.addEventListener('click', function (e) { if (e.target === g) close(); });
+    g.querySelector('#gtsBack').addEventListener('click', back);
     g.querySelector('#gtsNo').addEventListener('click', refuse);
     g.querySelector('#gtsYes').addEventListener('click', function () {
       var m = +g.querySelector('#gtsM').value, d = +g.querySelector('#gtsD').value, y = +g.querySelector('#gtsY').value;
@@ -136,7 +142,7 @@
       if (age < 21) { refuse(); return; }
       try { localStorage.setItem(OK_KEY, String(Date.now())); } catch (e) { }
       close();
-      go(url);
+      if (!onPage) go(url);
     });
     g.querySelector('#gtsM').focus();
   }
@@ -151,7 +157,8 @@
   window.GTS = {
     SPONSORS: SPONSORS, PRESENTING: PRESENTING,
     barHTML: barHTML, rotate: rotate, mountBar: mountBar, badgeHTML: badgeHTML,
-    ageOk: function () { return !!passed(); }, checkAge: gate
+    ageOk: function () { return !!passed(); }, checkAge: gate,
+    requireAge: function () { if (!passed()) gate(location.href, true); }
   };
   addCSS();
 })();

@@ -141,6 +141,7 @@
       <button type="button" data-v="hard" aria-pressed="${diff === 'hard'}"><strong>HARD</strong><span>${G.hard || 'Faster and tougher'}</span></button></div>`;
     if (saved && saved.state) h += `<button class="big" type="button" data-act="resume">▶ RESUME · ${Number(saved.score || 0).toLocaleString()}</button>`;
     h += `<button class="big${saved && saved.state ? ' alt' : ''}" type="button" data-act="play">▶ ${saved && saved.state ? 'NEW GAME' : 'PLAY'}</button>`;
+    if (window.GTS) h += GTS.badgeHTML();
     h += `<div class="note">Music is a stand-in go-go beat until Home Rule's own tracks are added. Tap ♪ to turn it off.</div>`;
     ovStart.innerHTML = h;
     if (G.bg) ovStart.style.backgroundImage = `linear-gradient(180deg,rgba(10,8,18,.55),rgba(10,8,18,.3) 30%,rgba(10,8,18,.95) 62%),url("${G.bg}")`;
@@ -197,7 +198,7 @@
         ${o.msg ? `<div class="sub">${o.msg}</div>` : ''}<div class="score-big">${score.toLocaleString()}</div>
         <div class="sub">${isBest ? '<b style="color:#ffd23f">New best!</b> · ' : 'Best ' + Math.max(prev, score).toLocaleString() + ' · '}+${earned} GameTraq points · balance ${p.points.toLocaleString()}</div>
         <button class="big" type="button" data-act="again">▶ PLAY AGAIN</button><button class="big alt" type="button" data-act="menu">CHANGE LEVEL</button>
-        <a class="note" href="./" style="color:#fff">← All games</a>`;
+        ${window.GTS ? GTS.badgeHTML() : ''}<a class="note" href="./" style="color:#fff">← All games</a>`;
       ovOver.hidden = false;
     };
     if (o.bonus) setTimeout(() => GT.ask(o.bonus).then(show), 500); else setTimeout(show, 450);
@@ -246,7 +247,7 @@
       root = el('div'); root.id = 'gt'; document.body.appendChild(root);
       // Home Rule Festival + sponsor banner: one slim rotating strip at the very top of every game
       const fest = el('div'); fest.id = 'festbar'; fest.setAttribute('aria-label', 'Home Rule Music Festival and sponsors');
-      fest.innerHTML =
+      fest.innerHTML = window.GTS ? GTS.barHTML() :
         '<div class="fbar-card fbar-on"><img class="fbar-logo" src="https://ramoworks.com/demo/gametraq/play/assets/logo-hrmf.png" alt="Home Rule"><div class="fbar-txt"><div class="fbar-t1">Home Rule Music Festival</div><div class="fbar-t2">June 19, 2027 \u00b7 The Parks at Walter Reed</div><a class="fbar-link" href="https://ramoworks.com/dcstories">Learn more \u00b7 Be a vendor \u00b7 Become a sponsor</a></div></div>' +
         '<div class="fbar-card"><img class="fbar-logo" src="https://ramoworks.com/demo/gametraq/play/assets/logo-ledos.png" alt="Ledo Pizza"><div class="fbar-txt"><div class="fbar-kick">Ledo Pizza \u00b7 Georgia Ave</div><div class="fbar-fact">Ledo Pizza has been Maryland\u2019s square-pizza original since 1955 \u2014 they say corners are meant to be cut.</div></div></div>' +
         '<div class="fbar-card"><div class="fbar-mark">EATON HOTEL<span>WASHINGTON DC</span></div><div class="fbar-txt"><div class="fbar-kick">Eaton DC</div><div class="fbar-fact">Eaton DC \u2014 the downtown hotel built around art, radio and community.</div></div></div>';
@@ -272,6 +273,7 @@
       ovStart = el('div', 'ov'); ovPause = el('div', 'ov center'); ovOver = el('div', 'ov center'); ovQ = el('div', 'ov center');
       [ovPause, ovOver, ovQ].forEach(o => o.hidden = true);
       root.append(ovStart, ovPause, ovOver, ovQ);
+      if (window.GTS) { const bug = el('a', 'gts-bug'); bug.href = GTS.PRESENTING.url; bug.target = '_blank'; bug.rel = 'noopener'; bug.setAttribute('aria-label', 'Easyday Premium Gummies — learn more'); bug.innerHTML = `<img src="${GTS.PRESENTING.logo}" alt="">`; root.appendChild(bug); }
       if (G.credit) { const c = el('div', 'credit', G.credit); root.appendChild(c); }
 
       ovStart.addEventListener('click', onStartClick);

@@ -285,9 +285,25 @@
       .approve p { color: #c9d8e4; max-width: 62ch; margin: 0 0 8px; }
       .approve p b { color: #fff; }
       footer { margin-top: 26px; color: var(--ink-soft); font-size: 0.88rem; text-align: center; }
-    </style>
+    
+/* --- Home Rule Festival + sponsor banner: same slim rotating strip as the GameTraq shell games (gt.css #festbar) --- */
+#festbar{--gold:#c98a00;--gold-hi:#ffd23f;--paper:#f4efe6;position:relative;flex:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 54px);background:#0d2136;border-bottom:2px solid #c98a00;overflow:hidden;z-index:55;font-family:Inter,system-ui,sans-serif}
+#festbar .fbar-card{position:absolute;left:0;right:0;bottom:0;top:env(safe-area-inset-top,0px);display:flex;align-items:center;gap:9px;padding:4px 12px;opacity:0;transition:opacity .6s ease;pointer-events:none}
+#festbar .fbar-card.fbar-on{opacity:1;pointer-events:auto}
+#festbar .fbar-logo{height:38px;width:auto;max-width:66px;object-fit:contain;background:#f4efe6;border-radius:7px;padding:2px;flex:none}
+#festbar .fbar-txt{min-width:0;flex:1}
+#festbar .fbar-t1{font:900 12.5px Archivo,Inter,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#festbar .fbar-t2{font-size:10px;color:#dbe7f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+#festbar .fbar-link{display:inline-block;font-size:10px;font-weight:700;color:#ffd23f;text-decoration:underline;margin-top:1px;white-space:nowrap}
+#festbar .fbar-kick{font:800 8.5px Inter,sans-serif;letter-spacing:.18em;color:#ffd23f;text-transform:uppercase;margin-bottom:1px}
+#festbar .fbar-fact{font-size:10.5px;line-height:1.28;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#festbar .fbar-mark{flex:none;min-width:66px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.12em;color:#fff;line-height:1.2}
+#festbar .fbar-mark span{display:block;font-family:Inter,sans-serif;font-size:7px;letter-spacing:.3em;color:#ffd23f;margin-top:2px}
+.hrmf-mark{display:block;width:56px;height:56px;object-fit:contain;border-radius:12px;margin:0 auto 6px}
+</style>
   </head>
   <body>
+<div id="festbar" aria-label="Home Rule Music Festival and sponsors"></div>
     <!-- Shared SVG defs -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
@@ -305,7 +321,8 @@
 
     <div class="wrap">
       <header>
-        <h1><span class="dc">DC</span> Street Racer</h1>
+        <img class="hrmf-mark" src="../assets/hrmf-logo.png" alt="Home Rule Music &amp; Film">
+<h1><span class="dc">DC</span> Street Racer</h1>
         <div class="flag-rule" aria-hidden="true">
           <span class="stars">★ ★ ★</span>
           <span class="bars"><i></i><i></i></span>
@@ -694,5 +711,27 @@
         screen.addEventListener('pointercancel', function () { dragging = false; });
       })();
     </script>
-  </body>
+  
+<script src="../sponsors.js"></script>
+<script>
+/* Sponsor banner strip: mount the shared GameTraq sponsor bar (same slides as the shell
+   games); if sponsors.js is unavailable (demo tree), fall back to the shell's own
+   built-in three slides, exactly like gt.js does. */
+(function () {
+  var box = document.getElementById('festbar');
+  if (!box) return;
+  if (window.GTS && GTS.mountBar) { GTS.mountBar(box); return; }
+  var A = 'https://ramoworks.com/demo/gametraq/play/assets/';
+  box.innerHTML =
+    '<div class="fbar-card fbar-on"><img class="fbar-logo" src="' + A + 'logo-hrmf.png" alt="Home Rule"><div class="fbar-txt"><div class="fbar-t1">Home Rule Music Festival</div><div class="fbar-t2">June 19, 2027 \u00b7 The Parks at Walter Reed</div><a class="fbar-link" href="https://ramoworks.com/dcstories">Learn more \u00b7 Be a vendor \u00b7 Become a sponsor</a></div></div>' +
+    '<div class="fbar-card"><img class="fbar-logo" src="' + A + 'logo-ledos.png" alt="Ledo Pizza"><div class="fbar-txt"><div class="fbar-kick">Ledo Pizza \u00b7 Georgia Ave</div><div class="fbar-fact">Ledo Pizza has been Maryland\u2019s square-pizza original since 1955 \u2014 they say corners are meant to be cut.</div></div></div>' +
+    '<div class="fbar-card"><div class="fbar-mark">EATON HOTEL<span>WASHINGTON DC</span></div><div class="fbar-txt"><div class="fbar-kick">Eaton DC</div><div class="fbar-fact">Eaton DC \u2014 the downtown hotel built around art, radio and community.</div></div></div>';
+  var c = box.children, i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    c[i].classList.remove('fbar-on'); i = (i + 1) % c.length; c[i].classList.add('fbar-on');
+  }, 6000);
+})();
+</script>
+</body>
 </html>

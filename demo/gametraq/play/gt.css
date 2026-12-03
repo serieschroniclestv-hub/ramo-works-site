@@ -46,6 +46,8 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 .pad .knob{position:absolute;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.6);pointer-events:none;transition:opacity .2s}
 .land .pad{height:min(30vh,140px);width:min(46vw,380px)}
 .zone{position:absolute;z-index:14;bottom:calc(env(safe-area-inset-bottom) + 14px);font:800 11px Inter,sans-serif;letter-spacing:.16em;color:#fff;opacity:.75;text-shadow:0 1px 3px #000;pointer-events:none}
+/* HR Music & Film logo on start / game-over screens */
+.hrmf-mark{display:block;width:56px;height:56px;object-fit:contain;border-radius:12px;margin:0 auto 4px}
 .credit{position:absolute;z-index:12;right:6px;bottom:2px;font-size:8px;opacity:.5;pointer-events:none}
 
 /* Home Rule Festival + sponsor banner: slim strip at the very top of every game; game content starts below it */

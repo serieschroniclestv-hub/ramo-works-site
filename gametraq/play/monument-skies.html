@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Monument Skies — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+const BG = GT.img('/demo/gametraq/play/assets/monument-night.jpg');
+const LOGO = GT.img('/demo/gametraq/play/assets/logo-hrmf.png'); // the logo slot on the mothership — swap per venue/sponsor
+const FACTS = ['The Washington Monument is 555 feet tall — the tallest stone structure in the world when it was finished in 1884.',
+  'Look closely: the Monument\'s stone changes color about a third of the way up, where building stopped during the Civil War.',
+  'DC law keeps most buildings short, so the Monument still owns the skyline.'];
+let st, tx = null;
+function wave() {
+  st.wave++; st.inv = []; const cols = 7, rows = Math.min(5, 3 + Math.floor(st.wave / 2));
+  for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) st.inv.push({ cx: k, r, alive: true, kind: r === 0 ? 2 : r < 2 ? 1 : 0 });
+  st.ox = 0; st.oy = 0; st.dir = 1; st.ufo = null; st.ufoT = 8;
+  if (st.wave > 1) GT.fact(FACTS[(st.wave - 2) % FACTS.length], 3.5, 'WAVE ' + st.wave);
+}
+function geo() { const W = GT.W; return { cw: Math.min(46, (W - 40) / 8.5), top: 96 }; }
+function pos(i) { const g = geo(); return [20 + st.ox + i.cx * g.cw * 1.15 + g.cw / 2, g.top + st.oy + i.r * g.cw * .9]; }
+function drawSaucer(c, x, y, s, kind, t) {
+  const col = ['#26c25a', '#2a9df4', '#c66cff'][kind];
+  c.fillStyle = 'rgba(160,220,255,.55)'; c.beginPath(); c.ellipse(x, y - s * .15, s * .22, s * .2, 0, Math.PI, 0); c.fill();
+  c.fillStyle = col; c.beginPath(); c.ellipse(x, y, s * .45, s * .16, 0, 0, 7); c.fill();
+  c.fillStyle = '#fff'; for (let i = -2; i <= 2; i++) { c.globalAlpha = .5 + .5 * Math.sin(t * 6 + i); c.beginPath(); c.arc(x + i * s * .16, y + s * .02, s * .035, 0, 7); c.fill(); } c.globalAlpha = 1;
+}
+GT.boot({
+  id: 'monument-skies', title: 'Monument<br>Skies', kicker: 'GameTraq · sky defense', bg: '/demo/gametraq/play/assets/monument-night.jpg', lives: 3, pad: 'steer', padLabel: 'DRAG TO MOVE · AUTO-FIRE',
+  sub: 'Saucers over the Mall. Defend the Monument.',
+  goal: 'Shoot down every saucer before they reach the ground.',
+  how: ['Drag on the pad to slide your launcher left and right.', 'You fire automatically while you hold the pad.', 'Hit the big mothership for a bonus. Get hit and you lose a heart.'],
+  easy: 'Slower saucers', hard: 'Faster saucers, more shots',
+  start(diff, opts, saved) {
+    tx = null;
+    if (saved) st = saved; else { st = { x: GT.W / 2, wave: 0, shots: [], bombs: [], cd: 0, hold: false, iv: 0, boom: [] }; wave(); }
+  },
+  padDown() { st.hold = true; }, padMove(x, y, f) { tx = f * GT.W; }, padUp() { tx = null; st.hold = false; },
+  key(k, d) { if (k === 'ArrowLeft' && d) st.x -= 30; if (k === 'ArrowRight' && d) st.x += 30; if (k === ' ') st.hold = d; },
+  update(dt) {
+    const W = GT.W, H = GT.H, gy = H - Math.min(H * .22, 150) - 50, g = geo();
+    if (tx != null) st.x += (tx - st.x) * Math.min(1, dt * 14); st.x = GT.clamp(st.x, 20, W - 20); st.iv = Math.max(0, st.iv - dt);
+    st.cd -= dt; if (st.hold && st.cd <= 0) { st.cd = .32; st.shots.push({ x: st.x, y: gy - 20 }); GT.sfx('shoot'); }
+    st.shots.forEach(s => s.y -= 520 * dt); st.shots = st.shots.filter(s => s.y > 60 && !s.hit);
+    const alive = st.inv.filter(i => i.alive), speed = (GT.hard ? 38 : 26) * (1 + st.wave * .15) * (1 + (1 - alive.length / st.inv.length) * 2);
+    st.ox += st.dir * speed * dt;
+    const xs = alive.map(i => pos(i)[0]); if (xs.length && (Math.max(...xs) > W - 20 && st.dir > 0 || Math.min(...xs) < 20 && st.dir < 0)) { st.dir *= -1; st.oy += g.cw * .45; }
+    alive.forEach(i => { const [x, y] = pos(i);
+      for (const s of st.shots) if (!s.hit && Math.abs(s.x - x) < g.cw * .45 && Math.abs(s.y - y) < g.cw * .25) { s.hit = true; i.alive = false; GT.add([10, 20, 40][i.kind] * st.wave); GT.sfx('hit'); st.boom.push({ x, y, t: .4 }); }
+      if (y > gy - 20) { st.inv.forEach(j => j.alive = false); if (GT.loseLife() > 0) { st.wave--; wave(); } } });
+    if (alive.length && Math.random() < dt * (GT.hard ? 1.4 : .8) * (1 + st.wave * .2)) { const i = GT.pick(alive), [x, y] = pos(i); st.bombs.push({ x, y }); }
+    st.bombs.forEach(b => { b.y += (GT.hard ? 210 : 170) * dt; if (st.iv <= 0 && !b.hit && Math.abs(b.x - st.x) < 18 && Math.abs(b.y - gy) < 14) { b.hit = true; st.iv = 1.5; GT.loseLife(); } });
+    st.bombs = st.bombs.filter(b => b.y < H && !b.hit);
+    st.ufoT -= dt; if (st.ufoT <= 0 && !st.ufo) { st.ufo = { x: -40, d: 1 }; st.ufoT = GT.rand(10, 16); }
+    if (st.ufo) { st.ufo.x += 90 * dt; for (const s of st.shots) if (!s.hit && Math.abs(s.x - st.ufo.x) < 34 && Math.abs(s.y - 78) < 18) { s.hit = true; GT.add(300); GT.sfx('point'); GT.fact('Mothership down! +300', 1.5, 'BONUS'); st.ufo = null; break; } if (st.ufo && st.ufo.x > W + 50) st.ufo = null; }
+    st.boom.forEach(b => b.t -= dt); st.boom = st.boom.filter(b => b.t > 0);
+    if (!st.inv.some(i => i.alive)) { GT.add(200); GT.sfx('win'); wave(); }
+  },
+  draw(c, W, H) {
+    GT.cover(c, BG, 0, 0, W, H, W > H ? .3 : .02, .6) || (c.fillStyle = '#0a1028', c.fillRect(0, 0, W, H));
+    c.fillStyle = 'rgba(5,8,25,.15)'; c.fillRect(0, 0, W, H);
+    const g = geo(), gy = H - Math.min(H * .22, 150) - 50, t = performance.now() / 1000;
+    st.inv.forEach(i => { if (i.alive) { const [x, y] = pos(i); drawSaucer(c, x, y, g.cw, i.kind, t + i.cx); } });
+    if (st.ufo) { const x = st.ufo.x; c.fillStyle = '#d21f3c'; c.beginPath(); c.ellipse(x, 80, 38, 12, 0, 0, 7); c.fill();
+      c.fillStyle = '#fff'; GT.rr(c, x - 18, 62, 36, 18, 4); c.fill(); if (LOGO.complete && LOGO.naturalWidth) c.drawImage(LOGO, x - 16, 63, 32, 16); }
+    c.fillStyle = '#ffd23f'; st.shots.forEach(s => c.fillRect(s.x - 1.5, s.y - 8, 3, 12));
+    c.fillStyle = '#ff5d6c'; st.bombs.forEach(b => { c.beginPath(); c.arc(b.x, b.y, 4, 0, 7); c.fill(); });
+    st.boom.forEach(b => { c.strokeStyle = `rgba(255,210,63,${b.t * 2.5})`; c.lineWidth = 3; c.beginPath(); c.arc(b.x, b.y, (0.4 - b.t) * 60, 0, 7); c.stroke(); });
+    if (!(st.iv > 0 && Math.floor(st.iv * 10) % 2)) { c.fillStyle = '#eef2f7'; GT.rr(c, st.x - 18, gy - 6, 36, 14, 4); c.fill(); c.fillStyle = '#d21f3c'; c.fillRect(st.x - 3, gy - 18, 6, 14);
+      c.fillStyle = '#14171d'; c.font = '900 7px Orbitron'; c.textAlign = 'center'; c.fillText('DC', st.x, gy + 4); }
+  },
+  hud: () => [['WAVE', st.wave]],
+  save: () => st
+});
+window.GT_TEST_PLAY = () => { st.hold = true; setTimeout(() => st.hold = false, 1500); };
+</script></body></html>

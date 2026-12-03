@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Langley Launch — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+const BG = GT.img('/demo/gametraq/play/assets/nasa-langley.jpg');
+const FACTS = ['Katherine Johnson calculated the flight path for John Glenn\'s 1962 orbit — Glenn asked for her numbers by name.',
+  'Dorothy Vaughan became NASA Langley\'s first Black supervisor, and taught her team the FORTRAN computer language.',
+  'Mary Jackson became NASA\'s first Black female engineer in 1958.', 'NASA Langley in Hampton, Virginia, opened in 1917 as America\'s first civilian aeronautics lab.',
+  'The "Hidden Figures" were the human computers of Langley\'s West Area Computing unit.'];
+let st, aim = null, fire = false;
+function rock(size, x, y) { const a = Math.random() * 7, sp = GT.rand(30, 70) * (GT.hard ? 1.35 : 1) * (1 + st.wave * .08) * (4 - size) / 2;
+  const pts = Array.from({ length: 10 }, (_, i) => .7 + Math.random() * .35);
+  return { x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, size, r: size * 14 + 6, rot: 0, vr: GT.rand(-1, 1), pts }; }
+function wave() {
+  st.wave++; st.rocks = []; const n = 3 + st.wave;
+  for (let i = 0; i < n; i++) { let x, y; do { x = Math.random() * GT.W; y = 70 + Math.random() * (GT.H - 70); } while (Math.hypot(x - st.s.x, y - st.s.y) < 160); st.rocks.push(rock(3, x, y)); }
+  st.sats = [{ x: Math.random() * GT.W, y: 100 + Math.random() * (GT.H * .5), vx: GT.rand(-25, 25), vy: GT.rand(-15, 15), t: 0 }];
+  if (st.wave > 1) GT.fact(FACTS[(st.wave - 2) % FACTS.length], 4, 'HIDDEN FIGURES · WAVE ' + st.wave);
+}
+const wrap = o => { const W = GT.W, H = GT.H; if (o.x < -30) o.x += W + 60; if (o.x > W + 30) o.x -= W + 60; if (o.y < 40) o.y += H - 10; if (o.y > H + 30) o.y -= H - 10; };
+GT.boot({
+  id: 'langley-launch', title: 'Langley<br>Launch', kicker: 'GameTraq · NASA Langley · Hampton Roads', bg: '/demo/gametraq/play/assets/nasa-langley.jpg', lives: 3, pad: 'steer', padLabel: 'DRAG TO FLY · HOLD TO FIRE',
+  sub: 'Clear the space rocks. Save the satellites. Honor the Hidden Figures.',
+  goal: 'Break up every space rock on each wave without crashing — and pick up the satellite for bonus points.',
+  how: ['Drag on the pad to fly. Your ship turns toward where you drag.', 'Holding on the pad fires automatically.', 'Big rocks split into smaller ones. Fly into the gold satellite to save it (+250).', 'Hit a rock and you lose a heart. You have 3.'],
+  easy: 'Slower rocks', hard: 'Faster rocks',
+  intro: 'NASA Langley in Hampton, Virginia, is where Katherine Johnson, Dorothy Vaughan and Mary Jackson did the math that put Americans in orbit.',
+  start(diff, opts, saved) {
+    aim = null; fire = false;
+    if (saved) st = saved; else { st = { s: { x: GT.W / 2, y: GT.H * .45, a: -Math.PI / 2, vx: 0, vy: 0, inv: 2 }, shots: [], rocks: [], sats: [], wave: 0, cd: 0, parts: [] }; wave(); }
+  },
+  padDown() { fire = true; }, padMove(x, y) { aim = [x, y]; }, padUp() { aim = null; fire = false; },
+  key(k, d) { if (k === ' ') fire = d; const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k]; if (m) aim = d ? m : null; },
+  update(dt) {
+    const s = st.s; s.inv = Math.max(0, s.inv - dt);
+    if (aim && Math.hypot(...aim) > .15) { const ta = Math.atan2(aim[1], aim[0]); let d = ta - s.a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; s.a += d * Math.min(1, dt * 10);
+      const th = Math.min(1, Math.hypot(...aim)) * 420; s.vx += Math.cos(s.a) * th * dt; s.vy += Math.sin(s.a) * th * dt; }
+    s.vx *= Math.pow(.35, dt); s.vy *= Math.pow(.35, dt); s.x += s.vx * dt; s.y += s.vy * dt; wrap(s);
+    st.cd -= dt; if (fire && st.cd <= 0) { st.cd = .2; st.shots.push({ x: s.x + Math.cos(s.a) * 16, y: s.y + Math.sin(s.a) * 16, vx: Math.cos(s.a) * 520 + s.vx, vy: Math.sin(s.a) * 520 + s.vy, t: .9 }); GT.sfx('shoot'); }
+    st.shots.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; wrap(b); }); st.shots = st.shots.filter(b => b.t > 0);
+    st.parts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.t -= dt; }); st.parts = st.parts.filter(p => p.t > 0);
+    const add = [];
+    st.rocks.forEach(r => { r.x += r.vx * dt; r.y += r.vy * dt; r.rot += r.vr * dt; wrap(r);
+      for (const b of st.shots) if (!r.dead && Math.hypot(b.x - r.x, b.y - r.y) < r.r) { b.t = 0; r.dead = true; GT.add([0, 100, 50, 20][r.size]); GT.sfx('hit');
+        for (let i = 0; i < 8; i++) st.parts.push({ x: r.x, y: r.y, vx: GT.rand(-120, 120), vy: GT.rand(-120, 120), t: .5 });
+        if (r.size > 1) add.push(rock(r.size - 1, r.x, r.y), rock(r.size - 1, r.x, r.y)); }
+      if (!r.dead && s.inv <= 0 && Math.hypot(s.x - r.x, s.y - r.y) < r.r + 10) { s.inv = 2.5; s.vx = s.vy = 0; if (GT.loseLife() > 0) { s.x = GT.W / 2; s.y = GT.H * .45; } } });
+    st.rocks = st.rocks.filter(r => !r.dead).concat(add);
+    st.sats.forEach(t => { t.x += t.vx * dt; t.y += t.vy * dt; t.t += dt; wrap(t); if (Math.hypot(s.x - t.x, s.y - t.y) < 28) { t.got = true; GT.add(250); GT.sfx('point'); GT.fact('Satellite saved! +250', 1.5, 'NICE FLYING'); } });
+    st.sats = st.sats.filter(t => !t.got);
+    if (!st.rocks.length) { GT.add(300); GT.sfx('win'); wave(); }
+  },
+  draw(c, W, H) {
+    GT.cover(c, BG, 0, 0, W, H) || (c.fillStyle = '#061226', c.fillRect(0, 0, W, H));
+    c.fillStyle = 'rgba(2,6,20,.55)'; c.fillRect(0, 0, W, H);
+    st.rocks.forEach(r => { c.save(); c.translate(r.x, r.y); c.rotate(r.rot);
+      const gr = c.createRadialGradient(-r.r * .3, -r.r * .3, 2, 0, 0, r.r); gr.addColorStop(0, '#9a8f84'); gr.addColorStop(1, '#4a423b'); c.fillStyle = gr;
+      c.beginPath(); r.pts.forEach((k, i) => { const a = i / r.pts.length * 7; c[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r.r * k, Math.sin(a) * r.r * k); }); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.arc(r.r * .25, r.r * .1, r.r * .2, 0, 7); c.fill(); c.restore(); });
+    st.sats.forEach(t => { c.save(); c.translate(t.x, t.y); c.rotate(t.t * .5); c.fillStyle = '#ffd23f'; c.fillRect(-6, -6, 12, 12); c.fillStyle = '#2a5bd7'; c.fillRect(-22, -4, 14, 8); c.fillRect(8, -4, 14, 8);
+      c.strokeStyle = '#ffd23f'; c.beginPath(); c.arc(0, 0, 18 + Math.sin(t.t * 5) * 3, 0, 7); c.stroke(); c.restore(); });
+    c.fillStyle = '#ffd23f'; st.shots.forEach(b => { c.beginPath(); c.arc(b.x, b.y, 2.5, 0, 7); c.fill(); });
+    c.fillStyle = '#ff9d3c'; st.parts.forEach(p => c.fillRect(p.x, p.y, 3, 3));
+    const s = st.s; if (!(s.inv > 0 && Math.floor(s.inv * 10) % 2)) { c.save(); c.translate(s.x, s.y); c.rotate(s.a + Math.PI / 2);
+      if (aim) { c.fillStyle = '#ff9d3c'; c.beginPath(); c.moveTo(-5, 12); c.lineTo(0, 22 + Math.random() * 8); c.lineTo(5, 12); c.fill(); }
+      c.fillStyle = '#eef2f7'; c.beginPath(); c.moveTo(0, -16); c.lineTo(9, 12); c.lineTo(0, 7); c.lineTo(-9, 12); c.closePath(); c.fill();
+      c.fillStyle = '#d21f3c'; c.fillRect(-2, -6, 4, 8); c.restore(); }
+  },
+  hud: () => [['WAVE', st.wave]],
+  save: () => st
+});
+window.GT_TEST_PLAY = () => { fire = true; setTimeout(() => fire = false, 800); };
+</script></body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Memory Match — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+<style>
+#board{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 64px) 12px calc(env(safe-area-inset-bottom) + 14px);display:grid;gap:8px;align-content:center;justify-content:center;background:linear-gradient(rgba(10,10,20,.72),rgba(10,10,20,.86)),url(/demo/gametraq/play/assets/u-street-metro.jpg) center/cover}
+.card{position:relative;perspective:600px;cursor:pointer}
+.card .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.card.up .in,.card.done .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.card .b{background:#14171d center/70% no-repeat;border:2px solid #c98a00;box-shadow:0 3px 0 #000}
+.card .f{transform:rotateY(180deg);background:#0f6b3a;border:3px solid #fff;outline:2px solid #0f6b3a;color:#fff;padding:4px}
+.card .f .em{font:900 clamp(16px,5vw,26px) Archivo,sans-serif;line-height:1}
+.card .f .nm{font:800 clamp(8px,2.4vw,11px)/1.1 Inter,sans-serif;margin-top:3px;text-transform:uppercase}
+.card .f .ad{font:600 clamp(7px,2vw,9.5px) Inter,sans-serif;opacity:.85;margin-top:2px}
+.card.done .f{box-shadow:0 0 0 3px #ffd23f}
+.card .f .lg{max-width:80%;max-height:45%;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+.toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 12px);font-size:13.5px}
+</style></head><body>
+<script src="gt.js"></script>
+<script>
+// Each place: short code, name, address, year, history, fun fact, logo.
+// logo: drop a venue's real logo file in /demo/gametraq/play/assets/ and put its path here; the card then shows the logo instead of the code.
+const BRAND = { back: '/demo/gametraq/play/assets/hr-logo.jpg' }; // card back: swap in the host venue's logo
+const VENUES = [
+  ['C1', 'Capital One Arena', '601 F St NW', 1997, 'Opened in 1997 as the MCI Center, it helped bring Chinatown and Penn Quarter back to life. It became the Verizon Center in 2006 and Capital One Arena in 2017.', 'Michael Jordan played his last two NBA seasons here, with the Wizards.', null],
+  ['HT', 'Howard Theatre', '620 T St NW', 1910, 'Opened in 1910, one of the first big theaters in the country built for Black audiences. It closed in 1970 and came back after a restoration in 2012.', 'Duke Ellington, Ella Fitzgerald, Marvin Gaye and The Supremes all played the Howard.', null],
+  ['LT', 'Lincoln Theatre', '1215 U St NW', 1922, 'Built in 1922, when U Street was known as "Black Broadway." It showed movies and live shows, with the Lincoln Colonnade ballroom behind it.', 'Cab Calloway and Pearl Bailey played here, and Duke Ellington grew up nearby.', null],
+  ['BEN', "Ben's Chili Bowl", '1213 U St NW', 1958, 'Ben and Virginia Ali opened it in 1958. It stayed open through the unrest of 1968 and has fed U Street ever since.', 'The building was once the Minnehaha, a silent movie theater.', null],
+  ['9:30', '9:30 Club', '815 V St NW', 1980, 'Opened in 1980 at 930 F Street NW, which is where the name comes from. In 1996 it moved to V Street, into the old WUST Radio Music Hall.', 'The team that runs the 9:30 Club also built The Anthem.', null],
+  ['WT', 'Warner Theatre', '513 13th St NW', 1924, 'Opened in 1924 as the Earle Theatre, with movies and vaudeville. It took the Warner name in 1947.', 'It sits right by the Pennsylvania Avenue parade route.', null],
+  ['KC', 'Kennedy Center', '2700 F St NW', 1971, "The nation's performing arts center opened on the Potomac in 1971 as a living memorial to President Kennedy.", 'The Millennium Stage puts on a free show every day.', null],
+  ['ANT', 'The Anthem', '901 Wharf St SW', 2017, 'Opened in 2017 on The Wharf along the Washington Channel, holding about 6,000 people.', "The Municipal Fish Market next door is one of the oldest open-air fish markets in the country.", null],
+  ['FD', 'Frederick Douglass House', '1411 W St SE', 1877, "Cedar Hill, in Anacostia, was Frederick Douglass's home from 1877 until he died in 1895.", 'From the front porch on the hill you can see the Capitol.', null],
+  ['MMB', 'Bethune Council House', '1318 Vermont Ave NW', 1943, "Mary McLeod Bethune's home was the first headquarters of the National Council of Negro Women, which she founded in 1935.", 'Bethune advised President Franklin Roosevelt as part of his "Black Cabinet."', null],
+  ['USCT', 'African American Civil War Memorial', 'U St & Vermont Ave NW', 1998, 'Dedicated in 1998, the Spirit of Freedom statue honors the U.S. Colored Troops of the Civil War.', 'Its walls list more than 209,000 names of soldiers and sailors.', null],
+  ['CB', 'Carter Barron Amphitheatre', 'Rock Creek Park', 1950, "This outdoor stage in Rock Creek Park opened in 1950 for DC's 150th year as the capital.", 'It seats about 4,000 under the trees.', null],
+  ['MPP', 'Merriweather Post Pavilion', 'Columbia, MD', 1967, "Opened in 1967 in Columbia, Maryland. It is one of the DMV's best-known outdoor concert spots.", 'It was designed by Frank Gehry, early in his career.', null],
+  ['WOLF', 'Wolf Trap', 'Vienna, VA', 1971, 'The Filene Center opened in 1971 in Vienna, Virginia.', 'Wolf Trap is the only national park made for the performing arts.', null],
+  ['GE', 'Glen Echo Park', 'Glen Echo, MD', 1933, 'An old amusement park in Maryland, now an arts park. Its Spanish Ballroom opened in 1933 and still hosts dances.', 'Its Dentzel carousel dates to 1921 and still runs.', null]
+];
+
+let st, board, lock = false, open = [];
+function grid() {
+  const n = st.deck.length, land = GT.W > GT.H;
+  const cols = land ? (n > 12 ? 7 : 6) : (n > 12 ? 4 : 3), rows = Math.ceil(n / cols);
+  const aw = GT.W - 24, ah = GT.H - 90;
+  const cw = Math.min((aw - (cols - 1) * 8) / cols, ((ah - (rows - 1) * 8) / rows) / 1.3);
+  board.style.gridTemplateColumns = `repeat(${cols},${cw}px)`; board.style.gridAutoRows = cw * 1.3 + 'px';
+}
+function render() {
+  board.innerHTML = st.deck.map((v, i) => {
+    const [em, nm, ad, yr, , , logo] = VENUES[v];
+    return `<div class="card ${st.done.includes(i) ? 'done' : ''}" data-i="${i}"><div class="in"><div class="b"></div><div class="f">${logo ? `<img class="lg" src="${logo}" alt="">` : `<div class="em">${em}</div>`}<div class="nm">${nm}</div><div class="ad">${ad} · ${yr}</div></div></div></div>`;
+  }).join('');
+  grid();
+}
+GT.boot({
+  id: 'memory-match', title: 'Memory<br>Match', kicker: 'GameTraq · historic DMV', canvas: false, bg: '/demo/gametraq/play/assets/u-street-metro.jpg',
+  sub: 'Flip two cards. Match the historic DMV places — and learn their story.',
+  goal: 'Match every pair of historic DMV places in as few flips as you can.',
+  how: ['Tap a card to flip it, then tap a second card.', 'Same venue? They stay up. Different? They flip back.', 'Every match shows that place\'s history and a fun fact.', 'Fewer misses and a faster time score more.'],
+  easy: '6 pairs', hard: '10 pairs',
+  options: [{ key: 'facts', label: 'DID YOU KNOW', choices: [{ v: 'on', label: 'ON', desc: 'History on each match' }, { v: 'off', label: 'OFF', desc: 'Just play' }] }],
+  start(diff, opts, saved) {
+    if (!board) { board = document.createElement('div'); board.id = 'board'; GT.stage.appendChild(board);
+      board.addEventListener('click', e => { const c = e.target.closest('.card'); if (c && GT.running) flip(+c.dataset.i, c); }); }
+    lock = false; open = [];
+    if (saved) st = saved;
+    else { const n = diff === 'hard' ? 10 : 6, pick = GT.shuffle([...Array(VENUES.length).keys()]).slice(0, n); st = { deck: GT.shuffle([...pick, ...pick]), done: [], miss: 0, t: 0 }; }
+    render(); board.querySelectorAll('.card .b').forEach(b => b.style.backgroundImage = `url(${BRAND.back})`);
+  },
+  update(dt) { st.t += dt; },
+  hud: () => [['TIME', Math.floor(st.t / 60) + ':' + String(Math.floor(st.t % 60)).padStart(2, '0')], ['MISSES', st.miss]],
+  resize() { if (board && st) grid(); },
+  save: () => st
+});
+function flip(i, el) {
+  if (lock || st.done.includes(i) || open.includes(i)) return;
+  el.classList.add('up'); open.push(i); GT.sfx('tap');
+  if (open.length < 2) return;
+  const [a, b] = open;
+  if (st.deck[a] === st.deck[b]) {
+    st.done.push(a, b); open = []; GT.add(100); GT.sfx('point');
+    board.querySelectorAll('.card').forEach(c => { if (st.done.includes(+c.dataset.i)) c.classList.add('done'); });
+    if (GT.opts.facts !== 'off') { const v = VENUES[st.deck[a]]; GT.fact(`${v[4]}<br><span style="color:#ffd23f;font-weight:800">Fun fact:</span> ${v[5]}`, 6, (v[1] + ' · ' + v[3]).toUpperCase()); }
+    if (st.done.length === st.deck.length) {
+      GT.add(Math.max(0, 600 - Math.round(st.t) * 4 - st.miss * 15));
+      GT.gameOver({ win: true, title: 'ALL MATCHED!', msg: `${st.deck.length / 2} pairs · ${Math.round(st.t)}s · ${st.miss} misses` });
+    }
+  } else {
+    lock = true; st.miss++; GT.sfx('bad');
+    setTimeout(() => { board.querySelectorAll('.card.up').forEach(c => { if (!st.done.includes(+c.dataset.i)) c.classList.remove('up'); }); open = []; lock = false; }, 750);
+  }
+}
+</script></body></html>

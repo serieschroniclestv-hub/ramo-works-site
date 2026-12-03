@@ -1,0 +1,678 @@
+{
+ "about": "Draft bonus questions for GameTraq games, tagged by place and game. Same shape as TRIVIA_BANK (cat, q, a, c) plus place, games and status. Status 'draft' means a person must check the answer before it can pay chips. Drafted Dec 3 2026 from Omar's voice notes.",
+ "bonus_rules": {
+  "easy_points": 100,
+  "hard_points": 200,
+  "when": "Only at a natural pause: after a capture (checkers), between waves or levels, or at the end of a run. Never mid-action. Wrong answer costs nothing.",
+  "chips": "Chips add up on the player's GameTraq profile, shared across games."
+ },
+ "questions": [
+  {
+   "cat": "DC Trivia",
+   "place": "Shaw",
+   "games": [
+    "checkers",
+    "dc-maze"
+   ],
+   "q": "Shaw is named for Robert Gould Shaw. Which Civil War regiment did he lead?",
+   "a": [
+    "1st Rhode Island",
+    "54th Massachusetts",
+    "20th Maine",
+    "69th New York"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "U Street",
+   "games": [
+    "checkers",
+    "memory-match",
+    "dc-maze"
+   ],
+   "q": "The Lincoln Theatre at 1215 U St NW first opened in what year?",
+   "a": [
+    "1910",
+    "1922",
+    "1946",
+    "1968"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Foggy Bottom",
+   "games": [
+    "checkers",
+    "road-hopper"
+   ],
+   "q": "Which university has its main campus in Foggy Bottom?",
+   "a": [
+    "Howard University",
+    "Georgetown University",
+    "George Washington University",
+    "Catholic University"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Howard University",
+   "games": [
+    "road-hopper"
+   ],
+   "q": "The tower of Howard's Founders Library was modeled on which building?",
+   "a": [
+    "Independence Hall",
+    "Faneuil Hall",
+    "Monticello",
+    "The Old State House"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Sheridan Circle",
+   "games": [
+    "road-hopper"
+   ],
+   "q": "The statue in Sheridan Circle on Massachusetts Ave honors Philip Sheridan. Who was he?",
+   "a": [
+    "A Union general",
+    "A Supreme Court justice",
+    "A DC mayor",
+    "An ambassador"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Massachusetts Avenue",
+   "games": [
+    "road-hopper"
+   ],
+   "q": "The stretch of Massachusetts Ave NW lined with embassies is nicknamed what?",
+   "a": [
+    "Diplomat Drive",
+    "Embassy Row",
+    "Flag Lane",
+    "Consul Corner"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Adams Morgan",
+   "games": [
+    "checkers",
+    "road-hopper",
+    "wheelie-city"
+   ],
+   "q": "Adams Morgan got its name from combining the names of two what?",
+   "a": [
+    "Churches",
+    "Schools",
+    "Streetcar lines",
+    "Families who owned farms"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Dupont Circle",
+   "games": [
+    "checkers",
+    "dc-maze"
+   ],
+   "q": "Samuel Francis Du Pont, the namesake of Dupont Circle, served in which branch during the Civil War?",
+   "a": [
+    "Army",
+    "Navy",
+    "Marines",
+    "Coast Guard"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Logan Circle",
+   "games": [
+    "checkers"
+   ],
+   "q": "John A. Logan, the namesake of Logan Circle, pushed to create which national holiday?",
+   "a": [
+    "Veterans Day",
+    "Memorial Day",
+    "Flag Day",
+    "Labor Day"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Georgetown",
+   "games": [
+    "checkers"
+   ],
+   "q": "Georgetown was a town before DC existed. Which colony chartered it in 1751?",
+   "a": [
+    "Virginia",
+    "Maryland",
+    "Delaware",
+    "Pennsylvania"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Navy Yard",
+   "games": [
+    "checkers"
+   ],
+   "q": "The Washington Navy Yard was set up in which decade?",
+   "a": [
+    "1790s",
+    "1830s",
+    "1860s",
+    "1900s"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Navy Yard",
+   "games": [
+    "checkers"
+   ],
+   "q": "Which pro team plays its home games at the ballpark in Navy Yard?",
+   "a": [
+    "Washington Nationals",
+    "D.C. United",
+    "Washington Mystics",
+    "Washington Commanders"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Buzzard Point",
+   "games": [
+    "checkers"
+   ],
+   "q": "Which pro team built its stadium at Buzzard Point in 2018?",
+   "a": [
+    "Washington Spirit",
+    "D.C. United",
+    "Washington Wizards",
+    "Washington Nationals"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Eastern Market",
+   "games": [
+    "checkers"
+   ],
+   "q": "Eastern Market on Capitol Hill opened in which decade?",
+   "a": [
+    "1810s",
+    "1870s",
+    "1920s",
+    "1960s"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Capitol Hill",
+   "games": [
+    "checkers"
+   ],
+   "q": "Before it was Capitol Hill, the high ground where the Capitol stands was called what?",
+   "a": [
+    "Jenkins Hill",
+    "Federal Knoll",
+    "Potomac Heights",
+    "Carroll's Rise"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "The Wharf",
+   "games": [
+    "checkers"
+   ],
+   "q": "The fish market on the Southwest waterfront is called the oldest continuously running open-air fish market in the US. Roughly when did it start?",
+   "a": [
+    "1805",
+    "1865",
+    "1912",
+    "1950"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "SW Waterfront",
+   "games": [
+    "checkers"
+   ],
+   "q": "Which theater company, founded in 1950, has its home on the Southwest Waterfront?",
+   "a": [
+    "Studio Theatre",
+    "Arena Stage",
+    "Shakespeare Theatre",
+    "Woolly Mammoth"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Brookland",
+   "games": [
+    "checkers"
+   ],
+   "q": "Brookland is nicknamed \"Little Rome.\" Why?",
+   "a": [
+    "Its Italian restaurants",
+    "Its many Catholic institutions",
+    "Its Roman-style columns",
+    "Its seven hills"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Brightwood",
+   "games": [
+    "checkers"
+   ],
+   "q": "Fort Stevens in Brightwood is where which president came under enemy fire in 1864?",
+   "a": [
+    "Andrew Johnson",
+    "Abraham Lincoln",
+    "Ulysses S. Grant",
+    "James Buchanan"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Deanwood",
+   "games": [
+    "checkers"
+   ],
+   "q": "In 1909, Nannie Helen Burroughs opened a school in Northeast DC for whom?",
+   "a": [
+    "Women and girls",
+    "Veterans",
+    "Musicians",
+    "Railroad workers"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "NoMa",
+   "games": [
+    "checkers"
+   ],
+   "q": "What does the neighborhood name \"NoMa\" stand for?",
+   "a": [
+    "North of the Mall",
+    "North of Massachusetts Avenue",
+    "Northeast Market",
+    "North of Mount Vernon"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Penn Quarter",
+   "games": [
+    "checkers"
+   ],
+   "q": "Which historic theater on 10th Street NW sits in Penn Quarter?",
+   "a": [
+    "Warner Theatre",
+    "Ford's Theatre",
+    "Lincoln Theatre",
+    "Howard Theatre"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "L'Enfant Plaza",
+   "games": [
+    "checkers"
+   ],
+   "q": "Pierre L'Enfant, namesake of L'Enfant Plaza, did what for DC in 1791?",
+   "a": [
+    "Drew the city plan",
+    "Built the Capitol dome",
+    "Founded Georgetown",
+    "Named the streets after states"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "H Street NE",
+   "games": [
+    "checkers",
+    "dc-street-racer"
+   ],
+   "q": "In what year did the DC Streetcar start carrying riders on H Street NE?",
+   "a": [
+    "2008",
+    "2012",
+    "2016",
+    "2020"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Takoma",
+   "games": [
+    "checkers"
+   ],
+   "q": "Takoma DC sits on the border with Takoma Park in which state?",
+   "a": [
+    "Virginia",
+    "Maryland",
+    "Delaware",
+    "West Virginia"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "14th and U",
+   "games": [
+    "dc-street-racer",
+    "wheelie-city"
+   ],
+   "q": "The Reeves Center at 14th and U opened in 1986. What was it built to do?",
+   "a": [
+    "House city offices and help bring U Street back",
+    "Replace Union Station",
+    "Host the Olympics bid",
+    "Serve as a Metro rail yard"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Washington Monument",
+   "games": [
+    "sky-invaders"
+   ],
+   "q": "Why does the Washington Monument change color about 150 feet up?",
+   "a": [
+    "Lightning damage",
+    "Building stopped for years and new stone came from another quarry",
+    "It was painted",
+    "Pollution stains"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "NASA Langley",
+   "games": [
+    "rock-breaker"
+   ],
+   "q": "NASA Langley in Hampton, Virginia opened in 1917 as what?",
+   "a": [
+    "The first civilian aeronautics lab in the US",
+    "A Navy shipyard",
+    "A weather station",
+    "An Air Force base"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "NASA Langley",
+   "games": [
+    "rock-breaker"
+   ],
+   "q": "Which Langley mathematician checked the orbit math for John Glenn's 1962 flight?",
+   "a": [
+    "Mary Jackson",
+    "Dorothy Vaughan",
+    "Katherine Johnson",
+    "Christine Darden"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Howard Theatre",
+   "games": [
+    "memory-match"
+   ],
+   "q": "The Howard Theatre was billed as \"the theatre for the ___.\"",
+   "a": [
+    "People",
+    "Nation",
+    "City",
+    "Stars"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "DC flag",
+   "games": [
+    "tic-tac-toe"
+   ],
+   "q": "The stars and stripes on the DC flag come from whose family coat of arms?",
+   "a": [
+    "Thomas Jefferson",
+    "George Washington",
+    "Pierre L'Enfant",
+    "Benjamin Banneker"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "DC flag",
+   "games": [
+    "tic-tac-toe"
+   ],
+   "q": "In what year did the DC flag become official?",
+   "a": [
+    "1888",
+    "1938",
+    "1961",
+    "1973"
+   ],
+   "c": 1,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Go-go",
+   "games": [
+    "memory-reaction",
+    "hr-record-shooter",
+    "breakout"
+   ],
+   "q": "In what year did go-go become the official music of the District of Columbia?",
+   "a": [
+    "2010",
+    "2015",
+    "2020",
+    "2023"
+   ],
+   "c": 2,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "Civil War Memorial",
+   "games": [
+    "dc-maze"
+   ],
+   "q": "The African American Civil War Memorial at Vermont Ave and U St honors soldiers of which group?",
+   "a": [
+    "The U.S. Colored Troops",
+    "The Buffalo Soldiers",
+    "The Tuskegee Airmen",
+    "The Harlem Hellfighters"
+   ],
+   "c": 0,
+   "status": "draft"
+  },
+  {
+   "cat": "DC Trivia",
+   "place": "WHUR",
+   "games": [
+    "block-fit"
+   ],
+   "q": "WHUR 96.3 is owned by which university?",
+   "a": [
+    "Georgetown",
+    "Howard",
+    "American",
+    "Gallaudet"
+   ],
+   "c": 1,
+   "status": "draft"
+  }
+ ],
+ "reuse_from_bank": [
+  {
+   "place": "Howard Theatre",
+   "q": "The Howard Theatre opened in what year?"
+  },
+  {
+   "place": "U Street",
+   "q": "Ben's Chili Bowl opened on U Street in what year?"
+  },
+  {
+   "place": "Anacostia",
+   "q": "Frederick Douglass spent his last years at Cedar Hill. Which neighborhood is it in?"
+  },
+  {
+   "place": "Barracks Row",
+   "q": "Barracks Row, the commercial strip on 8th Street SE, takes its name from which facility?"
+  },
+  {
+   "place": "Chinatown",
+   "q": "DC's Friendship Archway in Chinatown was built in what year?"
+  },
+  {
+   "place": "Howard University",
+   "q": "In what year was Howard University chartered?"
+  }
+ ],
+ "placeholders": [
+  {
+   "place": "Chevy Chase",
+   "status": "needs questions"
+  },
+  {
+   "place": "Petworth",
+   "status": "needs questions"
+  },
+  {
+   "place": "Columbia Heights",
+   "status": "needs questions"
+  },
+  {
+   "place": "Eckington",
+   "status": "needs questions"
+  },
+  {
+   "place": "Trinidad",
+   "status": "needs questions"
+  },
+  {
+   "place": "Hillcrest",
+   "status": "needs questions"
+  },
+  {
+   "place": "Congress Heights",
+   "status": "needs questions"
+  },
+  {
+   "place": "National Mall",
+   "status": "needs questions"
+  },
+  {
+   "place": "Florida Ave / Howard (crossing)",
+   "status": "needs questions"
+  },
+  {
+   "place": "GW / 23rd St (crossing)",
+   "status": "needs questions"
+  },
+  {
+   "place": "18th St (crossing)",
+   "status": "needs questions"
+  },
+  {
+   "place": "Georgia Ave (racer level)",
+   "status": "needs questions"
+  },
+  {
+   "place": "Pennsylvania Ave (racer level)",
+   "status": "needs questions"
+  },
+  {
+   "place": "Each Home Rule partner (Build the Block)",
+   "status": "needs questions"
+  },
+  {
+   "place": "Each venue card (Memory Match)",
+   "status": "needs questions"
+  },
+  {
+   "place": "Each word in Capital Word Hunt",
+   "status": "needs questions"
+  },
+  {
+   "place": "Each sign in DMV Sign Match",
+   "status": "needs questions"
+  }
+ ]
+}

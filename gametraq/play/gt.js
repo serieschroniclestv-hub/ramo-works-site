@@ -258,6 +258,8 @@
       if (G.canvas !== false) { canvas = el('canvas'); stage.appendChild(canvas); ctx2d = canvas.getContext('2d'); }
       hud = el('div', 'hud'); root.appendChild(hud);
       music = el('button', 'mbtn' + (Audio.on ? '' : ' off'), '♪'); music.type = 'button'; music.setAttribute('aria-label', 'Music on or off'); root.appendChild(music);
+      const back = el('button', 'bbtn', '←'); back.type = 'button'; back.setAttribute('aria-label', 'Back to all games'); root.appendChild(back);
+      back.addEventListener('click', e => { e.stopPropagation(); persist(); location.href = './'; });
       toastEl = el('div', 'toast'); toastEl.hidden = true; root.appendChild(toastEl);
       if (G.pad === 'steer' || G.pad === 'jump') {
         padEl = el('div', 'pad', G.padLabel || (G.pad === 'jump' ? 'TAP TO JUMP' : 'DRAG TO STEER'));

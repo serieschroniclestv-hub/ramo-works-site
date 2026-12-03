@@ -1,0 +1,4 @@
+node_modules/
+data/
+access-codes.json
+.env

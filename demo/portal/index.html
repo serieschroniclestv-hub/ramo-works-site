@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Ramo Works Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Sidebar (drawer on phones) -->
+  <aside class="side" id="side" aria-label="Portal menu">
+    <div class="side-head">
+      <div class="logo" id="logo" aria-hidden="true"></div>
+      <div class="side-name"><b id="portalName">Portal</b><small id="planLine"></small></div>
+      <button class="icon-btn only-phone" id="closeSide" aria-label="Close menu"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <button class="new-chat" id="newChat"><svg><use href="#i-plus"/></svg>New chat</button>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search chats" autocomplete="off"></label>
+    <nav class="side-tabs" id="sideTabs"></nav>
+    <div class="side-sec">
+      <div class="sec-head">Spaces <button class="mini" id="addSpace" aria-label="Add a space"><svg><use href="#i-plus"/></svg></button></div>
+      <div id="spaces"></div>
+    </div>
+    <div class="side-sec grow">
+      <div class="sec-head">Past chats</div>
+      <div id="history"></div>
+    </div>
+    <div class="side-foot">
+      <button class="sos" id="sosSide"><svg><use href="#i-sos"/></svg>SOS — get help now</button>
+      <button class="settings-btn" id="openSettings"><svg><use href="#i-gear"/></svg>Settings</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn only-phone" id="openSide" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+      <div class="who">
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <div><b id="asstName">Assistant</b><small id="asstLine"></small></div>
+      </div>
+      <span class="mode-pill" id="modePill" title=""></span>
+      <button class="talk" id="talkBtn" aria-pressed="false"><span class="dot"></span><span id="talkLabel">Talk</span></button>
+      <button class="sos small only-phone" id="sosTop" aria-label="SOS — get help now">SOS</button>
+    </header>
+
+    <!-- Chat -->
+    <section class="view" id="view-chat" aria-label="Chat">
+      <div class="space-bar" id="spaceBar" hidden><span id="spaceName"></span><button class="link" id="leaveSpace">Leave space</button></div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <form class="composer" id="composer">
+        <button type="button" class="mic" id="micBtn" aria-label="Talk instead of typing"><svg><use href="#i-mic"/></svg></button>
+        <textarea id="input" rows="1" placeholder="Talk or type" aria-label="Message"></textarea>
+        <button type="submit" class="send" id="sendBtn" aria-label="Send"><svg><use href="#i-send"/></svg></button>
+      </form>
+      <p class="fine" id="fine"></p>
+    </section>
+
+    <section class="view" id="view-feed" hidden aria-label="Feed"><div class="page"><h1>Feed</h1><p class="sub">What's happening on your website, email and socials, plus everything waiting on Ramo.</p><div id="feedList" class="cards"></div></div></section>
+
+    <section class="view" id="view-ideas" hidden aria-label="Ideas"><div class="page"><h1>Ideas</h1><p class="sub">Save anything worth coming back to. Tap an idea to talk it through.</p>
+      <form class="add-row" id="ideaForm"><input id="ideaIn" placeholder="New idea" maxlength="200"><button class="btn">Add</button></form>
+      <div id="ideaList" class="cards"></div></div></section>
+
+    <section class="view" id="view-goals" hidden aria-label="Goals"><div class="page"><h1>Goals</h1><p class="sub">Set a goal and track it. Your assistant keeps them in mind.</p>
+      <form class="add-row" id="goalForm"><input id="goalIn" placeholder="New goal, like “50 new members by June”" maxlength="160"><button class="btn">Add</button></form>
+      <div id="goalList" class="cards"></div></div></section>
+
+    <section class="view" id="view-library" hidden aria-label="Library"><div class="page"><h1>Library</h1><p class="sub">Your links, saved answers and notes in one place.</p>
+      <form class="add-row" id="libForm"><input id="libIn" placeholder="Paste a link or write a note" maxlength="2000"><button class="btn">Save</button></form>
+      <div id="libList" class="cards"></div></div></section>
+
+    <nav class="tabbar only-phone" id="tabbar" aria-label="Sections"></nav>
+  </main>
+</div>
+
+<!-- Settings -->
+<dialog class="sheet" id="settings" aria-label="Settings">
+  <div class="sheet-head"><h2>Settings</h2><button class="icon-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="sheet-body" id="settingsBody"></div>
+</dialog>
+
+<!-- Prompt dialog (SOS, ask Ramo, report) -->
+<dialog class="sheet small" id="askDlg">
+  <form method="dialog" id="askForm">
+    <div class="sheet-head"><h2 id="askTitle">Ask Ramo</h2><button class="icon-btn" value="cancel" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+    <div class="sheet-body">
+      <p id="askSub" class="sub"></p>
+      <textarea id="askText" rows="4" maxlength="2000" placeholder="What do you need?"></textarea>
+      <div class="row-end"><button class="btn ghost" value="cancel">Cancel</button><button class="btn" value="ok" id="askOk">Send to Ramo</button></div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Access code (live mode only) -->
+<dialog class="sheet small" id="codeDlg">
+  <form method="dialog" id="codeForm">
+    <div class="sheet-head"><h2>Sign in</h2></div>
+    <div class="sheet-body">
+      <p class="sub">Enter the access code Ramo Works gave you.</p>
+      <input id="codeIn" type="password" autocomplete="current-password" maxlength="200" aria-label="Access code">
+      <p class="err" id="codeErr" hidden>That code didn't work. Check it, or tap SOS to reach Ramo.</p>
+      <div class="row-end"><button class="btn" value="ok">Sign in</button></div>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6-8-2z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+  <symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-feed" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-goal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.5 1-3.5 14.5-3.5-1z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5.5 5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-ramo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+</svg>
+
+<script src="portal.js"></script>
+</body>
+</html>

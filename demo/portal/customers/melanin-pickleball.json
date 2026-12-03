@@ -1,0 +1,37 @@
+{
+  "id": "melanin-pickleball",
+  "name": "Melanin Pickleball",
+  "portalName": "Melanin Portal",
+  "plan": "Ramo Works",
+  "api": null,
+  "assistant": {
+    "name": "Des",
+    "tagline": "Talk to Des — tap and just talk",
+    "greeting": "Hey, I'm Des. Ask me anything about the league: members, events, the website, email or socials. I'll draft it and flag it for Ramo, and nothing goes out without a check."
+  },
+  "brand": { "accent": "#c98a00", "accent2": "#1f7a4a", "logo": null, "initials": "MP" },
+  "website": null,
+  "about": "Melanin Pickleball league. Brand colors, website link and logo still to be confirmed with Ramo.",
+  "connectors": [
+    { "id": "website", "label": "Website", "detail": "League site", "status": "pending" },
+    { "id": "email", "label": "Email", "detail": "League mailbox", "status": "pending" },
+    { "id": "tiktok", "label": "TikTok", "detail": "League account", "status": "pending" },
+    { "id": "youtube", "label": "YouTube", "detail": "League channel", "status": "pending" },
+    { "id": "instagram", "label": "Instagram", "detail": "League account", "status": "pending" }
+  ],
+  "spaces": [
+    { "id": "members", "name": "Members", "icon": "people" },
+    { "id": "events", "name": "Events", "icon": "cal" },
+    { "id": "social", "name": "Social", "icon": "spark" },
+    { "id": "website", "name": "Website", "icon": "globe" }
+  ],
+  "suggestions": [
+    "Write a member update for this week",
+    "Draft a TikTok caption for open play",
+    "What's waiting on Ramo?",
+    "Add a goal: 50 new members"
+  ],
+  "demoFeed": [
+    { "kind": "ramo", "title": "Ramo is connecting your accounts", "body": "Mailbox, website and socials show up here the day each one connects.", "ago": "now" }
+  ]
+}

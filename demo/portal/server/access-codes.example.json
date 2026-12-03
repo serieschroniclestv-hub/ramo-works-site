@@ -1,0 +1,3 @@
+{
+  "sample": ["<sha256 of the code you give this customer — make it with: node hash-code.mjs>"]
+}

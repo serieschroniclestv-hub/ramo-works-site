@@ -1,0 +1,44 @@
+{
+  "id": "sample",
+  "name": "Sample Co.",
+  "portalName": "Sample Co. Portal",
+  "plan": "Ramo Works Growth (sample)",
+  "sample": true,
+  "api": null,
+  "assistant": {
+    "name": "Ava",
+    "tagline": "Your Ramo Works assistant",
+    "greeting": "Hi, I'm Ava. Ask me anything about your business, your website, your email or your socials. I can draft posts, emails and website changes, and Ramo Works checks them before anything goes out."
+  },
+  "brand": { "accent": "#d21f3c", "accent2": "#c98a00", "logo": null, "initials": "SC" },
+  "website": "https://example.com",
+  "about": "A sample small business used to show the Ramo Works portal. Nothing here is a real customer.",
+  "connectors": [
+    { "id": "website", "label": "Website", "detail": "example.com", "status": "connected" },
+    { "id": "email", "label": "Email", "detail": "Business inbox", "status": "connected" },
+    { "id": "tiktok", "label": "TikTok", "detail": "@sampleco", "status": "connected" },
+    { "id": "youtube", "label": "YouTube", "detail": "Sample Co. channel", "status": "connected" },
+    { "id": "instagram", "label": "Instagram", "detail": "@sampleco", "status": "pending" },
+    { "id": "calendar", "label": "Calendar", "detail": "Bookings calendar", "status": "off" },
+    { "id": "drive", "label": "Files", "detail": "Shared folder", "status": "off" }
+  ],
+  "spaces": [
+    { "id": "website", "name": "Website", "icon": "globe" },
+    { "id": "social", "name": "Social", "icon": "spark" },
+    { "id": "email", "name": "Email", "icon": "mail" },
+    { "id": "events", "name": "Events", "icon": "cal" }
+  ],
+  "suggestions": [
+    "Write a TikTok caption for our weekend special",
+    "Draft an email to our regulars",
+    "Change the hours on my website",
+    "How did our posts do this week?"
+  ],
+  "demoFeed": [
+    { "kind": "website", "title": "Website updated", "body": "Ramo Works published the new menu page.", "ago": "2h" },
+    { "kind": "tiktok", "title": "TikTok post is live", "body": "\"Weekend special\" — 1.2K views so far.", "ago": "5h" },
+    { "kind": "email", "title": "3 new emails", "body": "Two booking questions and one vendor invoice.", "ago": "1d" },
+    { "kind": "youtube", "title": "YouTube", "body": "New comment on \"Behind the scenes\".", "ago": "2d" }
+  ],
+  "demoStats": { "tiktokViews": "4.8K", "youtubeViews": "910", "siteVisits": "1,240", "emails": "3 unread" }
+}

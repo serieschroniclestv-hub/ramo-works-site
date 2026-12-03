@@ -1,0 +1,16 @@
+{
+  "name": "ramo-portal-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Ramo Works customer portal server: holds the AI key, checks access codes, queues outgoing work for Ramo to approve.",
+  "scripts": {
+    "start": "node server.mjs",
+    "hash-code": "node hash-code.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

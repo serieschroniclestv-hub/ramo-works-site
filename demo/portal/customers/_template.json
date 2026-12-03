@@ -1,0 +1,20 @@
+{
+  "id": "customer-id-lowercase-dashes",
+  "name": "Business name",
+  "portalName": "Business Portal",
+  "plan": "Ramo Works",
+  "api": null,
+  "assistant": { "name": "Assistant name", "tagline": "Short line under the name", "greeting": "First message the customer sees." },
+  "brand": { "accent": "#d21f3c", "accent2": "#c98a00", "logo": null, "initials": "BN" },
+  "website": null,
+  "about": "One or two sentences the assistant should know about the business.",
+  "connectors": [
+    { "id": "website", "label": "Website", "detail": "", "status": "pending" },
+    { "id": "email", "label": "Email", "detail": "", "status": "pending" },
+    { "id": "tiktok", "label": "TikTok", "detail": "", "status": "pending" },
+    { "id": "youtube", "label": "YouTube", "detail": "", "status": "pending" }
+  ],
+  "spaces": [ { "id": "general", "name": "General", "icon": "spark" } ],
+  "suggestions": [ "What can you do for me?" ],
+  "demoFeed": []
+}

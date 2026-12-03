@@ -1071,18 +1071,27 @@
       .appbar .bar-row>*{min-width:0}
       .logo-card{flex-wrap:wrap}
       .logo-card>span{min-width:0}
-      /* Yellow festival banner — the save-the-date strip at the very top.
-         Slim and rotating: it shows for a few seconds, slides away, and
-         returns on a slow cycle; the × hides it for the rest of the visit. */
-      .fest-banner{background:#e8b64c;color:#1c2733;border-bottom:3px solid var(--brand-ink);overflow:hidden;transition:max-height .55s ease}
-      @media (prefers-reduced-motion: reduce){ .fest-banner{transition:none} }
-      .fest-banner-in{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+      /* Yellow festival banner — the save-the-date strip at the top of
+         Home, living in a reserved slot. The slot's height is the
+         banner's own height and never changes: the banner shoots across
+         sideways (transform only — transforms never affect layout), so
+         whether it is in or out, nothing below the slot ever shifts and
+         no tap target on the page moves because of the banner. The whole
+         banner is the tap target to the Festival section; the × hides it
+         for the rest of the visit. The banner lives only here, inside
+         the Home panel — never in the app bar, the tab bar, or any game. */
+      .fest-banner-slot{position:relative;overflow:hidden}
+      .fest-banner{display:block;background:#e8b64c;color:#1c2733;border-bottom:3px solid var(--brand-ink);text-decoration:none;transform:translateX(0);opacity:1;visibility:visible;transition:transform .55s ease,opacity .55s ease,visibility 0s linear 0s}
+      .fest-banner-slot.fb-out .fest-banner{transform:translateX(-103%);opacity:0;visibility:hidden;transition:transform .55s ease,opacity .55s ease,visibility 0s linear .55s}
+      @media (prefers-reduced-motion: reduce){ .fest-banner,.fest-banner-slot.fb-out .fest-banner{transition:none} }
+      .fest-banner-in{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px;padding-right:52px}
       .fest-banner .fb-tag{flex:none;background:#7c231b;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 11px}
       .fest-banner p{margin:0;font-size:14px;font-weight:600;flex:1 1 280px;line-height:1.35;min-width:0}
       .fest-banner p b{font-family:"Newsreader",Georgia,serif;font-size:16px}
-      .fest-banner a{flex:none;font-weight:800;color:#7c231b;font-size:14px;white-space:nowrap}
-      .fest-banner .fb-close{flex:none;background:transparent;border:none;color:#1c2733;font-size:21px;font-weight:700;line-height:1;width:38px;height:38px;min-height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
-      .fest-banner .fb-close:hover{background:rgba(28,39,51,.14)}
+      .fest-banner .fb-link{flex:none;font-weight:800;color:#7c231b;font-size:14px;white-space:nowrap;text-decoration:underline}
+      .fest-banner-slot .fb-close{position:absolute;top:50%;right:8px;transform:translateY(-50%);z-index:2;background:transparent;border:none;color:#1c2733;font-size:21px;font-weight:700;line-height:1;width:38px;height:38px;min-height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
+      .fest-banner-slot .fb-close:hover{background:rgba(28,39,51,.14)}
+      .fest-banner-slot.fb-out .fb-close{opacity:0;visibility:hidden;pointer-events:none}
       
       .test-strip{background:#7c231b;color:#fff;border-bottom:3px solid var(--gold)}
       .test-strip-in{display:flex;align-items:center;gap:10px;padding-top:8px;padding-bottom:8px}
@@ -1450,7 +1459,7 @@
       .today-pill,.preview-tag{font-size:12.5px}
       .fest-banner p{font-size:15.5px}
       .fest-banner p b{font-size:17.5px}
-      .fest-banner a{font-size:15.5px}
+      .fest-banner .fb-link{font-size:15.5px}
 
       /* ---- buttons & tappable labels: full size, taller targets ---- */
       .btn{font-size:17.5px;min-height:52px;padding:13px 24px}
@@ -1599,47 +1608,45 @@
     </aside>
 
     <div class="panel" id="panel-map" data-panel="map">
-    <div class="fest-banner" id="fest-banner" role="region" aria-label="Home Rule Music Festival — save the date">
-      <div class="wrap fest-banner-in">
-        <span class="fb-tag">Save the date</span>
-        <p><b>Home Rule Music Festival</b> · Saturday, June 19th, 2027 · The Parks at Walter Reed · Free &amp; outdoors</p>
-        <a href="#festival">Festival details →</a>
-        <button type="button" class="fb-close" id="fest-banner-close" aria-label="Hide the festival banner">×</button>
-      </div>
+    <div class="fest-banner-slot" id="fest-banner-slot">
+      <a class="fest-banner" id="fest-banner" href="#festival" aria-label="Home Rule Music Festival — save the date: Saturday, June 19th, 2027, The Parks at Walter Reed. Tap for festival details.">
+        <div class="wrap fest-banner-in">
+          <span class="fb-tag">Save the date</span>
+          <p><b>Home Rule Music Festival</b> · Saturday, June 19th, 2027 · The Parks at Walter Reed · Free &amp; outdoors</p>
+          <span class="fb-link">Festival details →</span>
+        </div>
+      </a>
+      <button type="button" class="fb-close" id="fest-banner-close" aria-label="Hide the festival banner">×</button>
     </div>
     <script>
-      // Festival banner rotation — it shows for a few seconds, slides away,
-      // and comes back on a slow cycle so it never sits over the page for
-      // good. The × hides it for the rest of the visit (in-memory only).
-      // Rule: the banner is ALWAYS up when Home first loads and every time
-      // the reader comes back to Home — rotation may only hide it after it
-      // has had its full turn on screen, never before. The panel router
-      // calls window.__festBannerShow() whenever the Home view is shown.
+      // Festival banner rotation — inside its reserved slot it shoots
+      // across from the left, stays about six seconds, slides/fades out,
+      // and returns on a slow cycle (about 24 seconds away). Only the
+      // slot's fb-out class toggles: the slide is a transform, so the
+      // slot's height — and everything below it — never moves. With
+      // reduced motion the CSS drops the transition, so the banner
+      // simply appears and disappears in the slot. The × hides it for
+      // the rest of the visit (in-memory only) and never navigates.
+      // Rule: the banner is ALWAYS up when Home first loads and every
+      // time the reader comes back to Home — rotation may only hide it
+      // after it has had its full turn on screen, never before. The
+      // panel router calls window.__festBannerShow() whenever the Home
+      // view is shown. The banner exists only in this Home panel, so it
+      // can never appear over, inside, or during any game.
       (function(){
-        var banner = document.getElementById('fest-banner');
-        if(!banner) return;
+        var slot = document.getElementById('fest-banner-slot');
+        if(!slot) return;
         var dismissed = false;
-        var visTimer = null, cycleTimer = null;
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var SHOW_MS = 7000, HIDE_MS = 25000;
-        function fullHeight(){ return banner.scrollHeight + 'px'; }
+        var cycleTimer = null;
+        var SHOW_MS = 6000, HIDE_MS = 24000;
         function show(){
           if(dismissed) return;
-          if(visTimer){ clearTimeout(visTimer); visTimer = null; }
-          banner.style.visibility = 'visible';
-          banner.style.maxHeight = fullHeight();
+          slot.classList.remove('fb-out');
         }
         function hide(){
-          banner.style.maxHeight = '0px';
-          if(visTimer) clearTimeout(visTimer);
-          visTimer = setTimeout(function(){ banner.style.visibility = 'hidden'; }, 600);
+          slot.classList.add('fb-out');
         }
         function loop(){
-          /* Reduced Motion used to stop this loop entirely, which left
-             the yellow banner on screen for good — the "yellow block is
-             still showing" Omar kept hitting. The cycle now runs either
-             way; the CSS above already drops the slide transition when
-             Reduce Motion is on, so it simply appears and disappears. */
           if(dismissed) return;
           cycleTimer = setTimeout(function(){
             if(dismissed) return;
@@ -1658,12 +1665,9 @@
           loop();
         }
         window.__festBannerShow = restart;
-        banner.style.maxHeight = fullHeight();
-        window.addEventListener('resize', function(){
-          if(!dismissed && banner.style.maxHeight !== '0px') banner.style.maxHeight = fullHeight();
-        });
         var closeBtn = document.getElementById('fest-banner-close');
-        if(closeBtn) closeBtn.addEventListener('click', function(){
+        if(closeBtn) closeBtn.addEventListener('click', function(e){
+          if(e && e.stopPropagation) e.stopPropagation();
           dismissed = true;
           if(cycleTimer){ clearTimeout(cycleTimer); cycleTimer = null; }
           hide();
@@ -1705,7 +1709,7 @@
               <img src="assets/festival-crowd-laughing-2023.svg" alt="The crowd on the Great Lawn at the Home Rule Music Festival, Walter Reed — families dancing under the stage lights" />
               <span class="lc-bar"><span class="lc-ic" aria-hidden="true">♪</span><span class="lc-word">The Festival</span></span>
             </a>
-            <a class="landing-card" href="#map" aria-label="The Map — DC Stories, one map of the DMV. History, music, universities, the Go-Go Trail — and tonight's games. Tap a pin, hear its story.">
+            <a class="landing-card" href="#realmap-wrap" aria-label="The Map — DC Stories, one map of the DMV. History, music, universities, the Go-Go Trail — and tonight's games. Tap a pin, hear its story.">
               <img src="assets/hero.svg" alt="Illustrated poster of Washington, DC — the Capitol, the Washington Monument, Howard University's clock tower, and a row of DC rowhouses above the Potomac River, with go-go conga drums in the corner" />
               <span class="lc-bar"><span class="lc-ic" aria-hidden="true">◆</span><span class="lc-word">The Map</span></span>
             </a>
@@ -3324,7 +3328,27 @@
             <article class="card"><h3>The Community Hub</h3><p>Venues, hosts, local artists, and a neighborhood marketplace — one front door for the people who make DC's culture happen. <a href="#local">See what's on</a></p></article>
           </div>
         </div>
-        <div class="split-photo" id="festival" style="margin-top:22px">
+        <div id="festival" style="margin-top:34px">
+          <div class="sec-head" style="margin-bottom:18px">
+            <h2 style="font-size:clamp(26px,4vw,36px);font-weight:900">The Festival — Home Rule Music Festival</h2>
+            <p><strong>Saturday, June 19, 2027 — Juneteenth</strong> · The Parks at Walter Reed · Free and outdoors, all day: jazz, go-go, a record fair, and the city's stories on stage. Fall edition: October, Alethia Tanner Park in NoMa.</p>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <h3>The director</h3>
+              <p><strong>Charvis Campbell, Executive Director</strong> — co-founder of HR Records and the Foundation, the record man from Kennedy Street who started all of it.</p>
+            </article>
+            <article class="card">
+              <h3>Partnerships &amp; sponsors</h3>
+              <p><strong>Omar Rashad, Director of Partnerships</strong> — builds the partnerships — venues, sponsors, and community — that carry Home Rule into rooms across the city. A sponsor isn't buying a logo on a page: they're buying a counted audience that shows up in person — and a report that proves it. Stage, lawn, and record-fair sponsorship for June 19, 2027.</p>
+            </article>
+          </div>
+          <p style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 0">
+            <a class="btn btn-red" href="#venue-start">Become a vendor</a>
+            <a class="btn btn-navy" href="#win-sponsors">Become a sponsor</a>
+          </p>
+        </div>
+        <div class="split-photo" style="margin-top:22px">
           <figure>
             <img src="assets/festival-tanner.svg" alt="The Home Rule Music Festival stage and tents going up under the Alethia Tanner Park arch in NoMa, the festival's fall home" />
             <figcaption>The festival's fall home: Alethia Tanner Park in NoMa — the arch up, the tents in, the Home Rule stage ready.</figcaption>
@@ -7163,7 +7187,8 @@
       /* ---------- BANNER STRIP — every venue's banner, live ---------- */
       function renderBanners(){
         var strip = document.getElementById("banner-strip");
-          strip.innerHTML = "";
+        if (!strip) return;
+        strip.innerHTML = "";
         PLACES.forEach(function(p){
           if (!p.banner || !p.games || !p.games.length) return;
           var g = p.games[0];
@@ -7889,7 +7914,7 @@
         "top":"Welcome", "map":"The Map", "daily":"Daily Trivia", "banners":"Tonight's Banners",
         "genres":"Genres", "origins":"Origins", "universities":"Universities", "music":"Music",
         "voices":"Voices", "games":"GameTraq", "play":"Play", "trivia":"Trivia",
-        "events":"Events", "create-event":"Create an Event", "card":"Home Rule Card", "venues":"Venues", "records":"HR Records", "foundation":"The Foundation", "local":"Local Artists & Events", "connect":"Connect With Us", "marketplace":"Marketplace", "manager":"For the Manager", "crm":"Home Rule Connect",
+        "events":"Events", "create-event":"Create an Event", "card":"Home Rule Card", "venues":"Venues", "records":"HR Records", "foundation":"The Foundation", "festival":"The Festival", "local":"Local Artists & Events", "connect":"Connect With Us", "marketplace":"Marketplace", "manager":"For the Manager", "crm":"Home Rule Connect",
         "dashboard":"Manager Dashboard", "rules":"The Rules",
         "community":"Community Stories", "community-map":"The Community Map", "community-sponsors":"Sponsors & the Badge", "community-artists":"Artists & Concerts", "community-sports":"School Sports & Community", "community-wards":"Ward by Ward",
         "about-us":"About Us", "meet-us":"Meet Us", "our-people":"Our People", "black-fire":"Black Fire Records", "gtmap":"GameTraq Map", "store":"The Store", "store-merch":"Sweatshirts & Merch", "store-records":"Records & Vinyl", "store-festival":"Festival Gear", "gallery":"Gallery", "win":"What We Do", "win-gamification":"The Gamification", "win-redeem":"What Points Buy", "win-money":"How We Make Money", "win-sponsors":"Sponsorships", "win-forward":"Move Forward", "win-talk":"The Walkthrough", "preferred-vendors":"Preferred Vendors"
@@ -10799,34 +10824,11 @@
          sidebar, and the sign-in panel all drive it. */
       html.tabs-cleared .tabbar{display:none}
       @media print{ html.tabs-cleared .tabbar{display:block} }
-      /* PHONE TAB GRID, COMPACT (Omar, 2026-12-03, second pass — "I
-         want to see all of them and click them, but they go away"):
-         the swipe strip hid six of the nine views off-screen, and the
-         original 3x3 grid was ~200px of chunky boxes. Middle ground:
-         all nine views on screen at once in a tight 3x3 grid of slim
-         chips (36px rows, one-line labels, GameTraq's NEW is a corner
-         tag), so the whole menu is ~140px. It still tucks away on
-         scroll-down and after a tap (see DYNAMIC below). */
       @media (max-width:760px){
-        .tabbar .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:36px;gap:6px;padding:8px 10px}
-        .tabbtn{position:relative;height:36px;min-height:0;min-width:0;flex-direction:row;align-items:center;justify-content:center;padding:0 6px;border-width:1.5px;border-radius:9px;font-size:13.5px;line-height:1;letter-spacing:-.005em;white-space:nowrap;overflow:visible}
-        .tabbtn small{display:none}
-        .tabbtn.tab-gt .gt-new{position:absolute;top:-6px;right:-3px;margin:0;font-size:8px;line-height:1;padding:3px 5px;letter-spacing:.06em;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+        .tabbar .wrap{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:58px;gap:6px;padding:8px 10px}
+        .tabbtn{height:100%;min-height:0;font-size:15px;line-height:1.22;padding:4px 6px;border-radius:10px}
+        .tabbtn.tab-gt .gt-new{font-size:9px;padding:2px 7px;margin-top:3px;letter-spacing:.05em}
       }
-      @media (max-width:400px){ .tabbar .wrap{gap:5px;padding:8px} .tabbtn{font-size:12.5px;padding:0 3px} }
-      @media (max-width:340px){ .tabbtn{font-size:11.5px} }
-      /* DYNAMIC (phone + desktop): the strip stays in the page flow
-         (sticky, never fixed — no spacer, nothing can jump) right
-         under the slim band. Scroll DOWN and it tucks up behind the
-         band; a deliberate scroll UP (60px) brings it straight back;
-         near the top it is always there. iPhone bounce/rubber-band
-         is ignored, so it can't pop back on its own. Without JS the
-         bar is simply in-flow, as before. */
-      html.tabs-dyn .tabbar{position:sticky;top:var(--bandh,69px);z-index:39;transition:transform .28s ease,box-shadow .28s ease}
-      html.tabs-dyn.tabs-scrolled .tabbar{box-shadow:0 8px 20px rgba(5,12,20,.28)}
-      html.tabs-dyn.tabs-tucked .tabbar{transform:translateY(calc(-100% - 4px));box-shadow:none}
-      @media (prefers-reduced-motion: reduce){ html.tabs-dyn .tabbar{transition:none} }
-      @media print{ html.tabs-dyn .tabbar{position:static;transform:none;box-shadow:none} }
       /* DC Stories — its own page opening */
       .dcs-open{background:var(--brand-ink);color:#fff;padding:26px 0 30px;border-bottom:3px solid var(--gold)}
       @media (prefers-color-scheme: dark){ .dcs-open{background:#081220} }
@@ -10839,58 +10841,6 @@
       .dcs-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #5b7a9c;border-radius:999px;color:#eaf2fa;text-decoration:none;font-weight:700;font-size:14.5px}
       .dcs-jump a:hover{border-color:#e8b64c;color:#fff}
     </style>
-    <script>
-    (function(){
-      "use strict";
-      /* Dynamic tab strip — see "DYNAMIC" above. Hide after 12px of
-         downward scroll; show only after a deliberate 60px upward
-         scroll or near the top; overscroll bounce is clamped away. */
-      var bar = document.querySelector(".appbar");
-      var tb = document.querySelector(".tabbar");
-      if (!bar || !tb) return;
-      var root = document.documentElement;
-      function measure(){ root.style.setProperty("--bandh", bar.offsetHeight + "px"); }
-      measure();
-      root.classList.add("tabs-dyn");
-      window.addEventListener("resize", measure);
-      window.addEventListener("load", measure);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-      var ref = window.pageYOffset || 0, holdUntil = 0, ticking = false;
-      document.addEventListener("click", function(e){
-        if (e.target.closest && e.target.closest('a[href^="#"], .tabbtn')) holdUntil = Date.now() + 600;
-      }, true);
-      function onScroll(){
-        ticking = false;
-        var max = Math.max(0, root.scrollHeight - window.innerHeight);
-        var y = Math.min(Math.max(window.pageYOffset || 0, 0), max);
-        var tucked = root.classList.contains("tabs-tucked");
-        root.classList.toggle("tabs-scrolled", y > 90);
-        if (y <= 90){ root.classList.remove("tabs-tucked"); ref = y; return; }
-        if (Date.now() < holdUntil){ ref = y; return; }
-        if (!tucked){
-          if (y < ref) ref = y;
-          else if (y - ref > 12){ root.classList.add("tabs-tucked"); ref = y; }
-        } else {
-          if (y > ref) ref = y;
-          else if (ref - y > 60){ root.classList.remove("tabs-tucked"); ref = y; }
-        }
-      }
-      window.addEventListener("scroll", function(){
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(onScroll);
-      }, {passive:true});
-      /* "They go away": after a tap on a view, once the page has
-         landed, the grid tucks up out of the way (unless we're at the
-         top of the page, where it always stays). */
-      tb.addEventListener("click", function(e){
-        if (!e.target.closest(".tabbtn")) return;
-        setTimeout(function(){
-          if ((window.pageYOffset || 0) > 90){ root.classList.add("tabs-tucked"); ref = window.pageYOffset; }
-        }, 650);
-      });
-    })();
-    </script>
 
     <style>
       /* ============================================================

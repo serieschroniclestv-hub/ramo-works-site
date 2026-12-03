@@ -6,10 +6,10 @@ Snake already lives in the main app.
 - `gt.js` / `gt.css`: the shared shell, so every game follows the same rules:
   - full screen, upright or sideways
   - score readout on the board
-  - tap the score to pause (or two-finger tap, or leave the app)
+  - one ⏸ pause button in the top-right corner while playing (tapping the score, a two-finger tap or leaving the app also pause)
   - Play Again only on game over
   - 3 lives where lives matter
-  - one ♪ toggle for music and sound
+  - one music + sound switch, on the start screen and the pause screen
   - Resume where you left off
   - how-to, goal and Easy/Hard on every start screen
   - one points balance

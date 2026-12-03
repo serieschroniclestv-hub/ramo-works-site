@@ -6,11 +6,18 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 #stage{position:absolute;inset:0}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* score readout ON the board: stats along the top over a soft dark fade (Snake's approved style) */
-.hud{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;gap:16px;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) 56px 26px 14px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:auto;font-family:Orbitron,monospace;font-weight:900;font-size:15px;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.5)}
+.hud{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;gap:16px;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 60px) 26px 14px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:auto;font-family:Orbitron,monospace;font-weight:900;font-size:15px;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.5)}
 .hud .it small{display:block;font-size:8.5px;letter-spacing:.18em;opacity:.78;margin-bottom:1px}
 .hud .hearts{color:#ff4d5e;letter-spacing:2px}.hud .hearts i{font-style:normal;opacity:.25}
-.mbtn{position:absolute;z-index:30;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;padding:0}
-.mbtn.off{opacity:.55;text-decoration:line-through}
+/* pause: top-right corner (where players look for it, clear of the thumbs, the pad and the action); 44px target + a wider invisible hit area */
+.pbtn{position:absolute;z-index:30;top:calc(env(safe-area-inset-top) + 6px);right:calc(env(safe-area-inset-right) + 8px);width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.pbtn::before{content:"";position:absolute;inset:-8px}
+.pbtn i{display:block;width:5px;height:16px;border-radius:2px;background:#fff}
+.pbtn:active{transform:scale(.92)}
+.pbtn[hidden]{display:none}
+/* the one music + sound switch, on the start and pause screens */
+.snd{width:100%;max-width:440px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);color:#fff;padding:11px;font:800 13px Inter,sans-serif;letter-spacing:.12em;cursor:pointer}
+.snd.off{opacity:.6}
 .ov{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 54px) 18px calc(env(safe-area-inset-bottom) + 22px);gap:10px;background:linear-gradient(180deg,rgba(10,8,18,.55),rgba(10,8,18,.25) 35%,rgba(10,8,18,.94) 70%);overflow:auto}
 .ov.center{justify-content:center;background:rgba(10,8,18,.82)}
 .ov[hidden]{display:none}

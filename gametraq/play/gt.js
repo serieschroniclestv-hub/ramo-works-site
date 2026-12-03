@@ -1,8 +1,9 @@
 /* GameTraq shared game shell.
    One file every game uses, so Omar's universal rules hold everywhere:
-   full screen in portrait and landscape, score readout on the board, tap to pause (HUD tap, two-finger tap
-   or leaving the app), no permanent Restart/Pause buttons, 3 lives where lives matter, music + sound behind
-   one small toggle, resume exactly where you left off, a how-to + goal and Easy/Hard on every start screen,
+   full screen in portrait and landscape, score readout on the board, one ⏸ pause button in the top-right
+   corner while playing (the score bar, a two-finger tap or leaving the app also pause), no Restart button
+   (Play Again only at game over), 3 lives where lives matter, music + sound behind one switch (on the start
+   and pause screens), resume exactly where you left off, a how-to + goal and Easy/Hard on every start screen,
    and one points balance for the player across every game (local profile until the shared DC Stories
    profile, issue #34, is wired). */
 (function () {
@@ -84,7 +85,7 @@
   })();
 
   // ---------- shell state ----------
-  let G = null, root, stage, canvas, ctx2d, hud, padEl, knob, music, toastEl, ovStart, ovPause, ovOver, ovQ;
+  let G = null, root, stage, canvas, ctx2d, hud, padEl, knob, pauseBtn, toastEl, ovStart, ovPause, ovOver, ovQ;
   let W = 0, H = 0, dpr = 1, running = false, paused = false, over = false, last = 0, score = 0, lives = 0, diff = 'easy', opts = {};
   let started = false, saveTick = 0, hudStr = '', pointers = new Map(), toastT = 0, asking = false;
   const profile = () => store.get('gt_profile', { points: 0, best: {}, played: {} });
@@ -116,6 +117,7 @@
     }
     if (canvas && G.draw && started) { ctx2d.save(); G.draw(ctx2d, W, H, dt); ctx2d.restore(); }
     refreshHud();
+    const showPause = running && !paused && !over && !asking; if (pauseBtn.hidden === showPause) pauseBtn.hidden = !showPause;
     if (toastT > 0 && (toastT -= dt) <= 0) toastEl.hidden = true;
     requestAnimationFrame(frame);
   }
@@ -141,7 +143,8 @@
       <button type="button" data-v="hard" aria-pressed="${diff === 'hard'}"><strong>HARD</strong><span>${G.hard || 'Faster and tougher'}</span></button></div>`;
     if (saved && saved.state) h += `<button class="big" type="button" data-act="resume">▶ RESUME · ${Number(saved.score || 0).toLocaleString()}</button>`;
     h += `<button class="big${saved && saved.state ? ' alt' : ''}" type="button" data-act="play">▶ ${saved && saved.state ? 'NEW GAME' : 'PLAY'}</button>`;
-    h += `<div class="note">Music is a stand-in go-go beat until Home Rule's own tracks are added. Tap ♪ to turn it off.</div>`;
+    h += soundBtn();
+    h += `<div class="note">Music is a stand-in go-go beat until Home Rule's own tracks are added. Tap ⏸ (top right) to pause any time.</div>`;
     ovStart.innerHTML = h;
     if (G.bg) ovStart.style.backgroundImage = `linear-gradient(180deg,rgba(10,8,18,.55),rgba(10,8,18,.3) 30%,rgba(10,8,18,.95) 62%),url("${G.bg}")`;
     ovStart.style.backgroundSize = 'cover'; ovStart.style.backgroundPosition = 'center';
@@ -156,6 +159,7 @@
       if (seg.dataset.opt === '__diff') diff = b.dataset.v; else opts[seg.dataset.opt] = b.dataset.v;
       Audio.sfx('tap'); return;
     }
+    if (b.dataset.act === 'sound') return toggleSound(b);
     if (b.dataset.act === 'play') begin(null);
     if (b.dataset.act === 'resume') begin(store.get(saveKey(), null));
   }
@@ -174,12 +178,20 @@
     if (!saved && G.intro) GT.fact(G.intro, 4.5);
   }
 
+  // ---------- sound switch: one setting for music + sound effects, shown on the start and pause screens ----------
+  const soundLabel = on => `♪ MUSIC &amp; SOUND: ${on ? 'ON' : 'OFF'}`;
+  function soundBtn() { return `<button class="snd${Audio.on ? '' : ' off'}" type="button" data-act="sound" aria-pressed="${Audio.on}">${soundLabel(Audio.on)}</button>`; }
+  function toggleSound(b) {
+    Audio.unlock(); const on = Audio.toggle(); if (!GT.running || G.noMusic) Audio.stop(); // never start the beat behind a menu
+    b.innerHTML = soundLabel(on); b.classList.toggle('off', !on); b.setAttribute('aria-pressed', on);
+  }
+
   // ---------- pause / resume ----------
   function pause() {
     if (!running || over || paused || asking) return;
     paused = true; persist(); Audio.stop();
     ovPause.innerHTML = `<div class="kicker">${esc(G.title.replace(/<[^>]+>/g, ' '))}</div><div class="ttl">PAUSED</div><div class="sub">Your spot and your score are saved.</div>
-      <button class="big" type="button" data-act="go">▶ KEEP PLAYING</button><button class="big alt" type="button" data-act="leave">SAVE &amp; LEAVE</button>`;
+      <button class="big" type="button" data-act="go">▶ KEEP PLAYING</button>${soundBtn()}<button class="big alt" type="button" data-act="leave">SAVE &amp; LEAVE</button>`;
     ovPause.hidden = false;
   }
   function unpause() { paused = false; ovPause.hidden = true; last = 0; if (!G.noMusic) Audio.start(); }
@@ -247,7 +259,8 @@
       stage = el('div'); stage.id = 'stage'; root.appendChild(stage);
       if (G.canvas !== false) { canvas = el('canvas'); stage.appendChild(canvas); ctx2d = canvas.getContext('2d'); }
       hud = el('div', 'hud'); root.appendChild(hud);
-      music = el('button', 'mbtn' + (Audio.on ? '' : ' off'), '♪'); music.type = 'button'; music.setAttribute('aria-label', 'Music on or off'); root.appendChild(music);
+      // pause button: top-right corner, where players look for it and away from the thumbs and the pad; shown only while playing
+      pauseBtn = el('button', 'pbtn', '<i></i><i></i>'); pauseBtn.type = 'button'; pauseBtn.setAttribute('aria-label', 'Pause'); pauseBtn.hidden = true; root.appendChild(pauseBtn);
       toastEl = el('div', 'toast'); toastEl.hidden = true; root.appendChild(toastEl);
       if (G.pad === 'steer' || G.pad === 'jump') {
         padEl = el('div', 'pad', G.padLabel || (G.pad === 'jump' ? 'TAP TO JUMP' : 'DRAG TO STEER'));
@@ -266,9 +279,12 @@
       if (G.credit) { const c = el('div', 'credit', G.credit); root.appendChild(c); }
 
       ovStart.addEventListener('click', onStartClick);
-      ovPause.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'leave') { persist(); location.href = './'; } else unpause(); });
+      ovPause.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.act === 'sound') return toggleSound(b);
+        if (b.dataset.act === 'leave') { persist(); location.href = './'; } else if (b.dataset.act === 'go') unpause(); });
       ovOver.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'again') begin(null); else { ovOver.hidden = true; buildStart(); } });
-      music.addEventListener('click', e => { e.stopPropagation(); Audio.unlock(); const on = Audio.toggle(); music.classList.toggle('off', !on); if (on && (!GT.running || G.noMusic)) Audio.stop(); });
+      pauseBtn.addEventListener('pointerdown', e => e.stopPropagation());
+      pauseBtn.addEventListener('click', e => { e.stopPropagation(); pause(); });
       hud.addEventListener('pointerdown', () => pause());
 
       const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };

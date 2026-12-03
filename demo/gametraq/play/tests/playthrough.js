@@ -41,13 +41,20 @@ const outDir = process.env.SHOTS || '';
       await resume.click(); await page.waitForTimeout(300);
       s = await page.evaluate(() => GT._test.state());
       if (!s.running || s.score < before || s.score > before * 1.2 + 60) throw new Error(`resume mismatch ${before} -> ${JSON.stringify(s)}`); step.push('resume');
-      // pause by tapping the score readout, then keep playing
+      // pause with the ⏸ button (top-right, visible only while playing), then keep playing; the score bar still pauses too
+      const pb = await page.$('.pbtn'); if (!pb || !(await pb.isVisible())) throw new Error('no pause button while playing');
+      const bb = await pb.boundingBox(); if (bb.x + bb.width < 390 - 60 || bb.y > 60 || bb.width < 44) throw new Error('pause button not a 44px top-right target');
+      await pb.click(); await page.waitForTimeout(150);
+      if (!(await page.evaluate(() => GT._test.state().paused))) throw new Error('pause button did not pause');
+      if (await pb.isVisible()) throw new Error('pause button still showing while paused');
+      await page.click('button[data-act="go"]');
       await page.mouse.click(60, 30); await page.waitForTimeout(150);
-      if (!(await page.evaluate(() => GT._test.state().paused))) throw new Error('HUD tap did not pause');
+      if (!(await page.evaluate(() => GT._test.state().paused))) throw new Error('score tap did not pause');
       await page.click('button[data-act="go"]'); step.push('pause');
       await page.evaluate(() => GT._test.kill()); await page.waitForTimeout(900);
       if (await page.$('.qcard')) { const q = await page.$('.qcard button[data-i="skip"]'); if (q && await q.isVisible()) { await q.click(); await page.waitForTimeout(700); } }
       await page.waitForSelector('button[data-act="again"]', { timeout: 3000 }); step.push('game over');
+      if (await (await page.$('.pbtn')).isVisible()) throw new Error('pause button showing at game over');
       if (outDir) await page.screenshot({ path: `${outDir}/${g}-2over.png` });
       await page.click('button[data-act="again"]'); await page.waitForTimeout(300);
       s = await page.evaluate(() => GT._test.state()); if (!s.running || s.over) throw new Error('Play Again did not restart'); step.push('play again');

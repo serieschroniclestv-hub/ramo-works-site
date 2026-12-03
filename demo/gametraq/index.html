@@ -135,7 +135,15 @@
       body.in-game #portalDoors,
       body.in-game #more,
       body.in-game footer { display: none; }
-      body.in-game #games > *:not(#cabinet):not(.game-topbar) { display: none; }
+      body.in-game #games > *:not(#cabinet):not(.game-topbar):not(#fbarGame) { display: none; }
+      /* Sponsor strip + HR logo inside the in-page game view: the strip shows only while
+         a game is open (body.in-game), as a fixed-height flex row above the back/title
+         bar, so the cabinet shrinks by exactly the strip height and fitGameCanvas
+         re-fits the board — the strip never covers the board, pad or controls and
+         never shifts the game while playing (its cards crossfade inside 54px). */
+      #fbarGame { display: none; }
+      body.in-game #fbarGame { display: block; flex: none; }
+      .game-top-logo { height: 30px; width: 30px; object-fit: contain; border-radius: 7px; flex: none; }
       /* ===== One-screen play: the whole game locks to the phone viewport =====
          No page scroll, no inner scroll. The section is a fixed full-height
          column: one thin top row (back arrow · title · music pill), then the
@@ -2140,8 +2148,15 @@
           </div>
         </div>
 
+        <div class="fbar" id="fbarGame" aria-label="Home Rule Music Festival and sponsors">
+          <div class="fbar-card fbar-on"><img class="fbar-logo" src="play/assets/logo-hrmf.png" alt="Home Rule"><div class="fbar-txt"><div class="fbar-t1">Home Rule Music Festival</div><div class="fbar-t2">June 19, 2027 · The Parks at Walter Reed</div><a class="fbar-link" href="https://ramoworks.com/dcstories">Learn more · Be a vendor · Become a sponsor</a></div></div>
+          <div class="fbar-card"><img class="fbar-logo" src="play/assets/logo-ledos.png" alt="Ledo Pizza"><div class="fbar-txt"><div class="fbar-kick">Ledo Pizza · Georgia Ave</div><div class="fbar-fact">Ledo Pizza has been Maryland’s square-pizza original since 1955 — they say corners are meant to be cut.</div></div></div>
+          <div class="fbar-card"><div class="fbar-mark">EATON HOTEL<span>WASHINGTON DC</span></div><div class="fbar-txt"><div class="fbar-kick">Eaton DC</div><div class="fbar-fact">Eaton DC — the downtown hotel built around art, radio and community.</div></div></div>
+        </div>
+        <script>(function(){var c=document.querySelectorAll('#fbarGame .fbar-card'),i=0;if(c.length<2)return;setInterval(function(){if(document.hidden)return;c[i].classList.remove('fbar-on');i=(i+1)%c.length;c[i].classList.add('fbar-on');},6000);})();</script>
         <div class="game-topbar" id="gameTopbar">
           <button class="back-btn" id="backToGamesBtn" type="button" aria-label="Back to all games" title="Back to all games">←</button>
+          <img class="game-top-logo" src="assets/hrmf-logo.svg" alt="Home Rule Music &amp; Film">
           <span class="game-top-title" id="gameTopTitle">Bar Trivia — DC Edition</span>
           <span class="room-chip" id="roomChip" hidden>Room <b id="roomCodeText"></b><button id="roomCopyBtn" type="button">Copy</button></span>
           <button class="mus-btn" id="musBtnTop" type="button" aria-label="Toggle music">♪ Off</button>

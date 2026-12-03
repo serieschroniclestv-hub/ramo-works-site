@@ -1287,6 +1287,7 @@
       write((name || "").trim(), seat !== undefined ? seat : (cur ? cur.seat : g("hr-demo-seat")));
       var n = (name || "").trim();
       if (n) s("gametraq_username", n);
+      applyGT();
     },
     clear: function(){ d(KEY); d("hr-demo-seat"); d("gametraq_username"); }
   };

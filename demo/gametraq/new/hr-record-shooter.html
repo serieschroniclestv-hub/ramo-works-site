@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
-    <title>HR Record Shooter — Picture First Mockup</title>
+    <title>HR Record Shooter</title>
     <style>
       :root {
         --ink: #f5ead9;
@@ -132,7 +132,7 @@
         opacity: 0.35;
         transform: scale(0.85);
       }
-      #pause-btn {
+      #music-btn {
         pointer-events: auto;
         margin-top: 8px;
         background: var(--panel);
@@ -382,17 +382,12 @@
       }
       .final-stats .stat .n { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
       .final-stats .stat .t { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); }
-      .mockup-note {
-        margin-top: 16px;
-        font-size: 12.5px;
-        color: var(--ink-dim);
-      }
 
       @media (max-width: 560px) {
         .hud-box { min-width: 78px; padding: 7px 10px; }
         .hud-box .value { font-size: 23px; }
         #hud-center .value { font-size: 16px; }
-        #pause-btn { min-width: 78px; }
+        #music-btn { min-width: 78px; }
         .life-disc { width: 22px; height: 22px; }
         /* compact card so the play button fits fully on a phone screen */
         .overlay { padding: 14px 12px; }
@@ -404,7 +399,6 @@
         .diff-row { margin-bottom: 14px; }
         .diff-btn { padding: 8px 10px; }
         .big-btn { padding: 13px 36px; font-size: 18px; }
-        .mockup-note { margin-top: 12px; }
         .final-stats { margin-bottom: 16px; }
       }
       @media (max-height: 620px) {
@@ -544,7 +538,10 @@
             <div class="label">Score</div>
             <div class="value" id="score">0</div>
           </div>
-          <button id="pause-btn" type="button">Pause</button>
+          <div class="hud-box" style="margin-top:8px;">
+            <div class="label">Accuracy</div>
+            <div class="value" id="acc">—</div>
+          </div>
         </div>
         <div class="hud-box" id="hud-center">
           <div class="label">Wave</div>
@@ -552,6 +549,7 @@
           <div class="label" id="hud-diff" style="margin-top:2px;">Easy</div>
         </div>
         <div class="hud-box" id="lives-box">
+          <button id="music-btn" type="button" aria-label="Toggle music">♪ On</button>
           <div class="label">Lives</div>
           <div id="lives">
             <span class="life-disc"></span>
@@ -597,7 +595,6 @@
             <button class="diff-btn" id="diff-hard" type="button">Hard<small>Faster records, thick and quick</small></button>
           </div>
           <button class="big-btn" id="start-btn" type="button">Start Shooting</button>
-          <p class="mockup-note">Picture-first mockup — play it, then we tune the look together.</p>
         </div>
       </div>
 
@@ -668,6 +665,7 @@
           hard: { speed: 1.3, spawn: 0.72, label: 'Hard' }
         };
         var difficulty = 'easy';
+        var soundOn = true;
         var controlsEl = document.getElementById('controls');
         var hudDiff = document.getElementById('hud-diff');
         var joyX = 0, joyY = 0, joyActive = false;
@@ -681,7 +679,7 @@
           if (audioCtx && audioCtx.state === 'suspended') { audioCtx.resume(); }
         }
         function blip(freq, dur, type, gain) {
-          if (!audioCtx) return;
+          if (!audioCtx || !soundOn) return;
           var t = audioCtx.currentTime;
           var osc = audioCtx.createOscillator();
           var g = audioCtx.createGain();
@@ -694,7 +692,7 @@
           osc.start(t); osc.stop(t + dur);
         }
         function noiseBurst(dur) {
-          if (!audioCtx) return;
+          if (!audioCtx || !soundOn) return;
           var t = audioCtx.currentTime;
           var len = Math.floor(audioCtx.sampleRate * dur);
           var buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -712,6 +710,37 @@
         function sndGold() { blip(880, 0.12, 'triangle', 0.14); setTimeout(function () { blip(1320, 0.16, 'triangle', 0.12); }, 70); }
         function sndEscape() { blip(140, 0.3, 'sawtooth', 0.12); }
 
+        /* ---------- Music (generated WebAudio groove, same engine as Snake) ---------- */
+        var musicTimer = null, noteIdx = 0;
+        var MELODY = [262, 330, 392, 330, 294, 349, 440, 349, 262, 330, 392, 523, 392, 330, 294, 262];
+        var BASS = [131, 98, 110, 98];
+        function mtone(freq, dur, type, vol) {
+          if (!audioCtx) return;
+          var t = audioCtx.currentTime;
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = type; o.frequency.value = freq;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(vol, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(t); o.stop(t + dur + 0.05);
+        }
+        function musicStep() {
+          if (!audioCtx || !soundOn) return;
+          mtone(MELODY[noteIdx % MELODY.length], 0.16, 'triangle', 0.045);
+          if (noteIdx % 4 === 0) mtone(BASS[Math.floor(noteIdx / 4) % BASS.length], 0.5, 'sine', 0.05);
+          noteIdx++;
+        }
+        function musicStart() {
+          if (!soundOn) return;
+          ensureAudio();
+          if (!audioCtx) return;
+          if (!musicTimer) { musicStep(); musicTimer = setInterval(musicStep, 190); }
+        }
+        function musicStop() {
+          if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        }
+
         /* ---------- HUD ---------- */
         function renderLives() {
           var discs = livesEl.children;
@@ -719,7 +748,11 @@
             if (i < lives) { discs[i].classList.remove('lost'); } else { discs[i].classList.add('lost'); }
           }
         }
-        function renderScore() { scoreEl.textContent = score; waveEl.textContent = wave; }
+        var accEl = document.getElementById('acc');
+        function renderScore() {
+          scoreEl.textContent = score; waveEl.textContent = wave;
+          accEl.textContent = shots ? Math.round((hits / shots) * 100) + '%' : '—';
+        }
 
         function showCombo() {
           if (combo < 3) return;
@@ -861,6 +894,7 @@
         function startGame() {
           ensureAudio();
           resetGame();
+          musicStart();
           state = 'playing';
           hudDiff.textContent = DIFFS[difficulty].label;
           controlsEl.classList.add('on');
@@ -873,6 +907,11 @@
 
         function gameOver() {
           state = 'over';
+          musicStop();
+          try {
+            var prevBest = parseInt(localStorage.getItem('gametraq-hr-best') || '0', 10) || 0;
+            if (score > prevBest) localStorage.setItem('gametraq-hr-best', String(score));
+          } catch (e) { /* storage blocked */ }
           controlsEl.classList.remove('on');
           controlsEl.setAttribute('aria-hidden', 'true');
           joyActive = false; joyX = 0; joyY = 0;
@@ -950,10 +989,23 @@
           if (e.target.closest('#controls') || e.target.closest('.overlay')) { return; }
           setAim(e.clientX, e.clientY);
         });
+        var skyTap = null;
         stage.addEventListener('pointerdown', function (e) {
           if (e.target.closest('#controls') || e.target.closest('button') || e.target.closest('.overlay')) { return; }
-          /* aiming is the pad's job now — a tap on the sky just re-centers your eye, it does not fire */
+          /* aiming is the pad's job — a tap on the sky does not fire; a clean tap pauses */
           setAim(e.clientX, e.clientY);
+          skyTap = { x: e.clientX, y: e.clientY, t: Date.now() };
+        });
+        stage.addEventListener('pointerup', function (e) {
+          if (!skyTap) return;
+          var moved = Math.hypot(e.clientX - skyTap.x, e.clientY - skyTap.y);
+          var quick = Date.now() - skyTap.t < 350;
+          skyTap = null;
+          if (moved < 10 && quick && state === 'playing') {
+            state = 'paused';
+            musicStop();
+            pauseOverlay.classList.remove('hidden');
+          }
         });
 
         /* ---------- Gun pad: drag the knob to steer, FIRE button to shoot ---------- */
@@ -1008,16 +1060,18 @@
 
         document.getElementById('start-btn').addEventListener('click', startGame);
         document.getElementById('again-btn').addEventListener('click', startGame);
-        document.getElementById('pause-btn').addEventListener('click', function () {
-          if (state !== 'playing') return;
-          state = 'paused';
-          pauseOverlay.classList.remove('hidden');
+        document.getElementById('music-btn').addEventListener('click', function () {
+          soundOn = !soundOn;
+          this.textContent = soundOn ? '♪ On' : '♪ Off';
+          if (!soundOn) { musicStop(); }
+          else if (state === 'playing') { ensureAudio(); musicStart(); }
         });
         document.getElementById('resume-btn').addEventListener('click', function () {
           if (state !== 'paused') return;
           state = 'playing';
           pauseOverlay.classList.add('hidden');
           lastTime = performance.now();
+          musicStart();
         });
         document.addEventListener('keydown', function (e) {
           if (e.code === 'Space') {
@@ -1027,11 +1081,31 @@
           }
           if (e.key === 'Escape' && state === 'playing') {
             state = 'paused';
+            musicStop();
             pauseOverlay.classList.remove('hidden');
           }
         });
 
         renderScore(); renderLives();
+
+        // QA handle — read by the automated play-test harness.
+        window.__game = {
+          kind: 'hr-record-shooter',
+          state: function () {
+            return {
+              score: score, lives: lives, shots: shots, hits: hits,
+              acc: shots ? Math.round((hits / shots) * 100) : null,
+              wave: wave, state: state, difficulty: difficulty,
+              aim: { x: aimX, y: aimY },
+              records: records.map(function (r) { return { cx: r.x + r.size / 2, cy: r.y + r.size / 2, size: r.size, gold: r.gold }; }),
+              musicOn: soundOn, musicPlaying: !!musicTimer,
+              audioState: audioCtx ? audioCtx.state : 'none',
+              startVisible: !startOverlay.classList.contains('hidden'),
+              overVisible: !overOverlay.classList.contains('hidden'),
+              pauseVisible: !pauseOverlay.classList.contains('hidden')
+            };
+          }
+        };
       })();
     </script>
   </body>

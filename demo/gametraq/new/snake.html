@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Snake — Picture First Mockup</title>
+    <title>Snake — Metro Trail</title>
     <style>
       :root {
         --page-bg: #101216;
@@ -192,7 +192,7 @@
         border-top: 1px solid var(--bar-line);
       }
       .pad {
-        height: 122px;
+        height: 156px;
         border: 1.5px solid var(--pad-line);
         border-radius: 16px;
         background: var(--pad-bg);
@@ -225,7 +225,7 @@
     </style>
   </head>
   <body>
-    <main class="game" aria-label="Snake game mockup">
+    <main class="game" aria-label="Snake — Metro Trail game">
       <div class="board-wrap" id="boardWrap">
         <canvas id="board" aria-label="Snake board. Tap the board to pause."></canvas>
         <div class="hud">
@@ -236,7 +236,7 @@
           <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music">♪ On</button>
         </div>
         <div class="overlay" id="overlay">
-          <h1 id="ovTitle">Snake</h1>
+          <h1 id="ovTitle">Snake — Metro Trail</h1>
           <p id="ovText">Drag on the pad below to steer. Eat apples to grow — every bite speeds you up. Don't hit the walls or yourself. You have 3 lives. Tap the board to pause.</p>
           <p class="final" id="ovFinal" hidden></p>
           <div class="diff-row" id="diffRow">
@@ -354,6 +354,10 @@
           draw();
         }
 
+        function saveBest() {
+          try { localStorage.setItem('gametraq-snake-best', String(best)); } catch (e) { /* storage blocked */ }
+        }
+
         function syncHud() {
           scoreEl.textContent = score;
           lengthEl.textContent = snake ? snake.length : 3;
@@ -367,7 +371,7 @@
 
         function showOverlay(mode, finalText) {
           if (mode === 'start') {
-            ovTitle.textContent = 'Snake';
+            ovTitle.textContent = 'Snake — Metro Trail';
             ovText.textContent = 'Drag on the pad below to steer. Eat apples to grow — every bite speeds you up. Don\'t hit the walls or yourself. You have 3 lives. Tap the board to pause.';
             ovFinal.hidden = true;
             diffRow.hidden = false;
@@ -423,7 +427,7 @@
           if (lives <= 0) {
             alive = false;
             running = false;
-            if (score > best) best = score;
+            if (score > best) { best = score; saveBest(); }
             syncHud();
             draw();
             musicStop();
@@ -447,7 +451,7 @@
           snake.unshift(head);
           if (head.x === apple.x && head.y === apple.y) {
             score += 10;
-            if (score > best) best = score;
+            if (score > best) { best = score; saveBest(); }
             var lv = LEVELS[difficulty];
             speed = Math.max(lv.min, speed - lv.stepDown);
             placeApple();
@@ -713,12 +717,29 @@
           setTimeout(fitBoard, 120);
         });
 
-        best = 0;
+        try { best = parseInt(localStorage.getItem('gametraq-snake-best') || '0', 10) || 0; }
+        catch (e) { best = 0; }
         fitBoard();
         newGame();
         running = false;
         showOverlay('start');
         draw();
+
+        // QA handle — read by the automated play-test harness.
+        window.__game = {
+          kind: 'snake',
+          state: function () {
+            return {
+              score: score, best: best, lives: lives, length: snake ? snake.length : 0,
+              running: running, paused: paused, alive: alive, difficulty: difficulty,
+              head: snake ? { x: snake[0].x, y: snake[0].y } : null,
+              dir: dir, apple: apple, cols: COLS, rows: rows,
+              overlay: !overlay.hidden, overlayTitle: ovTitle.textContent,
+              musicOn: musicOn, musicPlaying: !!musicTimer,
+              audioState: audioCtx ? audioCtx.state : 'none'
+            };
+          }
+        };
       })();
     </script>
   </body>

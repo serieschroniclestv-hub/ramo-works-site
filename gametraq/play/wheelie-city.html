@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Wheelie City — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+// Ride around DC: every stretch is a real photo of a different street, unlocked one by one.
+const STRETCHES = [
+  { name: '14TH & U ST NW', img: 'fourteenth-u', fact: '14th and U sits at the heart of old "Black Broadway." The Reeves Center opened on this corner in 1986 to help bring it back after 1968.' },
+  { name: '18TH ST NW · ADAMS MORGAN', img: 'adams-18th', fact: 'Adams Morgan\'s 18th Street is known for food from all over the world.' },
+  { name: 'EMBASSY ROW · SHERIDAN CIRCLE', img: 'sheridan', fact: 'Sheridan Circle is ringed by embassies along Massachusetts Avenue.' },
+  { name: 'MASSACHUSETTS AVE NW', img: 'mass-2501', fact: 'Massachusetts Avenue runs about 10 miles across DC.' },
+  { name: 'GW · FOGGY BOTTOM', img: 'gw', fact: 'Foggy Bottom got its name from the river fog and factory smoke of the 1800s.' },
+  { name: 'PENNSYLVANIA AVE · 11TH ST', img: 'penn-11th', fact: 'Pennsylvania Avenue is the inaugural parade route.' },
+  { name: 'THE CAPITOL · CAPITOL HILL', img: 'capitol-night-2', fact: 'Every street in DC\'s quadrants is counted from the Capitol.' }
+];
+STRETCHES.forEach(s => s.im = GT.img(`/demo/gametraq/play/assets/${s.img}.jpg`));
+const LEN = 900; // meters per stretch
+let st, holdL = false, ptrs = new Map();
+const lay = () => { const W = GT.W, H = GT.H, land = W > H; return { road: land ? H * .74 : H * .72, land }; };
+function hop() { const b = st.b; if (b.y <= 0) { b.vy = 560; GT.sfx('jump'); } }
+function spawn() {
+  const hard = GT.hard, k = Math.random(), lvl = st.stretch;
+  const kind = k < .45 ? 'pothole' : k < .7 ? 'cone' : k < .88 ? 'bump' : 'star';
+  st.obs.push({ kind, x: GT.W + 40 });
+  st.gap = GT.rand(1, 2.1) * (hard ? .75 : 1) * Math.max(.6, 1 - lvl * .06);
+}
+GT.boot({
+  id: 'wheelie-city', title: 'Wheelie<br>City', kicker: 'GameTraq · ride around DC', bg: '/demo/gametraq/play/assets/fourteenth-u.jpg', lives: 3, twoFingerPause: false,
+  sub: 'Hold the wheelie. Hop the potholes. Ride every street in DC.',
+  goal: 'Ride each stretch to the end to unlock the next DC street on the map. Wheelies score big.',
+  how: ['Hold anywhere on the LEFT half to lift the front wheel. Let go to drop it — lift too far and you flip.', 'Tap the RIGHT half to hop potholes and cones.', 'Wheelie over speed bumps for a bonus. Grab the gold stars.', 'Tap the score at the top to pause. Turn the phone either way.'],
+  easy: 'Slow street', hard: 'Rush hour',
+  start(diff, opts, saved) {
+    holdL = false; ptrs.clear();
+    if (saved) { st = saved; return; }
+    const map = GT.store.get('gt_wheelie_map', 0);
+    st = { stretch: Math.min(map, STRETCHES.length - 1), d: 0, sp: diff === 'hard' ? 190 : 150, obs: [], gap: 1.5, b: { y: 0, vy: 0, ang: 0, inv: 0 }, wheelieT: 0, t: 0, bonus: 0 };
+    GT.fact(STRETCHES[st.stretch].fact, 3.5, STRETCHES[st.stretch].name);
+  },
+  down(x, y, e) { ptrs.set(e.pointerId, x < GT.W / 2 ? 'L' : 'R'); if (x < GT.W / 2) holdL = true; else hop(); },
+  up(x, y, e) { ptrs.delete(e.pointerId); holdL = [...ptrs.values()].includes('L'); },
+  key(k, d) { if (k === 'ArrowLeft' || k === 'Shift') holdL = d; if ((k === ' ' || k === 'ArrowUp') && d) hop(); },
+  update(dt) {
+    st.t += dt; const b = st.b, mv = st.sp * dt;
+    st.d += mv / 10 * 1.2; st.sp += dt * (GT.hard ? 3 : 2);
+    // wheelie physics: holding lifts the front, letting go drops it; too far = flip
+    b.ang += (holdL ? 70 + b.ang * .9 : -160) * dt + (holdL ? Math.sin(st.t * 9) * 12 * dt : 0); b.ang = Math.max(0, b.ang);
+    if (b.ang > 78) { b.ang = 0; b.inv = 1.4; GT.sfx('die'); GT.fact('Flipped it! Let go sooner.', 1.4, 'OOPS'); if (GT.loseLife() <= 0) return; }
+    if (b.ang > 20) { st.wheelieT += dt; st.bonus += dt * (b.ang > 40 && b.ang < 70 ? 60 : 25); } else st.wheelieT = 0;
+    b.vy -= 1500 * dt; b.y += b.vy * dt; if (b.y <= 0) { b.y = 0; b.vy = 0; } b.inv = Math.max(0, b.inv - dt);
+    if ((st.gap -= dt) <= 0) spawn();
+    const bx = GT.W * .28;
+    st.obs.forEach(o => { o.x -= mv;
+      if (o.done || Math.abs(o.x - bx) > 22) return;
+      if (o.kind === 'star') { if (b.y < 90) { o.done = true; st.bonus += 50; GT.sfx('point'); } return; }
+      if (o.kind === 'bump') { o.done = true; if (b.ang > 25) { st.bonus += 75; GT.sfx('point'); GT.fact('Wheelied the bump! +75', 1, 'CLEAN'); } else { st.sp *= .85; GT.sfx('tap'); } return; }
+      if (b.y > 18) return; // hopped it
+      o.done = true; if (b.inv <= 0) { b.inv = 1.2; GT.sfx('hit'); GT.loseLife(); } });
+    st.obs = st.obs.filter(o => o.x > -60);
+    GT.setScore(Math.floor(st.d) + Math.floor(st.bonus));
+    if (st.d - (st.base || 0) >= LEN) { // stretch finished
+      st.base = st.d; st.bonus += 300; const next = st.stretch + 1;
+      GT.store.set('gt_wheelie_map', Math.max(GT.store.get('gt_wheelie_map', 0), Math.min(next, STRETCHES.length - 1)));
+      if (next >= STRETCHES.length) { GT.setScore(Math.floor(st.d) + Math.floor(st.bonus)); GT.gameOver({ win: true, title: 'RODE ALL OF DC!', msg: 'All 7 stretches unlocked on the map.' }); return; }
+      st.stretch = next; st.obs = []; GT.sfx('win'); GT.fact(STRETCHES[next].fact, 3.5, `UNLOCKED ${next + 1} OF 7 · ${STRETCHES[next].name}`);
+    }
+  },
+  draw(c, W, H) {
+    const L = lay(), S = STRETCHES[st.stretch], im = S.im, road = L.road;
+    // the real street photo fills the screen above the road, scrolling slowly
+    if (im.complete && im.naturalWidth) { const h = (road + 30) * (L.land ? 1 : 1.35), w = Math.max(W * 1.4, h * im.naturalWidth / im.naturalHeight), off = (st.d * 1.5) % (w - W + 1);
+      c.drawImage(im, -off, road + 30 - h, w, h); } else { c.fillStyle = '#556'; c.fillRect(0, 0, W, road); }
+    const fade = c.createLinearGradient(0, road - 80, 0, road); fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,.45)'); c.fillStyle = fade; c.fillRect(0, road - 80, W, 80);
+    // road
+    c.fillStyle = '#34363b'; c.fillRect(0, road, W, H - road); c.fillStyle = '#b5ad9c'; c.fillRect(0, road, W, 5);
+    c.fillStyle = '#e8d38a'; const dash = 60, off = (st.d * 12) % dash; for (let x = -off; x < W; x += dash) c.fillRect(x, road + (H - road) * .55, 30, 4);
+    // street sign
+    c.fillStyle = '#1d6b3c'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.font = '800 11px Inter'; const tw = c.measureText(S.name).width + 20;
+    GT.rr(c, W / 2 - tw / 2, 62, tw, 22, 5); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.name, W / 2, 73);
+    // progress
+    const prog = (st.d - (st.base || 0)) / LEN; c.fillStyle = 'rgba(255,255,255,.2)'; c.fillRect(W * .2, 90, W * .6, 4); c.fillStyle = '#ffd23f'; c.fillRect(W * .2, 90, W * .6 * prog, 4);
+    // obstacles
+    const gy = road + (H - road) * .35;
+    st.obs.forEach(o => { if (o.done && o.kind !== 'pothole') return; const x = o.x;
+      if (o.kind === 'pothole') { c.fillStyle = '#121212'; c.beginPath(); c.ellipse(x, gy + 2, 22, 6, 0, 0, 7); c.fill(); c.fillStyle = '#4a4a4a'; c.beginPath(); c.ellipse(x, gy, 22, 4, 0, Math.PI, 0); c.fill(); }
+      if (o.kind === 'cone') { c.fillStyle = '#ff7a1a'; c.beginPath(); c.moveTo(x - 10, gy); c.lineTo(x, gy - 28); c.lineTo(x + 10, gy); c.fill(); c.fillStyle = '#fff'; c.fillRect(x - 6, gy - 14, 12, 4); }
+      if (o.kind === 'bump') { c.fillStyle = '#d4ac0d'; c.beginPath(); c.ellipse(x, gy, 26, 8, 0, Math.PI, 0); c.fill(); c.fillStyle = '#14171d'; for (let i = -2; i <= 2; i++) c.fillRect(x + i * 9 - 2, gy - 6, 4, 5); }
+      if (o.kind === 'star') { c.fillStyle = '#ffd23f'; c.font = '900 26px Archivo'; c.fillText('★', x, gy - 70 + Math.sin(st.t * 5 + x) * 5); } });
+    // rider
+    const b = st.b; if (!(b.inv > 0 && Math.floor(b.inv * 10) % 2)) drawBike(c, W * .28, gy - b.y, b.ang, st.t);
+    // control hints (no buttons — the halves of the screen are the controls)
+    c.font = '800 11px Inter'; c.fillStyle = 'rgba(255,255,255,.7)'; c.textAlign = 'left'; c.fillText('◀ HOLD = WHEELIE', 14, H - 22); c.textAlign = 'right'; c.fillText('TAP = HOP ▶', W - 14, H - 22);
+    c.strokeStyle = 'rgba(255,255,255,.12)'; c.setLineDash([4, 6]); c.beginPath(); c.moveTo(W / 2, road + 10); c.lineTo(W / 2, H - 10); c.stroke(); c.setLineDash([]);
+    if (b.ang > 40 && b.ang < 70) { c.fillStyle = '#ffd23f'; c.font = '900 14px Orbitron'; c.textAlign = 'center'; c.fillText('SWEET SPOT ×2', W * .28, gy - 120); }
+  },
+  hud: () => [['DIST', Math.floor(st.d) + 'm'], ['STRETCH', (st.stretch + 1) + '/7']],
+  save: () => st
+});
+function drawBike(c, x, y, ang, t) {
+  c.save(); c.translate(x - 22, y); c.rotate(-ang * Math.PI / 180); // pivot on the back wheel
+  const wheel = (wx) => { c.strokeStyle = '#111'; c.lineWidth = 4; c.beginPath(); c.arc(wx, -14, 14, 0, 7); c.stroke(); c.strokeStyle = '#999'; c.lineWidth = 1;
+    for (let i = 0; i < 4; i++) { const a = t * 12 + i * Math.PI / 4; c.beginPath(); c.moveTo(wx + Math.cos(a) * 13, -14 + Math.sin(a) * 13); c.lineTo(wx - Math.cos(a) * 13, -14 - Math.sin(a) * 13); c.stroke(); } };
+  wheel(0); wheel(46);
+  c.strokeStyle = '#d21f3c'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, -14); c.lineTo(18, -32); c.lineTo(40, -32); c.lineTo(46, -14); c.moveTo(18, -32); c.lineTo(22, -14); c.lineTo(0, -14); c.stroke();
+  c.strokeStyle = '#222'; c.beginPath(); c.moveTo(40, -32); c.lineTo(38, -44); c.lineTo(46, -46); c.stroke();
+  // rider
+  c.strokeStyle = '#1b2a4a'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(16, -40); c.lineTo(24, -24); c.lineTo(22, -14); c.stroke();
+  c.fillStyle = '#ffd23f'; GT.rr(c, 6, -70, 18, 32, 6); c.fill();
+  c.strokeStyle = '#7a4a2a'; c.lineWidth = 6; c.beginPath(); c.moveTo(20, -62); c.lineTo(40, -46); c.stroke();
+  c.fillStyle = '#7a4a2a'; c.beginPath(); c.arc(16, -80, 10, 0, 7); c.fill(); c.fillStyle = '#d21f3c'; c.beginPath(); c.arc(16, -83, 11, Math.PI, 0); c.fill();
+  c.restore();
+}
+window.GT_TEST_PLAY = () => { holdL = true; setTimeout(() => holdL = false, 500); hop(); };
+</script></body></html>

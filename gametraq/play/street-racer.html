@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>DC Street Racer — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+const STRETCHES = [
+  { name: '14TH ST NW', img: 'fourteenth-retail' }, { name: '18TH ST · ADAMS MORGAN', img: 'adams-18th' }, { name: 'EMBASSY ROW', img: 'sheridan' },
+  { name: 'MASSACHUSETTS AVE', img: 'mass-2501' }, { name: 'GW · FOGGY BOTTOM', img: 'gw' }, { name: 'PENN AVE · 11TH ST', img: 'penn-11th' }, { name: 'THE CAPITOL', img: 'capitol-night-2' }
+];
+STRETCHES.forEach(s => s.im = GT.img(`/demo/gametraq/play/assets/${s.img}.jpg`));
+const LEN = 1200, CARCOL = ['#2a5bd7', '#ecf0f1', '#7f8c8d', '#c98a00', '#1a1a1a'];
+let st, steer = 0, ptrs = new Map();
+function geo() { const W = GT.W, H = GT.H, land = W > H, top = land ? H * .3 : H * .34; const rw = Math.min(W * (land ? .55 : .92), 520); return { top, rx: (W - rw) / 2, rw, lane: rw / 4, carY: H - (land ? 70 : 120), land }; }
+function hop() { if (st.hop <= 0) { st.hop = .75; GT.sfx('jump'); } }
+function spawn() {
+  const g = geo(), k = Math.random(), lvl = st.stretch, lane = Math.random() * 4 | 0, x = g.rx + (lane + .5) * g.lane;
+  let o;
+  if (k < .28) o = { kind: 'rival', hp: 3, sp: 60 + lvl * 8, fire: GT.rand(1.2, 2.5) };
+  else if (k < .5) o = { kind: 'car', sp: 110, col: GT.pick(CARCOL) };
+  else if (k < .7) o = { kind: 'pothole', hp: 1 };
+  else if (k < .86) o = { kind: 'cone', hp: 1 };
+  else if (k < .93) o = { kind: 'spread' };
+  else o = { kind: 'heart' };
+  o.x = x; o.y = g.top - 40; st.obs.push(o);
+  st.gap = GT.rand(.55, 1.2) * (GT.hard ? .75 : 1) * Math.max(.55, 1 - lvl * .06);
+}
+GT.boot({
+  id: 'street-racer', title: 'DC Street<br>Racer', kicker: 'GameTraq · drive around DC', bg: '/demo/gametraq/play/assets/fourteenth-retail.jpg', lives: 3, twoFingerPause: false,
+  sub: 'Your car flings HR records by itself. You steer. Rivals fire back.',
+  goal: 'Drive each stretch to unlock the next DC street. Knock out rival rides, fill potholes — and don\'t hit everyday drivers.',
+  how: ['Hold the LEFT side to steer left, the RIGHT side to steer right.', 'Records fire automatically at whatever is ahead of you — they heat up if you spray nonstop.', 'From the 2nd stretch, rivals fire back: a red ring shows where it lands. Steer out or swipe up to hop.', 'Green cars are everyday drivers — don\'t hit or shoot them. 3 hits and you\'re out.'],
+  easy: 'Slower traffic', hard: 'Rush hour',
+  start(diff, opts, saved) {
+    steer = 0; ptrs.clear();
+    if (saved) { st = saved; return; }
+    const map = GT.store.get('gt_racer_map', 0);
+    st = { stretch: Math.min(map, 6), d: 0, base: 0, sp: diff === 'hard' ? 320 : 260, x: GT.W / 2, obs: [], recs: [], shots: [], gap: 1, heat: 0, over: 0, cd: 0, spread: 0, hop: 0, inv: 0, t: 0, bonus: 0 };
+    GT.fact('Drive ' + STRETCHES[st.stretch].name + '. Records fire on their own — just steer.', 3, 'STRETCH ' + (st.stretch + 1) + ' OF 7');
+  },
+  down(x, y, e) { ptrs.set(e.pointerId, { side: x < GT.W / 2 ? -1 : 1, y0: y }); steer = [...ptrs.values()].reduce((a, p) => a + p.side, 0); },
+  move(x, y, e) { const p = ptrs.get(e.pointerId); if (p && p.y0 - y > 45) { p.y0 = -1e9; hop(); } },
+  up(x, y, e) { ptrs.delete(e.pointerId); steer = [...ptrs.values()].reduce((a, p) => a + p.side, 0); },
+  key(k, d) { if (k === 'ArrowLeft') steer = d ? -1 : 0; if (k === 'ArrowRight') steer = d ? 1 : 0; if (k === 'ArrowUp' && d) hop(); },
+  update(dt) {
+    const g = geo(), H = GT.H; st.t += dt; st.inv = Math.max(0, st.inv - dt); st.hop = Math.max(0, st.hop - dt); st.spread = Math.max(0, st.spread - dt);
+    st.sp += dt * (GT.hard ? 4 : 2.5); const mv = st.sp * dt; st.d += mv / 10;
+    st.x = GT.clamp(st.x + Math.sign(steer) * 330 * dt, g.rx + 20, g.rx + g.rw - 20);
+    if ((st.gap -= dt) <= 0) spawn();
+    // auto-fire at whatever is ahead
+    st.heat = Math.max(0, st.heat - dt * 22); st.over = Math.max(0, st.over - dt); st.cd -= dt;
+    const ahead = st.obs.some(o => ['rival', 'pothole', 'cone'].includes(o.kind) && o.y < g.carY - 30 && Math.abs(o.x - st.x) < g.lane * .6);
+    if (ahead && st.over <= 0 && st.cd <= 0) {
+      st.cd = .22; st.heat += 9; GT.sfx('shoot');
+      const spread = st.spread > 0 ? [-.25, 0, .25] : [0];
+      spread.forEach(a => st.recs.push({ x: st.x, y: g.carY - 30, vx: a * 400, vy: -620, r: 0 }));
+      if (st.heat >= 100) { st.over = 1.6; GT.fact('Records too hot — cooling down.', 1.2, 'HEAT'); }
+    }
+    st.recs.forEach(r => { r.x += r.vx * dt; r.y += r.vy * dt; r.r += dt * 20; }); st.recs = st.recs.filter(r => r.y > g.top - 20 && !r.hit);
+    // world
+    for (const o of st.obs) {
+      o.y += (mv / dt - (o.sp || 0)) * dt;
+      for (const r of st.recs) if (!r.hit && !o.done && Math.abs(r.x - o.x) < 22 && Math.abs(r.y - o.y) < 28) {
+        if (o.kind === 'car') { r.hit = true; GT.add(-50); GT.sfx('bad'); GT.fact('That\'s an everyday driver! −50', 1.2, 'DON\'T HIT'); }
+        else if (o.hp) { r.hit = true; o.hp--; GT.sfx('hit'); if (o.hp <= 0) { o.done = true; GT.add({ rival: 150, pothole: 50, cone: 10 }[o.kind]); if (o.kind === 'rival') GT.sfx('point'); } }
+      }
+      if (o.kind === 'rival' && !o.done && st.stretch >= 1 && o.y > g.top + 20 && o.y < g.carY - 120) { o.fire -= dt; if (o.fire <= 0) { o.fire = GT.rand(1.8, 3) / (GT.hard ? 1.3 : 1); st.shots.push({ x: st.x, y: g.carY, t: 1.1 }); } }
+      if (o.done || o.got) continue;
+      const near = Math.abs(o.x - st.x) < 26 && Math.abs(o.y - g.carY) < 36;
+      if (!near) continue;
+      if (o.kind === 'spread') { o.got = true; st.spread = 10; GT.sfx('point'); GT.fact('Triple records for 10 seconds!', 1.4, '×3 SPREAD'); continue; }
+      if (o.kind === 'heart') { o.got = true; GT.gainLife(); GT.sfx('point'); continue; }
+      if (st.hop > 0 && (o.kind === 'pothole' || o.kind === 'cone')) continue;
+      if (st.inv > 0) continue;
+      o.done = true; st.inv = 1.2; GT.sfx('hit'); GT.loseLife();
+    }
+    st.obs = st.obs.filter(o => o.y < H + 60 && !o.got);
+    // incoming rival shots: a warning ring, then it lands
+    st.shots.forEach(s => { s.t -= dt; s.y += mv; if (s.t <= 0 && !s.done) { s.done = true; if (Math.abs(s.x - st.x) < 28 && Math.abs(s.y - g.carY) < 40 && st.hop <= 0 && st.inv <= 0) { st.inv = 1.2; GT.sfx('hit'); GT.loseLife(); } else { GT.add(25); } } });
+    st.shots = st.shots.filter(s => !s.done);
+    if (st.d - st.base >= LEN) {
+      st.base = st.d; GT.add(400); const next = st.stretch + 1; GT.store.set('gt_racer_map', Math.max(GT.store.get('gt_racer_map', 0), Math.min(next, 6)));
+      if (next > 6) { GT.gameOver({ win: true, title: 'DROVE ALL OF DC!', msg: 'All 7 stretches unlocked.' }); return; }
+      st.stretch = next; GT.sfx('win'); GT.fact(next === 1 ? 'Rival rides fire back from here on. Watch for the red ring!' : 'Next stretch unlocked on the map.', 3, `UNLOCKED ${next + 1} OF 7 · ${STRETCHES[next].name}`);
+    }
+  },
+  draw(c, W, H) {
+    const g = geo(), S = STRETCHES[st.stretch];
+    // real DC photo up top (fills the whole screen behind the road)
+    GT.cover(c, S.im, 0, 0, W, H, .5, .6) || (c.fillStyle = '#556', c.fillRect(0, 0, W, H));
+    c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, 0, W, H);
+    // road
+    c.fillStyle = 'rgba(40,42,48,.92)'; c.fillRect(g.rx, g.top, g.rw, H - g.top);
+    c.fillStyle = '#e8d38a'; c.fillRect(g.rx + 3, g.top, 3, H); c.fillRect(g.rx + g.rw - 6, g.top, 3, H);
+    c.fillStyle = 'rgba(255,255,255,.6)'; const off = (st.d * 10) % 50; for (let l = 1; l < 4; l++) for (let y = g.top - 50 + off; y < H; y += 50) c.fillRect(g.rx + l * g.lane - 1.5, y, 3, 24);
+    c.fillStyle = '#1d6b3c'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.font = '800 11px Inter'; const tw = c.measureText(S.name).width + 20;
+    GT.rr(c, W / 2 - tw / 2, 62, tw, 22, 5); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S.name, W / 2, 73);
+    c.fillStyle = 'rgba(255,255,255,.2)'; c.fillRect(W * .2, 90, W * .6, 4); c.fillStyle = '#ffd23f'; c.fillRect(W * .2, 90, W * .6 * (st.d - st.base) / LEN, 4);
+    // objects
+    st.obs.forEach(o => {
+      if (o.done && o.kind !== 'pothole') return;
+      if (o.kind === 'pothole') { c.fillStyle = o.done ? '#55575c' : '#111'; c.beginPath(); c.ellipse(o.x, o.y, 20, 11, 0, 0, 7); c.fill(); }
+      if (o.kind === 'cone') { c.fillStyle = '#ff7a1a'; c.beginPath(); c.arc(o.x, o.y, 10, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(o.x, o.y, 5, 0, 7); c.fill(); }
+      if (o.kind === 'car' || o.kind === 'rival') { car(c, o.x, o.y, o.kind === 'rival' ? '#8a3ab9' : o.col, false);
+        if (o.kind === 'car') { c.fillStyle = '#26c25a'; c.font = '900 8px Inter'; c.fillText('DON\'T HIT', o.x, o.y - 34); }
+        else { c.strokeStyle = '#ff3355'; c.lineWidth = 2; const b = 26; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { c.beginPath(); c.moveTo(o.x + sx * b, o.y + sy * (b + 8) - sy * 8); c.lineTo(o.x + sx * b, o.y + sy * (b + 8)); c.lineTo(o.x + sx * (b - 8), o.y + sy * (b + 8)); c.stroke(); });
+          c.fillStyle = '#ff3355'; c.font = '900 8px Inter'; c.fillText('RIVAL RIDE', o.x, o.y - 40); for (let i = 0; i < o.hp; i++) c.fillRect(o.x - 12 + i * 9, o.y + 36, 7, 3); } }
+      if (o.kind === 'spread') { c.fillStyle = '#ffd23f'; GT.rr(c, o.x - 16, o.y - 12, 32, 24, 6); c.fill(); c.fillStyle = '#14171d'; c.font = '900 11px Orbitron'; c.fillText('×3', o.x, o.y + 1); }
+      if (o.kind === 'heart') { c.fillStyle = '#ff4d5e'; c.font = '900 24px Inter'; c.fillText('♥', o.x, o.y); }
+    });
+    st.shots.forEach(s => { const p = 1 - s.t / 1.1; c.strokeStyle = '#ff3355'; c.setLineDash([5, 4]); c.lineWidth = 2.5; c.beginPath(); c.arc(s.x, s.y, 30 - p * 8, 0, 7); c.stroke(); c.setLineDash([]);
+      c.fillStyle = '#b05cff'; c.beginPath(); c.arc(s.x, s.y - (1 - p) * 180, 7, 0, 7); c.fill(); if (p < .5) { c.fillStyle = '#ff3355'; c.font = '900 9px Inter'; c.fillText('INCOMING · DODGE OR HOP', s.x, s.y - 42); } });
+    st.recs.forEach(r => { c.save(); c.translate(r.x, r.y); c.rotate(r.r); c.fillStyle = '#111'; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.fill(); c.fillStyle = '#d21f3c'; c.beginPath(); c.arc(0, 0, 3, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.4)'; c.fillRect(-1, -7, 2, 4); c.restore(); });
+    if (!(st.inv > 0 && Math.floor(st.inv * 10) % 2)) { const lift = st.hop > 0 ? Math.sin(st.hop / .75 * Math.PI) : 0;
+      c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(st.x, g.carY + 26, 18, 6, 0, 0, 7); c.fill(); car(c, st.x, g.carY - lift * 22, '#d21f3c', true, 1 + lift * .18); }
+    // heat meter + controls
+    c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(W - 22, g.top + 20, 8, 110); c.fillStyle = st.over > 0 ? '#ff3355' : '#ffb020'; c.fillRect(W - 22, g.top + 130 - Math.min(110, st.heat * 1.1), 8, Math.min(110, st.heat * 1.1));
+    c.fillStyle = '#fff'; c.font = '800 8px Inter'; c.fillText('HEAT', W - 18, g.top + 140);
+    c.font = '800 11px Inter'; c.fillStyle = 'rgba(255,255,255,.75)'; c.textAlign = 'left'; c.fillText('◀ HOLD LEFT', 12, H - 18); c.textAlign = 'right'; c.fillText('HOLD RIGHT ▶', W - 12, H - 18); c.textAlign = 'center'; c.fillText('↑ SWIPE UP = HOP', W / 2, H - 18);
+  },
+  hud: () => [['DIST', Math.floor(st.d) + 'm'], ['STRETCH', (st.stretch + 1) + '/7']],
+  save: () => st
+});
+function car(c, x, y, col, me, s = 1) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  if (!me) c.rotate(Math.PI);
+  c.fillStyle = col; GT.rr(c, -15, -26, 30, 52, 9); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.18)'; GT.rr(c, -11, -22, 8, 44, 4); c.fill();
+  c.fillStyle = 'rgba(140,200,240,.9)'; GT.rr(c, -11, -14, 22, 11, 3); c.fill(); c.fillStyle = 'rgba(90,140,180,.9)'; GT.rr(c, -11, 10, 22, 7, 3); c.fill();
+  c.fillStyle = '#ffe9a6'; c.fillRect(-12, -27, 6, 3); c.fillRect(6, -27, 6, 3);
+  if (me) { c.fillStyle = '#fff'; c.font = '900 7px Orbitron'; c.textAlign = 'center'; c.fillText('HR', 0, 4); }
+  c.restore();
+}
+window.GT_TEST_PLAY = () => { steer = 1; setTimeout(() => steer = 0, 400); hop(); };
+</script></body></html>

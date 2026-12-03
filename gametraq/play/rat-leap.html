@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Rat Leap — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+const BG = GT.img('/demo/gametraq/play/assets/rowhouses.jpg');
+const FACTS = ['Many rowhouses in Shaw and LeDroit Park date to the late 1800s.', 'DC Health has used dry ice to treat rat burrows in city alleys.',
+  'Alley dwellings once housed thousands of DC families in hidden back-alley homes.', 'Trash with a tight lid is the number one way DC asks neighbors to fight rats.',
+  'DC\'s 311 line takes rat complaints — and inspectors come out to bait burrows.'];
+let st, ground = 500;
+
+// ---------- realistic Norway rat, side view, facing left ----------
+function drawRat(c, x, y, s, t, ph, run) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  const g = Math.sin(t * (run ? 30 : 10) + ph), bob = Math.abs(g) * (run ? 2.2 : .6);
+  c.translate(0, -bob);
+  // tail: long, tapering, pink-gray and scaly
+  const tw = Math.sin(t * 9 + ph) * 5;
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14, b = (i + 1) / 14;
+    const p = u => [24 + u * 46, -9 + Math.sin(u * 3 + t * 6 + ph) * 3 + u * u * (8 + tw)];
+    const [x1, y1] = p(a), [x2, y2] = p(b);
+    c.strokeStyle = `rgb(${190 - a * 30},${150 - a * 30},${145 - a * 30})`; c.lineWidth = 4.2 * (1 - a) + .8; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+  }
+  // far legs (darker)
+  const leg = (lx, o, col) => { c.strokeStyle = col; c.lineWidth = 3.4; c.beginPath(); c.moveTo(lx, -8); c.lineTo(lx + o * 6, -2); c.lineTo(lx + o * 7 - 3, 0); c.stroke();
+    c.fillStyle = '#d9a5a0'; c.beginPath(); c.ellipse(lx + o * 7 - 4, 0, 3.4, 1.4, 0, 0, 7); c.fill(); };
+  leg(-14, -g, '#4a3f36'); leg(14, g, '#4a3f36');
+  // body
+  const bg = c.createLinearGradient(0, -28, 0, -2); bg.addColorStop(0, '#5d5147'); bg.addColorStop(.55, '#7d6f62'); bg.addColorStop(1, '#b3a593');
+  c.fillStyle = bg; c.beginPath();
+  c.moveTo(-36, -10); // nose
+  c.quadraticCurveTo(-30, -19, -20, -22); // forehead
+  c.quadraticCurveTo(-6, -30, 12, -27); // back
+  c.quadraticCurveTo(30, -24, 30, -12); // rump
+  c.quadraticCurveTo(28, -3, 14, -3); // under rump
+  c.quadraticCurveTo(-4, -1, -18, -5); // belly
+  c.quadraticCurveTo(-28, -6, -36, -10); c.fill();
+  // fur strokes
+  c.strokeStyle = 'rgba(40,32,26,.35)'; c.lineWidth = .8;
+  for (let i = 0; i < 16; i++) { const fx = -16 + i * 2.8, fy = -24 + Math.sin(i * 1.7) * 2 + Math.abs(fx) * .05; c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx + 3, fy - 1.5); c.stroke(); }
+  c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.ellipse(4, -22, 16, 3, -.08, 0, 7); c.fill();
+  // near legs
+  leg(-18, g, '#5a4d42'); leg(10, -g, '#5a4d42');
+  // ear: round, thin, pinkish
+  c.fillStyle = '#8f6f68'; c.beginPath(); c.ellipse(-15, -25, 5.6, 6.4, -.3, 0, 7); c.fill();
+  c.fillStyle = '#c99590'; c.beginPath(); c.ellipse(-15.5, -24.5, 3.6, 4.4, -.3, 0, 7); c.fill();
+  // eye with highlight
+  c.fillStyle = '#0b0b0b'; c.beginPath(); c.arc(-24, -16.5, 2.3, 0, 7); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(-24.8, -17.3, .8, 0, 7); c.fill();
+  // nose + whiskers
+  c.fillStyle = '#d58d93'; c.beginPath(); c.arc(-36, -10.5, 2, 0, 7); c.fill();
+  c.strokeStyle = 'rgba(230,225,215,.7)'; c.lineWidth = .6;
+  [[-8, -3], [-10, 0], [-9, 3]].forEach(([dx, dy]) => { c.beginPath(); c.moveTo(-32, -10); c.quadraticCurveTo(-36 + dx * .6, -10 + dy * .6, -32 + dx * 1.6, -10 + dy * 1.4 + Math.sin(t * 12 + ph) * .6); c.stroke(); });
+  c.restore();
+}
+function drawDrain(c, x, y) { c.fillStyle = '#3d3a35'; c.fillRect(x - 26, y - 2, 52, 8); c.fillStyle = '#121110'; for (let i = 0; i < 6; i++) c.fillRect(x - 22 + i * 8, y, 5, 5); c.fillStyle = '#9a9384'; c.fillRect(x - 30, y - 4, 60, 3); }
+function drawCan(c, x, y, lid) {
+  const g = c.createLinearGradient(x - 18, 0, x + 18, 0); g.addColorStop(0, '#2d4a33'); g.addColorStop(.5, '#3f6b48'); g.addColorStop(1, '#22382a');
+  c.fillStyle = g; GT.rr(c, x - 17, y - 46, 34, 46, 3); c.fill(); c.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < 4; i++) c.fillRect(x - 12 + i * 8, y - 40, 2, 36);
+  c.fillStyle = '#fff'; c.font = '800 6px Inter'; c.textAlign = 'center'; c.fillText('DPW', x, y - 22);
+  c.save(); c.translate(x - 18, y - 46); c.rotate(-lid); c.fillStyle = '#1e3324'; GT.rr(c, 0, -5, 38, 6, 2); c.fill(); c.restore();
+}
+function drawVent(c, x, y) { c.fillStyle = '#2a2420'; GT.rr(c, x - 16, y - 20, 32, 18, 3); c.fill(); c.strokeStyle = '#6a6258'; c.lineWidth = 2; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(x - 13 + i * 9, y - 18); c.lineTo(x - 13 + i * 9, y - 4); c.stroke(); } }
+function drawRunner(c, x, y, t, air) {
+  c.save(); c.translate(x, y);
+  const k = air ? .6 : Math.sin(t * 14);
+  c.lineCap = 'round';
+  c.strokeStyle = '#1b2a4a'; c.lineWidth = 9;
+  c.beginPath(); c.moveTo(0, -38); c.lineTo(-10 * k, -16); c.lineTo(-14 * k - 2, 0); c.stroke();
+  c.beginPath(); c.moveTo(0, -38); c.lineTo(10 * k, -16); c.lineTo(14 * k + 2, 0); c.stroke();
+  c.fillStyle = '#d21f3c'; GT.rr(c, -12, -72, 24, 38, 8); c.fill();
+  c.fillStyle = '#fff'; c.font = '900 8px Orbitron'; c.textAlign = 'center'; c.fillText('DC', 0, -50);
+  c.strokeStyle = '#7a4a2a'; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(-8, -66); c.lineTo(-16 + 8 * k, -46); c.stroke(); c.beginPath(); c.moveTo(8, -66); c.lineTo(16 - 8 * k, -46); c.stroke();
+  c.fillStyle = '#7a4a2a'; c.beginPath(); c.arc(0, -84, 12, 0, 7); c.fill();
+  c.fillStyle = '#14171d'; c.beginPath(); c.arc(0, -88, 12, Math.PI, 0); c.fill(); c.fillRect(0, -90, 16, 4);
+  c.fillStyle = '#fff'; c.fillRect(-14 * k - 7, -3, 13, 5); c.fillRect(14 * k - 4, -3, 13, 5);
+  c.restore();
+}
+function jump() { const p = st.p; if (p.y <= 0) { p.vy = 610; GT.sfx('jump'); } else if (p.dbl && !p.used) { p.vy = 520; p.used = true; GT.sfx('jump'); } }
+const level = () => 1 + Math.floor(st.d / 1500);
+function spawnScenery() {
+  const L = level(), kinds = ['drain', 'vent'].concat(L >= 2 ? ['can', 'can'] : []);
+  const k = GT.pick(kinds), pack = L >= 3 && Math.random() < Math.min(.5, .12 * (L - 2)) ? (L >= 5 ? 3 : 2) : 1;
+  st.scen.push({ k, x: GT.W + 60, rats: Math.random() < .85 ? pack : 0, fired: false, lid: 0 });
+  st.gap = GT.rand(.9, 1.8) * Math.max(.55, 1 - L * .07) * (280 / st.sp) + .35;
+}
+GT.boot({
+  id: 'rat-leap', title: 'Rat<br>Leap', kicker: 'GameTraq · runner', bg: '/demo/gametraq/play/assets/rowhouses.jpg', lives: 3, pad: 'jump', padLabel: 'TAP TO JUMP',
+  sub: 'Run the block. The rats are coming out.',
+  goal: 'Run as far as you can. Rats come out of storm drains, trash cans and basement vents — jump them.',
+  how: ['Tap the pad (or anywhere) to jump. On Easy, tap again in the air for a second hop.', 'Rats scurry toward you. Some leap out of trash cans. Later they come in packs.', 'Touch a rat and you lose a heart. You have 3. Distance is your score.'],
+  easy: 'Double jump on', hard: 'Single jump, faster rats',
+  start(diff, opts, saved) {
+    st = saved || { d: 0, sp: diff === 'hard' ? 290 : 240, rats: [], scen: [], gap: 1, p: { y: 0, vy: 0, dbl: diff !== 'hard', used: false, inv: 0 }, t: 0, bonus: 0, lvl: 1 };
+  },
+  padDown: jump, down: jump, key(k, d) { if (d && (k === ' ' || k === 'ArrowUp')) jump(); },
+  update(dt) {
+    st.t += dt; st.d += st.sp * dt; st.sp += dt * (GT.hard ? 5 : 3.5);
+    const L = level(), px = GT.W * .25, mv = st.sp * dt;
+    if (L > st.lvl) { st.lvl = L; GT.fact(FACTS[(L - 2) % FACTS.length], 3, 'BLOCK ' + L + ' · RATS GET BOLDER'); }
+    GT.setScore(Math.floor(st.d / 10) + st.bonus);
+    const p = st.p; p.vy -= 1700 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.vy = 0; p.used = false; }
+    p.inv = Math.max(0, p.inv - dt);
+    if ((st.gap -= dt) <= 0) spawnScenery();
+    st.scen.forEach(o => {
+      o.x -= mv;
+      if (o.k === 'can' && o.fired) o.lid = Math.min(1.2, o.lid + dt * 6);
+      if (!o.fired && o.rats && o.x < GT.W * (.72 + Math.random() * .15)) {
+        o.fired = true;
+        const run = (GT.hard ? 90 : 60) + L * 14;
+        for (let i = 0; i < o.rats; i++) {
+          const r = { x: o.x + i * 44, s: GT.rand(1.25, 1.5) + (L >= 4 && Math.random() < .25 ? .3 : 0), run: run + GT.rand(-15, 25), ph: Math.random() * 6, y: 0, vy: 0, mode: o.k, t: -i * .18 };
+          if (o.k === 'drain') r.y = -30; // rises out of the grate
+          if (o.k === 'can') { r.y = 46; r.vy = 260; r.x = o.x; } // leaps out of the can
+          st.rats.push(r);
+        }
+      }
+    });
+    st.scen = st.scen.filter(o => o.x > -80);
+    st.rats.forEach(r => {
+      r.t += dt; if (r.t < 0) { r.x -= mv; return; }
+      if (r.mode === 'drain' && r.y < 0) { r.y = Math.min(0, r.y + dt * 90); r.x -= mv; return; }
+      if (r.mode === 'can' && (r.y > 0 || r.vy > 0)) { r.vy -= 1300 * dt; r.y = Math.max(0, r.y + r.vy * dt); r.x -= mv + 120 * dt; if (r.y === 0) r.vy = 0; }
+      else r.x -= mv + r.run * dt;
+      const near = Math.abs(r.x - px) < 30 * r.s, low = p.y < 24 * r.s + r.y;
+      if (!r.hit && p.inv <= 0 && near && low && r.y < 40) { r.hit = true; p.inv = 1.2; GT.loseLife(); }
+      if (!r.passed && r.x < px - 34) { r.passed = true; if (!r.hit) { st.bonus += 25; GT.sfx('point'); } }
+    });
+    st.rats = st.rats.filter(r => r.x > -90);
+  },
+  draw(c, W, H) {
+    ground = H - Math.min(H * .22, 150) - 40;
+    if (BG.complete && BG.naturalWidth) { const h = ground + 20, w = h * BG.naturalWidth / BG.naturalHeight, off = (st.d * .5) % w;
+      for (let x = -off; x < W; x += w) c.drawImage(BG, x, 0, w, h); } else { c.fillStyle = '#556'; c.fillRect(0, 0, W, ground); }
+    const dusk = Math.min(.45, (level() - 1) * .06); c.fillStyle = `rgba(10,10,30,${.12 + dusk})`; c.fillRect(0, 0, W, ground);
+    c.fillStyle = '#8c8577'; c.fillRect(0, ground, W, H - ground); c.fillStyle = '#6f695e';
+    for (let x = -(st.d % 60); x < W; x += 60) c.fillRect(x, ground, 2, H - ground);
+    c.fillStyle = '#b5ad9c'; c.fillRect(0, ground, W, 6);
+    st.scen.forEach(o => { if (o.k === 'vent') drawVent(c, o.x, ground); });
+    // rats coming up from drains are clipped at street level
+    st.rats.forEach(r => {
+      if (r.t < 0) return;
+      if (r.mode === 'drain' && r.y < 0) { c.save(); c.beginPath(); c.rect(0, 0, W, ground + 1); c.clip(); drawRat(c, r.x, ground - r.y, r.s, st.t, r.ph, false); c.restore(); }
+      else drawRat(c, r.x, ground - r.y, r.s, st.t, r.ph, true);
+    });
+    st.scen.forEach(o => { if (o.k === 'drain') drawDrain(c, o.x, ground); if (o.k === 'can') drawCan(c, o.x, ground, o.lid); });
+    const p = st.p; if (!(p.inv > 0 && Math.floor(p.inv * 10) % 2)) drawRunner(c, W * .25, ground - p.y, st.t, p.y > 0);
+  },
+  hud: () => [['METERS', Math.floor(st.d / 10)], ['BLOCK', level()]],
+  save: () => st
+});
+window.GT_TEST_PLAY = () => jump();
+window.GT_TEST_SPAWN = () => { st.gap = 99; st.scen.push({ k: 'drain', x: GT.W * .7, rats: 1, fired: false, lid: 0 }, { k: 'can', x: GT.W * .95, rats: 2, fired: false, lid: 0 }); };
+</script></body></html>

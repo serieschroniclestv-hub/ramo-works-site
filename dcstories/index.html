@@ -1636,43 +1636,55 @@
       (function(){
         var slot = document.getElementById('fest-banner-slot');
         if(!slot) return;
+        var homePanel = document.getElementById('panel-map');
         var dismissed = false;
-        var cycleTimer = null;
         var SHOW_MS = 6000, HIDE_MS = 24000;
-        function show(){
-          if(dismissed) return;
-          slot.classList.remove('fb-out');
+        var CYCLE_MS = SHOW_MS + HIDE_MS;
+        var anchor = Date.now();
+        var lastTick = anchor;
+        var heartbeat = null;
+        var isOut = false; // mirrors the slot's fb-out class
+        function setOut(out){
+          if(out === isOut) return;
+          isOut = out;
+          if(out) slot.classList.add('fb-out');
+          else slot.classList.remove('fb-out');
         }
-        function hide(){
-          slot.classList.add('fb-out');
-        }
-        function loop(){
+        function tick(){
           if(dismissed) return;
-          cycleTimer = setTimeout(function(){
-            if(dismissed) return;
-            hide();
-            cycleTimer = setTimeout(function(){
-              if(dismissed) return;
-              show();
-              loop();
-            }, HIDE_MS);
-          }, SHOW_MS);
+          var now = Date.now();
+          var elapsed = now - lastTick;
+          lastTick = now;
+          // Home not on screen: freeze the phase by pushing the anchor
+          // forward, so the cycle resumes exactly where it left off.
+          if(homePanel && homePanel.hidden){ anchor += elapsed; return; }
+          var phase = (now - anchor) % CYCLE_MS;
+          setOut(phase >= SHOW_MS);
+        }
+        function startHeartbeat(){
+          if(heartbeat !== null){ clearInterval(heartbeat); heartbeat = null; }
+          if(dismissed) return;
+          heartbeat = setInterval(tick, 500);
         }
         function restart(){
           if(dismissed) return;
-          if(cycleTimer){ clearTimeout(cycleTimer); cycleTimer = null; }
-          show();
-          loop();
+          anchor = Date.now();
+          lastTick = anchor;
+          setOut(false);
+          startHeartbeat();
         }
         window.__festBannerShow = restart;
+        document.addEventListener('visibilitychange', function(){
+          if(!document.hidden) tick();
+        });
         var closeBtn = document.getElementById('fest-banner-close');
         if(closeBtn) closeBtn.addEventListener('click', function(e){
           if(e && e.stopPropagation) e.stopPropagation();
           dismissed = true;
-          if(cycleTimer){ clearTimeout(cycleTimer); cycleTimer = null; }
-          hide();
+          if(heartbeat !== null){ clearInterval(heartbeat); heartbeat = null; }
+          setOut(true);
         });
-        loop();
+        restart();
       })();
     </script>
     <div class="sponsor-slot" id="sponsor-slot-home">

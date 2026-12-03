@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Record Archer — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script>
+// one new stage photo per round; performer names get added here when Home Rule sends them
+const STAGES = ['stage-group', 'stage-singer', 'stage-band', 'stage-mc', 'stage-tamb', 'stage-keys', 'stage'].map(f => GT.img(`assets/${f}.jpg`));
+const ARTISTS = ['', '', '', '', '', '', ''];
+const LOGO = GT.img('assets/logo-hr-records.png');
+const ARROWS = 10;
+let st, aimP = null;
+function geo() { const W = GT.W, H = GT.H, padTop = H - Math.min(H * .22, 150) - 14; return { tx: W / 2 + st.tdx, ty: Math.max(150, H * .26), R: Math.min(W * .2, 80), bx: W / 2, by: padTop - 78 }; }
+const need = () => (GT.hard ? 900 : 650) + (st.round - 1) * 80;
+function newRound() { st.left = ARROWS; st.rscore = 0; st.wind = GT.rand(-1, 1) * (GT.hard ? 90 : 55) * Math.min(2, 1 + st.round * .15); st.tdx = 0; st.t = 0; st.arrow = null; st.stuck = []; }
+function shoot() {
+  if (!aimP || st.arrow || st.left <= 0) return;
+  const pow = GT.clamp(aimP.p, .15, 1), ang = aimP.a, g = geo(), v = 380 + pow * 520;
+  st.arrow = { x: g.bx, y: g.by - 30, vx: Math.sin(ang) * v, vy: -Math.cos(ang) * v, t: 0 }; st.left--; GT.sfx('shoot'); aimP = null;
+}
+function land(a) {
+  const g = geo(), d = Math.hypot(a.x - g.tx, a.y - g.ty), R = g.R;
+  let pts = 0, lab = 'MISS';
+  if (d < R * .16) { pts = 300; lab = 'LOGO! +300'; } else if (d < R * .45) { pts = 100; lab = 'LABEL +100'; } else if (d < R) { pts = 50; lab = 'EDGE +50'; }
+  if (pts) { st.stuck.push({ dx: a.x - g.tx, dy: a.y - g.ty, ang: Math.atan2(a.vy, a.vx) }); GT.sfx(pts > 100 ? 'win' : 'point'); } else GT.sfx('bad');
+  GT.add(pts); st.rscore += pts; st.pop = { lab, t: 1.1 };
+  st.arrow = null;
+  if (st.left <= 0) setTimeout(endRound, 700);
+}
+function endRound() {
+  if (!GT.running) return;
+  if (st.rscore >= need()) {
+    st.round++; GT.add(200); newRound();
+    GT.fact('NOW ON STAGE' + (ARTISTS[(st.round - 1) % ARTISTS.length] ? ' · ' + ARTISTS[(st.round - 1) % ARTISTS.length] : '') + ' — a new act, a new target. Watch the wind.', 3, 'HOME RULE MUSIC FESTIVAL · ROUND ' + st.round);
+  } else GT.gameOver({ title: 'SET\'S OVER', msg: `Round ${st.round}: ${st.rscore} of ${need()} needed` });
+}
+GT.boot({
+  id: 'record-archer', title: 'Record<br>Archer', kicker: 'GameTraq · Home Rule Music Festival', bg: 'assets/stage-group.jpg', pad: 'steer', padLabel: 'PULL DOWN · AIM · LET GO',
+  sub: 'Shoot for the record over the festival stage.',
+  goal: 'Hit the record target. Score enough in 10 arrows to bring on the next act.',
+  how: ['Put your thumb on the pad and drag down to draw the bow — further down, more power.', 'Slide left or right to aim, then let go to shoot.', 'Power sets how far the arrow flies — it lands at the top of its arc. Wind pushes it sideways.', 'Edge 50 · label 100 · center logo 300.'],
+  easy: 'Light wind', hard: 'Strong wind, moving target',
+  start(diff, opts, saved) {
+    aimP = null;
+    if (saved) { st = saved; st.arrow = null; } else { st = { round: 1, pop: null }; newRound(); }
+  },
+  padDown(x, y) { if (st.arrow || st.left <= 0) return; aimP = { y0: y, p: 0, a: 0 }; },
+  padMove(x, y) { if (!aimP) return; aimP.p = GT.clamp((y - aimP.y0) / 1.2, 0, 1); aimP.a = GT.clamp(x, -1, 1) * .5; },
+  padUp() { if (aimP && aimP.p > .12) shoot(); else aimP = null; },
+  key(k, d) { if (!d) return; if (!aimP) aimP = { y0: 0, p: .6, a: 0 }; if (k === 'ArrowLeft') aimP.a -= .05; if (k === 'ArrowRight') aimP.a += .05; if (k === 'ArrowUp') aimP.p = Math.min(1, aimP.p + .05); if (k === 'ArrowDown') aimP.p = Math.max(.15, aimP.p - .05); if (k === ' ') shoot(); },
+  update(dt) {
+    st.t += dt;
+    if (GT.hard || st.round >= 3) st.tdx = Math.sin(st.t * (.6 + st.round * .08)) * Math.min(GT.W * .28, 30 + st.round * 12);
+    if (st.pop) { st.pop.t -= dt; if (st.pop.t <= 0) st.pop = null; }
+    const a = st.arrow; if (!a) return;
+    a.t += dt; a.vy += 420 * dt; a.vx += st.wind * dt; a.x += a.vx * dt; a.y += a.vy * dt;
+    // the arrow flies "into" the stage: it hits the record plane at the top of its arc
+    if (a.vy >= 0) { land(a); return; }
+    if (a.x < -60 || a.x > GT.W + 60 || a.y < -60) land({ x: -999, y: -999, vx: 1, vy: 1 });
+  },
+  draw(c, W, H) {
+    const img = STAGES[(st.round - 1) % STAGES.length];
+    GT.cover(c, img, 0, 0, W, H, .5, .35) || (c.fillStyle = '#1a1020', c.fillRect(0, 0, W, H));
+    const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,.25)'); gr.addColorStop(.6, 'rgba(0,0,0,.1)'); gr.addColorStop(1, 'rgba(0,0,0,.8)'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    const g = geo();
+    // festival tag
+    c.fillStyle = '#d21f3c'; GT.rr(c, 12, 62, Math.min(W - 24, 300), 22, 6); c.fill(); c.fillStyle = '#fff'; c.font = '900 10px Orbitron'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText('HOME RULE MUSIC FESTIVAL · ROUND ' + st.round, 20, 73);
+    // record target
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.arc(g.tx + 4, g.ty + 6, g.R, 0, 7); c.fill();
+    c.fillStyle = '#111'; c.beginPath(); c.arc(g.tx, g.ty, g.R, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.12)'; for (let r = g.R * .5; r < g.R; r += 4) { c.beginPath(); c.arc(g.tx, g.ty, r, 0, 7); c.stroke(); }
+    c.fillStyle = '#d21f3c'; c.beginPath(); c.arc(g.tx, g.ty, g.R * .45, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(g.tx, g.ty, g.R * .16 + 2, 0, 7); c.fill();
+    if (LOGO.complete && LOGO.naturalWidth) { const s = g.R * .3; c.drawImage(LOGO, g.tx - s / 2, g.ty - s / 2, s, s); }
+    c.fillStyle = '#fff'; c.font = `900 ${g.R * .1}px Inter`; c.textAlign = 'center'; c.fillText('HOME RULE', g.tx, g.ty - g.R * .27); c.fillText('RECORDS', g.tx, g.ty + g.R * .31);
+    st.stuck.forEach(s => drawArrow(c, g.tx + s.dx, g.ty + s.dy, s.ang, .8));
+    // wind
+    c.fillStyle = '#fff'; c.font = '800 11px Inter'; c.textAlign = 'right'; c.fillText('WIND ' + (st.wind < 0 ? '←' : '→') + ' ' + Math.round(Math.abs(st.wind) / 10), W - 14, 73);
+    // aim guide (Easy shows a longer dotted path)
+    if (aimP && aimP.p > .05) { const v = 380 + GT.clamp(aimP.p, .15, 1) * 520; let x = g.bx, y = g.by - 30, vx = Math.sin(aimP.a) * v, vy = -Math.cos(aimP.a) * v;
+      c.fillStyle = 'rgba(255,210,63,.8)'; const n = GT.hard ? 6 : 40; for (let i = 0; i < n && vy < 0; i++) { for (let k = 0; k < 4; k++) { vy += 420 * .012; vx += st.wind * .012; x += vx * .012; y += vy * .012; } c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); } }
+    // bow
+    const pull = aimP ? aimP.p : 0, ang = aimP ? aimP.a : 0;
+    c.save(); c.translate(g.bx, g.by); c.rotate(ang);
+    c.strokeStyle = '#8a5a2a'; c.lineWidth = 6; c.beginPath(); c.arc(0, 10, 46, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+    const ex = 46 * Math.cos(Math.PI * 1.15), ey = 10 + 46 * Math.sin(Math.PI * 1.15);
+    c.strokeStyle = '#eee'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ex, ey); c.lineTo(0, ey + 6 + pull * 34); c.lineTo(-ex, ey); c.stroke();
+    if (!st.arrow && st.left > 0) drawArrow(c, 0, ey - 30 + pull * 34, -Math.PI / 2, 1);
+    c.restore();
+    if (st.arrow) drawArrow(c, st.arrow.x, st.arrow.y, Math.atan2(st.arrow.vy, st.arrow.vx), Math.max(.55, 1 - st.arrow.t * .6));
+    // arrows left
+    for (let i = 0; i < ARROWS; i++) { c.fillStyle = i < st.left ? '#ffd23f' : 'rgba(255,255,255,.2)'; c.fillRect(14 + i * 9, g.by + 12, 5, 20); }
+    c.fillStyle = '#fff'; c.font = '800 11px Inter'; c.textAlign = 'right'; c.fillText(`ROUND ${st.rscore} / ${need()}`, W - 14, g.by + 24);
+    if (st.pop) { c.globalAlpha = Math.min(1, st.pop.t * 2); c.fillStyle = st.pop.lab === 'MISS' ? '#ff5d6c' : '#ffd23f'; c.font = '900 26px Orbitron'; c.textAlign = 'center'; c.fillText(st.pop.lab, W / 2, g.ty + g.R + 36); c.globalAlpha = 1; }
+  },
+  hud: () => [['ROUND', st.round], ['ARROWS', st.left]],
+  save: () => st
+});
+function drawArrow(c, x, y, a, s) { c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s);
+  c.strokeStyle = '#d9c7a0'; c.lineWidth = 3; c.beginPath(); c.moveTo(-34, 0); c.lineTo(0, 0); c.stroke();
+  c.fillStyle = '#ccc'; c.beginPath(); c.moveTo(4, 0); c.lineTo(-5, -4); c.lineTo(-5, 4); c.fill();
+  c.fillStyle = '#d21f3c'; c.beginPath(); c.moveTo(-34, 0); c.lineTo(-40, -5); c.lineTo(-28, 0); c.lineTo(-40, 5); c.fill(); c.restore(); }
+window.GT_TEST_PLAY = () => { aimP = { y0: 0, p: .7, a: 0 }; shoot(); };
+</script></body></html>

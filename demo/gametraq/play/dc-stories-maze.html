@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>DC Stories Maze — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+</head><body>
+<script src="gt.js"></script>
+<script src="maze.js"></script>
+<script>
+// U Street area: streets on even tiles. West→east: 16th, 14th, 13th, 11th, 9th, 7th. North→south: W, V, U, T, S, R.
+const N = 11, VSTREETS = ['16TH', '14TH', '13TH', '11TH', '9TH', '7TH'], HSTREETS = ['W ST', 'V ST', 'U ST', 'T ST', 'S ST', 'R ST'];
+const PINS = [
+  { c: 10, r: 6, name: 'Howard Theatre', fact: 'Opened in 1910 — one of the first big theaters in the country built for Black audiences.' },
+  { c: 5, r: 4, name: 'Lincoln Theatre', fact: 'Opened in 1922, when U Street was called "Black Broadway."' },
+  { c: 6, r: 5, name: 'True Reformer Building', fact: 'Built in 1903 for the Grand United Order of True Reformers, designed by Black architect John A. Lankford.' },
+  { c: 4, r: 7, name: 'Whitelaw Hotel', fact: 'Opened in 1919 by John Whitelaw Lewis as a first-class hotel for Black travelers during segregation.' },
+  { c: 6, r: 3, name: 'Bohemian Caverns', fact: 'Opened in 1926 as the Crystal Caverns — an underground jazz club where Duke Ellington played.' },
+  { c: 5, r: 6, name: 'Thurgood Marshall Center', fact: 'Once the 12th Street YMCA, home of the first YMCA chapter for African Americans, founded by Anthony Bowen.' },
+  { c: 7, r: 4, name: 'African American Civil War Memorial', fact: 'Dedicated in 1998; its walls list more than 209,000 U.S. Colored Troops.' },
+  { c: 9, r: 2, name: '9:30 Club', fact: 'Moved to V Street in 1996, into the old WUST Radio Music Hall.' }
+];
+const MODES = {
+  story: { time: [150, 110], trucks: [2, 3], blocks: 9, label: 'STORY RUN' },
+  rush: { time: [95, 70], trucks: [2, 3], blocks: 5, label: 'RUSH HOUR' },
+  getaway: { time: [0, 0], trucks: [3, 4], blocks: 8, label: 'GETAWAY' }
+};
+let st, g = {}, sw = null;
+const road = (c, r) => c >= 0 && r >= 0 && c < N && r < N && (c % 2 === 0 || r % 2 === 0);
+const blocked = (c, r) => st.blocks.some(b => b.c === c && b.r === r);
+const open = (c, r) => road(c, r) && !blocked(c, r);
+const mode = () => MODES[GT.opts.mode || 'story'];
+function geo() { const W = GT.W, H = GT.H, top = 112, bot = Math.min(H * .22, 150) + 22; const t = Math.min((W - 16) / N, (H - top - bot) / N); g = { t, ox: (W - t * N) / 2, oy: top + ((H - top - bot) - t * N) / 2 }; }
+function place() {
+  st.p = { x: 0, y: 10, dir: [0, 0], next: null, sp: 4.4 };
+  const n = mode().trucks[GT.hard ? 1 : 0], sp = (GT.hard ? 3.7 : 3.1) * (GT.opts.mode === 'getaway' ? 1.1 : 1);
+  st.trucks = [[10, 0], [10, 10], [0, 0], [6, 0]].slice(0, n).map(([x, y], i) => ({ x, y, dir: [0, 0], sp, delay: 1 + i * 1.5 }));
+}
+const chase = Maze.chooser(open, e => [st.p.x, st.p.y], GT.hard ? .1 : .3);
+function addBlock() {
+  for (let k = 0; k < 30; k++) {
+    const c = Math.random() * N | 0, r = Math.random() * N | 0;
+    if (!road(c, r) || (c % 2 === 0 && r % 2 === 0)) continue;              // mid-block segments only
+    if (Math.hypot(c - st.p.x, r - st.p.y) < 3 || st.pins.some(p => p.c === c && p.r === r) || blocked(c, r)) continue;
+    if (st.trucks.some(t => Math.round(t.x) === c && Math.round(t.y) === r)) continue;
+    st.blocks.push({ c, r, t: GT.rand(8, 14) }); return;
+  }
+}
+GT.boot({
+  id: 'dc-stories-maze', title: 'DC Stories<br>Maze', kicker: 'GameTraq · U Street', bg: 'assets/u-street-metro.jpg', lives: 3, pad: 'steer', padLabel: 'DRAG TO STEER',
+  sub: 'Drive U Street, 16th to 7th, R to W. Reach the stories. Don\'t get towed.',
+  goal: 'Reach all 8 gold pins — real U Street places — before the clock runs out.',
+  how: ['Drag on the pad (or swipe) to turn at the next corner.', 'Tow trucks chase you. Orange roadblocks close streets — find another way.', 'Each gold pin tells its story. The blue pin is a Home Rule partner bonus.', 'Get towed and you lose a heart. You have 3.'],
+  easy: 'More time, 2 tow trucks', hard: 'Less time, 3 tow trucks',
+  options: [{ key: 'mode', label: 'PICK A MODE', choices: [{ v: 'story', label: 'STORY RUN', desc: 'All 8 places in time' }, { v: 'rush', label: 'RUSH HOUR', desc: 'Same places, short clock' }, { v: 'getaway', label: 'GETAWAY', desc: 'Survive — pins keep coming' }] }],
+  start(diff, opts, saved) {
+    geo();
+    if (saved) { st = saved; return; }
+    st = { blocks: [], blockT: 3, partner: null, partnerT: 12, reached: 0, t: 0, clock: mode().time[GT.hard ? 1 : 0] };
+    st.pins = GT.opts.mode === 'getaway' ? [{ ...GT.pick(PINS) }] : PINS.map(p => ({ ...p }));
+    place();
+  },
+  resize() { geo(); },
+  padMove(x, y) { Maze.steer(st.p, x, y); },
+  down(x, y) { sw = [x, y]; }, up(x, y) { if (!sw) return; const dx = x - sw[0], dy = y - sw[1]; sw = null; if (Math.hypot(dx, dy) > 20) Maze.steer(st.p, dx, dy); },
+  key(k, d) { if (d) Maze.key(st.p, k); },
+  update(dt) {
+    st.t += dt;
+    const getaway = GT.opts.mode === 'getaway';
+    if (!getaway) { st.clock -= dt; if (st.clock <= 0) { GT.gameOver({ title: 'OUT OF TIME', msg: `${st.reached} of 8 places reached` }); return; } }
+    else if (Math.floor(st.t) > Math.floor(st.t - dt)) GT.add(5);
+    // roadblocks come and go
+    st.blocks.forEach(b => b.t -= dt); st.blocks = st.blocks.filter(b => b.t > 0);
+    if ((st.blockT -= dt) <= 0) { if (st.blocks.length < mode().blocks) addBlock(); st.blockT = GT.rand(2, 4); }
+    // partner pin
+    if (!st.partner && (st.partnerT -= dt) <= 0) { for (let k = 0; k < 20; k++) { const c = Math.random() * N | 0, r = Math.random() * N | 0; if (open(c, r) && Math.hypot(c - st.p.x, r - st.p.y) > 4) { st.partner = { c, r, t: 12 }; break; } } }
+    if (st.partner && (st.partner.t -= dt) <= 0) { st.partner = null; st.partnerT = GT.rand(12, 20); }
+    const p = st.p;
+    Maze.move(p, dt, open, null, (e, c, r) => {
+      const i = st.pins.findIndex(q => q.c === c && q.r === r);
+      if (i >= 0) { const pin = st.pins[i]; st.pins.splice(i, 1); st.reached++; GT.add(250); GT.sfx('point'); GT.fact(pin.fact, 4, pin.name.toUpperCase());
+        if (getaway) { const next = GT.pick(PINS.filter(q => q.name !== pin.name)); st.pins.push({ ...next }); }
+        else if (!st.pins.length) { GT.add(Math.round(st.clock) * 10); GT.gameOver({ win: true, title: 'ALL 8 STORIES!', msg: `${Math.round(st.clock)}s left on the clock` }); } }
+      if (st.partner && st.partner.c === c && st.partner.r === r) { st.partner = null; st.partnerT = GT.rand(14, 22); GT.add(150); GT.sfx('win'); GT.fact('WHUR 96.3 — Howard University\'s radio station since 1971.', 3, 'PARTNER PIN · +150'); }
+    });
+    // a roadblock that drops on the player's current street can't trap them: it never spawns within 3 tiles
+    for (const tr of st.trucks) {
+      if (tr.delay > 0) { tr.delay -= dt; continue; }
+      Maze.move(tr, dt, open, chase);
+      if (Math.hypot(tr.x - p.x, tr.y - p.y) < .6) { GT.sfx('die'); GT.fact('Towed! Back to 16th & R.', 1.6, 'TOW TRUCK'); if (GT.loseLife() > 0) place(); return; }
+    }
+  },
+  draw(c, W, H) {
+    c.fillStyle = '#14171d'; c.fillRect(0, 0, W, H);
+    const { t, ox, oy } = g, now = performance.now() / 1000;
+    // blocks fill the ground; streets are narrower bands, like an aerial map
+    c.fillStyle = '#4a3b30'; c.fillRect(ox, oy, t * N, t * N);
+    for (let r = 1; r < N; r += 2) for (let k = 1; k < N; k += 2) {
+      const x = ox + (k - .2) * t, y = oy + (r - .2) * t, w = t * 1.4;
+      for (let i = 0; i < 4; i++) { c.fillStyle = ['#7a4a3a', '#5a5f66', '#8a5a40', '#6e3f33'][(i + k + r) % 4]; c.fillRect(x + (i % 2) * w / 2 + 1, y + (i >> 1) * w / 2 + 1, w / 2 - 2, w / 2 - 2); }
+      c.fillStyle = '#2e6b3f'; c.beginPath(); c.arc(x + w * .5, y + w * .5, t * .16, 0, 7); c.fill(); }
+    c.fillStyle = '#3a3d42';
+    for (let i = 0; i < N; i += 2) { c.fillRect(ox, oy + (i + .2) * t, N * t, t * .6); c.fillRect(ox + (i + .2) * t, oy, t * .6, N * t); }
+    c.strokeStyle = 'rgba(255,210,63,.35)'; c.setLineDash([t * .2, t * .2]); c.lineWidth = 1;
+    for (let i = 0; i < N; i += 2) { c.beginPath(); c.moveTo(ox, oy + (i + .5) * t); c.lineTo(ox + N * t, oy + (i + .5) * t); c.moveTo(ox + (i + .5) * t, oy); c.lineTo(ox + (i + .5) * t, oy + N * t); c.stroke(); }
+    c.setLineDash([]);
+    // street names
+    c.font = `800 ${Math.max(7, t * .26)}px Inter`; c.fillStyle = 'rgba(255,255,255,.55)'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    HSTREETS.forEach((n, i) => { c.fillStyle = '#0f6b3a'; GT.rr(c, ox + .95 * t, oy + (i * 2 + .3) * t, t * 1.1, t * .4, 3); c.fill(); c.fillStyle = '#fff'; c.fillText(n, ox + 1.5 * t, oy + (i * 2 + .5) * t); });
+    VSTREETS.forEach((n, i) => { c.save(); c.translate(ox + (i * 2 + .5) * t, oy + 9.5 * t); c.rotate(-Math.PI / 2); c.fillStyle = '#0f6b3a'; GT.rr(c, -t * .5, -t * .2, t, t * .4, 3); c.fill(); c.fillStyle = '#fff'; c.fillText(n, 0, 0); c.restore(); });
+    // roadblocks
+    st.blocks.forEach(b => { const x = ox + b.c * t, y = oy + b.r * t; c.fillStyle = '#ff8c1a'; c.fillRect(x + t * .1, y + t * .35, t * .8, t * .3);
+      c.fillStyle = '#fff'; for (let i = 0; i < 3; i++) c.fillRect(x + t * (.15 + i * .26), y + t * .35, t * .1, t * .3); });
+    // pins
+    const pin = (x, y, col) => { c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(x, y + t * .3, t * .2, t * .07, 0, 0, 7); c.fill();
+      const b = Math.sin(now * 4) * 2; c.fillStyle = col; c.beginPath(); c.arc(x, y - t * .15 + b, t * .24, Math.PI * .85, Math.PI * 2.15); c.lineTo(x, y + t * .3); c.fill();
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y - t * .15 + b, t * .09, 0, 7); c.fill(); };
+    st.pins.forEach(q => pin(ox + (q.c + .5) * t, oy + (q.r + .5) * t, '#ffd23f'));
+    if (st.partner) pin(ox + (st.partner.c + .5) * t, oy + (st.partner.r + .5) * t, '#2a9df4');
+    // tow trucks
+    st.trucks.forEach(tr => vehicle(c, ox + (tr.x + .5) * t, oy + (tr.y + .5) * t, tr.dir, t, '#f2c12e', true));
+    vehicle(c, ox + (st.p.x + .5) * t, oy + (st.p.y + .5) * t, st.p.dir, t, '#d21f3c', false);
+    // goal + clock
+    const getaway = GT.opts.mode === 'getaway';
+    c.fillStyle = 'rgba(8,12,24,.85)'; GT.rr(c, 12, 64, W - 24, 40, 10); c.fill();
+    c.fillStyle = '#ffd23f'; c.font = '900 10px Orbitron'; c.textAlign = 'left'; c.fillText(mode().label, 22, 78);
+    c.fillStyle = '#fff'; c.font = '700 12px Inter'; c.fillText(getaway ? `Places reached: ${st.reached} · survive the tow trucks` : `Reach all 8 places · ${st.reached} of 8 reached`, 22, 94);
+    if (!getaway) { const tmax = mode().time[GT.hard ? 1 : 0]; c.fillStyle = 'rgba(255,255,255,.15)'; c.fillRect(g.ox, g.oy + N * t + 6, N * t, 6); c.fillStyle = st.clock < 15 ? '#d21f3c' : '#ffd23f'; c.fillRect(g.ox, g.oy + N * t + 6, N * t * Math.max(0, st.clock / tmax), 6); }
+  },
+  hud: () => [[GT.opts.mode === 'getaway' ? 'TIME' : 'CLOCK', Math.max(0, Math.ceil(GT.opts.mode === 'getaway' ? st.t : st.clock)) + 's'], ['PLACES', st.reached]],
+  save: () => st
+});
+function vehicle(c, x, y, dir, t, col, tow) {
+  const a = Math.atan2(dir[1], dir[0] || (dir[1] ? 0 : 1)); c.save(); c.translate(x, y); c.rotate(a);
+  c.fillStyle = 'rgba(0,0,0,.35)'; GT.rr(c, -t * .36 + 2, -t * .22 + 3, t * .72, t * .44, 5); c.fill();
+  c.fillStyle = col; GT.rr(c, -t * .36, -t * .22, t * .72, t * .44, 5); c.fill();
+  c.fillStyle = 'rgba(150,200,235,.9)'; c.fillRect(t * .06, -t * .17, t * .14, t * .34);
+  if (tow) { c.fillStyle = '#222'; c.fillRect(-t * .36, -t * .05, -t * .16, t * .1); c.fillStyle = '#ff8c1a'; c.fillRect(-t * .05, -t * .2, t * .08, t * .4); }
+  c.restore();
+}
+window.GT_TEST_PLAY = () => { st.p.next = [0, -1]; };
+window.GT_TEST_MAP = () => { const s = Maze.reachable(N, N, road, 0, 10); return { reach: s.size, pinsOnRoad: PINS.every(p => road(p.c, p.r)) }; };
+</script></body></html>

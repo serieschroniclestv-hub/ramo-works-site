@@ -1,17 +1,17 @@
 /* GameTraq shared game shell. Tokens from the DC Stories look (AGENTS.md design standard). */
-:root{--ink:#14171d;--red:#d21f3c;--gold:#c98a00;--gold-hi:#ffd23f;--green:#1f7a4a;--paper:#f4efe6;--card:#fff;--muted:#9aa3b5}
+:root{--fest-h:calc(env(safe-area-inset-top, 0px) + 54px);--ink:#14171d;--red:#d21f3c;--gold:#c98a00;--gold-hi:#ffd23f;--green:#1f7a4a;--paper:#f4efe6;--card:#fff;--muted:#9aa3b5}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}
 #gt{position:fixed;inset:0;overflow:hidden}
-#stage{position:absolute;inset:0}
+#stage{position:absolute;top:var(--fest-h);left:0;right:0;bottom:0}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* score readout ON the board: stats along the top over a soft dark fade (Snake's approved style) */
-.hud{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;gap:16px;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) 56px 26px 14px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:auto;font-family:Orbitron,monospace;font-weight:900;font-size:15px;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.5)}
+.hud{position:absolute;left:0;right:0;top:var(--fest-h);z-index:20;display:flex;gap:16px;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) 56px 26px 14px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:auto;font-family:Orbitron,monospace;font-weight:900;font-size:15px;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.5)}
 .hud .it small{display:block;font-size:8.5px;letter-spacing:.18em;opacity:.78;margin-bottom:1px}
 .hud .hearts{color:#ff4d5e;letter-spacing:2px}.hud .hearts i{font-style:normal;opacity:.25}
-.mbtn{position:absolute;z-index:30;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;padding:0}
+.mbtn{position:absolute;z-index:30;top:calc(var(--fest-h) + 8px);right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;padding:0}
 .mbtn.off{opacity:.55;text-decoration:line-through}
-.ov{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 54px) 18px calc(env(safe-area-inset-bottom) + 22px);gap:10px;background:linear-gradient(180deg,rgba(10,8,18,.55),rgba(10,8,18,.25) 35%,rgba(10,8,18,.94) 70%);overflow:auto}
+.ov{position:absolute;inset:var(--fest-h) 0 0 0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 54px) 18px calc(env(safe-area-inset-bottom) + 22px);gap:10px;background:linear-gradient(180deg,rgba(10,8,18,.55),rgba(10,8,18,.25) 35%,rgba(10,8,18,.94) 70%);overflow:auto}
 .ov.center{justify-content:center;background:rgba(10,8,18,.82)}
 .ov[hidden]{display:none}
 .kicker{font:800 11px Inter,sans-serif;letter-spacing:.22em;color:var(--gold-hi);text-transform:uppercase}
@@ -31,7 +31,7 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 .big:active{transform:translateY(3px);box-shadow:0 3px 0 #145233}
 .note{font-size:11px;opacity:.7;text-align:center;max-width:440px}
 .score-big{font:900 46px Orbitron,monospace;color:var(--gold-hi)}
-.toast{position:absolute;z-index:35;left:14px;right:14px;top:calc(env(safe-area-inset-top) + 58px);margin:auto;max-width:460px;background:rgba(8,12,24,.9);border:1px solid var(--gold-hi);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.4;font-weight:600;transition:opacity .3s;pointer-events:none}
+.toast{position:absolute;z-index:35;left:14px;right:14px;top:calc(var(--fest-h) + 58px);margin:auto;max-width:460px;background:rgba(8,12,24,.9);border:1px solid var(--gold-hi);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.4;font-weight:600;transition:opacity .3s;pointer-events:none}
 .toast b{display:block;color:var(--gold-hi);font:900 10px Orbitron,monospace;letter-spacing:.12em;margin-bottom:2px}
 .toast[hidden]{display:none}
 .qcard{width:100%;max-width:460px;background:#fff;color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
@@ -46,3 +46,17 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 .land .pad{height:min(30vh,140px);width:min(46vw,380px)}
 .zone{position:absolute;z-index:14;bottom:calc(env(safe-area-inset-bottom) + 14px);font:800 11px Inter,sans-serif;letter-spacing:.16em;color:#fff;opacity:.75;text-shadow:0 1px 3px #000;pointer-events:none}
 .credit{position:absolute;z-index:12;right:6px;bottom:2px;font-size:8px;opacity:.5;pointer-events:none}
+
+/* Home Rule Festival + sponsor banner: slim strip at the very top of every game; game content starts below it */
+#festbar{position:absolute;top:0;left:0;right:0;height:var(--fest-h);z-index:55;background:#0d2136;border-bottom:2px solid var(--gold);overflow:hidden}
+.fbar-card{position:absolute;left:0;right:0;bottom:0;top:env(safe-area-inset-top,0px);display:flex;align-items:center;gap:9px;padding:4px 12px;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.fbar-card.fbar-on{opacity:1;pointer-events:auto}
+.fbar-logo{height:38px;width:auto;max-width:66px;object-fit:contain;background:var(--paper);border-radius:7px;padding:2px;flex:none}
+.fbar-txt{min-width:0;flex:1}
+.fbar-t1{font:900 12.5px Archivo,Inter,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbar-t2{font-size:10px;color:#dbe7f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.fbar-link{display:inline-block;font-size:10px;font-weight:700;color:var(--gold-hi);text-decoration:underline;margin-top:1px;white-space:nowrap}
+.fbar-kick{font:800 8.5px Inter,sans-serif;letter-spacing:.18em;color:var(--gold-hi);text-transform:uppercase;margin-bottom:1px}
+.fbar-fact{font-size:10.5px;line-height:1.28;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fbar-mark{flex:none;min-width:66px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:.12em;color:#fff;line-height:1.2}
+.fbar-mark span{display:block;font-family:Inter,sans-serif;font-size:7px;letter-spacing:.3em;color:var(--gold-hi);margin-top:2px}

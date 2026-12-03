@@ -93,7 +93,7 @@
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
   function layout() {
-    W = root.clientWidth; H = root.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = stage ? stage.clientWidth : root.clientWidth; H = stage ? stage.clientHeight : root.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
     root.classList.toggle('land', W > H);
     if (canvas) { canvas.width = W * dpr | 0; canvas.height = H * dpr | 0; ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0); }
     if (G && G.resize) G.resize(W, H);
@@ -163,7 +163,7 @@
   function begin(saved) {
     Audio.unlock();
     ovStart.hidden = true; ovOver.hidden = true; ovPause.hidden = true;
-    over = false; paused = false; running = true; asking = false; started = true;
+    over = false; paused = false; root.classList.remove('gt-paused'); running = true; asking = false; started = true;
     if (saved) { diff = saved.diff; opts = saved.opts || {}; score = saved.score || 0; lives = saved.lives; }
     else { score = 0; lives = G.lives || 0; store.del(saveKey()); }
     layout();
@@ -177,12 +177,12 @@
   // ---------- pause / resume ----------
   function pause() {
     if (!running || over || paused || asking) return;
-    paused = true; persist(); Audio.stop();
+    paused = true; root.classList.add('gt-paused'); persist(); Audio.stop();
     ovPause.innerHTML = `<div class="kicker">${esc(G.title.replace(/<[^>]+>/g, ' '))}</div><div class="ttl">PAUSED</div><div class="sub">Your spot and your score are saved.</div>
       <button class="big" type="button" data-act="go">▶ KEEP PLAYING</button><button class="big alt" type="button" data-act="leave">SAVE &amp; LEAVE</button>`;
     ovPause.hidden = false;
   }
-  function unpause() { paused = false; ovPause.hidden = true; last = 0; if (!G.noMusic) Audio.start(); }
+  function unpause() { paused = false; root.classList.remove('gt-paused'); ovPause.hidden = true; last = 0; if (!G.noMusic) Audio.start(); }
 
   // ---------- game over ----------
   function gameOver(o = {}) {
@@ -244,6 +244,15 @@
       G = game;
       document.title = (G.title.replace(/<[^>]+>/g, ' ') + ' — GameTraq');
       root = el('div'); root.id = 'gt'; document.body.appendChild(root);
+      // Home Rule Festival + sponsor banner: one slim rotating strip at the very top of every game
+      const fest = el('div'); fest.id = 'festbar'; fest.setAttribute('aria-label', 'Home Rule Music Festival and sponsors');
+      fest.innerHTML =
+        '<div class="fbar-card fbar-on"><img class="fbar-logo" src="assets/logo-hrmf.png" alt="Home Rule"><div class="fbar-txt"><div class="fbar-t1">Home Rule Music Festival</div><div class="fbar-t2">June 19, 2027 \u00b7 The Parks at Walter Reed</div><a class="fbar-link" href="https://ramoworks.com/dcstories">Learn more \u00b7 Be a vendor \u00b7 Become a sponsor</a></div></div>' +
+        '<div class="fbar-card"><img class="fbar-logo" src="assets/logo-ledos.png" alt="Ledo Pizza"><div class="fbar-txt"><div class="fbar-kick">Ledo Pizza \u00b7 Georgia Ave</div><div class="fbar-fact">Ledo Pizza has been Maryland\u2019s square-pizza original since 1955 \u2014 they say corners are meant to be cut.</div></div></div>' +
+        '<div class="fbar-card"><div class="fbar-mark">EATON HOTEL<span>WASHINGTON DC</span></div><div class="fbar-txt"><div class="fbar-kick">Eaton DC</div><div class="fbar-fact">Eaton DC \u2014 the downtown hotel built around art, radio and community.</div></div></div>';
+      root.appendChild(fest);
+      const fbCards = fest.children; let fbI = 0;
+      setInterval(() => { if (document.hidden || root.classList.contains('gt-paused')) return; fbCards[fbI].classList.remove('fbar-on'); fbI = (fbI + 1) % fbCards.length; fbCards[fbI].classList.add('fbar-on'); }, 6000);
       stage = el('div'); stage.id = 'stage'; root.appendChild(stage);
       if (G.canvas !== false) { canvas = el('canvas'); stage.appendChild(canvas); ctx2d = canvas.getContext('2d'); }
       hud = el('div', 'hud'); root.appendChild(hud);

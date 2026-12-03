@@ -3,28 +3,85 @@
 <title>Go-Go Breakout — GameTraq</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="gt.css">
+<style>
+  #bkVenueBtn{margin-top:2px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;padding:11px 18px;font:800 13px Inter,sans-serif;letter-spacing:.08em;cursor:pointer}
+  #bkVenueLine{font:600 11.5px Inter,sans-serif;color:rgba(255,255,255,.75);text-align:center;max-width:340px}
+  #bkSetup{position:fixed;inset:0;z-index:200;background:#0f1422;color:#fff;display:none;flex-direction:column;gap:10px;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 18px);overflow:auto;font-family:Inter,sans-serif}
+  #bkSetup.open{display:flex}
+  #bkSetup .su-top span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9aa3b5;font-weight:800}
+  #bkSetup .su-top b{font-family:Orbitron,monospace;font-size:21px;display:block;margin-top:2px}
+  #bkSetup label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9aa3b5;margin-bottom:5px}
+  #bkSetup input[type=text],#bkSetup input[type=number]{width:100%;background:#1a2236;border:1px solid #2c3a58;border-radius:10px;padding:11px 12px;font-size:15px;font-weight:600;color:#fff}
+  #bkSetup .su-logo{display:flex;align-items:center;gap:10px;background:#1a2236;border:1px solid #2c3a58;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#c9d1e0}
+  #bkSetup .su-logo img{height:38px;max-width:130px;object-fit:contain;border-radius:5px;background:#fff;padding:2px}
+  #bkSetup .su-logo button{margin-left:auto;background:none;border:1px solid #2c3a58;color:#c9d1e0;border-radius:8px;padding:7px 10px;font:700 12px Inter,sans-serif;cursor:pointer}
+  #bkSetup .seg{display:grid;gap:6px}
+  #bkSetup .seg button{background:#1a2236;border:1px solid #2c3a58;color:#c9d1e0;border-radius:10px;padding:10px 8px;font:800 12.5px Inter,sans-serif;cursor:pointer;text-align:left}
+  #bkSetup .seg button[aria-pressed=true]{background:#f5b921;color:#1a1204;border-color:#f5b921}
+  #bkSetup .seg button span{display:block;font-weight:600;font-size:11px;opacity:.75;margin-top:2px}
+  #bkSetup .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #bkSetup .save{background:#f5b921;color:#1a1204;border:0;border-radius:12px;padding:14px;font:900 16px Inter,sans-serif;cursor:pointer;margin-top:4px}
+  #bkSetup .close{background:none;border:1px solid #2c3a58;color:#c9d1e0;border-radius:12px;padding:12px;font:800 13px Inter,sans-serif;cursor:pointer}
+  #bkSetup .note{font-size:11.5px;color:#9aa3b5;text-align:center;margin:0}
+</style>
 </head><body>
 <script src="gt.js"></script>
 <script>
-const LOGOS = ['logo-ledos', 'logo-hr-records', 'logo-wpfw', 'logo-whur', 'logo-events-dc', 'logo-capitalbop'].map(f => GT.img(`assets/${f}.png`));
+/* Sponsor-wall Breakout — the wall is painted with logos (Omar's design,
+   approved picture: demo/gametraq/new/breakout.html).
+   Wall styles, picked per venue on the Venue Setup screen:
+     mix    — every brick is a sponsor logo tile
+     venue  — the venue's own logo painted across the whole wall
+     rotate — one sponsor painted across the wall, a new one on every wall
+   A venue can put a prize on a wall: clear it and the player gets a claim
+   code that lasts 15 minutes. Codes given out are counted per night. */
+const A = 'assets/';
+const MIX = ['logo-easyday', 'logo-ledos', 'logo-hr-records', 'logo-wpfw', 'logo-whur', 'logo-events-dc', 'logo-capitalbop'].map(f => GT.img(A + f + '.png'));
+const WALLS = ['logo-hrmf', 'logo-ledos', 'logo-easyday', 'logo-hr-records', 'logo-wpfw', 'logo-whur', 'logo-events-dc', 'logo-capitalbop', 'logo-monumental', 'logo-aarp-dc'].map(f => GT.img(A + f + '.png'));
 const BG = GT.img('assets/stage-band.jpg');
 const ROWS = 6, COLS = 6, ROWCOL = ['#d21f3c', '#e06a1a', '#c98a00', '#1f7a4a', '#2a5bd7', '#8a3ab9'];
+const VKEY = 'gt_breakout_venue_v1', CKEY = 'gt_breakout_claims_v1';
+const vDef = { name: '', logo: null, wall: 'mix', prizeOn: false, prizeText: 'Free drink', prizeWall: 3, prizeLimit: 10 };
+function vGet() { return Object.assign({}, vDef, GT.store.get(VKEY, {})); }
+function vSet(v) { GT.store.set(VKEY, v); }
+let vCache = vGet();
+let venueImg = null;
+function loadVenueImg() { vCache = vGet(); venueImg = vCache.logo ? GT.img(vCache.logo) : null; }
+loadVenueImg();
+function tonight() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function claims() { const c = GT.store.get(CKEY, null); return (c && c.date === tonight()) ? c : { date: tonight(), codes: [] }; }
+function wallLogo(level) {
+  const v = vCache;
+  if (v.wall === 'venue') return (venueImg && venueImg.complete && venueImg.naturalWidth) ? venueImg : WALLS[0];
+  return WALLS[(level - 1) % WALLS.length];
+}
 let st, g = {}, target = null;
 function geo() {
-  const W = GT.W, H = GT.H, top = 80, bw = Math.min(W - 16, 560) / COLS;
-  g = { bw, bh: Math.min(34, bw * .55), bx: (W - bw * COLS) / 2, by: top, pw: Math.min(W * .26, 130) * (GT.hard ? .8 : 1), py: H - Math.min(H * .22, 150) - 42 };
+  const W = GT.W, H = GT.H, top = 84, bw = Math.min(W - 16, 620) / COLS;
+  g = { bw, bh: Math.min(46, bw * .62), bx: (W - bw * COLS) / 2, by: top, pw: Math.min(W * .26, 130) * (GT.hard ? .8 : 1), py: H - Math.min(H * .22, 150) - 42 };
 }
 function serve() { st.ball = { x: st.px, y: g.py - 14, vx: 0, vy: 0, stuck: true }; }
 function launch() { if (!st.ball.stuck) return; const sp = st.speed; st.ball.stuck = false; st.ball.vx = sp * GT.rand(-.5, .5); st.ball.vy = -sp; }
 function rowsCleared() { let n = 0; for (let r = 0; r < ROWS; r++) if (st.bricks.slice(r * COLS, r * COLS + COLS).every(b => !b)) n++; return n; }
+function prizeCheck(level) {
+  const v = vCache; if (!v.prizeOn || level !== v.prizeWall) return false;
+  const c = claims(); if (c.codes.length >= v.prizeLimit) return false;
+  const alpha = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let code = '';
+  for (let i = 0; i < 6; i++) code += alpha[Math.random() * alpha.length | 0];
+  code = 'GT-' + code;
+  c.codes.push({ code, at: Date.now(), prize: v.prizeText });
+  GT.store.set(CKEY, c);
+  GT.fact('Show this code at ' + (v.name || 'the venue') + ' within 15 minutes: <b style="font-size:17px">' + code + '</b>', 14, '🎁 YOU WON: ' + String(v.prizeText).toUpperCase());
+  return true;
+}
 GT.boot({
   id: 'breakout', title: 'Go-Go<br>Breakout', kicker: 'GameTraq · brick breaker', bg: 'assets/stage-band.jpg', lives: 3, pad: 'steer', padLabel: 'DRAG TO MOVE · TAP TO SERVE', layers0: 1,
-  sub: 'Break the wall. Every cleared row adds a layer to the beat.',
+  sub: 'Break the sponsor wall. Every cleared row adds a layer to the beat.',
   goal: 'Clear every brick in the wall. The ball speeds up as you go.',
-  how: ['Drag on the pad to slide the paddle. Tap the pad to serve.', 'Each row you clear brings in another drum to the go-go beat.', 'Miss the ball and you lose a heart. You have 3.'],
+  how: ['Drag on the pad to slide the paddle. Tap the pad to serve.', 'The bricks are sponsor logos — knock the whole wall down, piece by piece.', 'Each row you clear brings in another drum to the go-go beat.', 'Miss the ball and you lose a heart. You have 3.', 'Staff: Venue Setup (below) loads your own logo onto the wall and sets prizes.'],
   easy: 'Wide paddle, slower ball', hard: 'Narrow paddle, faster ball',
   start(diff, opts, saved) {
-    geo();
+    geo(); loadVenueImg();
     if (saved) st = saved;
     else { st = { bricks: Array(ROWS * COLS).fill(1), px: GT.W / 2, speed: diff === 'hard' ? 420 : 320, level: 1, rows: 0 }; serve(); }
     GT.audio.layers(1 + st.rows);
@@ -56,7 +113,7 @@ GT.boot({
         const sp = Math.hypot(b.vx, b.vy), k = (sp + 6) / sp; b.vx *= k; b.vy *= k;
         const nr = rowsCleared();
         if (nr > st.rows) { st.rows = nr; GT.audio.layers(1 + nr); GT.add(100); GT.fact(nr < 4 ? 'Row cleared — another drum joins the beat.' : 'The whole pocket is rolling!', 1.8, 'ROW ' + nr); }
-        if (st.bricks.every(x => !x)) { st.level++; st.speed += 40; st.bricks = Array(ROWS * COLS).fill(1); st.rows = 0; GT.audio.layers(1); GT.add(500); GT.sfx('win'); GT.fact('Wall cleared! The next wall comes faster.', 2.5, 'LEVEL ' + st.level); serve(); return; }
+        if (st.bricks.every(x => !x)) { const won = prizeCheck(st.level); st.level++; st.speed += 40; st.bricks = Array(ROWS * COLS).fill(1); st.rows = 0; GT.audio.layers(1); GT.add(500); GT.sfx('win'); if (!won) GT.fact('Wall cleared! The next wall comes faster.', 2.5, 'LEVEL ' + st.level); serve(); return; }
         break;
       }
     }
@@ -65,14 +122,20 @@ GT.boot({
   draw(c, W, H) {
     GT.cover(c, BG, 0, 0, W, H) || (c.fillStyle = '#222', c.fillRect(0, 0, W, H));
     c.fillStyle = 'rgba(10,8,20,.62)'; c.fillRect(0, 0, W, H);
+    const v = vCache, mode = v.wall, wallIm = (mode === 'mix') ? null : wallLogo(st.level);
+    const wallW = g.bw * COLS, wallH = g.bh * ROWS;
+    let sc = 0, ox = 0, oy = 0;
+    if (wallIm && wallIm.complete && wallIm.naturalWidth) { sc = Math.max(wallW / wallIm.naturalWidth, wallH / wallIm.naturalHeight); ox = g.bx - (wallIm.naturalWidth * sc - wallW) / 2; oy = g.by - (wallIm.naturalHeight * sc - wallH) / 2; }
     for (let r = 0; r < ROWS; r++) for (let k = 0; k < COLS; k++) {
       if (!st.bricks[r * COLS + k]) continue;
       const x = g.bx + k * g.bw, y = g.by + r * g.bh;
-      c.fillStyle = ROWCOL[r]; GT.rr(c, x + 2, y + 2, g.bw - 4, g.bh - 4, 6); c.fill();
-      if ((r + k) % 3 === 0) { // sponsor logo bricks
-        c.fillStyle = '#fff'; GT.rr(c, x + 5, y + 5, g.bw - 10, g.bh - 10, 4); c.fill();
-        const im = LOGOS[(r * 2 + k) % LOGOS.length];
-        if (im.complete && im.naturalWidth) { const h = g.bh - 12, w = Math.min(g.bw - 14, h * im.naturalWidth / im.naturalHeight); c.drawImage(im, x + g.bw / 2 - w / 2, y + 6, w, h); }
+      c.fillStyle = '#f7f3ea'; GT.rr(c, x + 1.5, y + 1.5, g.bw - 3, g.bh - 3, 6); c.fill();
+      if (wallIm && sc) { // one logo painted across the whole wall — each brick is a piece of it
+        c.drawImage(wallIm, (x - ox) / sc, (y - oy) / sc, g.bw / sc, g.bh / sc, x + 3, y + 3, g.bw - 6, g.bh - 6);
+      } else { // sponsor mix — every brick is a sponsor logo tile
+        const im = MIX[(r * 3 + k) % MIX.length];
+        if (im.complete && im.naturalWidth) { const ih = g.bh - 13, iw = Math.min(g.bw - 12, ih * im.naturalWidth / im.naturalHeight); c.drawImage(im, x + g.bw / 2 - iw / 2, y + 4, iw, ih); }
+        c.fillStyle = ROWCOL[r]; c.fillRect(x + 5, y + g.bh - 6, g.bw - 10, 3);
       }
     }
     // paddle
@@ -86,4 +149,79 @@ GT.boot({
   save: () => st
 });
 window.GT_TEST_PLAY = () => { launch(); };
+
+/* ---------- venue setup (staff): your logo on the wall + prizes ---------- */
+(function () {
+  const WALL_TXT = { mix: 'Sponsor mix', venue: 'Our logo across the wall', rotate: 'Rotate — new sponsor every wall' };
+  function line() {
+    const v = vGet(), c = claims();
+    return 'Wall: ' + WALL_TXT[v.wall] + (v.name ? ' · ' + v.name : '') + ' · Prize: ' +
+      (v.prizeOn ? v.prizeText + ' on wall ' + v.prizeWall + ' (' + c.codes.length + '/' + v.prizeLimit + ' given out tonight)' : 'off');
+  }
+  const ov = document.querySelector('#gt .ov');
+  function addBtn() {
+    if (!ov || document.getElementById('bkVenueBtn')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'bkVenueBtn'; b.textContent = '🏠 VENUE SETUP';
+    b.addEventListener('click', e => { e.stopPropagation(); openSetup(); });
+    const l = document.createElement('div'); l.id = 'bkVenueLine'; l.textContent = line();
+    ov.appendChild(b); ov.appendChild(l);
+  }
+  if (ov) { addBtn(); new MutationObserver(addBtn).observe(ov, { childList: true }); }
+
+  const panel = document.createElement('div'); panel.id = 'bkSetup';
+  panel.innerHTML =
+    '<div class="su-top"><span>GameTraq · Venue setup</span><b>Go-Go Breakout</b></div>' +
+    '<div><label for="bkName">Venue</label><input type="text" id="bkName" placeholder="Your venue or event name"></div>' +
+    '<div><label>Your logo</label><div class="su-logo"><img id="bkLogoPrev" alt="Venue logo"><span id="bkLogoName">Home Rule logo (default)</span><button type="button" id="bkLogoBtn">Upload…</button><button type="button" id="bkLogoClear">Reset</button></div><input type="file" id="bkLogoFile" accept="image/*" hidden></div>' +
+    '<div><label>The wall</label><div class="seg" id="bkWallSeg">' +
+    '<button type="button" data-v="mix">Sponsor mix<span>Every brick is a sponsor logo</span></button>' +
+    '<button type="button" data-v="venue">Our logo<span>Your logo painted across the whole wall</span></button>' +
+    '<button type="button" data-v="rotate">Rotate<span>A new sponsor painted across every wall</span></button></div></div>' +
+    '<div><label>Prize</label><div class="seg" id="bkPrizeSeg">' +
+    '<button type="button" data-v="off">No prize</button>' +
+    '<button type="button" data-v="on">Prize on a wall<span>Clear that wall and the player gets a claim code (good 15 minutes)</span></button></div></div>' +
+    '<div class="row2"><div><label for="bkPrizeText">Prize</label><input type="text" id="bkPrizeText"></div>' +
+    '<div><label for="bkPrizeWall">On wall #</label><input type="number" id="bkPrizeWall" min="1" max="9"></div></div>' +
+    '<div class="row2"><div><label for="bkPrizeLimit">Give out per night</label><input type="number" id="bkPrizeLimit" min="1" max="99"></div>' +
+    '<div><label>Given out tonight</label><input type="text" id="bkGiven" readonly></div></div>' +
+    '<button type="button" class="save" id="bkSave">SAVE SETUP</button>' +
+    '<button type="button" class="close" id="bkClose">Close</button>' +
+    '<p class="note">A prize code only appears for a real finished wall, works once, and tonight\u2019s codes are counted above. Settings live on this device.</p>';
+  document.body.appendChild(panel);
+  panel.addEventListener('keydown', e => e.stopPropagation());
+  const $ = id => panel.querySelector('#' + id);
+  let draft = null;
+  function seg(id, val) { $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === val))); }
+  function syncSegs() { seg('bkWallSeg', draft.wall); seg('bkPrizeSeg', draft.prizeOn ? 'on' : 'off'); }
+  function openSetup() {
+    draft = vGet();
+    $('bkName').value = draft.name || '';
+    $('bkPrizeText').value = draft.prizeText; $('bkPrizeWall').value = draft.prizeWall; $('bkPrizeLimit').value = draft.prizeLimit;
+    $('bkGiven').value = claims().codes.length + ' code' + (claims().codes.length === 1 ? '' : 's');
+    const p = $('bkLogoPrev');
+    if (draft.logo) { p.src = draft.logo; p.style.display = ''; $('bkLogoName').textContent = 'Your uploaded logo'; }
+    else { p.src = 'assets/logo-hrmf.png'; p.style.display = ''; $('bkLogoName').textContent = 'Home Rule logo (default)'; }
+    syncSegs(); panel.classList.add('open');
+  }
+  $('bkWallSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; draft.wall = b.dataset.v; syncSegs(); });
+  $('bkPrizeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; draft.prizeOn = b.dataset.v === 'on'; syncSegs(); });
+  $('bkLogoBtn').addEventListener('click', () => $('bkLogoFile').click());
+  $('bkLogoFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { draft.logo = String(rd.result); $('bkLogoPrev').src = draft.logo; $('bkLogoName').textContent = 'Your uploaded logo'; };
+    rd.readAsDataURL(f);
+  });
+  $('bkLogoClear').addEventListener('click', () => { draft.logo = null; $('bkLogoPrev').src = 'assets/logo-hrmf.png'; $('bkLogoName').textContent = 'Home Rule logo (default)'; });
+  $('bkSave').addEventListener('click', () => {
+    draft.name = $('bkName').value.trim();
+    draft.prizeText = $('bkPrizeText').value.trim() || 'Free drink';
+    draft.prizeWall = Math.max(1, Math.min(9, +$('bkPrizeWall').value || 3));
+    draft.prizeLimit = Math.max(1, Math.min(99, +$('bkPrizeLimit').value || 10));
+    vSet(draft); loadVenueImg();
+    const l = document.getElementById('bkVenueLine'); if (l) l.textContent = line();
+    panel.classList.remove('open');
+  });
+  $('bkClose').addEventListener('click', () => panel.classList.remove('open'));
+})();
 </script></body></html>

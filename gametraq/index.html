@@ -1384,7 +1384,6 @@ body.in-game .ezd-banner { display:none; }
      style — wired to THIS page's own profile, points, games and rooms.
      Styles + behaviour: dash/dash.css, dash/dash.js. -->
 <link rel="stylesheet" href="dash/dash.css?v=2" />
-<link rel="stylesheet" href="dash/home.css?v=1" />
 <section id="gtdash" aria-label="GameTraq dashboard">
   <div class="wrap">
 
@@ -1568,8 +1567,7 @@ body.in-game .ezd-banner { display:none; }
     </details>
   </div>
 </section>
-<script src="dash/dash.js?v=3" defer></script>
-<script src="dash/home.js?v=1" defer></script>
+<script src="dash/dash.js?v=2" defer></script>
 <!-- ================= /GAMETRAQ DASHBOARD ================= -->
 <div id="gt-hub" style="position:sticky;top:0;z-index:1200;background:#0d2136;border-bottom:2px solid #f5b921;font-family:Archivo,Inter,system-ui,sans-serif;color:#ffffff;">
   <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;flex-wrap:wrap;">
@@ -4060,8 +4058,9 @@ body.in-game .ezd-banner { display:none; }
       var bLaunched = false, bRunning = false, bPaused = false, bRaf = null;
       var bScoreVal = 0, bLives = 3, bBricks = [];
       var bSpeedMul = 1;
-      var BR_COLS = 8, BR_ROWS = 5, BR_W = 52, BR_H = 16, BR_PAD = 6, BR_TOP = 46, BR_LEFT = 15;
+      var BR_COLS = 8, BR_ROWS = 5, BR_W = 52, BR_H = 27, BR_PAD = 5, BR_TOP = 34, BR_LEFT = 15;
       var BR_COLORS = ["#ff4a3d", "#ffb02e", "#2fceac", "#3b82f6", "#ff4a3d"];
+      var BR_LOGOS = ["logo-easyday", "logo-ledos", "logo-hr-records", "logo-wpfw", "logo-whur", "logo-events-dc", "logo-capitalbop"].map(function (f) { var i = new Image(); i.src = "/demo/gametraq/play/assets/" + f + ".png"; return i; });
 
       function bBuildBricks() {
         bBricks = [];
@@ -4097,14 +4096,19 @@ body.in-game .ezd-banner { display:none; }
         bBricks.forEach(function (br) {
           if (!br.alive) return;
           var row = Math.round((br.y - BR_TOP) / (BR_H + BR_PAD));
-          var brG = bCtx.createLinearGradient(br.x, br.y, br.x, br.y + BR_H);
-          brG.addColorStop(0, BR_HI[row] || "#ffffff"); brG.addColorStop(0.45, br.color); brG.addColorStop(1, BR_LO[row] || br.color);
-          bCtx.fillStyle = brG;
+          var col = Math.round((br.x - BR_LEFT) / (BR_W + BR_PAD));
+          bCtx.fillStyle = "#f7f3ea";
           bCtx.beginPath();
-          if (bCtx.roundRect) bCtx.roundRect(br.x, br.y, BR_W, BR_H, 4); else bCtx.rect(br.x, br.y, BR_W, BR_H);
+          if (bCtx.roundRect) bCtx.roundRect(br.x, br.y, BR_W, BR_H, 5); else bCtx.rect(br.x, br.y, BR_W, BR_H);
           bCtx.fill();
-          bCtx.fillStyle = "rgba(255,255,255,0.35)";
-          bCtx.fillRect(br.x + 3, br.y + 2, BR_W - 6, 3);
+          var bIm = BR_LOGOS[(row * 3 + col) % BR_LOGOS.length];
+          if (bIm.complete && bIm.naturalWidth) {
+            var bBoxW = BR_W - 8, bBoxH = BR_H - 10, bAr = bIm.naturalWidth / bIm.naturalHeight;
+            var bIw = bAr >= 1 ? Math.min(bBoxW, bBoxH * bAr) : bBoxH * bAr, bIh = bIw / bAr;
+            bCtx.drawImage(bIm, br.x + (BR_W - bIw) / 2, br.y + 3 + (bBoxH - bIh) / 2, bIw, bIh);
+          }
+          bCtx.fillStyle = BR_COLORS[row] || br.color;
+          bCtx.fillRect(br.x + 4, br.y + BR_H - 5, BR_W - 8, 3);
         });
         var bSl = document.getElementById("bSlider"); if (bSl) bSl.value = Math.round((bPaddleX / (BW - PADDLE_W)) * 1000);
         var pG = bCtx.createLinearGradient(bPaddleX, BH - 24, bPaddleX, BH - 24 + PADDLE_H);
@@ -5727,12 +5731,13 @@ body.in-game .ezd-banner { display:none; }
 
       /* ===== ROCK BREAKER ===== */
       var rkCanvas = document.getElementById("rkCanvas"), rkCtx = rkCanvas.getContext("2d");
+      var RK_LOGOS = ["logo-easyday", "logo-ledos", "logo-hr-records", "logo-wpfw", "logo-whur", "logo-events-dc", "logo-capitalbop", "logo-hrmf"].map(function (f) { var i = new Image(); i.src = "/demo/gametraq/play/assets/" + f + ".png"; return i; });
       var rkShip = null, rkBullets = [], rkRocks = [], rkScore = 0, rkLives = 3, rkWave = 0, rkTimer = null, rkRunning = false, rkInvuln = 0, rkCd = 0, rkOver = false;
       var rkKeys = { l: false, r: false, t: false, f: false };
       var rkSliding = false;
       function rkHud() { document.getElementById("rkScore").textContent = rkScore; document.getElementById("rkLives").textContent = rkLives; document.getElementById("rkWave").textContent = rkWave; document.getElementById("rkBest").textContent = Math.max(bests.rock ? bests.rock.raw : 0, rkScore); if (rkScore > 0 && rkScore > (bests.rock ? bests.rock.raw : 0)) setBest("rock", rkScore, rkScore + " pts"); }
       function rkMsg(t) { document.getElementById("rkMsg").textContent = t; }
-      function rkMakeRock(x, y, r) { var verts = []; for (var i = 0; i < 9; i++) verts.push(0.72 + Math.random() * 0.45); return { x: x, y: y, vx: (Math.random() * 1.7 - 0.85) || 0.5, vy: (Math.random() * 1.7 - 0.85) || -0.4, r: r, verts: verts, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.03 }; }
+      function rkMakeRock(x, y, r) { var verts = []; for (var i = 0; i < 9; i++) verts.push(0.72 + Math.random() * 0.45); return { x: x, y: y, vx: (Math.random() * 1.7 - 0.85) || 0.5, vy: (Math.random() * 1.7 - 0.85) || -0.4, r: r, verts: verts, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.03, logo: (Math.random() * RK_LOGOS.length) | 0 }; }
       function rkWaveStart() { rkWave++; rkRocks = []; var n = 3 + rkWave; for (var i = 0; i < n; i++) { var x = Math.random() * 408, y = Math.random() * 408; if (Math.abs(x - 204) < 80 && Math.abs(y - 204) < 80) x = (x + 160) % 408; rkRocks.push(rkMakeRock(x, y, 34)); } rkMsg("Wave " + rkWave + " — blast the rocks!"); }
       function rkResetShip() { rkShip = { x: 204, y: 204, ang: -Math.PI / 2, vx: 0, vy: 0 }; rkInvuln = 100; }
       function rkShoot() { if (!rkRunning || !rkShip || rkCd > 0 || rkBullets.length >= 6) return; rkBullets.push({ x: rkShip.x + Math.cos(rkShip.ang) * 15, y: rkShip.y + Math.sin(rkShip.ang) * 15, vx: Math.cos(rkShip.ang) * 6.5, vy: Math.sin(rkShip.ang) * 6.5, life: 46 }); rkCd = 8; sfx("shoot"); }
@@ -5765,7 +5770,9 @@ body.in-game .ezd-banner { display:none; }
         rkBg.addColorStop(0, "#111a2e"); rkBg.addColorStop(0.55, "#080d18"); rkBg.addColorStop(1, "#04060a");
         rkCtx.fillStyle = rkBg; rkCtx.fillRect(0, 0, 408, 408);
         for (var s = 0; s < 56; s++) { var sx = (s * 97) % 408, sy = (s * 61) % 408; var tw = 0.35 + ((s * 37) % 10) / 16; rkCtx.fillStyle = "rgba(210,222,245," + tw.toFixed(2) + ")"; var ss = (s % 5 === 0) ? 2.6 : 1.6; rkCtx.fillRect(sx, sy, ss, ss); }
-        rkRocks.forEach(function (r) { rkCtx.beginPath(); for (var i = 0; i < r.verts.length; i++) { var a = r.rot + i / r.verts.length * Math.PI * 2, rr = r.r * r.verts[i]; var vx = r.x + Math.cos(a) * rr, vy = r.y + Math.sin(a) * rr; if (i === 0) rkCtx.moveTo(vx, vy); else rkCtx.lineTo(vx, vy); } rkCtx.closePath(); var rG = rkCtx.createRadialGradient(r.x - r.r * 0.35, r.y - r.r * 0.35, r.r * 0.15, r.x, r.y, r.r * 1.25); rG.addColorStop(0, "#7d8698"); rG.addColorStop(0.6, "#4c5464"); rG.addColorStop(1, "#272d38"); rkCtx.fillStyle = rG; rkCtx.fill(); rkCtx.strokeStyle = "#aeb8c8"; rkCtx.lineWidth = 1.6; rkCtx.stroke(); rkCtx.fillStyle = "rgba(0,0,0,0.28)"; rkCtx.beginPath(); rkCtx.arc(r.x - r.r * 0.25, r.y + r.r * 0.1, r.r * 0.22, 0, Math.PI * 2); rkCtx.fill(); rkCtx.beginPath(); rkCtx.arc(r.x + r.r * 0.3, r.y - r.r * 0.28, r.r * 0.15, 0, Math.PI * 2); rkCtx.fill(); });
+        rkRocks.forEach(function (r) { rkCtx.beginPath(); for (var i = 0; i < r.verts.length; i++) { var a = r.rot + i / r.verts.length * Math.PI * 2, rr = r.r * r.verts[i]; var vx = r.x + Math.cos(a) * rr, vy = r.y + Math.sin(a) * rr; if (i === 0) rkCtx.moveTo(vx, vy); else rkCtx.lineTo(vx, vy); } rkCtx.closePath(); var rG = rkCtx.createRadialGradient(r.x - r.r * 0.35, r.y - r.r * 0.35, r.r * 0.15, r.x, r.y, r.r * 1.25); rG.addColorStop(0, "#7d8698"); rG.addColorStop(0.6, "#4c5464"); rG.addColorStop(1, "#272d38"); rkCtx.fillStyle = rG; rkCtx.fill(); rkCtx.strokeStyle = "#aeb8c8"; rkCtx.lineWidth = 1.6; rkCtx.stroke(); rkCtx.fillStyle = "rgba(0,0,0,0.28)"; rkCtx.beginPath(); rkCtx.arc(r.x - r.r * 0.25, r.y + r.r * 0.1, r.r * 0.22, 0, Math.PI * 2); rkCtx.fill(); rkCtx.beginPath(); rkCtx.arc(r.x + r.r * 0.3, r.y - r.r * 0.28, r.r * 0.15, 0, Math.PI * 2); rkCtx.fill();
+          if (r.r >= 15) { var rIm = RK_LOGOS[r.logo % RK_LOGOS.length]; if (rIm.complete && rIm.naturalWidth) { var rD = r.r * 1.04; rkCtx.save(); rkCtx.beginPath(); rkCtx.arc(r.x, r.y, rD / 2, 0, Math.PI * 2); rkCtx.fillStyle = "rgba(247,243,234,0.96)"; rkCtx.fill(); rkCtx.clip(); var rBox = rD - 7, rAr = rIm.naturalWidth / rIm.naturalHeight; var rIw = rAr >= 1 ? Math.min(rBox, rBox * rAr) : rBox * rAr, rIh = rIw / rAr; rkCtx.drawImage(rIm, r.x - rIw / 2, r.y - rIh / 2, rIw, rIh); rkCtx.restore(); } }
+        });
         rkCtx.save();
         rkCtx.shadowColor = "rgba(255,255,255,0.9)"; rkCtx.shadowBlur = 7;
         rkCtx.fillStyle = "#fff";
@@ -7945,6 +7952,10 @@ body.in-game .ezd-banner { display:none; }
 
       /* ===== POOL — sideways table, drag to aim ===== */
       var plCanvas = document.getElementById("plCanvas"), plCtx = plCanvas.getContext("2d");
+      var PL_LOGO_CENTER = new Image(); PL_LOGO_CENTER.src = "/demo/gametraq/play/assets/logo-hr-records.png";
+      var PL_LOGO_RAIL1 = new Image(); PL_LOGO_RAIL1.src = "/demo/gametraq/play/assets/logo-ledos.png";
+      var PL_LOGO_RAIL2 = new Image(); PL_LOGO_RAIL2.src = "/demo/gametraq/play/assets/logo-hrmf.png";
+      var PL_LOGO_RAIL3 = new Image(); PL_LOGO_RAIL3.src = "/demo/gametraq/play/assets/logo-wpfw.png";
       var plBalls = [], plPlaying = false, plOver = false, plTimer = null;
       var plScore = 0, plShots = 0, plAim = -0.32, plPower = 0.55, plDrag = null, plScratch = false;
       var plKeys = { l: false, r: false, u: false, d: false };
@@ -8044,10 +8055,20 @@ body.in-game .ezd-banner { display:none; }
         plMsg(why + " Final score " + plScore + ".");
         showEndStats("pool", "Pool", plScore + " pts", why, "plStartBtn", plScore);
       }
+      function plBadge(im, cx, cy) {
+        if (!im.complete || !im.naturalWidth) return;
+        var bh = 19, bw = Math.min(130, bh * im.naturalWidth / im.naturalHeight + 16);
+        plCtx.save(); plCtx.fillStyle = "#f7f3ea"; plCtx.beginPath(); plCtx.roundRect(cx - bw / 2, cy - bh / 2, bw, bh, 6); plCtx.fill();
+        var iw = bw - 12, ih = iw * im.naturalHeight / im.naturalWidth;
+        if (ih > bh - 5) { ih = bh - 5; iw = ih * im.naturalWidth / im.naturalHeight; }
+        plCtx.drawImage(im, cx - iw / 2, cy - ih / 2, iw, ih); plCtx.restore();
+      }
       function plDraw() {
         var W = 800, H = 420;
         plCtx.fillStyle = "#713f12"; plCtx.beginPath(); plCtx.roundRect(6, 6, W - 12, H - 12, 26); plCtx.fill();
         plCtx.fillStyle = "#166534"; plCtx.beginPath(); plCtx.roundRect(30, 30, W - 60, H - 60, 16); plCtx.fill();
+        if (PL_LOGO_CENTER.complete && PL_LOGO_CENTER.naturalWidth) { plCtx.save(); plCtx.globalAlpha = 0.16; var pW = 210, pH = pW * PL_LOGO_CENTER.naturalHeight / PL_LOGO_CENTER.naturalWidth; plCtx.drawImage(PL_LOGO_CENTER, 400 - pW / 2, 210 - pH / 2, pW, pH); plCtx.restore(); }
+        plBadge(PL_LOGO_RAIL1, 400, 18); plBadge(PL_LOGO_RAIL2, 120, H - 18); plBadge(PL_LOGO_RAIL3, 680, H - 18);
         plCtx.strokeStyle = "rgba(255,255,255,0.14)"; plCtx.lineWidth = 2;
         plCtx.beginPath(); plCtx.moveTo(210, 40); plCtx.lineTo(210, H - 40); plCtx.stroke();
         PL_POCKETS.forEach(function (pk) {

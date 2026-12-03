@@ -10863,6 +10863,38 @@
       html.tabs-dyn.tabs-tucked .tabbar{transform:translateY(calc(-100% - 4px));box-shadow:none}
       @media (prefers-reduced-motion: reduce){ html.tabs-dyn .tabbar{transition:none} }
       @media print{ html.tabs-dyn .tabbar{position:static;transform:none;box-shadow:none} }
+      /* APP VIEWS (Omar, 2026-12-03 — "when you click on DC Stories or
+         GameTraq, the whole screen, it's like another page you went to"):
+         GameTraq and DC Stories open full-screen. The nine-button grid
+         folds away; a slim page bar under the band carries "← Home Rule",
+         the view's name, and "Sections" to bring the grid back. The view
+         slides in like a new page. Every other view is unchanged. */
+      .app-pagebar{display:none}
+      html.app-view .app-pagebar{display:flex;align-items:center;gap:10px;position:sticky;top:var(--bandh,69px);z-index:38;background:#0b1624;border-bottom:1px solid #22344a;padding:8px 12px;min-height:52px}
+      html.app-view:not(.app-menu) .tabbar{display:none}
+      html.app-view.app-menu .tabbar{position:static;transform:none}
+      .app-pagebar .apb-back,.app-pagebar .apb-sections{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:14.5px;border:1.5px solid #47648a;background:#132539;color:#eaf2fa;cursor:pointer}
+      .app-pagebar .apb-sections[aria-expanded="true"]{background:#c98f1b;border-color:#c98f1b;color:#1c2733}
+      .app-pagebar .apb-title{flex:1 1 auto;min-width:0;text-align:center;font-family:"Archivo",sans-serif;font-weight:900;font-size:17px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .app-pagebar .apb-title span{color:#e8b64c}
+      @keyframes appPageIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+      html.app-view .panel.app-enter{animation:appPageIn .3s ease both}
+      @media (prefers-reduced-motion: reduce){ html.app-view .panel.app-enter{animation:none} }
+      @media print{ .app-pagebar{display:none !important} html.app-view .tabbar{display:block} }
+      /* Signed-in band on phones: Dashboard + Sign out + menu were
+         pushing "HOME RULE" under the buttons ("HOME R"). The wordmark
+         now shrinks to fit and never runs under a button. */
+      .appbar .brandmark{min-width:0;overflow:hidden}
+      .appbar .brandmark .bm-name{overflow:hidden;text-overflow:clip}
+      @media (max-width:460px){
+        html.seat-in .appbar .brandmark .bm-name{font-size:16px;letter-spacing:.03em}
+        html.seat-in .band-login{padding:8px 9px;font-size:13px}
+        html.seat-in .band-signout{padding:6px 7px;font-size:12px}
+        html.seat-in .appbar .hdr-mark-img{width:40px;height:40px}
+        html.seat-in .appbar .bar-row{gap:6px;padding-left:10px;padding-right:10px}
+      }
+      @media (max-width:389px){ html.seat-in .appbar .brandmark .bm-name{font-size:14px;letter-spacing:.02em} }
+      @media (max-width:360px){ html.seat-in .appbar .brandmark{display:none} }
       /* DC Stories — its own page opening */
       .dcs-open{background:var(--brand-ink);color:#fff;padding:26px 0 30px;border-bottom:3px solid var(--gold)}
       @media (prefers-color-scheme: dark){ .dcs-open{background:#081220} }
@@ -10916,6 +10948,57 @@
         ticking = true;
         requestAnimationFrame(onScroll);
       }, {passive:true});
+      /* APP VIEWS — see "APP VIEWS" above. GameTraq and DC Stories open
+         as their own full-screen page with a slim page bar. */
+      var APP = {games: 'Game<span>Traq</span>', stories: 'DC <span>Stories</span>'};
+      var pb = document.createElement("div");
+      pb.className = "app-pagebar";
+      pb.setAttribute("role", "navigation");
+      pb.setAttribute("aria-label", "Page bar");
+      pb.innerHTML = '<button type="button" class="apb-back" aria-label="Back to Home Rule home">← Home Rule</button>' +
+        '<span class="apb-title"></span>' +
+        '<button type="button" class="apb-sections" aria-expanded="false" aria-label="Show all sections">Sections ▾</button>';
+      tb.parentNode.insertBefore(pb, tb);
+      var pbTitle = pb.querySelector(".apb-title"), pbSections = pb.querySelector(".apb-sections");
+      pb.querySelector(".apb-back").addEventListener("click", function(){
+        var home = tb.querySelector('.tabbtn[data-tab="map"]');
+        if (window.__showPanel) window.__showPanel("map"); else if (home) home.click();
+      });
+      pbSections.addEventListener("click", function(){
+        var open = !root.classList.contains("app-menu");
+        root.classList.toggle("app-menu", open);
+        pbSections.setAttribute("aria-expanded", open ? "true" : "false");
+        pbSections.textContent = open ? "Close ▴" : "Sections ▾";
+        if (open) root.classList.remove("tabs-tucked");
+      });
+      var lastApp = null;
+      function syncApp(){
+        var cur = tb.querySelector('.tabbtn[aria-selected="true"]');
+        var name = cur ? cur.getAttribute("data-tab") : "";
+        var isApp = Object.prototype.hasOwnProperty.call(APP, name);
+        root.classList.toggle("app-view", isApp);
+        root.classList.remove("app-menu");
+        pbSections.setAttribute("aria-expanded", "false");
+        pbSections.textContent = "Sections ▾";
+        if (isApp){
+          pbTitle.innerHTML = APP[name];
+          if (lastApp !== name){
+            var panel = document.getElementById("panel-" + name);
+            if (panel){ panel.classList.remove("app-enter"); void panel.offsetWidth; panel.classList.add("app-enter"); }
+          }
+        }
+        lastApp = isApp ? name : null;
+      }
+      if (window.MutationObserver){
+        new MutationObserver(syncApp).observe(tb, {subtree:true, attributes:true, attributeFilter:["aria-selected"]});
+      }
+      syncApp();
+      /* signed-in band: mark it so the wordmark can shrink to fit */
+      var so = document.getElementById("band-signout");
+      function syncSeat(){ root.classList.toggle("seat-in", !!(so && !so.hidden)); }
+      if (so && window.MutationObserver) new MutationObserver(syncSeat).observe(so, {attributes:true, attributeFilter:["hidden"]});
+      syncSeat();
+
       /* "They go away": after a tap on a view, once the page has
          landed, the grid tucks up out of the way (unless we're at the
          top of the page, where it always stays). */

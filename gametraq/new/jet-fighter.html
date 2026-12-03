@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Jet Fighter — Game Picture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eef3; --panel:#ffffff; --ink:#101826; --muted:#5b6b82; --line:#d3dde8;
+    --accent:#e4571d; --accent2:#ffb020; --dark:#0d1524;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b111e; --panel:#131e31; --ink:#eef3fa; --muted:#9db0c8; --line:#26344d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  button{min-height:44px}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+  .flag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#101826;color:#fff;border:2px solid #ffb020;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  .pill i{width:9px;height:9px;background:#ffb020;border-radius:50%;display:block}
+  @media (prefers-color-scheme: dark){ .pill{background:#ffb020;color:#101826;border-color:#ffb020} .pill i{background:#101826} }
+  h1{font-family:Orbitron,monospace;font-size:42px;line-height:.95;letter-spacing:.02em;margin:14px 0 8px;text-transform:uppercase}
+  h1 span{color:var(--accent)}
+  .lead{font-size:17px;line-height:1.5;color:var(--muted);max-width:640px;margin:0}
+  .lead strong{color:var(--ink)}
+  .phones{display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:28px}
+  .phone-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .phone-label{font-family:Orbitron,monospace;font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--muted)}
+  .phone{width:min(390px,94vw);aspect-ratio:390/844;background:#05080f;border:10px solid #05080f;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);position:relative;flex:none}
+  .screen{position:absolute;inset:0;overflow:hidden;background:#79a8d8}
+  .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  /* readout */
+  .topfade{position:absolute;top:0;left:0;right:0;height:118px;background:linear-gradient(to bottom,rgba(3,10,24,.88),rgba(3,10,24,.55) 58%,transparent);z-index:3;pointer-events:none}
+  .readout{position:absolute;top:0;left:0;right:0;z-index:4;padding:12px 14px 0;color:#fff;font-family:Orbitron,monospace}
+  .readout-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .ro-label{font-size:9px;letter-spacing:.16em;opacity:.75;font-weight:700}
+  .ro-value{font-size:19px;font-weight:900;line-height:1;letter-spacing:.04em;text-shadow:0 0 12px rgba(80,200,255,.65)}
+  .ro-value.small{font-size:14px;padding-top:3px}
+  .ro-center{text-align:center}
+  .ro-right{text-align:right}
+  .lives{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+  .life{color:#ff3b30;font-size:16px;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .wavebar{margin:10px auto 0;width:fit-content;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 10px;font-size:10px;letter-spacing:.12em;font-weight:700;display:flex;gap:8px;align-items:center}
+  .wavebar b{color:#ffd23f}
+  .music{position:absolute;top:86px;right:12px;z-index:6;width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,15,30,.55);color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer}
+  /* controls */
+  .controls{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:14px 14px 18px;background:linear-gradient(to top,rgba(3,10,24,.72),transparent);display:flex;gap:12px;align-items:stretch}
+  .pad{flex:1.55;background:rgba(8,20,38,.78);border:2px solid rgba(255,255,255,.85);border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;min-height:92px;backdrop-filter:blur(2px)}
+  .pad-arrows{font-size:22px;letter-spacing:10px;line-height:1;font-weight:900}
+  .pad-title{font-family:Orbitron,monospace;font-weight:900;letter-spacing:.12em;font-size:15px;margin-top:6px}
+  .pad-sub{font-size:11px;opacity:.85;margin-top:3px;font-weight:600;letter-spacing:.02em}
+  .fire{flex:.95;border:none;border-radius:18px;background:#d92b1f;color:#fff;font-family:Orbitron,monospace;font-weight:900;font-size:24px;letter-spacing:.08em;box-shadow:0 6px 0 #7d130c, inset 0 2px 0 rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;min-height:92px}
+  .fire small{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.02em;opacity:.92}
+  .fire:active{transform:translateY(3px);box-shadow:0 3px 0 #7d130c}
+  /* start screen */
+  .start-screen{background:linear-gradient(180deg,#0a2a5e 0%,#1d5aa8 38%,#6fa8d8 68%,#e8a35c 100%);display:flex;flex-direction:column;align-items:center;padding:28px 22px 22px;text-align:center;color:#fff}
+  .start-kicker{font-family:Orbitron,monospace;font-size:11px;letter-spacing:.22em;font-weight:700;opacity:.9}
+  .start-title{font-family:Orbitron,monospace;font-size:46px;line-height:.92;font-weight:900;margin:10px 0 4px;text-shadow:0 4px 0 rgba(0,0,0,.25);letter-spacing:.02em}
+  .start-sub{font-weight:700;font-size:14px;letter-spacing:.06em;opacity:.95}
+  .start-jet{margin:18px 0 6px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+  .diff-label{font-family:Orbitron,monospace;font-size:11px;letter-spacing:.18em;font-weight:700;margin-top:8px;opacity:.9}
+  .diff{display:flex;gap:10px;width:100%;margin-top:10px}
+  .diff button{flex:1;border-radius:14px;border:2px solid rgba(255,255,255,.75);background:rgba(5,20,40,.45);color:#fff;padding:12px 8px;cursor:pointer;text-align:center}
+  .diff button strong{display:block;font-family:Orbitron,monospace;font-size:17px;letter-spacing:.06em}
+  .diff button span{display:block;font-size:11px;opacity:.85;margin-top:3px;font-weight:600;line-height:1.3}
+  .diff button[aria-pressed="true"]{background:#ffb020;border-color:#ffb020;color:#14100a}
+  .diff button[aria-pressed="true"] span{opacity:.8}
+  .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .meta-row span{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25);padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+  .play{margin-top:12px;width:100%;border:none;border-radius:18px;background:#22a83a;color:#fff;font-family:Orbitron,monospace;font-size:26px;font-weight:900;letter-spacing:.1em;padding:18px 12px;box-shadow:0 7px 0 #116324, inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer}
+  .play:active{transform:translateY(3px);box-shadow:0 4px 0 #116324}
+  .start-note{font-size:12px;line-height:1.45;opacity:.92;margin:12px 4px 0;font-weight:600}
+  /* notes */
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  @media(max-width:760px){.notes{grid-template-columns:1fr} h1{font-size:34px}}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .note h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;font-family:Orbitron,monospace}
+  .note p{margin:0;line-height:1.55;font-size:15px;color:var(--muted)}
+  .note p strong{color:var(--ink)}
+  .verdict{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+  .verdict h2{margin:0 0 6px;font-size:20px}
+  .verdict p{margin:0;color:var(--muted);line-height:1.5}
+  .verdict-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .vbtn{border-radius:999px;padding:13px 22px;font-size:16px;font-weight:800;cursor:pointer;border:2px solid var(--ink);min-width:170px}
+  .vbtn.good{background:#178a34;color:#fff;border-color:#178a34}
+  .vbtn.change{background:transparent;color:var(--ink)}
+  .vbtn[aria-pressed="true"]{outline:4px solid rgba(255,176,32,.55);outline-offset:2px}
+  #verdictMsg{margin-top:12px;font-weight:700;min-height:24px}
+  .foot{margin-top:16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="flag"><span class="pill"><i></i> Picture / Mockup — For Approval</span><span style="font-weight:700;color:var(--muted);font-size:14px;">Not the finished game · Nothing is playable yet</span></div>
+  <h1>Jet <span>Fighter</span></h1>
+  <p class="lead"><strong>This is the look to judge.</strong> Your jet over Washington DC — banking out of the way of missiles, shooting the planes coming at you. Two pictures below: the game in mid-action, and the start screen.</p>
+
+  <section class="phones" aria-label="Jet Fighter game pictures">
+
+    <!-- GAME SCREEN -->
+    <div class="phone-col">
+      <div class="phone-label">1 · Game screen — mid-action</div>
+      <div class="phone" role="img" aria-label="Jet Fighter game screen: player jet banking over the DC skyline, dodging missiles and shooting enemy planes, with digital score readout, steer pad and FIRE button">
+        <div class="screen">
+          <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0b2d63"/><stop offset=".42" stop-color="#2f6db3"/>
+                <stop offset=".72" stop-color="#7fb0dc"/><stop offset=".88" stop-color="#e9b06a"/>
+                <stop offset="1" stop-color="#d98a4a"/>
+              </linearGradient>
+              <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff3a6"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ff3b1f" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="jetBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#dbe7f3"/><stop offset=".5" stop-color="#8fa9c4"/><stop offset="1" stop-color="#5d7896"/>
+              </linearGradient>
+            </defs>
+            <rect width="390" height="844" fill="url(#sky)"/>
+            <!-- sun + clouds -->
+            <circle cx="322" cy="150" r="34" fill="#ffe9a8" opacity=".9"/>
+            <g fill="#ffffff" opacity=".82">
+              <ellipse cx="62" cy="180" rx="52" ry="16"/><ellipse cx="98" cy="168" rx="34" ry="13"/>
+              <ellipse cx="300" cy="300" rx="58" ry="15"/><ellipse cx="338" cy="288" rx="30" ry="11"/>
+              <ellipse cx="70" cy="392" rx="44" ry="12"/>
+            </g>
+            <!-- speed lines -->
+            <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".35">
+              <line x1="18" y1="470" x2="18" y2="540"/><line x1="368" y1="430" x2="368" y2="510"/>
+              <line x1="42" y1="300" x2="42" y2="350"/><line x1="350" y1="560" x2="350" y2="610"/>
+            </g>
+
+            <!-- enemy planes -->
+            <g transform="translate(62,205) rotate(18) scale(.62)">
+              <path d="M0,-34 L10,8 L38,26 L38,36 L10,28 L8,44 L-8,44 L-10,28 L-38,36 L-38,26 L-10,8 Z" fill="#3d2b2b"/>
+              <ellipse cx="0" cy="-8" rx="6" ry="14" fill="#ff6b4a"/>
+              <circle cx="0" cy="50" r="7" fill="#ff9a1f" opacity=".9"/>
+            </g>
+            <g transform="translate(318,238) rotate(-22) scale(.55)">
+              <path d="M0,-34 L10,8 L38,26 L38,36 L10,28 L8,44 L-8,44 L-10,28 L-38,36 L-38,26 L-10,8 Z" fill="#2e3440"/>
+              <ellipse cx="0" cy="-8" rx="6" ry="14" fill="#ffd23f"/>
+              <circle cx="0" cy="50" r="7" fill="#ff9a1f" opacity=".9"/>
+            </g>
+            <g transform="translate(205,150) rotate(6) scale(.42)">
+              <path d="M0,-34 L10,8 L38,26 L38,36 L10,28 L8,44 L-8,44 L-10,28 L-38,36 L-38,26 L-10,8 Z" fill="#453030"/>
+              <ellipse cx="0" cy="-8" rx="6" ry="14" fill="#ff6b4a"/>
+            </g>
+
+            <!-- player bullets going up -->
+            <g stroke="#ffe45c" stroke-width="4" stroke-linecap="round">
+              <line x1="148" y1="408" x2="132" y2="330"/><line x1="232" y1="408" x2="250" y2="322"/>
+            </g>
+            <g fill="#fff6b0"><circle cx="130" cy="318" r="4"/><circle cx="252" cy="310" r="4"/></g>
+
+            <!-- missiles with trails (dodge room kept clear around player jet) -->
+            <g>
+              <path d="M28,120 C70,190 92,250 108,318" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".55" stroke-dasharray="2 10"/>
+              <g transform="translate(112,330) rotate(38)">
+                <path d="M0,26 L0,-20" stroke="#e8eef5" stroke-width="11" stroke-linecap="round"/>
+                <path d="M0,-34 L7,-16 L-7,-16 Z" fill="#d92b1f"/>
+                <path d="M-10,8 L-20,22 L-9,22 Z M10,8 L20,22 L9,22 Z" fill="#8fa9c4"/>
+                <path d="M-5,26 L0,48 L5,26 Z" fill="url(#flame)"/>
+              </g>
+            </g>
+            <g>
+              <path d="M366,108 C336,178 322,238 314,300" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".55" stroke-dasharray="2 10"/>
+              <g transform="translate(312,312) rotate(-30)">
+                <path d="M0,26 L0,-20" stroke="#e8eef5" stroke-width="11" stroke-linecap="round"/>
+                <path d="M0,-34 L7,-16 L-7,-16 Z" fill="#d92b1f"/>
+                <path d="M-10,8 L-20,22 L-9,22 Z M10,8 L20,22 L9,22 Z" fill="#8fa9c4"/>
+                <path d="M-5,26 L0,48 L5,26 Z" fill="url(#flame)"/>
+              </g>
+            </g>
+            <g opacity=".95">
+              <path d="M196,96 C198,150 198,196 196,238" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".45" stroke-dasharray="2 10"/>
+              <g transform="translate(195,250) scale(.82)">
+                <path d="M0,26 L0,-20" stroke="#e8eef5" stroke-width="11" stroke-linecap="round"/>
+                <path d="M0,-34 L7,-16 L-7,-16 Z" fill="#d92b1f"/>
+                <path d="M-5,26 L0,48 L5,26 Z" fill="url(#flame)"/>
+              </g>
+            </g>
+
+            <!-- PLAYER JET — banking left, mid-dodge -->
+            <g transform="translate(195,492) rotate(-17)">
+              <path d="M-14,78 L0,118 L14,78 L7,62 L-7,62 Z" fill="url(#flame)" opacity=".95"/>
+              <path d="M0,-92 L17,6 L74,52 L74,70 L18,52 L14,92 L-14,92 L-18,52 L-74,70 L-74,52 L-17,6 Z" fill="url(#jetBody)" stroke="#2e435c" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="0" cy="-34" rx="10" ry="30" fill="#173a5e"/>
+              <ellipse cx="0" cy="-40" rx="6" ry="20" fill="#7fd4ff"/>
+              <path d="M-74,52 L-58,18 L-48,44 L-60,66 Z" fill="#c33" opacity=".9"/>
+              <path d="M74,52 L58,18 L48,44 L60,66 Z" fill="#c33" opacity=".9"/>
+              <circle cx="0" cy="18" r="7" fill="#ffb020" stroke="#7a4b00" stroke-width="2"/>
+            </g>
+            <!-- dodge arc -->
+            <path d="M92,548 C130,590 250,596 302,540" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 9" opacity=".55" stroke-linecap="round"/>
+
+            <!-- DC SKYLINE -->
+            <g>
+              <rect x="0" y="690" width="390" height="154" fill="#12233d"/>
+              <g fill="#0b182b">
+                <rect x="6" y="650" width="34" height="52"/><rect x="46" y="664" width="26" height="38"/>
+                <rect x="286" y="656" width="30" height="46"/><rect x="322" y="668" width="24" height="34"/>
+                <rect x="352" y="646" width="32" height="56"/>
+              </g>
+              <g fill="#ffd98a" opacity=".9">
+                <rect x="14" y="662" width="5" height="7"/><rect x="26" y="676" width="5" height="7"/>
+                <rect x="294" y="668" width="5" height="7"/><rect x="360" y="660" width="5" height="7"/><rect x="372" y="676" width="5" height="7"/>
+              </g>
+              <!-- Washington Monument (left, clear of the jet) -->
+              <g fill="#0b182b"><path d="M64,702 L72,572 L80,702 Z"/><rect x="56" y="698" width="32" height="8"/></g>
+              <rect x="70" y="596" width="4" height="8" fill="#ffd98a"/>
+              <!-- Capitol (right) -->
+              <g fill="#0b182b">
+                <rect x="238" y="676" width="112" height="26"/>
+                <path d="M254,676 C258,646 330,646 334,676 Z"/>
+                <path d="M268,676 C272,644 316,644 320,676 Z" fill="#12233d"/>
+                <rect x="291" y="620" width="6" height="24"/><circle cx="294" cy="616" r="5"/>
+                <rect x="222" y="686" width="20" height="16"/><rect x="346" y="686" width="20" height="16"/>
+              </g>
+              <g fill="#ffd98a"><rect x="258" y="686" width="5" height="7"/><rect x="276" y="686" width="5" height="7"/><rect x="294" y="686" width="5" height="7"/><rect x="312" y="686" width="5" height="7"/><rect x="330" y="686" width="5" height="7"/></g>
+              <g fill="#0b182b"><rect x="150" y="672" width="30" height="30"/><rect x="186" y="682" width="22" height="20"/></g>
+              <text x="195" y="728" text-anchor="middle" fill="#ffffff" opacity=".55" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="3">WASHINGTON DC</text>
+            </g>
+          </svg>
+
+          <div class="topfade"></div>
+          <div class="readout" aria-label="Score readout">
+            <div class="readout-row">
+              <div><div class="ro-label">SCORE</div><div class="ro-value">12,400</div></div>
+              <div class="ro-center"><div class="ro-label">BEST</div><div class="ro-value small">18,900</div></div>
+              <div class="ro-right"><div class="ro-label">LIVES</div><div class="lives" aria-label="3 lives"><span class="life">♥</span><span class="life">♥</span><span class="life">♥</span></div></div>
+            </div>
+            <div class="wavebar"><span>WAVE <b>4</b></span><span>·</span><span>SPEED <b>×2.5</b></span><span>·</span><span>GETTING FASTER</span></div>
+          </div>
+          <button class="music" type="button" aria-label="Music on or off" aria-pressed="true" id="musicBtn">♪</button>
+
+          <div class="controls">
+            <div class="pad" aria-label="Steer pad">
+              <div class="pad-arrows">‹&nbsp;&nbsp;›</div>
+              <div class="pad-title">STEER</div>
+              <div class="pad-sub">Drag on the pad — fly the jet</div>
+            </div>
+            <button class="fire" type="button" id="fireBtn">FIRE<small>Shoot the planes</small></button>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);text-align:center;max-width:360px;line-height:1.45;">Jet banking out of the way · missiles leave clear room to dodge · DC skyline below</div>
+    </div>
+
+    <!-- START SCREEN -->
+    <div class="phone-col">
+      <div class="phone-label">2 · Start screen</div>
+      <div class="phone" role="img" aria-label="Jet Fighter start screen with Easy and Hard choices and a big Play button">
+        <div class="screen start-screen">
+          <div class="start-kicker">OVER WASHINGTON DC</div>
+          <div class="start-title">JET<br>FIGHTER</div>
+          <div class="start-sub">Dodge the missiles. Shoot the planes.</div>
+
+          <svg class="start-jet" width="210" height="150" viewBox="0 0 210 150" aria-hidden="true">
+            <g transform="translate(105,72) rotate(-14)">
+              <path d="M-10,52 L0,82 L10,52 L5,42 L-5,42 Z" fill="#ff9a1f"/>
+              <path d="M0,-64 L13,4 L56,38 L56,52 L13,36 L10,66 L-10,66 L-13,36 L-56,52 L-56,38 L-13,4 Z" fill="#dbe7f3" stroke="#2e435c" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="0" cy="-24" rx="8" ry="22" fill="#7fd4ff" stroke="#173a5e" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div class="diff-label">PICK YOUR SPEED</div>
+          <div class="diff" role="group" aria-label="Difficulty">
+            <button type="button" id="easyBtn" aria-pressed="true"><strong>EASY</strong><span>Starts slow<br>Learn the sky</span></button>
+            <button type="button" id="hardBtn" aria-pressed="false"><strong>HARD</strong><span>Fast from the jump<br>More missiles</span></button>
+          </div>
+
+          <div class="meta-row"><span>♥ ♥ ♥ &nbsp;3 LIVES</span><span>ONE PAD TO STEER</span><span>ONE FIRE BUTTON</span></div>
+
+          <svg width="100%" height="72" viewBox="0 0 346 72" style="margin-top:auto;display:block" aria-hidden="true">
+            <g fill="#0d2242">
+              <rect x="0" y="34" width="346" height="38"/>
+              <rect x="8" y="22" width="26" height="18"/><rect x="300" y="20" width="28" height="20"/>
+              <path d="M52,40 L58,4 L64,40 Z"/><rect x="46" y="38" width="24" height="4"/>
+              <rect x="196" y="26" width="96" height="14"/>
+              <path d="M214,26 C218,8 270,8 274,26 Z"/>
+              <rect x="242" y="0" width="4" height="10"/>
+            </g>
+            <g fill="#ffd98a"><rect x="222" y="30" width="4" height="5"/><rect x="240" y="30" width="4" height="5"/><rect x="258" y="30" width="4" height="5"/></g>
+          </svg>
+          <button class="play" type="button" id="playBtn">▶ &nbsp;PLAY</button>
+          <p class="start-note">Speed starts slow, then ramps faster and faster.<br>How long can you stay in the sky?</p>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);text-align:center;max-width:360px;line-height:1.45;">Easy / Hard up front · big Play button, fully on screen</div>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="How Jet Fighter plays">
+    <article class="note"><h2>Controls</h2><p><strong>One big pad, down low.</strong> Drag on it to steer — bank left, bank right, climb and dive like you're flying. <strong>One big FIRE button</strong> next to the pad shoots. That's it — no other buttons in the way.</p></article>
+    <article class="note"><h2>How it plays</h2><p>You're the jet over DC. <strong>Enemy planes come at you — shoot them.</strong> Missiles lock on with trails you can see coming — <strong>dodge them.</strong> Get hit, you lose a life. You have <strong>3 lives</strong>.</p></article>
+    <article class="note"><h2>What ramps</h2><p>It <strong>starts slow</strong> so you can learn it. Then wave by wave: <strong>speed goes up, more missiles, more enemy planes</strong> — faster and faster, shown right in the readout at the top (Wave 4 · Speed ×2.5).</p></article>
+  </section>
+
+  <section class="verdict" aria-label="Your verdict on this picture">
+    <h2>Does this look right, Omar?</h2>
+    <p>Tap one — this is only about the picture. Nothing gets built until you say so.</p>
+    <div class="verdict-btns">
+      <button class="vbtn good" type="button" id="looksBtn" aria-pressed="false">✓ &nbsp;Looks right</button>
+      <button class="vbtn change" type="button" id="changesBtn" aria-pressed="false">Needs changes</button>
+    </div>
+    <div id="verdictMsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="foot">GameTraq picture standard, same as the other games tonight: full phone screen, digital score readout on the game itself, one steer pad, one action button, 3 lives.</p>
+</main>
+<script>
+  (function(){
+    var easy=document.getElementById('easyBtn'), hard=document.getElementById('hardBtn');
+    function setDiff(hardOn){
+      easy.setAttribute('aria-pressed', hardOn?'false':'true');
+      hard.setAttribute('aria-pressed', hardOn?'true':'false');
+    }
+    easy.addEventListener('click',function(){setDiff(false)});
+    hard.addEventListener('click',function(){setDiff(true)});
+
+    var music=document.getElementById('musicBtn');
+    music.addEventListener('click',function(){
+      var on=music.getAttribute('aria-pressed')==='true';
+      music.setAttribute('aria-pressed', on?'false':'true');
+      music.textContent= on ? '♪̸' : '♪';
+      music.style.opacity= on ? '.55' : '1';
+    });
+
+    var fire=document.getElementById('fireBtn');
+    fire.addEventListener('click',function(){
+      fire.style.filter='brightness(1.25)';
+      setTimeout(function(){fire.style.filter=''},140);
+    });
+    document.getElementById('playBtn').addEventListener('click',function(){
+      this.textContent='PICTURE ONLY — NOT PLAYABLE YET';
+      var b=this; setTimeout(function(){b.innerHTML='▶ &nbsp;PLAY'},1600);
+    });
+
+    var looks=document.getElementById('looksBtn'), changes=document.getElementById('changesBtn'), msg=document.getElementById('verdictMsg');
+    looks.addEventListener('click',function(){
+      looks.setAttribute('aria-pressed','true'); changes.setAttribute('aria-pressed','false');
+      msg.textContent='Got it — you tapped “Looks right” on this picture. Your call is noted here for the review.';
+    });
+    changes.addEventListener('click',function(){
+      changes.setAttribute('aria-pressed','true'); looks.setAttribute('aria-pressed','false');
+      msg.textContent='Got it — “Needs changes.” Tell us what to fix in the picture and we’ll redraw it.';
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>DC Street Racer — Picture First Mockup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #eef0f2;
+        --panel: #ffffff;
+        --panel-2: #e3e7ec;
+        --ink: #131920;
+        --ink-soft: #45525f;
+        --line: #c9d1d9;
+        --red: #cf1f2e;
+        --red-bright: #e5323e;
+        --navy: #122a3f;
+        --gold: #e8a33d;
+        --frame: #0b0e13;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0d11;
+          --panel: #141a21;
+          --panel-2: #1b232d;
+          --ink: #f0f3f6;
+          --ink-soft: #a7b3bf;
+          --line: #2a343f;
+          --red: #e5323e;
+          --red-bright: #ff4653;
+          --navy: #9db8cc;
+          --gold: #f0b45a;
+          --frame: #05070a;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      h1, h2, h3, .cond { font-family: "Barlow Condensed", "Barlow", sans-serif; }
+      h1 {
+        font-size: clamp(2.4rem, 7vw, 4rem);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        margin: 6px 0 4px;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      h1 .dc { color: var(--red-bright); }
+      .flag-rule { display: flex; align-items: center; gap: 10px; margin: 10px 0 14px; }
+      .flag-rule .stars { color: var(--red-bright); font-size: 1.05rem; letter-spacing: 6px; line-height: 1; }
+      .flag-rule .bars { flex: 0 0 120px; }
+      .flag-rule .bars i { display: block; height: 5px; background: var(--red-bright); margin: 3px 0; }
+      .lede { font-size: 1.13rem; color: var(--ink-soft); max-width: 62ch; margin: 0 0 8px; }
+      .lede strong { color: var(--ink); }
+
+      h2 {
+        font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin: 0 0 6px;
+        line-height: 1.05;
+      }
+      section { margin-top: 44px; }
+      .sec-intro { color: var(--ink-soft); max-width: 66ch; margin: 0 0 18px; }
+
+      /* ---------- The picture ---------- */
+      .picture-row {
+        display: grid;
+        grid-template-columns: minmax(0, 400px) 1fr;
+        gap: 26px;
+        align-items: start;
+        margin-top: 22px;
+      }
+      @media (max-width: 760px) {
+        .picture-row { grid-template-columns: 1fr; }
+      }
+      .phone {
+        background: var(--frame);
+        border-radius: 34px;
+        padding: 10px;
+        box-shadow: 0 18px 44px rgba(0,0,0,0.35);
+        max-width: 400px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .screen {
+        position: relative;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #101623;
+        aspect-ratio: 360 / 600;
+        touch-action: none;
+      }
+      .screen svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .hud {
+        position: absolute; top: 0; left: 0; right: 0;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 12px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 600; letter-spacing: 0.06em;
+        color: #fff; font-size: 0.98rem;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+        pointer-events: none;
+        z-index: 3;
+      }
+      .hud .stars { color: #ff4653; letter-spacing: 3px; font-size: 1.05rem; }
+      .hud .stars .spent { color: rgba(255,255,255,0.32); }
+      .hud .lvl {
+        background: rgba(207,31,46,0.92);
+        padding: 2px 9px; border-radius: 4px;
+        font-size: 0.85rem;
+      }
+      .landmark-banner {
+        position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+        background: rgba(8,12,18,0.82); color: #fff;
+        border: 1px solid rgba(255,255,255,0.25);
+        border-left: 5px solid var(--gold);
+        padding: 6px 12px; border-radius: 6px;
+        font-family: "Barlow Condensed", sans-serif;
+        text-align: center; pointer-events: none; z-index: 3;
+        white-space: nowrap;
+      }
+      .landmark-banner b { display: block; font-size: 1.02rem; letter-spacing: 0.05em; text-transform: uppercase; }
+      .landmark-banner span { font-size: 0.82rem; color: #ffd9a0; font-family: "Barlow", sans-serif; letter-spacing: 0; }
+      .pad {
+        position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3;
+        background: rgba(10,14,20,0.78);
+        border: 1.5px solid rgba(255,255,255,0.35);
+        border-radius: 16px;
+        color: #fff; text-align: center;
+        padding: 15px 8px 13px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; letter-spacing: 0.22em; font-size: 1.05rem;
+        pointer-events: none;
+        backdrop-filter: blur(2px);
+      }
+      .pad small { display: block; letter-spacing: 0.08em; font-weight: 500; font-size: 0.72rem; color: #c8d2dc; margin-top: 2px; font-family: "Barlow", sans-serif; }
+      .paused-veil {
+        position: absolute; inset: 0; z-index: 4;
+        background: rgba(5,8,12,0.55);
+        display: none; align-items: center; justify-content: center; flex-direction: column; gap: 4px;
+        color: #fff; text-align: center;
+      }
+      .paused-veil b { font-family: "Barlow Condensed", sans-serif; font-size: 2rem; letter-spacing: 0.14em; }
+      .paused-veil span { color: #c8d2dc; font-size: 0.9rem; }
+      .screen.paused .paused-veil { display: flex; }
+      .screen.paused svg.scene .anim { animation-play-state: paused; }
+      .try-note { text-align: center; color: var(--ink-soft); font-size: 0.92rem; margin-top: 12px; }
+      .try-note b { color: var(--ink); }
+
+      /* landscape frame */
+      .wide-frame {
+        background: var(--frame);
+        border-radius: 22px; padding: 8px;
+        box-shadow: 0 14px 34px rgba(0,0,0,0.3);
+      }
+      .wide-screen {
+        position: relative; border-radius: 15px; overflow: hidden;
+        aspect-ratio: 640 / 330; background: #101623;
+      }
+      .wide-screen svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .wide-screen .pad { left: auto; width: 46%; padding: 10px 8px 9px; font-size: 0.95rem; }
+      .wide-screen .hud { font-size: 0.9rem; padding: 8px 12px; }
+      .frame-cap { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.95rem; color: var(--ink-soft); margin: 10px 2px 14px; }
+      .frame-cap b { color: var(--ink); }
+
+      /* scene animation */
+      .dash-move { animation: dashmove 0.55s linear infinite; }
+      @keyframes dashmove { to { stroke-dashoffset: -46; } }
+      .car-a { animation: traffica 3.4s linear infinite; transform-box: fill-box; transform-origin: center bottom; }
+      .car-b { animation: trafficb 4.6s linear infinite; transform-box: fill-box; transform-origin: center bottom; }
+      @keyframes traffica {
+        0% { transform: translate(0, -150px) scale(0.32); opacity: 0; }
+        12% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { transform: translate(-38px, 235px) scale(1.12); opacity: 0; }
+      }
+      @keyframes trafficb {
+        0% { transform: translate(0, -150px) scale(0.3); opacity: 0; }
+        12% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { transform: translate(30px, 235px) scale(1.05); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dash-move, .car-a, .car-b { animation: none; }
+      }
+
+      /* ---------- checklists & cards ---------- */
+      .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+      .checklist li {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 13px 16px 13px 46px; position: relative;
+      }
+      .checklist li::before {
+        content: "★"; position: absolute; left: 15px; top: 12px;
+        color: var(--red-bright); font-size: 1.05rem;
+      }
+      .checklist b { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1.08rem; display: block; }
+      .checklist span { color: var(--ink-soft); font-size: 0.96rem; }
+      .old-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+      @media (max-width: 640px) { .old-vs { grid-template-columns: 1fr; } }
+      .old-vs div { border-radius: 12px; padding: 14px 16px; }
+      .old-box { background: var(--panel-2); color: var(--ink-soft); }
+      .new-box { background: var(--navy); color: #eaf1f7; }
+      @media (prefers-color-scheme: dark) { .new-box { background: #1d2f42; } }
+      .old-vs h3 { margin: 0 0 6px; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      .old-vs ul { margin: 0; padding-left: 18px; font-size: 0.96rem; }
+      .old-vs li { margin: 3px 0; }
+
+      .route { display: grid; gap: 12px; }
+      .level {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+        padding: 16px 18px; display: grid; grid-template-columns: 86px 1fr; gap: 16px;
+      }
+      @media (max-width: 560px) { .level { grid-template-columns: 1fr; gap: 6px; } }
+      .level .no {
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700;
+        font-size: 2rem; line-height: 1; color: var(--red-bright);
+      }
+      .level .no small { display: block; font-size: 0.72rem; letter-spacing: 0.07em; color: var(--ink-soft); font-weight: 600; margin-top: 4px; }
+      .level h3 { margin: 0 0 2px; font-size: 1.45rem; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.1; }
+      .level .pass { color: var(--ink); font-weight: 600; font-size: 0.98rem; margin: 0 0 4px; }
+      .level p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+      .tag {
+        display: inline-block; font-family: "Barlow Condensed", sans-serif; font-weight: 600;
+        letter-spacing: 0.08em; font-size: 0.82rem; text-transform: uppercase;
+        border: 1.5px solid currentColor; border-radius: 999px; padding: 1px 9px; margin-left: 8px; vertical-align: 2px;
+      }
+      .tag.dc { color: var(--red-bright); } .tag.md { color: #1d7a4f; } .tag.va { color: #2b5ea7; }
+      @media (prefers-color-scheme: dark) { .tag.md { color: #4cc38a; } .tag.va { color: #7aa7e8; } }
+
+      .dmv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 700px) { .dmv-grid { grid-template-columns: 1fr; } }
+      .dmv-card { border-radius: 14px; padding: 16px 18px; color: #fff; }
+      .dmv-card h3 { margin: 0 0 4px; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+      .dmv-card p { margin: 0; font-size: 0.95rem; color: rgba(255,255,255,0.88); }
+      .dmv-dc { background: #b31b29; } .dmv-md { background: #17603f; } .dmv-va { background: #234f86; }
+
+      .ideas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 700px) { .ideas { grid-template-columns: 1fr; } }
+      .idea { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 15px 17px; }
+      .idea h3 { margin: 0 0 4px; font-size: 1.28rem; text-transform: uppercase; letter-spacing: 0.03em; }
+      .idea p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+      .idea .src { font-size: 0.8rem; color: var(--ink-soft); opacity: 0.85; margin-top: 6px; font-style: italic; }
+
+      .names { display: grid; gap: 10px; }
+      .name-row {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px;
+      }
+      .name-row b { font-family: "Barlow Condensed", sans-serif; font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.03em; }
+      .name-row span { color: var(--ink-soft); font-size: 0.95rem; }
+      .name-row .pick { margin-left: auto; font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: 0.1em; font-size: 0.85rem; color: var(--red-bright); text-transform: uppercase; }
+
+      .freedc {
+        border: 2px dashed var(--red-bright); border-radius: 16px; padding: 18px 20px;
+        background: var(--panel);
+      }
+      .freedc h3 { margin: 0 0 4px; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.03em; }
+      .freedc p { margin: 0 0 6px; color: var(--ink-soft); }
+      .freedc p b { color: var(--ink); }
+
+      .approve {
+        margin-top: 46px; background: var(--navy); color: #eef4f9; border-radius: 18px; padding: 22px 22px 18px;
+      }
+      @media (prefers-color-scheme: dark) { .approve { background: #1d2f42; } }
+      .approve h2 { color: #fff; }
+      .approve p { color: #c9d8e4; max-width: 62ch; margin: 0 0 8px; }
+      .approve p b { color: #fff; }
+      footer { margin-top: 26px; color: var(--ink-soft); font-size: 0.88rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <!-- Shared SVG defs -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#16233d" />
+          <stop offset="0.62" stop-color="#3c4a6b" />
+          <stop offset="1" stop-color="#e8975a" />
+        </linearGradient>
+        <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a4149" />
+          <stop offset="1" stop-color="#22272e" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="wrap">
+      <header>
+        <h1><span class="dc">DC</span> Street Racer</h1>
+        <div class="flag-rule" aria-hidden="true">
+          <span class="stars">★ ★ ★</span>
+          <span class="bars"><i></i><i></i></span>
+        </div>
+        <p class="lede">The picture first — before any build. You're dodging traffic down <strong>real DC streets</strong>: U Street, 18th Street, Georgia Avenue, Pennsylvania Avenue — passing <strong>real landmarks</strong> that look like DC. The road fills the whole screen, one big thumb pad steers, and you pick your start: <strong>DC, Maryland, or Virginia</strong>. Approve this look and it goes to Codex as the build picture.</p>
+      </header>
+
+      <!-- ============ THE PICTURE ============ -->
+      <div class="picture-row">
+        <div>
+          <div class="phone">
+            <div class="screen" id="screen">
+              <svg class="scene" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mockup of DC Street Racer: a red car dodging traffic on U Street at dusk, Ben's Chili Bowl and the Howard Theatre on the sides, the Washington Monument and Capitol dome ahead">
+                <!-- sky -->
+                <rect x="0" y="0" width="360" height="252" fill="url(#dusk)" />
+                <circle cx="306" cy="52" r="17" fill="#f6c453" />
+                <!-- skyline -->
+                <g fill="#131c2e">
+                  <rect x="0" y="196" width="34" height="56" />
+                  <rect x="38" y="182" width="26" height="70" />
+                  <rect x="238" y="188" width="30" height="64" />
+                  <rect x="318" y="192" width="42" height="60" />
+                </g>
+                <!-- Washington Monument -->
+                <g fill="#1a2740">
+                  <polygon points="128,252 138,120 143,120 148,252" />
+                  <polygon points="135.5,120 140.5,104 145.5,120" />
+                </g>
+                <!-- Capitol dome -->
+                <g fill="#16233a">
+                  <rect x="252" y="228" width="66" height="24" />
+                  <path d="M258 228 a27 20 0 0 1 54 0 Z" />
+                  <rect x="282" y="196" width="5" height="14" />
+                  <circle cx="284.5" cy="193" r="3.5" />
+                </g>
+                <!-- ground / sidewalks -->
+                <rect x="0" y="252" width="360" height="348" fill="#20262d" />
+                <!-- buildings along the street -->
+                <g>
+                  <rect x="0" y="252" width="66" height="348" fill="#2c2126" />
+                  <rect x="4" y="300" width="58" height="86" rx="4" fill="#8c1f28" />
+                  <text x="33" y="330" text-anchor="middle" fill="#ffd23e" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" letter-spacing="1">BEN'S</text>
+                  <text x="33" y="350" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="10.5" letter-spacing="0">CHILI BOWL</text>
+                  <text x="33" y="368" text-anchor="middle" fill="#ffb3ab" font-family="Barlow, sans-serif" font-size="9">EST. 1958</text>
+                  <rect x="8" y="420" width="50" height="64" rx="3" fill="#3a2c33" />
+                  <text x="33" y="448" text-anchor="middle" fill="#e8dcc8" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="11">LINCOLN</text>
+                  <text x="33" y="463" text-anchor="middle" fill="#e8dcc8" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="11">THEATRE</text>
+                </g>
+                <g>
+                  <rect x="294" y="252" width="66" height="348" fill="#232030" />
+                  <rect x="298" y="300" width="58" height="86" rx="4" fill="#123a5c" />
+                  <text x="327" y="330" text-anchor="middle" fill="#7fd4ff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="12.5" letter-spacing="0.5">HOWARD</text>
+                  <text x="327" y="350" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="12.5" letter-spacing="0.5">THEATRE</text>
+                  <text x="327" y="368" text-anchor="middle" fill="#a8cdea" font-family="Barlow, sans-serif" font-size="9">EST. 1910</text>
+                  <rect x="302" y="420" width="50" height="64" rx="3" fill="#2c2739" />
+                  <text x="327" y="448" text-anchor="middle" fill="#e8dcc8" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="11">U STREET</text>
+                  <text x="327" y="463" text-anchor="middle" fill="#e8dcc8" font-family="Barlow Condensed, sans-serif" font-weight="600" font-size="11">CORRIDOR</text>
+                </g>
+                <!-- road -->
+                <polygon points="152,252 208,252 344,600 16,600" fill="url(#asphalt)" />
+                <!-- DC red/white road edges -->
+                <line x1="152" y1="252" x2="16" y2="600" stroke="#e5323e" stroke-width="5" stroke-dasharray="16 12" class="anim dash-move" />
+                <line x1="208" y1="252" x2="344" y2="600" stroke="#f2f2f2" stroke-width="5" stroke-dasharray="16 12" class="anim dash-move" />
+                <!-- lane dashes -->
+                <line x1="172" y1="252" x2="122" y2="600" stroke="#f5d90a" stroke-width="4" stroke-dasharray="20 26" class="anim dash-move" opacity="0.9" />
+                <line x1="188" y1="252" x2="238" y2="600" stroke="#f5d90a" stroke-width="4" stroke-dasharray="20 26" class="anim dash-move" opacity="0.9" />
+                <!-- street sign -->
+                <g>
+                  <rect x="128" y="238" width="104" height="27" rx="4" fill="#14532d" stroke="#ffffff" stroke-width="1.6" />
+                  <text x="180" y="257" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="17" letter-spacing="2">U ST NW</text>
+                  <rect x="176" y="265" width="8" height="16" fill="#39424e" />
+                </g>
+                <!-- traffic cars -->
+                <g class="anim car-a">
+                  <g transform="translate(196,318)">
+                    <rect x="-21" y="-14" width="42" height="30" rx="7" fill="#3f7fbf" />
+                    <rect x="-15" y="-9" width="30" height="11" rx="3" fill="#bfe0f5" />
+                    <rect x="-17" y="9" width="9" height="5" rx="2" fill="#ff5a4e" />
+                    <rect x="8" y="9" width="9" height="5" rx="2" fill="#ff5a4e" />
+                  </g>
+                </g>
+                <g class="anim car-b">
+                  <g transform="translate(158,318)">
+                    <rect x="-20" y="-13" width="40" height="28" rx="7" fill="#e8a33d" />
+                    <rect x="-14" y="-8" width="28" height="10" rx="3" fill="#fdf0d0" />
+                    <rect x="-16" y="8" width="9" height="5" rx="2" fill="#ff5a4e" />
+                    <rect x="7" y="8" width="9" height="5" rx="2" fill="#ff5a4e" />
+                  </g>
+                </g>
+                <!-- player car -->
+                <g id="playerCar">
+                  <g transform="translate(180,512)">
+                    <rect x="-30" y="-22" width="60" height="46" rx="10" fill="#d9232e" />
+                    <rect x="-22" y="-14" width="44" height="17" rx="4" fill="#ffd9d4" />
+                    <rect x="-24" y="14" width="12" height="7" rx="2.5" fill="#ff7a5c" />
+                    <rect x="12" y="14" width="12" height="7" rx="2.5" fill="#ff7a5c" />
+                    <rect x="-30" y="-4" width="6" height="12" rx="2" fill="#8f1420" />
+                    <rect x="24" y="-4" width="6" height="12" rx="2" fill="#8f1420" />
+                    <text x="0" y="11" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="8.5" letter-spacing="0.5">DC ★</text>
+                  </g>
+                </g>
+              </svg>
+
+              <div class="hud">
+                <span>SCORE 33</span>
+                <span>SPD 28</span>
+                <span class="stars" title="Three DC stars = three hits — one already spent, like the run in your shot">★★<span class="spent">★</span></span>
+                <span class="lvl">LVL 1</span>
+              </div>
+              <div class="landmark-banner">
+                <b>Ben's Chili Bowl</b>
+                <span>U Street landmark — est. 1958 · +25</span>
+              </div>
+              <div class="pad">◀&nbsp; DRAG TO STEER &nbsp;▶<small>ONE PAD. NO OTHER BUTTONS ON SCREEN.</small></div>
+              <div class="paused-veil"><b>PAUSED</b><span>Tap the road to keep going</span></div>
+            </div>
+          </div>
+          <p class="try-note"><b>Try the picture:</b> drag on the road — the red car steers. Tap the road — it pauses. That's the whole control scheme.</p>
+        </div>
+
+        <div>
+          <p class="frame-cap"><b>Sideways, fixed.</b> Rotate the phone and the road refills the screen — no tiny game floating in black.</p>
+          <div class="wide-frame">
+            <div class="wide-screen">
+              <svg class="scene" viewBox="0 0 640 330" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Landscape mockup: the road fills the full width on 18th Street, Adams Morgan, with the Washington Monument ahead">
+                <rect x="0" y="0" width="640" height="150" fill="url(#dusk)" />
+                <circle cx="566" cy="34" r="13" fill="#f6c453" />
+                <g fill="#131c2e">
+                  <rect x="30" y="106" width="40" height="44" />
+                  <rect x="76" y="94" width="30" height="56" />
+                  <rect x="470" y="100" width="36" height="50" />
+                  <rect x="586" y="108" width="54" height="42" />
+                </g>
+                <g fill="#1a2740">
+                  <polygon points="196,150 205,44 210,44 216,150" />
+                  <polygon points="202,44 207.5,30 213,44" />
+                </g>
+                <g fill="#16233a">
+                  <rect x="392" y="128" width="58" height="22" />
+                  <path d="M398 128 a23 17 0 0 1 46 0 Z" />
+                  <rect x="418" y="104" width="4" height="11" />
+                </g>
+                <rect x="0" y="150" width="640" height="180" fill="#20262d" />
+                <rect x="0" y="150" width="92" height="180" fill="#33231f" />
+                <rect x="10" y="176" width="72" height="52" rx="4" fill="#7a4a12" />
+                <text x="46" y="200" text-anchor="middle" fill="#ffd23e" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13">ADAMS</text>
+                <text x="46" y="217" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13">MORGAN</text>
+                <rect x="548" y="150" width="92" height="180" fill="#1f2c38" />
+                <rect x="558" y="176" width="72" height="52" rx="4" fill="#5c1f3a" />
+                <text x="594" y="200" text-anchor="middle" fill="#ffb7d5" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13">18TH ST</text>
+                <text x="594" y="217" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13">NIGHTLIFE</text>
+                <polygon points="282,150 358,150 560,330 80,330" fill="url(#asphalt)" />
+                <line x1="282" y1="150" x2="80" y2="330" stroke="#e5323e" stroke-width="5" stroke-dasharray="16 12" class="anim dash-move" />
+                <line x1="358" y1="150" x2="560" y2="330" stroke="#f2f2f2" stroke-width="5" stroke-dasharray="16 12" class="anim dash-move" />
+                <line x1="303" y1="150" x2="232" y2="330" stroke="#f5d90a" stroke-width="4" stroke-dasharray="20 26" class="anim dash-move" opacity="0.9" />
+                <line x1="337" y1="150" x2="408" y2="330" stroke="#f5d90a" stroke-width="4" stroke-dasharray="20 26" class="anim dash-move" opacity="0.9" />
+                <g>
+                  <rect x="258" y="138" width="124" height="26" rx="4" fill="#14532d" stroke="#ffffff" stroke-width="1.6" />
+                  <text x="320" y="156" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="16" letter-spacing="2">18TH ST NW</text>
+                </g>
+                <g transform="translate(352,196)">
+                  <rect x="-19" y="-12" width="38" height="26" rx="6" fill="#3f7fbf" />
+                  <rect x="-13" y="-7" width="26" height="9" rx="3" fill="#bfe0f5" />
+                  <rect x="-15" y="7" width="8" height="4" rx="2" fill="#ff5a4e" />
+                  <rect x="7" y="7" width="8" height="4" rx="2" fill="#ff5a4e" />
+                </g>
+                <g transform="translate(320,272)">
+                  <rect x="-29" y="-21" width="58" height="44" rx="10" fill="#d9232e" />
+                  <rect x="-21" y="-13" width="42" height="16" rx="4" fill="#ffd9d4" />
+                  <rect x="-23" y="13" width="11" height="6" rx="2.5" fill="#ff7a5c" />
+                  <rect x="12" y="13" width="11" height="6" rx="2.5" fill="#ff7a5c" />
+                  <text x="0" y="10" text-anchor="middle" fill="#ffffff" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="8.5" letter-spacing="0.5">DC ★</text>
+                </g>
+              </svg>
+              <div class="hud">
+                <span>SCORE 107</span>
+                <span>SPD 41</span>
+                <span class="stars">★★<span class="spent">★</span></span>
+                <span class="lvl">LVL 2</span>
+              </div>
+              <div class="pad">◀&nbsp; DRAG TO STEER &nbsp;▶</div>
+            </div>
+          </div>
+
+          <h2 style="margin-top:26px;">What you're approving</h2>
+          <ul class="checklist">
+            <li><b>The road fills the screen</b><span>Portrait and sideways. The game is the screen — not a little box floating in black.</span></li>
+            <li><b>One big thumb pad</b><span>Drag to steer. It sits where your thumb already rests, and it's the only control on the screen.</span></li>
+            <li><b>No fake buttons</b><span>No SHIFT, BRAKE, or GAS. No Restart or Pause buttons eating space — tap the road to pause, and a run restarts from the pause screen.</span></li>
+            <li><b>Three DC stars = three hits</b><span>The stars off the DC flag are your lives. Clip a car, lose a star. Thread the gap clean and the score climbs.</span></li>
+            <li><b>Real streets, real landmarks</b><span>Street signs name the block you're on. Landmarks pass on the side of the road and pay out a bonus with a one-line fact.</span></li>
+          </ul>
+
+          <div class="old-vs">
+            <div class="old-box">
+              <h3>The old shot</h3>
+              <ul>
+                <li>Tiny road in the middle of a big black frame</li>
+                <li>Sideways: same tiny box, controls scattered right</li>
+                <li>Dead buttons under the game — Restart, Pause, tilt</li>
+                <li>Generic road, green fields, could be anywhere</li>
+              </ul>
+            </div>
+            <div class="new-box">
+              <h3>This picture</h3>
+              <ul>
+                <li>Road runs edge to edge, top to bottom</li>
+                <li>Sideways: road refills the whole width</li>
+                <li>One pad, tap-to-pause, nothing fake</li>
+                <li>U Street at dusk — Ben's, the Howard, the Monument ahead</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ THE ROUTE ============ -->
+      <section>
+        <h2>The run — five levels across the city</h2>
+        <p class="sec-intro">Same dodge game the whole way — steer side to side, thread the gaps, don't clip traffic — but every level is a real DC street, faster and tighter than the last, with its own landmarks rolling past.</p>
+        <div class="route">
+          <div class="level">
+            <div class="no">LVL 1<small>LEARN IT</small></div>
+            <div>
+              <h3>U Street NW <span class="tag dc">DC</span></h3>
+              <p class="pass">You pass: Ben's Chili Bowl · Lincoln Theatre · Howard Theatre</p>
+              <p>Black Broadway at dusk. Light traffic, wide lanes — learn the dodge and the near-miss bonus while the corridor's signs light up.</p>
+            </div>
+          </div>
+          <div class="level">
+            <div class="no">LVL 2<small>NIGHT RUN</small></div>
+            <div>
+              <h3>18th Street NW — Adams Morgan <span class="tag dc">DC</span></h3>
+              <p class="pass">You pass: the Adams Morgan strip · Madam's Organ · colorful rowhouses</p>
+              <p>Night level. Neon on both sides, traffic bunches up off the side streets, and double-parked cars narrow the road to two honest lanes.</p>
+            </div>
+          </div>
+          <div class="level">
+            <div class="no">LVL 3<small>BUS LANE</small></div>
+            <div>
+              <h3>Georgia Avenue NW <span class="tag dc">DC</span></h3>
+              <p class="pass">You pass: Howard University · the Georgia Ave corridor</p>
+              <p>Metrobuses join the traffic — twice as wide, twice as slow. The gaps get honest: thread between a bus and a sedan for the biggest bonuses.</p>
+            </div>
+          </div>
+          <div class="level">
+            <div class="no">LVL 4<small>DOWNTOWN</small></div>
+            <div>
+              <h3>Pennsylvania Avenue <span class="tag dc">DC</span></h3>
+              <p class="pass">You pass: the U.S. Capitol · the National Archives · Freedom Plaza</p>
+              <p>The wide ceremonial avenue, then it pinches downtown. Speed is the highest yet and the Capitol dome grows in front of you the whole level.</p>
+            </div>
+          </div>
+          <div class="level">
+            <div class="no">LVL 5<small>THE FINISH</small></div>
+            <div>
+              <h3>The Mall Run — Memorial Bridge <span class="tag dc">DC</span><span class="tag va">VA</span></h3>
+              <p class="pass">You pass: Washington Monument · Lincoln Memorial · across the Potomac</p>
+              <p>Sunrise finish. The Monument slides past on your left, the Lincoln Memorial dead ahead, and you cross Memorial Bridge into Arlington to end the run.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DMV STARTS ============ -->
+      <section>
+        <h2>Pick your side of the DMV</h2>
+        <p class="sec-intro">Everybody starts on home turf and merges onto the same DC route. Your plate, your start street, same finish line.</p>
+        <div class="dmv-grid">
+          <div class="dmv-card dmv-dc">
+            <h3>DC — District</h3>
+            <p>Start on U Street NW, right in the corridor. Home-field run: all five levels inside the city.</p>
+          </div>
+          <div class="dmv-card dmv-md">
+            <h3>Maryland</h3>
+            <p>Start up Georgia Avenue at the Silver Spring line and drive it south into the city, joining the route at Level 3 speed.</p>
+          </div>
+          <div class="dmv-card dmv-va">
+            <h3>Virginia</h3>
+            <p>Start in Arlington, cross Memorial Bridge past the Lincoln Memorial, and pick up the route downtown.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CODEX BRIEF ============ -->
+      <section>
+        <h2>The brief for Codex — what to research and add</h2>
+        <p class="sec-intro">These are the proven tricks from the best phone racers, translated into DC. Codex researches each one, builds it, and reports back what made the cut and why — level by level.</p>
+        <div class="ideas">
+          <div class="idea">
+            <h3>Near-miss combos</h3>
+            <p>Pass a car close without touching and the combo multiplier climbs — ×2, ×3, ×4. One clip resets it. This is the whole skill of the game: the dodge is easy, the <em>close</em> dodge is the score.</p>
+            <p class="src">From the traffic-dodger hits — the near-miss is what keeps people replaying.</p>
+          </div>
+          <div class="idea">
+            <h3>Landmark moments</h3>
+            <p>Roll past a landmark and it pays: banner, bonus points, one true line about the place. Collect all of them across the five levels and the run screen shows your full DC card.</p>
+            <p class="src">The piece no other racer can copy — it's our city.</p>
+          </div>
+          <div class="idea">
+            <h3>Rush-hour waves</h3>
+            <p>Traffic doesn't flow evenly — it bunches. A quiet stretch, then a wall of cars with one real gap. Reading the wave ahead is the Level 3+ skill, and buses make the gaps move.</p>
+            <p class="src">From endless-driver pacing: waves, not walls.</p>
+          </div>
+          <div class="idea">
+            <h3>Speed you earn</h3>
+            <p>Clean driving builds speed; every near-miss adds a little more. Speed is score — but the faster you go, the less time you get to pick a lane. No gas button: your driving is the gas.</p>
+            <p class="src">Keeps one-thumb play honest — nothing fake on screen.</p>
+          </div>
+          <div class="idea">
+            <h3>Night and weather runs</h3>
+            <p>After the five levels: U Street at night with wet-road reflections, a snow run down Pennsylvania Avenue. Same streets, new eyes — cheap levels, big replay value.</p>
+            <p class="src">Palette-swap seasons are how small games stay fresh.</p>
+          </div>
+          <div class="idea">
+            <h3>Best-run chase</h3>
+            <p>Your best score per level stays on the HUD, and a ghost of your best run's line drives ahead of you. Beating yourself is the leaderboard until GameTraq points connect.</p>
+            <p class="src">Ghost racing — proven in every kart and runner game.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NAMES ============ -->
+      <section>
+        <h2>Naming the set — DMV flavor</h2>
+        <p class="sec-intro">Working names to pick from. Nothing is locked until you say so.</p>
+        <div class="names">
+          <div class="name-row"><b>DC Street Racer</b><span>Says exactly what it is. The working title on this picture.</span><span class="pick">Working title</span></div>
+          <div class="name-row"><b>U Street Run</b><span>Names the home street. Short, local, sounds like a song title.</span></div>
+          <div class="name-row"><b>DMV Dash</b><span>Covers all three starts — DC, Maryland, Virginia — in one name.</span></div>
+          <div class="name-row"><b>District Racer</b><span>Clean and ownable, drops the generic "street."</span></div>
+        </div>
+      </section>
+
+      <!-- ============ FREE DC ============ -->
+      <section>
+        <div class="freedc">
+          <h3>Free DC — parked, on purpose</h3>
+          <p><b>The concept is noted and saved:</b> a game where you're breaking someone out — or breaking out yourself — and freeing DC is the mission. Escape through the same streets, the same landmarks, but the driving serves a story: get in, get them, get across the bridge.</p>
+          <p>It deserves its own picture-first review, after Street Racer. The streets and art built here carry straight over — nothing is wasted.</p>
+        </div>
+      </section>
+
+      <!-- ============ APPROVE ============ -->
+      <div class="approve">
+        <h2>Picture first. Then Codex builds.</h2>
+        <p>If this picture is right — the full-screen road, U Street at dusk, the one pad, the three stars — it goes into the Codex brief on GitHub issue 47 <b>as the picture to build from</b>, with the route, the DMV starts, and the research list above.</p>
+        <p>If something's off — a street, a landmark, the look of the road — say what, and the picture gets fixed first. <b>Nothing gets built from a guess.</b></p>
+      </div>
+
+      <footer>GameTraq — presented by Ramo Works · DC Street Racer picture mockup, for review</footer>
+    </div>
+
+    <script>
+      (function () {
+        var screen = document.getElementById('screen');
+        var car = document.getElementById('playerCar');
+        if (!screen || !car) return;
+        var carX = 180;           // svg coords, road center
+        var dragging = false;
+        var downX = 0, moved = false;
+
+        function setCar(x) {
+          carX = Math.max(96, Math.min(264, x));
+          var tilt = Math.max(-7, Math.min(7, (carX - 180) / 14));
+          car.setAttribute('transform', 'translate(' + (carX - 180) + ',0) rotate(' + tilt + ' 180 512)');
+        }
+        function svgX(clientX) {
+          var r = screen.getBoundingClientRect();
+          return ((clientX - r.left) / r.width) * 360;
+        }
+        screen.addEventListener('pointerdown', function (evt) {
+          dragging = true; moved = false; downX = evt.clientX;
+          try { screen.setPointerCapture(evt.pointerId); } catch (e) {}
+        });
+        screen.addEventListener('pointermove', function (evt) {
+          if (!dragging) return;
+          if (Math.abs(evt.clientX - downX) > 8) moved = true;
+          if (moved) setCar(svgX(evt.clientX));
+        });
+        function release() {
+          if (dragging && !moved) screen.classList.toggle('paused');
+          dragging = false;
+        }
+        screen.addEventListener('pointerup', release);
+        screen.addEventListener('pointercancel', function () { dragging = false; });
+      })();
+    </script>
+  </body>
+</html>

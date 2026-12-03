@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>One-Bullet Disc Shot — Game Picture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --page-bg: #eceef3;
+        --page-ink: #171a26;
+        --page-ink-soft: #4c5266;
+        --card-bg: #ffffff;
+        --card-line: #d8dce6;
+        --accent: #e85d0f;
+        --accent-ink: #b23f02;
+        --good: #127a3d;
+        --warn: #b3261e;
+        --chip-bg: #171a26;
+        --chip-ink: #ffd23e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-bg: #0e1016;
+          --page-ink: #f0f1f6;
+          --page-ink-soft: #a7adc0;
+          --card-bg: #181b26;
+          --card-line: #2c3145;
+          --accent: #ff7a29;
+          --accent-ink: #ffa25e;
+          --good: #4ccb7f;
+          --warn: #ff7a6e;
+          --chip-bg: #ffd23e;
+          --chip-ink: #171a26;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--page-bg);
+        color: var(--page-ink);
+        font-family: "Archivo", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+      }
+
+      /* ---------- Page header ---------- */
+      .mockup-flag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--chip-bg);
+        color: var(--chip-ink);
+        font-family: "Orbitron", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        padding: 8px 14px;
+        border-radius: 999px;
+        text-transform: uppercase;
+      }
+      .mockup-flag .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--chip-ink);
+        animation: blink 1.6s ease-in-out infinite;
+      }
+      @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+      h1 {
+        font-size: clamp(28px, 6vw, 44px);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        margin: 14px 0 8px;
+      }
+      h1 .thin { display: block; font-size: 0.52em; font-weight: 600; color: var(--page-ink-soft); letter-spacing: 0.02em; margin-top: 6px; }
+      .lede { font-size: 16px; line-height: 1.5; color: var(--page-ink-soft); max-width: 56ch; margin: 0 0 20px; }
+      .lede strong { color: var(--page-ink); }
+
+      .layout { display: grid; gap: 28px; align-items: start; }
+      @media (min-width: 920px) {
+        .layout { grid-template-columns: 400px 1fr; }
+        .side { position: sticky; top: 20px; }
+      }
+
+      /* ---------- View toggle ---------- */
+      .view-toggle {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .view-toggle button {
+        flex: 1;
+        min-height: 44px;
+        border-radius: 12px;
+        border: 2px solid var(--card-line);
+        background: var(--card-bg);
+        color: var(--page-ink);
+        font-family: "Archivo", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 10px 8px;
+      }
+      .view-toggle button[aria-pressed="true"] {
+        background: var(--page-ink);
+        color: var(--page-bg);
+        border-color: var(--page-ink);
+      }
+
+      /* ---------- Phone frame / game screen ---------- */
+      .phone {
+        width: min(390px, 100%);
+        margin: 0 auto;
+        aspect-ratio: 390 / 844;
+        border-radius: 40px;
+        padding: 10px;
+        background: #05060a;
+        box-shadow: 0 24px 60px rgba(5, 8, 30, 0.45), 0 4px 14px rgba(5, 8, 30, 0.35);
+      }
+      .screen {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 31px;
+        overflow: hidden;
+        background: #060a24;
+        font-family: "Archivo", sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+      .scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+      /* Digital readout — top edge of the board, over a soft dark fade */
+      .readout {
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        padding: 14px 14px 26px;
+        background: linear-gradient(to bottom, rgba(2,4,14,0.88) 55%, rgba(2,4,14,0));
+        color: #3dff8e;
+        font-family: "Orbitron", monospace;
+        z-index: 6;
+      }
+      .readout-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+      .stat { line-height: 1.15; }
+      .stat .k { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: 0.22em; color: #9be8ff; }
+      .stat .v { display: block; font-size: 19px; font-weight: 900; letter-spacing: 0.04em; text-shadow: 0 0 10px rgba(61,255,142,0.55); }
+      .stat .v.small { font-size: 15px; padding-top: 3px; }
+      .lives { text-align: right; }
+      .lives .discs { display: flex; gap: 4px; justify-content: flex-end; padding-top: 3px; }
+      .life-disc {
+        width: 17px; height: 17px; border-radius: 50%;
+        background: radial-gradient(circle, #ffd23e 0 26%, #14151d 27% 62%, #2c2f3d 63% 78%, #14151d 79%);
+        border: 1px solid rgba(255,255,255,0.35);
+        box-shadow: 0 0 6px rgba(61,255,142,0.35);
+      }
+      .life-disc.lost { opacity: 0.22; filter: grayscale(1); box-shadow: none; }
+      .readout-sub {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-top: 9px;
+      }
+      .speed-tag {
+        font-size: 9.5px; font-weight: 700; letter-spacing: 0.18em;
+        color: #ffd23e; text-shadow: 0 0 8px rgba(255,210,62,0.5);
+      }
+      .music-btn {
+        width: 32px; height: 32px; min-height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(155,232,255,0.5);
+        background: rgba(2,4,14,0.55);
+        color: #9be8ff;
+        font-size: 15px;
+        line-height: 1;
+        cursor: pointer;
+        display: grid; place-items: center;
+        padding: 0;
+      }
+      .music-btn.off { color: #5b6478; text-decoration: line-through; }
+
+      /* 1 SHOT indicator */
+      .shot-pill {
+        position: absolute;
+        top: 104px; left: 14px;
+        z-index: 6;
+        display: flex; align-items: center; gap: 10px;
+        background: rgba(2,4,14,0.78);
+        border: 2px solid #ffd23e;
+        border-radius: 14px;
+        padding: 8px 14px 8px 10px;
+        box-shadow: 0 0 18px rgba(255,210,62,0.35);
+      }
+      .shot-pill .bullet { flex: none; }
+      .shot-pill .big {
+        font-family: "Orbitron", monospace;
+        font-size: 24px; font-weight: 900; letter-spacing: 0.06em;
+        color: #ffd23e; line-height: 1; text-shadow: 0 0 12px rgba(255,210,62,0.6);
+      }
+      .shot-pill .small {
+        display: block;
+        font-family: "Orbitron", monospace;
+        font-size: 8.5px; font-weight: 700; letter-spacing: 0.2em;
+        color: #fff3c4; margin-top: 3px;
+      }
+      .shot-pill.spent { border-color: #ff5347; box-shadow: 0 0 18px rgba(255,83,71,0.4); }
+      .shot-pill.spent .big { color: #ff5347; text-shadow: 0 0 12px rgba(255,83,71,0.6); }
+      .shot-pill.spent .small { color: #ffc4bf; }
+
+      /* The disc */
+      .disc-wrap {
+        position: absolute;
+        left: 178px; top: 218px;
+        width: 124px; height: 124px;
+        z-index: 4;
+        animation: discFloat 3.2s ease-in-out infinite;
+      }
+      @keyframes discFloat {
+        0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+        50% { transform: translate(10px, -16px) rotate(9deg); }
+      }
+      .disc {
+        width: 100%; height: 100%; border-radius: 50%;
+        background:
+          radial-gradient(circle, #ff7a29 0 24%, #e85d0f 25% 31%, transparent 32%),
+          repeating-radial-gradient(circle, #191b26 0 3px, #262a3a 3px 4px, #10121c 4px 7px);
+        border: 2px solid rgba(255,255,255,0.22);
+        box-shadow: 0 14px 34px rgba(0,0,0,0.55), inset 0 0 22px rgba(0,0,0,0.7);
+        display: grid; place-items: center;
+        position: relative;
+      }
+      .disc::after {
+        content: ""; position: absolute; inset: 0; border-radius: 50%;
+        background: conic-gradient(from 210deg, transparent 0deg, rgba(155,232,255,0.20) 24deg, transparent 60deg, transparent 180deg, rgba(255,210,62,0.14) 210deg, transparent 250deg);
+      }
+      .disc-label {
+        text-align: center; z-index: 1;
+        font-family: "Orbitron", monospace; color: #fff;
+      }
+      .disc-label .hr { display: block; font-size: 15px; font-weight: 900; letter-spacing: 0.08em; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+      .disc-label .sub { display: block; font-size: 5.5px; font-weight: 700; letter-spacing: 0.24em; margin-top: 2px; }
+      .disc-hole {
+        position: absolute; left: 50%; top: 50%; width: 9px; height: 9px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%; background: #060a24; border: 1.5px solid rgba(255,255,255,0.75); z-index: 2;
+      }
+      .speed-lines { position: absolute; left: -58px; top: 50%; transform: translateY(-50%); opacity: 0.85; }
+      .disc-wrap.shattered .disc { animation: shatter 0.45s ease-out forwards; }
+      @keyframes shatter {
+        0% { transform: scale(1); opacity: 1; }
+        40% { transform: scale(1.12) rotate(14deg); opacity: 1; }
+        100% { transform: scale(0.55) rotate(50deg) translateY(26px); opacity: 0; }
+      }
+
+      /* Crosshair */
+      .crosshair {
+        position: absolute;
+        left: 252px; top: 246px;
+        width: 96px; height: 96px;
+        margin: -48px 0 0 -48px;
+        z-index: 5;
+        pointer-events: none;
+        filter: drop-shadow(0 0 6px rgba(61,255,220,0.65));
+      }
+      .hit-pop {
+        position: absolute;
+        left: 196px; top: 168px;
+        z-index: 7;
+        font-family: "Orbitron", monospace;
+        font-size: 24px; font-weight: 900; letter-spacing: 0.05em;
+        color: #3dff8e; text-shadow: 0 0 14px rgba(61,255,142,0.8), 0 2px 0 rgba(0,0,0,0.5);
+        opacity: 0; transform: translateY(8px) scale(0.85);
+        pointer-events: none;
+      }
+      .hit-pop.show { animation: popUp 1.15s ease-out forwards; }
+      @keyframes popUp {
+        0% { opacity: 0; transform: translateY(10px) scale(0.85); }
+        18% { opacity: 1; transform: translateY(0) scale(1.08); }
+        30% { transform: translateY(0) scale(1); }
+        75% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-16px) scale(1); }
+      }
+      .flash {
+        position: absolute; inset: 0; z-index: 8; pointer-events: none;
+        background: radial-gradient(circle at 78% 88%, rgba(255,240,190,0.95), rgba(255,180,60,0.35) 22%, transparent 46%);
+        opacity: 0;
+      }
+      .flash.go { animation: flashGo 0.28s ease-out; }
+      @keyframes flashGo { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+      /* Bottom controls — pad + FIRE only */
+      .controls {
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        z-index: 6;
+        padding: 34px 14px 16px;
+        background: linear-gradient(to top, rgba(2,4,14,0.92) 62%, rgba(2,4,14,0));
+      }
+      .controls-row { display: flex; gap: 12px; align-items: stretch; }
+      .pad {
+        flex: 1;
+        position: relative;
+        height: 122px;
+        border-radius: 20px;
+        border: 2px solid rgba(155,232,255,0.4);
+        background: linear-gradient(160deg, rgba(38,44,70,0.9), rgba(13,16,32,0.95));
+        box-shadow: inset 0 2px 0 rgba(255,255,255,0.12), inset 0 -10px 22px rgba(0,0,0,0.55);
+        cursor: grab;
+        overflow: hidden;
+      }
+      .pad:active { cursor: grabbing; }
+      .pad .pad-k {
+        position: absolute; top: 8px; left: 0; right: 0; text-align: center;
+        font-family: "Orbitron", monospace; font-size: 9px; font-weight: 700;
+        letter-spacing: 0.3em; color: #9be8ff;
+      }
+      .pad .arrows {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        color: rgba(155,232,255,0.35); font-size: 15px; pointer-events: none;
+      }
+      .pad .arrows span { position: absolute; }
+      .pad .arrows .a-up { top: 26px; } .pad .arrows .a-dn { bottom: 8px; }
+      .pad .arrows .a-lf { left: 14px; } .pad .arrows .a-rt { right: 14px; }
+      .thumb {
+        position: absolute;
+        width: 56px; height: 56px; border-radius: 50%;
+        left: 50%; top: 58%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle at 35% 30%, #4a5478, #232842 68%, #141830);
+        border: 2px solid rgba(255,255,255,0.35);
+        box-shadow: 0 6px 14px rgba(0,0,0,0.6), inset 0 2px 5px rgba(255,255,255,0.25);
+        pointer-events: none;
+      }
+      .thumb::after {
+        content: ""; position: absolute; inset: 13px; border-radius: 50%;
+        border: 2px dashed rgba(155,232,255,0.4);
+      }
+      .fire-btn {
+        width: 108px; flex: none;
+        border-radius: 20px;
+        border: 2px solid #ff8a75;
+        background: radial-gradient(circle at 50% 28%, #ff6a4d, #d92c14 62%, #a11605);
+        color: #fff;
+        font-family: "Orbitron", monospace;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(217,44,20,0.45), inset 0 2px 0 rgba(255,255,255,0.4), inset 0 -12px 20px rgba(0,0,0,0.35);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        padding: 8px 4px;
+      }
+      .fire-btn:active { transform: translateY(2px) scale(0.98); }
+      .fire-btn .f-big { font-size: 25px; font-weight: 900; letter-spacing: 0.1em; text-shadow: 0 2px 0 rgba(0,0,0,0.35); }
+      .fire-btn .f-small { font-size: 8px; font-weight: 700; letter-spacing: 0.22em; color: #ffd9d2; }
+      .fire-btn:disabled { filter: grayscale(0.7) brightness(0.65); cursor: default; box-shadow: none; }
+      .controls-hint {
+        margin-top: 10px; text-align: center;
+        font-family: "Orbitron", monospace;
+        font-size: 9px; font-weight: 700; letter-spacing: 0.2em;
+        color: rgba(210,225,255,0.75);
+      }
+
+      /* ---------- Start screen view ---------- */
+      .view { position: absolute; inset: 0; display: none; }
+      .view.active { display: block; }
+      .start-veil {
+        position: absolute; inset: 0; z-index: 3;
+        background: linear-gradient(to bottom, rgba(3,5,18,0.55), rgba(3,5,18,0.82) 60%, rgba(3,5,18,0.95));
+      }
+      .start-content {
+        position: absolute; inset: 0; z-index: 4;
+        display: flex; flex-direction: column;
+        padding: 40px 22px 22px;
+        color: #fff;
+      }
+      .start-disc { margin: 4px auto 0; width: 104px; height: 104px; }
+      .start-title {
+        text-align: center; margin: 16px 0 4px;
+        font-family: "Orbitron", monospace;
+        font-size: 30px; font-weight: 900; line-height: 1.12; letter-spacing: 0.03em;
+        text-shadow: 0 0 18px rgba(61,255,220,0.45), 0 3px 0 rgba(0,0,0,0.5);
+      }
+      .start-title .accent { color: #ffd23e; text-shadow: 0 0 16px rgba(255,210,62,0.6), 0 3px 0 rgba(0,0,0,0.5); }
+      .start-tag { text-align: center; font-size: 14.5px; color: #c9d4f5; margin: 0 0 18px; font-weight: 600; }
+      .start-chips { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+      .start-chips .chip {
+        font-family: "Orbitron", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.16em;
+        border: 1.5px solid rgba(155,232,255,0.55); color: #9be8ff;
+        border-radius: 999px; padding: 6px 11px; background: rgba(2,4,14,0.5);
+      }
+      .start-chips .chip.gold { border-color: #ffd23e; color: #ffd23e; }
+      .diff-label {
+        font-family: "Orbitron", monospace; font-size: 10px; font-weight: 700;
+        letter-spacing: 0.28em; color: #9be8ff; margin: 0 0 8px;
+      }
+      .diff-row { display: flex; gap: 10px; margin-bottom: 18px; }
+      .diff-btn {
+        flex: 1; min-height: 64px;
+        border-radius: 16px; cursor: pointer;
+        border: 2px solid rgba(155,232,255,0.35);
+        background: rgba(16,20,44,0.8); color: #dfe7ff;
+        font-family: "Archivo", sans-serif; text-align: left; padding: 10px 13px;
+      }
+      .diff-btn .d-name { display: block; font-family: "Orbitron", monospace; font-size: 17px; font-weight: 900; letter-spacing: 0.08em; }
+      .diff-btn .d-sub { display: block; font-size: 11.5px; color: #9fb0d8; margin-top: 3px; font-weight: 600; }
+      .diff-btn[aria-pressed="true"] { border-color: #ffd23e; background: rgba(64,44,4,0.75); color: #fff; box-shadow: 0 0 16px rgba(255,210,62,0.3); }
+      .diff-btn[aria-pressed="true"] .d-sub { color: #ffe9a8; }
+      .start-lives { font-size: 13px; color: #c9d4f5; font-weight: 600; margin: 0 0 6px; display: flex; align-items: center; gap: 7px; }
+      .start-lives .life-disc { width: 14px; height: 14px; box-shadow: none; }
+      .play-btn {
+        margin-top: auto;
+        width: 100%; min-height: 68px;
+        border: none; border-radius: 20px; cursor: pointer;
+        background: linear-gradient(180deg, #ffb03a, #e85d0f 70%, #c74a05);
+        color: #fff;
+        font-family: "Orbitron", monospace; font-size: 26px; font-weight: 900; letter-spacing: 0.14em;
+        box-shadow: 0 14px 30px rgba(232,93,15,0.5), inset 0 2px 0 rgba(255,255,255,0.45);
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+      }
+      .play-btn:active { transform: translateY(2px); }
+      .play-note { text-align: center; font-size: 11.5px; color: #8e9cc4; margin: 10px 0 0; font-weight: 600; }
+
+      .phone-caption {
+        text-align: center; font-size: 13px; color: var(--page-ink-soft);
+        margin: 12px auto 0; max-width: 390px; line-height: 1.45;
+      }
+
+      /* ---------- Side: notes + verdict ---------- */
+      .note-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-line);
+        border-radius: 18px;
+        padding: 20px 20px 8px;
+        margin-bottom: 20px;
+      }
+      .note-card h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
+      .note-row { padding: 13px 0; border-top: 1px solid var(--card-line); }
+      .note-row:first-of-type { border-top: none; }
+      .note-row h3 {
+        margin: 0 0 5px; font-size: 12px; font-weight: 800;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-ink);
+      }
+      .note-row p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--page-ink); }
+      .note-row p + p { margin-top: 5px; }
+
+      .verdict-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-line);
+        border-radius: 18px;
+        padding: 20px;
+      }
+      .verdict-card h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
+      .verdict-card p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; color: var(--page-ink-soft); }
+      .verdict-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .verdict-btn {
+        flex: 1 1 150px; min-height: 54px;
+        border-radius: 14px; cursor: pointer;
+        font-family: "Archivo", sans-serif; font-size: 16px; font-weight: 800;
+        border: 2px solid var(--card-line);
+        background: var(--card-bg); color: var(--page-ink);
+        padding: 12px 10px;
+      }
+      .verdict-btn.good[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: #fff; }
+      .verdict-btn.bad[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); color: #fff; }
+      .verdict-status { margin: 12px 0 0; font-size: 14px; font-weight: 600; color: var(--page-ink-soft); min-height: 20px; }
+      .foot {
+        margin-top: 22px; text-align: center;
+        font-size: 12.5px; color: var(--page-ink-soft); line-height: 1.6;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .disc-wrap, .mockup-flag .dot { animation: none; }
+        .hit-pop.show, .flash.go { animation-duration: 0.01s; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <span class="mockup-flag"><span class="dot"></span> Picture / Mockup — for approval · Not the finished game</span>
+      <h1>One-Bullet Disc Shot <span class="thin">Working title · a harder, accuracy-first take on HR Record Shooter</span></h1>
+      <p class="lede">A vinyl disc launches into the night sky over DC. You get <strong>one bullet per disc</strong> — line up the crosshair with the aim pad, fire once, and either you crack it or it's gone. This is the <strong>picture of the main game screen</strong>, mid-flight, for you to judge the look before anything gets built.</p>
+
+      <div class="layout">
+        <section aria-label="Game picture">
+          <div class="view-toggle" role="group" aria-label="Choose which screen to view">
+            <button type="button" id="tabGame" aria-pressed="true">Game screen</button>
+            <button type="button" id="tabStart" aria-pressed="false">Start screen</button>
+          </div>
+
+          <div class="phone">
+            <div class="screen" id="screen">
+
+              <!-- ================= GAME VIEW ================= -->
+              <div class="view active" id="viewGame">
+                <svg class="scene-bg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#04061a"/>
+                      <stop offset="0.42" stop-color="#0d1748"/>
+                      <stop offset="0.72" stop-color="#33255f"/>
+                      <stop offset="0.92" stop-color="#6e3350"/>
+                      <stop offset="1" stop-color="#8a4636"/>
+                    </linearGradient>
+                    <linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#05070f"/>
+                      <stop offset="1" stop-color="#0a0d1d"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="390" height="844" fill="url(#sky)"/>
+                  <!-- stars -->
+                  <g fill="#ffffff">
+                    <circle cx="28" cy="120" r="1.6" opacity="0.9"/><circle cx="70" cy="70" r="1.2" opacity="0.6"/>
+                    <circle cx="118" cy="150" r="1.4" opacity="0.8"/><circle cx="160" cy="52" r="1.1" opacity="0.55"/>
+                    <circle cx="205" cy="110" r="1.5" opacity="0.85"/><circle cx="252" cy="66" r="1.2" opacity="0.6"/>
+                    <circle cx="300" cy="140" r="1.3" opacity="0.7"/><circle cx="338" cy="88" r="1.7" opacity="0.95"/>
+                    <circle cx="364" cy="180" r="1.1" opacity="0.55"/><circle cx="44" cy="220" r="1.2" opacity="0.6"/>
+                    <circle cx="96" cy="268" r="1.1" opacity="0.5"/><circle cx="330" cy="252" r="1.2" opacity="0.6"/>
+                    <circle cx="150" cy="196" r="1" opacity="0.45"/><circle cx="232" cy="182" r="1" opacity="0.5"/>
+                    <circle cx="18" cy="330" r="1" opacity="0.4"/><circle cx="372" cy="330" r="1" opacity="0.45"/>
+                  </g>
+                  <!-- moon -->
+                  <circle cx="346" cy="182" r="19" fill="#f4ecd8" opacity="0.95"/>
+                  <circle cx="339" cy="175" r="16" fill="#0a1132" opacity="0.28"/>
+                  <!-- launch arc -->
+                  <path d="M 46 668 Q 120 420 232 292" fill="none" stroke="#9be8ff" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round" opacity="0.55"/>
+                  <!-- distant rooftops -->
+                  <g fill="#131a3d">
+                    <rect x="0" y="586" width="52" height="120"/><rect x="58" y="606" width="40" height="100"/>
+                    <rect x="286" y="598" width="46" height="108"/><rect x="338" y="580" width="52" height="126"/>
+                  </g>
+                  <!-- Washington Monument -->
+                  <g>
+                    <polygon points="308,318 320,318 326,640 302,640" fill="#1b2450"/>
+                    <polygon points="308,318 320,318 314,292" fill="#232e63"/>
+                    <rect x="296" y="636" width="36" height="10" fill="#141b3e"/>
+                    <circle cx="314" cy="330" r="2.4" fill="#ff5347"/>
+                  </g>
+                  <!-- Capitol -->
+                  <g fill="#1b2450">
+                    <rect x="96" y="612" width="150" height="34"/>
+                    <rect x="86" y="642" width="170" height="10"/>
+                    <path d="M 118 612 A 53 44 0 0 1 224 612 Z"/>
+                    <rect x="166" y="540" width="10" height="30"/>
+                    <circle cx="171" cy="534" r="5"/>
+                    <g fill="#0d1330">
+                      <rect x="112" y="620" width="7" height="16"/><rect x="130" y="620" width="7" height="16"/>
+                      <rect x="148" y="620" width="7" height="16"/><rect x="187" y="620" width="7" height="16"/>
+                      <rect x="205" y="620" width="7" height="16"/>
+                    </g>
+                    <g fill="#ffd23e" opacity="0.85">
+                      <rect x="131" y="622" width="4" height="7"/><rect x="206" y="622" width="4" height="7"/>
+                    </g>
+                  </g>
+                  <!-- foreground rooftops under controls fade -->
+                  <rect x="0" y="690" width="390" height="154" fill="url(#fadeB)" opacity="0.9"/>
+                  <!-- launcher -->
+                  <g>
+                    <rect x="26" y="656" width="42" height="20" rx="6" fill="#232a52"/>
+                    <rect x="40" y="640" width="13" height="20" rx="4" fill="#39406e" transform="rotate(24 46 650)"/>
+                    <circle cx="47" cy="666" r="4" fill="#ffd23e"/>
+                  </g>
+                </svg>
+
+                <!-- Digital readout -->
+                <div class="readout">
+                  <div class="readout-row">
+                    <div class="stat"><span class="k">Score</span><span class="v" id="scoreVal">1,250</span></div>
+                    <div class="stat"><span class="k">Accuracy</span><span class="v" id="accVal">83%</span></div>
+                    <div class="stat"><span class="k">Best</span><span class="v small">3,400</span></div>
+                    <div class="stat lives">
+                      <span class="k">Lives</span>
+                      <span class="discs" id="livesRow">
+                        <span class="life-disc"></span><span class="life-disc"></span><span class="life-disc"></span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="readout-sub">
+                    <span class="speed-tag">SPEED LV 4 · FASTER EVERY DISC ▲</span>
+                    <button type="button" class="music-btn" id="musicBtn" aria-label="Toggle music" aria-pressed="true">♪</button>
+                  </div>
+                </div>
+
+                <!-- 1 SHOT indicator -->
+                <div class="shot-pill" id="shotPill">
+                  <svg class="bullet" width="20" height="34" viewBox="0 0 20 34" aria-hidden="true">
+                    <path d="M10 1 C14 6 15.5 11 15.5 17 L4.5 17 C4.5 11 6 6 10 1 Z" fill="#ffd23e" stroke="#a97b00" stroke-width="1"/>
+                    <rect x="4" y="18" width="12" height="6" fill="#e8b93b"/>
+                    <rect x="4.8" y="24" width="10.4" height="8" rx="1.5" fill="#c8742c"/>
+                  </svg>
+                  <span>
+                    <span class="big" id="shotBig">1 SHOT</span>
+                    <span class="small" id="shotSmall">FOR THIS DISC — MAKE IT COUNT</span>
+                  </span>
+                </div>
+
+                <!-- The disc, mid-flight -->
+                <div class="disc-wrap" id="discWrap">
+                  <svg class="speed-lines" width="58" height="60" viewBox="0 0 58 60" aria-hidden="true">
+                    <g stroke="#9be8ff" stroke-width="3.5" stroke-linecap="round" opacity="0.8">
+                      <line x1="4" y1="14" x2="40" y2="14"/><line x1="0" y1="30" x2="46" y2="30"/><line x1="6" y1="46" x2="38" y2="46"/>
+                    </g>
+                  </svg>
+                  <div class="disc">
+                    <span class="disc-label"><span class="hr">HR</span><span class="sub">HOME RULE</span></span>
+                    <span class="disc-hole"></span>
+                  </div>
+                </div>
+
+                <!-- Crosshair -->
+                <svg class="crosshair" id="crosshair" viewBox="0 0 96 96" aria-hidden="true">
+                  <circle cx="48" cy="48" r="30" fill="none" stroke="#3dffdc" stroke-width="3"/>
+                  <circle cx="48" cy="48" r="3.5" fill="#3dffdc"/>
+                  <g stroke="#3dffdc" stroke-width="4" stroke-linecap="round">
+                    <line x1="48" y1="4" x2="48" y2="26"/><line x1="48" y1="70" x2="48" y2="92"/>
+                    <line x1="4" y1="48" x2="26" y2="48"/><line x1="70" y1="48" x2="92" y2="48"/>
+                  </g>
+                </svg>
+
+                <div class="hit-pop" id="hitPop">HIT! +250</div>
+                <div class="flash" id="flash"></div>
+
+                <!-- Controls: one aim pad + one FIRE button. Nothing else. -->
+                <div class="controls">
+                  <div class="controls-row">
+                    <div class="pad" id="pad" role="img" aria-label="Aim pad — slide your thumb and the crosshair follows like a gun sight">
+                      <span class="pad-k">AIM PAD</span>
+                      <span class="arrows" aria-hidden="true">
+                        <span class="a-up">▲</span><span class="a-dn">▼</span><span class="a-lf">◀</span><span class="a-rt">▶</span>
+                      </span>
+                      <span class="thumb" id="thumb"></span>
+                    </div>
+                    <button type="button" class="fire-btn" id="fireBtn">
+                      <span class="f-big">FIRE</span>
+                      <span class="f-small">YOUR 1 SHOT</span>
+                    </button>
+                  </div>
+                  <p class="controls-hint">PAD AIMS LIKE A GUN SIGHT · FIRE SHOOTS</p>
+                </div>
+              </div>
+
+              <!-- ================= START VIEW ================= -->
+              <div class="view" id="viewStart">
+                <svg class="scene-bg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#04061a"/>
+                      <stop offset="0.42" stop-color="#0d1748"/>
+                      <stop offset="0.72" stop-color="#33255f"/>
+                      <stop offset="0.92" stop-color="#6e3350"/>
+                      <stop offset="1" stop-color="#8a4636"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="390" height="844" fill="url(#sky2)"/>
+                  <g fill="#ffffff">
+                    <circle cx="40" cy="110" r="1.5" opacity="0.85"/><circle cx="120" cy="70" r="1.2" opacity="0.6"/>
+                    <circle cx="230" cy="120" r="1.4" opacity="0.8"/><circle cx="330" cy="80" r="1.6" opacity="0.9"/>
+                    <circle cx="300" cy="190" r="1.1" opacity="0.55"/><circle cx="70" cy="230" r="1.1" opacity="0.5"/>
+                  </g>
+                  <g>
+                    <polygon points="308,330 320,330 326,640 302,640" fill="#1b2450"/>
+                    <polygon points="308,330 320,330 314,304" fill="#232e63"/>
+                  </g>
+                  <g fill="#1b2450">
+                    <rect x="86" y="612" width="150" height="34"/>
+                    <path d="M 108 612 A 53 44 0 0 1 214 612 Z"/>
+                    <rect x="156" y="540" width="10" height="30"/>
+                  </g>
+                  <rect x="0" y="690" width="390" height="154" fill="#05070f" opacity="0.9"/>
+                </svg>
+                <div class="start-veil"></div>
+                <div class="start-content">
+                  <div class="disc start-disc" aria-hidden="true">
+                    <span class="disc-label"><span class="hr">HR</span><span class="sub">HOME RULE</span></span>
+                    <span class="disc-hole"></span>
+                  </div>
+                  <h2 class="start-title">ONE-BULLET<br /><span class="accent">DISC SHOT</span></h2>
+                  <p class="start-tag">One disc. One bullet. Real aim.</p>
+                  <div class="start-chips">
+                    <span class="chip gold">1 BULLET PER DISC</span>
+                    <span class="chip">3 LIVES</span>
+                    <span class="chip">SPEED RAMPS UP</span>
+                  </div>
+                  <p class="diff-label">Difficulty</p>
+                  <div class="diff-row" role="group" aria-label="Difficulty">
+                    <button type="button" class="diff-btn" id="diffEasy" aria-pressed="true">
+                      <span class="d-name">EASY</span>
+                      <span class="d-sub">Slower discs — learn the aim</span>
+                    </button>
+                    <button type="button" class="diff-btn" id="diffHard" aria-pressed="false">
+                      <span class="d-name">HARD</span>
+                      <span class="d-sub">Fast discs — pro aim only</span>
+                    </button>
+                  </div>
+                  <p class="start-lives">
+                    <span class="life-disc"></span><span class="life-disc"></span><span class="life-disc"></span>
+                    3 lives — a disc that gets away costs one.
+                  </p>
+                  <button type="button" class="play-btn" id="playBtn">▶ PLAY</button>
+                  <p class="play-note">Pad aims · FIRE shoots your one bullet</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <p class="phone-caption">Full phone screen, 390 × 844 — the board fills the whole screen. Try the picture: slide a thumb on the pad and the crosshair follows; FIRE spends the one shot.</p>
+        </section>
+
+        <div class="side">
+          <section class="note-card" aria-label="How the game works">
+            <h2>How it plays — in plain words</h2>
+            <div class="note-row">
+              <h3>Controls</h3>
+              <p>The big pad down low aims like holding a gun — slide your thumb on the pad and the crosshair moves with it. No finger-dragging across the screen, so your hand never covers the disc.</p>
+              <p><strong>FIRE</strong> is the only action button, right next to the pad. It shoots your one bullet.</p>
+            </div>
+            <div class="note-row">
+              <h3>How it plays</h3>
+              <p>One bullet per disc — that's the whole game. A disc launches up over the DC skyline; hit it with your single shot or it's gone. There's no second chance on that disc.</p>
+              <p>You have <strong>3 lives</strong>. A disc that gets away costs a life. Hit or miss is always clear: a hit cracks the disc and the points pop on screen; a spent shot turns the <strong>1 SHOT</strong> readout red.</p>
+            </div>
+            <div class="note-row">
+              <h3>What ramps</h3>
+              <p>It starts slow so you can learn the aim. Then disc speed and launch rate keep climbing — faster and faster, disc after disc. The readout along the top shows the speed level as it rises.</p>
+              <p>Score, accuracy, best, and your 3 lives sit in the digital readout on the game screen itself, same style as Snake — no separate bar eating into the board. The only other button on screen is the small music toggle.</p>
+            </div>
+          </section>
+
+          <section class="verdict-card" aria-label="Your verdict on this picture">
+            <h2>Your call on this picture</h2>
+            <p>This is a picture/mockup for approval — not the finished game, and nothing is built from it until you say the look is right.</p>
+            <div class="verdict-row">
+              <button type="button" class="verdict-btn good" id="verdictGood" aria-pressed="false">✓ Looks right</button>
+              <button type="button" class="verdict-btn bad" id="verdictBad" aria-pressed="false">✎ Needs changes</button>
+            </div>
+            <p class="verdict-status" id="verdictStatus" role="status"></p>
+          </section>
+
+          <p class="foot">One-Bullet Disc Shot (working title) · Game picture for review<br />GameTraq · by Ramo Works</p>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var tabGame = document.getElementById('tabGame');
+        var tabStart = document.getElementById('tabStart');
+        var viewGame = document.getElementById('viewGame');
+        var viewStart = document.getElementById('viewStart');
+
+        function showView(which) {
+          var game = which === 'game';
+          viewGame.classList.toggle('active', game);
+          viewStart.classList.toggle('active', !game);
+          tabGame.setAttribute('aria-pressed', game ? 'true' : 'false');
+          tabStart.setAttribute('aria-pressed', game ? 'false' : 'true');
+        }
+        tabGame.addEventListener('click', function () { showView('game'); });
+        tabStart.addEventListener('click', function () { showView('start'); });
+        document.getElementById('playBtn').addEventListener('click', function () { showView('game'); });
+
+        /* Difficulty select (picture state only) */
+        var diffEasy = document.getElementById('diffEasy');
+        var diffHard = document.getElementById('diffHard');
+        function setDiff(hard) {
+          diffEasy.setAttribute('aria-pressed', hard ? 'false' : 'true');
+          diffHard.setAttribute('aria-pressed', hard ? 'true' : 'false');
+        }
+        diffEasy.addEventListener('click', function () { setDiff(false); });
+        diffHard.addEventListener('click', function () { setDiff(true); });
+
+        /* Music toggle (visual state only) */
+        var musicBtn = document.getElementById('musicBtn');
+        musicBtn.addEventListener('click', function () {
+          var on = musicBtn.getAttribute('aria-pressed') === 'true';
+          musicBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+          musicBtn.classList.toggle('off', on);
+        });
+
+        /* Aim pad: thumb on the pad steers the crosshair */
+        var pad = document.getElementById('pad');
+        var thumb = document.getElementById('thumb');
+        var crosshair = document.getElementById('crosshair');
+        var screen = document.getElementById('screen');
+        var aiming = false;
+
+        function aimAt(clientX, clientY) {
+          var pr = pad.getBoundingClientRect();
+          var fx = (clientX - pr.left) / pr.width;
+          var fy = (clientY - pr.top) / pr.height;
+          fx = Math.max(0.06, Math.min(0.94, fx));
+          fy = Math.max(0.14, Math.min(0.92, fy));
+          thumb.style.left = (fx * 100) + '%';
+          thumb.style.top = (fy * 100) + '%';
+          var sr = screen.getBoundingClientRect();
+          var cx = 30 + fx * (sr.width - 60);
+          var cy = 120 + fy * (sr.height * 0.52);
+          crosshair.style.left = cx + 'px';
+          crosshair.style.top = cy + 'px';
+        }
+        pad.addEventListener('pointerdown', function (e) {
+          aiming = true;
+          pad.setPointerCapture(e.pointerId);
+          aimAt(e.clientX, e.clientY);
+        });
+        pad.addEventListener('pointermove', function (e) {
+          if (aiming) aimAt(e.clientX, e.clientY);
+        });
+        pad.addEventListener('pointerup', function () { aiming = false; });
+        pad.addEventListener('pointercancel', function () { aiming = false; });
+
+        /* FIRE: spends the one shot. Crosshair on the disc = hit. */
+        var fireBtn = document.getElementById('fireBtn');
+        var shotPill = document.getElementById('shotPill');
+        var shotBig = document.getElementById('shotBig');
+        var shotSmall = document.getElementById('shotSmall');
+        var discWrap = document.getElementById('discWrap');
+        var hitPop = document.getElementById('hitPop');
+        var flash = document.getElementById('flash');
+        var scoreVal = document.getElementById('scoreVal');
+        var accVal = document.getElementById('accVal');
+        var score = 1250, shots = 6, hits = 5, fired = false;
+
+        fireBtn.addEventListener('click', function () {
+          if (fired) return;
+          fired = true;
+          fireBtn.disabled = true;
+          shots += 1;
+          flash.classList.remove('go');
+          void flash.offsetWidth;
+          flash.classList.add('go');
+
+          var sr = screen.getBoundingClientRect();
+          var cr = crosshair.getBoundingClientRect();
+          var dr = discWrap.getBoundingClientRect();
+          var ccx = cr.left + cr.width / 2, ccy = cr.top + cr.height / 2;
+          var dcx = dr.left + dr.width / 2, dcy = dr.top + dr.height / 2;
+          var dist = Math.sqrt(Math.pow(ccx - dcx, 2) + Math.pow(ccy - dcy, 2));
+          var hit = dist < dr.width * 0.62;
+
+          shotPill.classList.add('spent');
+          if (hit) {
+            hits += 1;
+            score += 250;
+            scoreVal.textContent = score.toLocaleString('en-US');
+            discWrap.classList.add('shattered');
+            hitPop.classList.remove('show');
+            void hitPop.offsetWidth;
+            hitPop.classList.add('show');
+            shotBig.textContent = '0 SHOT';
+            shotSmall.textContent = 'HIT! NEW DISC INBOUND…';
+          } else {
+            shotBig.textContent = '0 SHOT';
+            shotSmall.textContent = 'MISSED — THAT DISC IS GONE';
+          }
+          accVal.textContent = Math.round((hits / shots) * 100) + '%';
+
+          setTimeout(function () {
+            discWrap.classList.remove('shattered');
+            shotPill.classList.remove('spent');
+            shotBig.textContent = '1 SHOT';
+            shotSmall.textContent = 'FOR THIS DISC — MAKE IT COUNT';
+            fireBtn.disabled = false;
+            fired = false;
+          }, 2100);
+        });
+
+        /* Verdict buttons — records the tap on this picture only */
+        var vGood = document.getElementById('verdictGood');
+        var vBad = document.getElementById('verdictBad');
+        var vStatus = document.getElementById('verdictStatus');
+        vGood.addEventListener('click', function () {
+          vGood.setAttribute('aria-pressed', 'true');
+          vBad.setAttribute('aria-pressed', 'false');
+          vStatus.textContent = 'Noted on this picture: the look is right. Nothing gets built until you give the word.';
+        });
+        vBad.addEventListener('click', function () {
+          vBad.setAttribute('aria-pressed', 'true');
+          vGood.setAttribute('aria-pressed', 'false');
+          vStatus.textContent = 'Noted on this picture: changes needed. Say what to fix and the picture gets redrawn first.';
+        });
+      })();
+    </script>
+  </body>
+</html>

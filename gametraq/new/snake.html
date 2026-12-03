@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Snake — Metro Trail</title>
+    <style>
+      :root {
+        --page-bg: #101216;
+        --bar-bg: #171a20;
+        --bar-line: #2a2e37;
+        --ink: #f2f4f7;
+        --ink-dim: #9aa3b2;
+        --board-bg: #060d0a;
+        --red: #e63329;
+        --red-dark: #c2241c;
+        --pad-bg: #1d2129;
+        --pad-line: #343945;
+        --pad-ink: #aeb6c4;
+        --seg-bg: #23262e;
+        --seg-on: #e63329;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --page-bg: #dfe1e5;
+          --bar-bg: #f2f3f5;
+          --bar-line: #cfd3da;
+          --ink: #191c20;
+          --ink-dim: #5d6572;
+          --pad-bg: #e4e6ea;
+          --pad-line: #c3c8d1;
+          --pad-ink: #4c5563;
+          --seg-bg: #d8dbe0;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--page-bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+      }
+      .game {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        width: 100%;
+        background: var(--bar-bg);
+      }
+      /* Stats live ON the board, floating over its top edge — no bar above,
+         so the board itself gets the full height of the screen. The board is
+         always dark, so these colors stay light in both color schemes. */
+      .hud {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: calc(9px + env(safe-area-inset-top, 0px)) 12px 14px;
+        background: linear-gradient(rgba(3, 8, 6, 0.78), rgba(3, 8, 6, 0));
+        color: #f2f4f7;
+        font-size: 15px;
+        font-weight: 700;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .hud .stat b { font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+      .hud .stat span { color: #aeb9c6; font-weight: 600; margin-right: 4px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+      .hud .lives { margin-left: auto; letter-spacing: 2px; font-size: 14px; color: var(--red); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+      .hud .lives .lost { color: rgba(255, 255, 255, 0.22); }
+      .music-btn {
+        flex: 0 0 auto;
+        min-height: 36px;
+        min-width: 44px;
+        padding: 0 10px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        background: rgba(3, 8, 6, 0.45);
+        color: #f2f4f7;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+      /* The board fills everything from the top of the screen to the thumb pad;
+         the stats float on top of it */
+      .board-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        min-height: 0;
+        background: var(--board-bg);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: pointer;
+      }
+      .board-wrap.flash { animation: flash 0.35s ease; }
+      @keyframes flash {
+        0% { box-shadow: inset 0 0 0 4px var(--red); }
+        100% { box-shadow: inset 0 0 0 0 transparent; }
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        text-align: center;
+        padding: 24px;
+        background: rgba(4, 10, 8, 0.84);
+        color: #f2f4f7;
+      }
+      .overlay[hidden] { display: none; }
+      .overlay h1 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+      .overlay p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.45;
+        color: #c6cdd8;
+        max-width: 320px;
+      }
+      .overlay .final { font-size: 20px; font-weight: 800; color: #fff; }
+      .diff-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .diff-row[hidden] { display: none; }
+      .diff-btn {
+        min-height: 44px;
+        padding: 0 22px;
+        border: 1.5px solid #4a5160;
+        border-radius: 10px;
+        background: #2b303a;
+        color: #ffffff;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .diff-btn.on { background: var(--seg-on); border-color: var(--seg-on); color: #fff; }
+      .play-btn {
+        margin-top: 8px;
+        min-height: 52px;
+        padding: 0 34px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--red);
+        color: #fff;
+        font: inherit;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .play-btn:active { background: var(--red-dark); }
+      .ghost-btn {
+        min-height: 44px;
+        padding: 0 18px;
+        border: 0;
+        background: transparent;
+        color: #c6cdd8;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .ghost-btn[hidden] { display: none; }
+      /* One big thumb pad, centered low — the only steering control */
+      .pad-zone {
+        flex: 0 0 auto;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--bar-line);
+      }
+      .pad {
+        height: 156px;
+        border: 1.5px solid var(--pad-line);
+        border-radius: 16px;
+        background: var(--pad-bg);
+        color: var(--pad-ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: grab;
+      }
+      .pad .rule { width: 46%; height: 2px; background: var(--pad-line); border-radius: 2px; }
+      .pad .pad-label {
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 2.8px;
+      }
+      .pad.active { border-color: var(--red); }
+      @media (max-height: 500px) {
+        /* Landscape phones: shrink the pad so the board keeps the height */
+        .pad { height: 76px; }
+        .pad .rule { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .board-wrap.flash { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="game" aria-label="Snake — Metro Trail game">
+      <div class="board-wrap" id="boardWrap">
+        <canvas id="board" aria-label="Snake board. Tap the board to pause."></canvas>
+        <div class="hud">
+          <div class="stat"><span>Score</span><b id="score">0</b></div>
+          <div class="stat"><span>Length</span><b id="length">3</b></div>
+          <div class="stat"><span>Best</span><b id="best">0</b></div>
+          <div class="lives" id="lives" aria-label="Lives remaining">♥♥♥</div>
+          <button class="music-btn" id="musicBtn" type="button" aria-label="Toggle music">♪ On</button>
+        </div>
+        <div class="overlay" id="overlay">
+          <h1 id="ovTitle">Snake — Metro Trail</h1>
+          <p id="ovText">Drag on the pad below to steer. Eat apples to grow — every bite speeds you up. Don't hit the walls or yourself. You have 3 lives. Tap the board to pause.</p>
+          <p class="final" id="ovFinal" hidden></p>
+          <div class="diff-row" id="diffRow">
+            <button class="diff-btn on" id="easyBtn" type="button">Easy</button>
+            <button class="diff-btn" id="hardBtn" type="button">Hard</button>
+          </div>
+          <button class="play-btn" id="playBtn" type="button">Play</button>
+          <button class="ghost-btn" id="restartLink" type="button" hidden>Restart from the beginning</button>
+        </div>
+      </div>
+
+      <div class="pad-zone">
+        <div class="pad" id="pad" role="button" aria-label="Drag to steer the snake">
+          <div class="rule"></div>
+          <div class="pad-label">DRAG TO STEER</div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var canvas = document.getElementById('board');
+        var wrap = document.getElementById('boardWrap');
+        var ctx = canvas.getContext('2d');
+        var scoreEl = document.getElementById('score');
+        var lengthEl = document.getElementById('length');
+        var bestEl = document.getElementById('best');
+        var livesEl = document.getElementById('lives');
+        var overlay = document.getElementById('overlay');
+        var ovTitle = document.getElementById('ovTitle');
+        var ovText = document.getElementById('ovText');
+        var ovFinal = document.getElementById('ovFinal');
+        var playBtn = document.getElementById('playBtn');
+        var restartLink = document.getElementById('restartLink');
+        var diffRow = document.getElementById('diffRow');
+        var easyBtn = document.getElementById('easyBtn');
+        var hardBtn = document.getElementById('hardBtn');
+        var musicBtn = document.getElementById('musicBtn');
+        var pad = document.getElementById('pad');
+
+        var COLS = 20;
+        var rows = 20;
+        // Column count adapts to the screen so the board fills any width:
+        // ~20 columns on a phone, more on a wide desktop screen.
+        function computeCols(w) {
+          var target = Math.max(18, Math.min(34, Math.floor(w / 22)));
+          return Math.max(14, Math.floor(w / target));
+        }
+        var cell = 16;
+        var dpr = 1;
+
+        var snake, dir, dirQueue, apple, score, best, lives, speed, alive, running, paused, looping, lastTime, acc;
+        var difficulty = 'easy';
+
+        var LEVELS = {
+          easy: { start: 175, stepDown: 3, min: 85 },
+          hard: { start: 120, stepDown: 5, min: 60 }
+        };
+
+        function fitBoard() {
+          var w = wrap.clientWidth;
+          var h = wrap.clientHeight;
+          if (!w || !h) return;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          COLS = computeCols(w);
+          cell = Math.floor(w / COLS);
+          rows = Math.max(12, Math.floor(h / cell));
+          if (snake) {
+            snake.forEach(function (s) {
+              s.x = Math.min(s.x, COLS - 1);
+              s.y = Math.min(s.y, rows - 1);
+            });
+          }
+          if (apple) {
+            apple.x = Math.min(apple.x, COLS - 1);
+            apple.y = Math.min(apple.y, rows - 1);
+          }
+          draw();
+        }
+
+        function placeApple() {
+          while (true) {
+            var p = {
+              x: Math.floor(Math.random() * COLS),
+              y: Math.floor(Math.random() * rows)
+            };
+            var hit = snake.some(function (s) { return s.x === p.x && s.y === p.y; });
+            if (!hit) { apple = p; return; }
+          }
+        }
+
+        function resetSnake() {
+          var cy = Math.floor(rows / 2);
+          var cx = Math.floor(COLS / 2);
+          snake = [
+            { x: cx, y: cy },
+            { x: cx - 1, y: cy },
+            { x: cx - 2, y: cy }
+          ];
+          dir = { x: 1, y: 0 };
+          dirQueue = [];
+          placeApple();
+        }
+
+        function newGame() {
+          score = 0;
+          lives = 3;
+          speed = LEVELS[difficulty].start;
+          resetSnake();
+          alive = true;
+          paused = false;
+          syncHud();
+          draw();
+        }
+
+        function saveBest() {
+          try { localStorage.setItem('gametraq-snake-best', String(best)); } catch (e) { /* storage blocked */ }
+        }
+
+        function syncHud() {
+          scoreEl.textContent = score;
+          lengthEl.textContent = snake ? snake.length : 3;
+          bestEl.textContent = best;
+          var hearts = '';
+          for (var i = 0; i < 3; i++) {
+            hearts += i < lives ? '♥' : '<span class="lost">♥</span>';
+          }
+          livesEl.innerHTML = hearts;
+        }
+
+        function showOverlay(mode, finalText) {
+          if (mode === 'start') {
+            ovTitle.textContent = 'Snake — Metro Trail';
+            ovText.textContent = 'Drag on the pad below to steer. Eat apples to grow — every bite speeds you up. Don\'t hit the walls or yourself. You have 3 lives. Tap the board to pause.';
+            ovFinal.hidden = true;
+            diffRow.hidden = false;
+            restartLink.hidden = true;
+            playBtn.textContent = 'Play';
+          } else if (mode === 'paused') {
+            ovTitle.textContent = 'Paused';
+            ovText.textContent = 'The snake is right where you left it.';
+            ovFinal.hidden = true;
+            diffRow.hidden = true;
+            restartLink.hidden = false;
+            playBtn.textContent = 'Resume';
+          } else if (mode === 'over') {
+            ovTitle.textContent = 'Game over';
+            ovText.textContent = 'The snake ran out of lives.';
+            ovFinal.textContent = finalText || '';
+            ovFinal.hidden = !finalText;
+            diffRow.hidden = false;
+            restartLink.hidden = true;
+            playBtn.textContent = 'Play again';
+          }
+          overlay.hidden = false;
+        }
+
+        function start() {
+          overlay.hidden = true;
+          running = true;
+          paused = false;
+          if (!looping) {
+            looping = true;
+            lastTime = performance.now();
+            acc = 0;
+            requestAnimationFrame(loop);
+          } else {
+            lastTime = performance.now();
+          }
+          musicStart();
+        }
+
+        function pauseGame() {
+          if (!running || !alive || paused) return;
+          paused = true;
+          musicStop();
+          showOverlay('paused');
+        }
+
+        function crash() {
+          lives -= 1;
+          syncHud();
+          wrap.classList.remove('flash');
+          void wrap.offsetWidth;
+          wrap.classList.add('flash');
+          if (lives <= 0) {
+            alive = false;
+            running = false;
+            if (score > best) { best = score; saveBest(); }
+            syncHud();
+            draw();
+            musicStop();
+            showOverlay('over', 'Score ' + score + ' · Best ' + best);
+          } else {
+            resetSnake();
+            draw();
+          }
+        }
+
+        function step() {
+          while (dirQueue.length) {
+            var nd = dirQueue.shift();
+            if (nd.x !== -dir.x || nd.y !== -dir.y) { dir = nd; break; }
+          }
+          var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+          if (head.x < 0 || head.y < 0 || head.x >= COLS || head.y >= rows) { crash(); return; }
+          for (var i = 0; i < snake.length - 1; i++) {
+            if (snake[i].x === head.x && snake[i].y === head.y) { crash(); return; }
+          }
+          snake.unshift(head);
+          if (head.x === apple.x && head.y === apple.y) {
+            score += 10;
+            if (score > best) { best = score; saveBest(); }
+            var lv = LEVELS[difficulty];
+            speed = Math.max(lv.min, speed - lv.stepDown);
+            placeApple();
+            blip();
+          } else {
+            snake.pop();
+          }
+          syncHud();
+        }
+
+        function loop(now) {
+          if (!running) { looping = false; return; }
+          if (!paused && alive) {
+            acc += now - lastTime;
+            // Cap catch-up: a big time jump (backgrounded tab, stalled frame)
+            // moves the snake at most 3 steps, never a whole run at once.
+            if (acc > speed * 3) acc = speed * 3;
+            while (acc >= speed) {
+              acc -= speed;
+              step();
+              if (!alive) break;
+            }
+            draw();
+          }
+          lastTime = now;
+          if (running) requestAnimationFrame(loop);
+          else looping = false;
+        }
+
+        function draw() {
+          if (!ctx || !canvas.width) return;
+          var w = canvas.width, h = canvas.height;
+          ctx.fillStyle = '#060d0a';
+          ctx.fillRect(0, 0, w, h);
+          var cs = cell * dpr;
+          var ox = Math.floor((w - COLS * cs) / 2);
+          var oy = Math.floor((h - rows * cs) / 2);
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (var gx = 1; gx < COLS; gx++) {
+            ctx.moveTo(ox + gx * cs + 0.5, oy);
+            ctx.lineTo(ox + gx * cs + 0.5, oy + rows * cs);
+          }
+          for (var gy = 1; gy < rows; gy++) {
+            ctx.moveTo(ox, oy + gy * cs + 0.5);
+            ctx.lineTo(ox + COLS * cs, oy + gy * cs + 0.5);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = '#233029';
+          ctx.lineWidth = Math.max(2, dpr * 1.5);
+          ctx.strokeRect(ox, oy, COLS * cs, rows * cs);
+
+          if (!snake) return;
+
+          // Apple
+          var ax = ox + apple.x * cs + cs / 2;
+          var ay = oy + apple.y * cs + cs / 2;
+          var ar = cs * 0.34;
+          ctx.beginPath();
+          ctx.arc(ax, ay, ar * 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(230,51,41,0.18)';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(ax, ay + ar * 0.12, ar, 0, Math.PI * 2);
+          ctx.fillStyle = '#e63329';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(ax - ar * 0.32, ay - ar * 0.18, ar * 0.28, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.45)';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(ax + ar * 0.3, ay - ar * 0.95, ar * 0.34, ar * 0.16, -0.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#3fae5a';
+          ctx.fill();
+
+          // Snake, tail first so the head sits on top
+          for (var i = snake.length - 1; i >= 0; i--) {
+            var s = snake[i];
+            var x = ox + s.x * cs;
+            var y = oy + s.y * cs;
+            var padIn = cs * 0.08;
+            var r = cs * 0.3;
+            ctx.beginPath();
+            ctx.roundRect(x + padIn, y + padIn, cs - padIn * 2, cs - padIn * 2, r);
+            if (i === 0) {
+              ctx.fillStyle = '#3fe0c5';
+            } else {
+              var t = Math.min(1, i / Math.max(8, snake.length));
+              ctx.fillStyle = 'rgb(' + Math.round(24 + 20 * (1 - t)) + ',' + Math.round(150 - 40 * t) + ',' + Math.round(128 - 30 * t) + ')';
+            }
+            ctx.fill();
+            if (i === 0) {
+              var cxp = x + cs / 2, cyp = y + cs / 2;
+              var ex = dir.x, ey = dir.y;
+              var px = -ey, py = ex;
+              var off = cs * 0.17, fwd = cs * 0.1, er = Math.max(1.6 * dpr, cs * 0.085);
+              [-1, 1].forEach(function (side) {
+                var exx = cxp + px * off * side + ex * fwd;
+                var eyy = cyp + py * off * side + ey * fwd;
+                ctx.beginPath();
+                ctx.arc(exx, eyy, er, 0, Math.PI * 2);
+                ctx.fillStyle = '#06231c';
+                ctx.fill();
+              });
+            }
+          }
+        }
+
+        function queueDir(x, y) {
+          var last = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
+          if (last.x === x && last.y === y) return;
+          if (dirQueue.length < 3) dirQueue.push({ x: x, y: y });
+        }
+
+        // Steering: drag on the one big thumb pad.
+        var dragStart = null;
+        function dragDir(p) {
+          var dx = p.x - dragStart.x;
+          var dy = p.y - dragStart.y;
+          var adx = Math.abs(dx), ady = Math.abs(dy);
+          if (Math.max(adx, ady) < 22) return;
+          if (adx > ady) queueDir(dx > 0 ? 1 : -1, 0);
+          else queueDir(0, dy > 0 ? 1 : -1);
+          dragStart = p;
+        }
+        pad.addEventListener('touchstart', function (e) {
+          dragStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          pad.classList.add('active');
+          e.preventDefault();
+        }, { passive: false });
+        pad.addEventListener('touchmove', function (e) {
+          if (dragStart) { dragDir({ x: e.touches[0].clientX, y: e.touches[0].clientY }); e.preventDefault(); }
+        }, { passive: false });
+        pad.addEventListener('touchend', function () { dragStart = null; pad.classList.remove('active'); });
+        pad.addEventListener('mousedown', function (e) {
+          dragStart = { x: e.clientX, y: e.clientY };
+          pad.classList.add('active');
+        });
+        window.addEventListener('mousemove', function (e) {
+          if (dragStart) dragDir({ x: e.clientX, y: e.clientY });
+        });
+        window.addEventListener('mouseup', function () { dragStart = null; pad.classList.remove('active'); });
+
+        // Tap the board to pause / resume — no permanent pause button.
+        var tapStart = null;
+        canvas.addEventListener('touchstart', function (e) {
+          tapStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+          e.preventDefault();
+        }, { passive: false });
+        canvas.addEventListener('touchend', function (e) {
+          if (!tapStart) return;
+          var t = e.changedTouches[0];
+          var moved = Math.hypot(t.clientX - tapStart.x, t.clientY - tapStart.y);
+          if (moved < 12 && Date.now() - tapStart.t < 350) togglePause();
+          tapStart = null;
+          e.preventDefault();
+        }, { passive: false });
+        canvas.addEventListener('click', function () { togglePause(); });
+
+        function togglePause() {
+          if (!running && !paused) return;
+          if (paused) {
+            start();
+          } else if (alive) {
+            pauseGame();
+          }
+        }
+
+        document.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k === 'ArrowUp' || k === 'w') { queueDir(0, -1); e.preventDefault(); }
+          else if (k === 'ArrowDown' || k === 's') { queueDir(0, 1); e.preventDefault(); }
+          else if (k === 'ArrowLeft' || k === 'a') { queueDir(-1, 0); e.preventDefault(); }
+          else if (k === 'ArrowRight' || k === 'd') { queueDir(1, 0); e.preventDefault(); }
+          else if (k === ' ' && !overlay.hidden) { playBtn.click(); e.preventDefault(); }
+          else if ((k === 'p' || k === 'Escape') && overlay.hidden) { pauseGame(); e.preventDefault(); }
+        });
+
+        playBtn.addEventListener('click', function () {
+          if (!alive) newGame();
+          start();
+        });
+        restartLink.addEventListener('click', function () {
+          newGame();
+          start();
+        });
+        easyBtn.addEventListener('click', function () {
+          difficulty = 'easy';
+          easyBtn.classList.add('on');
+          hardBtn.classList.remove('on');
+        });
+        hardBtn.addEventListener('click', function () {
+          difficulty = 'hard';
+          hardBtn.classList.add('on');
+          easyBtn.classList.remove('on');
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) pauseGame();
+        });
+
+        /* ---- Music: a small generated loop, started by the Play tap ---- */
+        var audioCtx = null, musicTimer = null, musicOn = true, noteIdx = 0;
+        var MELODY = [262, 330, 392, 330, 294, 349, 440, 349, 262, 330, 392, 523, 392, 330, 294, 262];
+        var BASS = [131, 98, 110, 98];
+        function tone(freq, dur, type, gain, when) {
+          if (!audioCtx) return;
+          var t = audioCtx.currentTime + (when || 0);
+          var osc = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(gain, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.05);
+        }
+        function musicStep() {
+          if (!audioCtx || !musicOn) return;
+          tone(MELODY[noteIdx % MELODY.length], 0.16, 'triangle', 0.045, 0);
+          if (noteIdx % 4 === 0) tone(BASS[(noteIdx / 4) % BASS.length], 0.5, 'sine', 0.05, 0);
+          noteIdx++;
+        }
+        function musicStart() {
+          if (!musicOn) return;
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (!musicTimer) {
+            musicStep();
+            musicTimer = setInterval(musicStep, 190);
+          }
+        }
+        function musicStop() {
+          if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+        }
+        function blip() {
+          if (!audioCtx || !musicOn) return;
+          tone(660, 0.09, 'square', 0.03, 0);
+          tone(880, 0.12, 'square', 0.03, 0.05);
+        }
+        musicBtn.addEventListener('click', function () {
+          musicOn = !musicOn;
+          musicBtn.textContent = musicOn ? '♪ On' : '♪ Off';
+          if (!musicOn) musicStop();
+          else if (running && !paused) musicStart();
+        });
+
+        var resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(fitBoard, 60);
+        });
+        window.addEventListener('orientationchange', function () {
+          setTimeout(fitBoard, 120);
+        });
+
+        try { best = parseInt(localStorage.getItem('gametraq-snake-best') || '0', 10) || 0; }
+        catch (e) { best = 0; }
+        fitBoard();
+        newGame();
+        running = false;
+        showOverlay('start');
+        draw();
+
+        // QA handle — read by the automated play-test harness.
+        window.__game = {
+          kind: 'snake',
+          state: function () {
+            return {
+              score: score, best: best, lives: lives, length: snake ? snake.length : 0,
+              running: running, paused: paused, alive: alive, difficulty: difficulty,
+              head: snake ? { x: snake[0].x, y: snake[0].y } : null,
+              dir: dir, apple: apple, cols: COLS, rows: rows,
+              overlay: !overlay.hidden, overlayTitle: ovTitle.textContent,
+              musicOn: musicOn, musicPlaying: !!musicTimer,
+              audioState: audioCtx ? audioCtx.state : 'none'
+            };
+          }
+        };
+      })();
+    </script>
+  </body>
+</html>

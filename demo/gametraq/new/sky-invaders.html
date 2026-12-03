@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" href="data:," />
+<title>Sky Invaders — Picture First Mockup</title>
+<style>
+  :root{
+    --bg:#05070f; --ink:#f2f5ff; --dim:#9aa7c7; --accent:#39e07a; --danger:#ff3b30;
+    --pad-bg:rgba(10,18,34,.72); --pad-line:#2dd4bf; --hud-bg:rgba(5,8,18,.55);
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#0a0e1d; --ink:#f2f5ff; --dim:#9aa7c7; }
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+    overflow:hidden; overscroll-behavior:none;
+  }
+  #app{ display:flex; flex-direction:column; height:100dvh; }
+
+  /* ---- Slim HUD: one row, nothing else up top ---- */
+  #hud{
+    flex:0 0 auto; display:flex; align-items:center; gap:10px;
+    padding:8px 12px calc(8px + env(safe-area-inset-top)*0) 12px;
+    background:var(--hud-bg); font-size:14px; font-weight:700; letter-spacing:.02em;
+    z-index:5; white-space:nowrap; overflow:hidden;
+  }
+  #hud .stat span{ color:#ffd60a; font-variant-numeric:tabular-nums; }
+  #hud .stat{ color:var(--ink); }
+  #lives{ display:flex; gap:4px; align-items:center; margin-left:2px; }
+  #lives svg{ width:20px; height:16px; display:block; }
+  #lives svg.lost{ opacity:.18; filter:grayscale(1); }
+  #musicBtn{
+    margin-left:auto; min-height:36px; min-width:76px; padding:6px 14px;
+    border-radius:999px; border:1.5px solid rgba(255,255,255,.45);
+    background:transparent; color:var(--ink); font:inherit; font-size:14px; font-weight:700;
+    cursor:pointer;
+  }
+  #musicBtn.off{ opacity:.55; }
+
+  /* ---- Game fills everything between HUD and pad ---- */
+  #stage{ position:relative; flex:1 1 auto; min-height:0; }
+  canvas#game{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+
+  /* Overlays live ON the game, only when needed */
+  .overlay{
+    position:absolute; inset:0; display:none; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; text-align:center;
+    background:rgba(3,5,12,.62); padding:24px; z-index:4;
+  }
+  .overlay.show{ display:flex; }
+  .overlay h2{ margin:0; font-size:clamp(30px,9vw,52px); font-weight:900; letter-spacing:.04em; }
+  .overlay p{ margin:0; color:var(--dim); font-size:16px; font-weight:600; max-width:30ch; }
+  .overlay .big-tap{
+    min-height:56px; padding:14px 34px; border:none; border-radius:14px;
+    background:var(--accent); color:#04140a; font:inherit; font-size:20px; font-weight:900;
+    cursor:pointer; letter-spacing:.03em;
+  }
+  .overlay .ghost-tap{
+    min-height:44px; padding:10px 22px; border-radius:12px;
+    border:1.5px solid rgba(255,255,255,.4); background:transparent; color:var(--ink);
+    font:inherit; font-size:15px; font-weight:700; cursor:pointer;
+  }
+  #flash{
+    position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+    pointer-events:none; z-index:3; text-align:center; padding:20px;
+  }
+  #flash.show{ display:flex; }
+  #flash div{
+    font-size:clamp(24px,7vw,40px); font-weight:900; letter-spacing:.03em;
+    text-shadow:0 2px 18px rgba(0,0,0,.8);
+  }
+  #hint{
+    position:absolute; left:0; right:0; bottom:8px; text-align:center; z-index:2;
+    color:rgba(255,255,255,.55); font-size:11.5px; font-weight:600; pointer-events:none;
+    letter-spacing:.06em; padding:0 16px;
+  }
+
+  /* ---- One thumb pad. Low, wide, see-through. Nothing else down here. ---- */
+  #pad{
+    flex:0 0 auto; position:relative; height:104px; margin:0 10px calc(10px + env(safe-area-inset-bottom)) 10px;
+    border:2px solid var(--pad-line); border-radius:18px; background:var(--pad-bg);
+    touch-action:none; user-select:none; -webkit-user-select:none; overflow:hidden;
+  }
+  #pad .track{
+    position:absolute; left:6%; right:6%; top:50%; height:2px;
+    background:rgba(255,255,255,.18); transform:translateY(-50%);
+  }
+  #thumb{
+    position:absolute; top:50%; left:50%; width:56px; height:56px; border-radius:50%;
+    border:2.5px solid var(--pad-line); background:rgba(45,212,191,.28);
+    transform:translate(-50%,-50%); pointer-events:none;
+  }
+  #pad .label{
+    position:absolute; left:0; right:0; bottom:7px; text-align:center;
+    font-size:11.5px; font-weight:800; letter-spacing:.34em; color:rgba(255,255,255,.55);
+    pointer-events:none;
+  }
+  @media (orientation:landscape){
+    #pad{ height:76px; }
+    #thumb{ width:44px; height:44px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud" aria-label="Score and lives">
+    <div class="stat">Score <span id="score">0</span></div>
+    <div class="stat">Wave <span id="wave">1</span></div>
+    <div id="lives" aria-label="Lives"></div>
+    <div class="stat">Best <span id="best">0</span></div>
+    <button id="musicBtn" type="button" aria-pressed="true">♪ On</button>
+  </div>
+
+  <div id="stage">
+    <canvas id="game"></canvas>
+    <div id="hint">TAP THE SKY TO PAUSE</div>
+    <div id="flash"><div id="flashText"></div></div>
+
+    <div class="overlay show" id="startOverlay">
+      <h2>SKY INVADERS</h2>
+      <p>Drag on the pad to steer. Your cannon fires on its own. You have 3 ships — make them count.</p>
+      <button class="big-tap" id="startBtn" type="button">TAP TO PLAY</button>
+      <p style="font-size:13px">Music starts with the game. Tap the sky any time to pause.</p>
+    </div>
+
+    <div class="overlay" id="pauseOverlay">
+      <h2>PAUSED</h2>
+      <p>Your game is right where you left it — same score, same wave, same ships.</p>
+      <button class="big-tap" id="resumeBtn" type="button">KEEP PLAYING</button>
+      <button class="ghost-tap" id="restartFromPause" type="button">Start over</button>
+    </div>
+
+    <div class="overlay" id="overOverlay">
+      <h2>GAME OVER</h2>
+      <p id="finalScore">Score 0</p>
+      <button class="big-tap" id="playAgainBtn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="pad" role="application" aria-label="Drag to move your cannon">
+    <div class="track"></div>
+    <div id="thumb"></div>
+    <div class="label">DRAG TO MOVE</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var canvas = document.getElementById('game');
+  var ctx = canvas.getContext('2d');
+  var stage = document.getElementById('stage');
+  var pad = document.getElementById('pad');
+  var thumb = document.getElementById('thumb');
+  var scoreEl = document.getElementById('score');
+  var waveEl = document.getElementById('wave');
+  var bestEl = document.getElementById('best');
+  var livesEl = document.getElementById('lives');
+  var flash = document.getElementById('flash');
+  var flashText = document.getElementById('flashText');
+  var hint = document.getElementById('hint');
+  var startOverlay = document.getElementById('startOverlay');
+  var pauseOverlay = document.getElementById('pauseOverlay');
+  var overOverlay = document.getElementById('overOverlay');
+  var finalScore = document.getElementById('finalScore');
+
+  var W = 0, H = 0, DPR = 1;
+  function fit(){
+    var r = stage.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, r.width); H = Math.max(280, r.height);
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ship.y = H - 34;
+    if (ship.x === 0) ship.x = W / 2;
+    ship.x = Math.max(20, Math.min(W - 20, ship.x));
+  }
+
+  /* ---------------- Game state (kept whole across pause / leaving) ---------------- */
+  var ship = { x: 0, y: 0, w: 34, alive: true, respawnT: 0 };
+  var state = 'start'; // start | playing | paused | over
+  var score = 0, best = 0, wave = 1, lives = 3;
+  var bullets = [], enemyBullets = [], invaders = [], stars = [];
+  var invDir = 1, invSpeed = 14, invDropT = 0, fireT = 0, enemyFireT = 1.2;
+  var keys = {};
+  var padX = null; // target x from pad, null = no pad input
+  var flashTimer = null;
+
+  var ROW_COLORS = ['#ff4d4d','#ffb020','#2dd4bf','#5aa2ff','#c792ff'];
+  var ROW_POINTS = [30, 20, 20, 10, 10];
+
+  function makeStars(){
+    stars = [];
+    for (var i = 0; i < 70; i++) stars.push({ x: Math.random()*W, y: Math.random()*H, r: Math.random()*1.4+0.4, s: Math.random()*14+6 });
+  }
+  function buildWave(){
+    invaders = []; bullets = []; enemyBullets = [];
+    var cols = Math.max(6, Math.min(9, Math.floor(W / 52)));
+    var gapX = Math.min(52, (W - 40) / cols);
+    var startX = (W - gapX * (cols - 1)) / 2;
+    for (var r = 0; r < 5; r++){
+      for (var c = 0; c < cols; c++){
+        invaders.push({ x: startX + c*gapX, y: 54 + r*40, row: r, alive: true, ph: Math.random()*6.28 });
+      }
+    }
+    invDir = 1; invSpeed = 12 + wave * 3; invDropT = 0; enemyFireT = 1.4;
+  }
+  function renderLives(){
+    livesEl.innerHTML = '';
+    for (var i = 0; i < 3; i++){
+      var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      s.setAttribute('viewBox','0 0 24 18');
+      if (i >= lives) s.setAttribute('class','lost');
+      s.innerHTML = '<path d="M12 0 L15 7 L22 7 L22 12 L15 12 L15 18 L9 18 L9 12 L2 12 L2 7 L9 7 Z" fill="#39e07a"/>';
+      livesEl.appendChild(s);
+    }
+  }
+  function syncHud(){
+    scoreEl.textContent = score; waveEl.textContent = wave; bestEl.textContent = best;
+    renderLives();
+  }
+  function showFlash(text, ms){
+    flashText.textContent = text;
+    flash.classList.add('show');
+    if (flashTimer) clearTimeout(flashTimer);
+    flashTimer = setTimeout(function(){ flash.classList.remove('show'); }, ms || 1300);
+  }
+
+  function newGame(){
+    score = 0; wave = 1; lives = 3;
+    ship.alive = true; ship.x = W/2; ship.respawnT = 0;
+    buildWave(); syncHud();
+    state = 'playing';
+    startOverlay.classList.remove('show');
+    overOverlay.classList.remove('show');
+    pauseOverlay.classList.remove('show');
+    hint.style.display = 'none';
+  }
+  function pauseGame(){
+    if (state !== 'playing') return;
+    state = 'paused';
+    pauseOverlay.classList.add('show');
+  }
+  function resumeGame(){
+    if (state !== 'paused') return;
+    // Nothing is rebuilt — score, wave, lives, invaders and bullets continue exactly as left.
+    state = 'playing';
+    pauseOverlay.classList.remove('show');
+  }
+  function loseLife(){
+    lives--; syncHud();
+    ship.alive = false; ship.respawnT = 1.6;
+    enemyBullets = [];
+    if (lives <= 0){
+      state = 'over';
+      if (score > best){ best = score; }
+      syncHud();
+      finalScore.textContent = 'Score ' + score + ' · Wave ' + wave + (score >= best && score > 0 ? ' · New best!' : '');
+      overOverlay.classList.add('show');
+      hint.style.display = 'none';
+      sfxBoom(true);
+    } else {
+      showFlash('SHIP DOWN — ' + lives + (lives === 1 ? ' LIFE' : ' LIVES') + ' LEFT', 1300);
+      sfxBoom(false);
+    }
+  }
+
+  /* ---------------- Music: Ramo groove, synthesized live so it always plays ---------------- */
+  var AC = null, musicOn = true, musicTimer = null, step = 0;
+  var musicBtn = document.getElementById('musicBtn');
+  // A minor groove: bass line + hats + lead, 8 steps per bar, loops forever.
+  var BASS = [110, 0, 110, 131.85, 0, 110, 98, 146.83];
+  var LEAD = [440, 0, 523.25, 659.25, 587.33, 0, 523.25, 392];
+  function ac(){
+    if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ AC = null; } }
+    if (AC && AC.state === 'suspended') AC.resume();
+    return AC;
+  }
+  function tone(freq, t, dur, type, vol, dest){
+    if (!freq) return;
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(dest || AC.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  }
+  function musicTick(){
+    if (!musicOn || !AC) return;
+    var t = AC.currentTime + 0.03;
+    var s = step % 8;
+    tone(BASS[s], t, 0.16, 'triangle', 0.20);
+    tone(LEAD[s], t, 0.12, 'square', 0.045);
+    if (s % 2 === 0){ // hat
+      var nb = AC.createBufferSource(), buf = AC.createBuffer(1, 1200, AC.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * (1 - i/d.length);
+      nb.buffer = buf;
+      var hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6000;
+      var g = AC.createGain(); g.gain.value = 0.05;
+      nb.connect(hp); hp.connect(g); g.connect(AC.destination); nb.start(t);
+    }
+    step++;
+  }
+  function startMusic(){
+    if (!ac()) return;
+    if (musicTimer) return;
+    musicTick();
+    musicTimer = setInterval(musicTick, 168);
+  }
+  function stopMusic(){
+    if (musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+  }
+  function sfxShoot(){ if (!musicOn || !ac()) return; tone(880, AC.currentTime, 0.07, 'square', 0.05); }
+  function sfxHit(){ if (!musicOn || !ac()) return; tone(220, AC.currentTime, 0.1, 'sawtooth', 0.07); }
+  function sfxBoom(big){
+    if (!musicOn || !ac()) return;
+    tone(big ? 70 : 110, AC.currentTime, big ? 0.5 : 0.3, 'sawtooth', 0.16);
+    tone(52, AC.currentTime + 0.05, big ? 0.6 : 0.3, 'triangle', 0.14);
+  }
+  musicBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    musicOn = !musicOn;
+    musicBtn.textContent = musicOn ? '♪ On' : '♪ Off';
+    musicBtn.classList.toggle('off', !musicOn);
+    musicBtn.setAttribute('aria-pressed', String(musicOn));
+    if (musicOn) startMusic(); else stopMusic();
+  });
+
+  /* ---------------- Input: pad steers, tap on sky pauses, no static buttons ---------------- */
+  function padToX(clientX){
+    var r = pad.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+    thumb.style.left = (8 + p * 84) + '%';
+    padX = 24 + p * (W - 48);
+  }
+  function padEnd(){ padX = null; thumb.style.left = '50%'; }
+  pad.addEventListener('pointerdown', function(e){ pad.setPointerCapture(e.pointerId); padToX(e.clientX); });
+  pad.addEventListener('pointermove', function(e){ if (e.buttons) padToX(e.clientX); });
+  pad.addEventListener('pointerup', padEnd);
+  pad.addEventListener('pointercancel', padEnd);
+
+  var downAt = 0, downPos = null;
+  canvas.addEventListener('pointerdown', function(e){
+    downAt = Date.now(); downPos = { x: e.clientX, y: e.clientY };
+  });
+  canvas.addEventListener('pointerup', function(e){
+    // A quick tap on the sky (not a drag) pauses / resumes. Dragging on the sky also steers.
+    if (!downPos) return;
+    var moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+    var quick = Date.now() - downAt < 350;
+    downPos = null;
+    if (moved < 12 && quick){
+      if (state === 'playing') pauseGame();
+    }
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if (downPos && state === 'playing'){
+      var r = canvas.getBoundingClientRect();
+      ship.x = Math.max(20, Math.min(W - 20, e.clientX - r.left));
+    }
+  });
+
+  document.getElementById('startBtn').addEventListener('click', function(){ ac(); if (musicOn) startMusic(); newGame(); });
+  document.getElementById('resumeBtn').addEventListener('click', function(){ ac(); resumeGame(); });
+  document.getElementById('playAgainBtn').addEventListener('click', function(){ ac(); if (musicOn) startMusic(); newGame(); });
+  document.getElementById('restartFromPause').addEventListener('click', function(){ newGame(); });
+  pauseOverlay.addEventListener('click', function(e){ if (e.target === pauseOverlay) resumeGame(); });
+
+  window.addEventListener('keydown', function(e){
+    keys[e.key] = true;
+    if (e.key === ' '){ e.preventDefault(); if (state === 'playing') pauseGame(); else if (state === 'paused') resumeGame(); }
+    if (e.key === 'Escape' && state === 'playing') pauseGame();
+  });
+  window.addEventListener('keyup', function(e){ keys[e.key] = false; });
+
+  // Leaving the game never loses it: auto-pause, and coming back shows Continue, not a reset.
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden && state === 'playing') pauseGame();
+  });
+  window.addEventListener('blur', function(){ if (state === 'playing') pauseGame(); });
+  window.addEventListener('resize', function(){ fit(); makeStars(); });
+
+  /* ---------------- Loop ---------------- */
+  var last = performance.now();
+  function drawInvader(inv, t){
+    var s = 15, bob = Math.sin(t * 3 + inv.ph) * 1.5;
+    ctx.save(); ctx.translate(inv.x, inv.y + bob);
+    ctx.fillStyle = ROW_COLORS[inv.row];
+    ctx.fillRect(-s, -8, s*2, 12);            // body
+    ctx.fillRect(-s-4, 0, 6, 8); ctx.fillRect(s-2, 0, 6, 8); // arms
+    ctx.fillRect(-s+2, 4, 6, 7); ctx.fillRect(s-8, 4, 6, 7); // legs
+    ctx.fillStyle = '#05070f';
+    ctx.fillRect(-8, -4, 5, 5); ctx.fillRect(3, -4, 5, 5);  // eyes
+    ctx.restore();
+  }
+  function frame(now){
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    ctx.fillStyle = '#04061a'; ctx.fillRect(0, 0, W, H);
+    // stars
+    ctx.fillStyle = '#cfe0ff';
+    for (var i = 0; i < stars.length; i++){
+      var st = stars[i];
+      if (state === 'playing'){ st.y += st.s * dt; if (st.y > H){ st.y = 0; st.x = Math.random()*W; } }
+      ctx.globalAlpha = 0.35 + (i % 5) * 0.12;
+      ctx.fillRect(st.x, st.y, st.r, st.r);
+    }
+    ctx.globalAlpha = 1;
+    // ground line
+    ctx.fillStyle = '#1d9e57'; ctx.fillRect(0, H - 8, W, 3);
+
+    if (state === 'playing'){
+      // steering: pad wins, then keys
+      if (padX !== null) ship.x += (padX - ship.x) * Math.min(1, dt * 14);
+      if (keys['ArrowLeft']) ship.x -= 320 * dt;
+      if (keys['ArrowRight']) ship.x += 320 * dt;
+      ship.x = Math.max(20, Math.min(W - 20, ship.x));
+
+      // auto-fire — no FIRE button needed
+      if (ship.alive){
+        fireT -= dt;
+        if (fireT <= 0){ bullets.push({ x: ship.x, y: ship.y - 18 }); fireT = 0.28; sfxShoot(); }
+      } else {
+        ship.respawnT -= dt;
+        if (ship.respawnT <= 0 && lives > 0){ ship.alive = true; ship.x = W / 2; }
+      }
+
+      // invader march
+      var aliveCount = 0, minX = 1e9, maxX = -1e9, maxY = 0;
+      for (var j = 0; j < invaders.length; j++){
+        var inv = invaders[j]; if (!inv.alive) continue;
+        aliveCount++;
+        inv.x += invDir * invSpeed * dt;
+        if (inv.x < minX) minX = inv.x; if (inv.x > maxX) maxX = inv.x; if (inv.y > maxY) maxY = inv.y;
+      }
+      if (aliveCount && (minX < 24 || maxX > W - 24)){
+        invDir *= -1;
+        for (var k = 0; k < invaders.length; k++) if (invaders[k].alive) invaders[k].y += 16;
+      }
+      if (maxY > ship.y - 26 && ship.alive){ loseLife(); if (state === 'playing'){ buildWave(); } }
+
+      // enemy fire
+      enemyFireT -= dt;
+      if (enemyFireT <= 0 && aliveCount){
+        var shooters = invaders.filter(function(v){ return v.alive; });
+        var pick = shooters[Math.floor(Math.random() * shooters.length)];
+        if (pick) enemyBullets.push({ x: pick.x, y: pick.y + 12 });
+        enemyFireT = Math.max(0.55, 1.5 - wave * 0.12);
+      }
+
+      // bullets
+      for (var b = bullets.length - 1; b >= 0; b--){
+        bullets[b].y -= 560 * dt;
+        if (bullets[b].y < -10){ bullets.splice(b, 1); continue; }
+        for (var m = 0; m < invaders.length; m++){
+          var iv = invaders[m];
+          if (iv.alive && Math.abs(bullets[b].x - iv.x) < 17 && Math.abs(bullets[b].y - iv.y) < 13){
+            iv.alive = false; score += ROW_POINTS[iv.row]; bullets.splice(b, 1); sfxHit(); syncHud(); break;
+          }
+        }
+      }
+      for (var e = enemyBullets.length - 1; e >= 0; e--){
+        enemyBullets[e].y += 250 * dt;
+        if (enemyBullets[e].y > H){ enemyBullets.splice(e, 1); continue; }
+        if (ship.alive && Math.abs(enemyBullets[e].x - ship.x) < 16 && Math.abs(enemyBullets[e].y - ship.y) < 12){
+          enemyBullets.splice(e, 1); loseLife();
+        }
+      }
+      if (aliveCount === 0 && state === 'playing'){
+        wave++; buildWave(); syncHud();
+        showFlash('WAVE ' + wave, 1200);
+      }
+    }
+
+    // draw invaders
+    var t = now / 1000;
+    for (var n = 0; n < invaders.length; n++) if (invaders[n].alive) drawInvader(invaders[n], t);
+    // draw bullets
+    ctx.fillStyle = '#ffd60a';
+    for (var q = 0; q < bullets.length; q++) ctx.fillRect(bullets[q].x - 2, bullets[q].y - 7, 4, 12);
+    ctx.fillStyle = '#ff6b5e';
+    for (var u = 0; u < enemyBullets.length; u++) ctx.fillRect(enemyBullets[u].x - 2, enemyBullets[u].y - 5, 4, 10);
+    // draw ship (blink while respawning)
+    if (ship.alive || (state !== 'playing' && lives > 0)){
+      var blink = !ship.alive && Math.floor(t * 8) % 2 === 0;
+      if (!blink){
+        ctx.save(); ctx.translate(ship.x, ship.y);
+        ctx.fillStyle = '#39e07a';
+        ctx.beginPath();
+        ctx.moveTo(0, -16); ctx.lineTo(5, -4); ctx.lineTo(17, -4); ctx.lineTo(17, 6);
+        ctx.lineTo(6, 6); ctx.lineTo(6, 12); ctx.lineTo(-6, 12); ctx.lineTo(-6, 6);
+        ctx.lineTo(-17, 6); ctx.lineTo(-17, -4); ctx.lineTo(-5, -4);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#b8ffd2'; ctx.fillRect(-2.5, -10, 5, 7);
+        ctx.restore();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  fit(); makeStars(); buildWave(); syncHud();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

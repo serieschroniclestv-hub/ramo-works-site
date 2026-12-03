@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Memory Reaction — Game Picture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9eef3; --panel:#ffffff; --ink:#101826; --muted:#5b6b82; --line:#d3dde8;
+    --accent:#e4571d; --accent2:#ffb020; --dark:#0d1524;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b111e; --panel:#131e31; --ink:#eef3fa; --muted:#9db0c8; --line:#26344d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  button{min-height:44px}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+  .flag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#101826;color:#fff;border:2px solid #ffb020;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  .pill i{width:9px;height:9px;background:#ffb020;border-radius:50%;display:block}
+  @media (prefers-color-scheme: dark){ .pill{background:#ffb020;color:#101826;border-color:#ffb020} .pill i{background:#101826} }
+  h1{font-family:Orbitron,monospace;font-size:42px;line-height:.95;letter-spacing:.02em;margin:14px 0 8px;text-transform:uppercase}
+  h1 span{color:var(--accent)}
+  .lead{font-size:17px;line-height:1.5;color:var(--muted);max-width:640px;margin:0}
+  .lead strong{color:var(--ink)}
+  .phones{display:flex;gap:28px;justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:28px}
+  .phone-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .phone-label{font-family:Orbitron,monospace;font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--muted)}
+  .phone{width:min(390px,94vw);aspect-ratio:390/844;background:#05080f;border:10px solid #05080f;border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);position:relative;flex:none}
+  .phone.land{width:min(844px,96vw);aspect-ratio:844/390;border-radius:30px}
+  .screen{position:absolute;inset:0;overflow:hidden;background:#0a1220}
+  .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .topfade{position:absolute;top:0;left:0;right:0;height:118px;background:linear-gradient(to bottom,rgba(3,10,24,.88),rgba(3,10,24,.55) 58%,transparent);z-index:3;pointer-events:none}
+  .readout{position:absolute;top:0;left:0;right:0;z-index:4;padding:12px 14px 0;color:#fff;font-family:Orbitron,monospace}
+  .readout-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .ro-label{font-size:9px;letter-spacing:.16em;opacity:.75;font-weight:700}
+  .ro-value{font-size:19px;font-weight:900;line-height:1;letter-spacing:.04em;text-shadow:0 0 12px rgba(80,200,255,.65)}
+  .ro-value.small{font-size:14px;padding-top:3px}
+  .ro-center{text-align:center}
+  .ro-right{text-align:right}
+  .lives{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+  .life{color:#ff3b30;font-size:16px;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  .wavebar{margin:10px auto 0;width:fit-content;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 10px;font-size:10px;letter-spacing:.12em;font-weight:700;display:flex;gap:8px;align-items:center}
+  .wavebar b{color:#ffd23f}
+  .timerbar{margin:10px 4px 0;height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+  .timerbar i{display:block;height:100%;background:#ffd23f;border-radius:99px}
+  .music{position:absolute;top:86px;right:12px;z-index:6;width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(5,15,30,.55);color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer}
+  .phone.land .music{top:auto;bottom:74px}
+  .controls{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:14px 14px 18px;background:linear-gradient(to top,rgba(3,10,24,.72),transparent);display:flex;gap:12px;align-items:stretch}
+  .pad{flex:1;background:rgba(8,20,38,.78);border:2px solid rgba(255,255,255,.85);border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;min-height:92px;backdrop-filter:blur(2px)}
+  .pad-arrows{font-size:22px;letter-spacing:10px;line-height:1;font-weight:900}
+  .pad-title{font-family:Orbitron,monospace;font-weight:900;letter-spacing:.12em;font-size:15px;margin-top:6px}
+  .pad-sub{font-size:11px;opacity:.85;margin-top:3px;font-weight:600;letter-spacing:.02em}
+  .tapbar{flex:1;background:rgba(8,20,38,.78);border:2px dashed rgba(255,255,255,.65);border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 10px;min-height:92px;text-align:center}
+  .tapbar .pad-title{margin-top:0}
+  .tapbar .pad-sub{font-size:12px;opacity:.9}
+  .start-screen{background:linear-gradient(180deg,#17060a 0%,#4a0e18 42%,#8a2432 74%,#e4571d 100%);display:flex;flex-direction:column;align-items:center;padding:28px 22px 22px;text-align:center;color:#fff}
+  .start-kicker{font-family:Orbitron,monospace;font-size:11px;letter-spacing:.22em;font-weight:700;opacity:.9}
+  .start-title{font-family:Orbitron,monospace;font-size:44px;line-height:.95;font-weight:900;margin:10px 0 4px;text-shadow:0 4px 0 rgba(0,0,0,.25);letter-spacing:.02em}
+  .start-sub{font-weight:700;font-size:14px;letter-spacing:.06em;opacity:.95}
+  .start-art{margin:16px 0 4px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.3))}
+  .diff-label{font-family:Orbitron,monospace;font-size:11px;letter-spacing:.18em;font-weight:700;margin-top:10px;opacity:.9}
+  .diff{display:flex;gap:10px;width:100%;margin-top:10px}
+  .diff button{flex:1;border-radius:14px;border:2px solid rgba(255,255,255,.75);background:rgba(5,20,40,.45);color:#fff;padding:12px 8px;cursor:pointer;text-align:center}
+  .diff button strong{display:block;font-family:Orbitron,monospace;font-size:17px;letter-spacing:.06em}
+  .diff button span{display:block;font-size:11px;opacity:.85;margin-top:3px;font-weight:600;line-height:1.3}
+  .diff button[aria-pressed="true"]{background:#ffb020;border-color:#ffb020;color:#14100a}
+  .diff button[aria-pressed="true"] span{opacity:.8}
+  .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .meta-row span{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.25);padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em}
+  .play{margin-top:12px;width:100%;border:none;border-radius:18px;background:#22a83a;color:#fff;font-family:Orbitron,monospace;font-size:26px;font-weight:900;letter-spacing:.1em;padding:18px 12px;box-shadow:0 7px 0 #116324, inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer}
+  .play:active{transform:translateY(3px);box-shadow:0 4px 0 #116324}
+  .start-note{font-size:12px;line-height:1.45;opacity:.92;margin:12px 4px 0;font-weight:600}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  @media(max-width:760px){.notes{grid-template-columns:1fr} h1{font-size:34px}}
+  .note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .note h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;font-family:Orbitron,monospace}
+  .note p{margin:0;line-height:1.55;font-size:15px;color:var(--muted)}
+  .note p strong{color:var(--ink)}
+  .verdict{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+  .verdict h2{margin:0 0 6px;font-size:20px}
+  .verdict p{margin:0;color:var(--muted);line-height:1.5}
+  .verdict-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .vbtn{border-radius:999px;padding:13px 22px;font-size:16px;font-weight:800;cursor:pointer;border:2px solid var(--ink);min-width:170px}
+  .vbtn.good{background:#178a34;color:#fff;border-color:#178a34}
+  .vbtn.change{background:transparent;color:var(--ink)}
+  .vbtn[aria-pressed="true"]{outline:4px solid rgba(255,176,32,.55);outline-offset:2px}
+  #verdictMsg{margin-top:12px;font-weight:700;min-height:24px}
+  .foot{margin-top:16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+  .caption{font-size:13px;color:var(--muted);text-align:center;max-width:360px;line-height:1.45}
+  .phone.land + .caption, .caption.wide{max-width:640px}
+  .start-screen.land{padding:12px 26px}
+  .start-screen.land .start-title{font-size:30px;margin:4px 0 2px}
+  .start-screen.land .start-art{margin:4px 0 0}
+  .start-screen.land .diff-label{margin-top:4px}
+  .start-screen.land .diff button{padding:7px 6px}
+  .start-screen.land .meta-row{margin-top:8px}
+  .start-screen.land .play{padding:11px 12px;font-size:20px;margin-top:8px}
+  .start-screen.land .start-note{margin-top:6px;font-size:11px}
+  .mr-hint{font-size:11px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="flag"><span class="pill"><i></i> Picture / Mockup — For Approval</span><span style="font-weight:700;color:var(--muted);font-size:14px;">Not the finished game · Nothing is playable yet</span></div>
+  <h1>Memory <span>Reaction</span></h1>
+  <p class="lead"><strong>This is the look to judge.</strong> Memory Reaction on a go-go bandstand — four drum pads light up and play a beat. Play the pattern back. Every round the pocket gets one hit longer.</p>
+
+  <section class="phones" aria-label="Memory Reaction game pictures">
+    <div class="phone-col">
+      <div class="phone-label">1 · Game screen — mid-action</div>
+      <div class="phone" role="img" aria-label="Memory Reaction game screen: four big drum pads fill the screen, the red conga pad is lit, digital round, best and lives readout along the top">
+        <div class="screen">
+          <svg class="scene" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><filter id="bl"><feGaussianBlur stdDeviation="14"/></filter>
+            <radialGradient id="sp" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ffd23f" stop-opacity=".28"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+            <rect width="390" height="844" fill="#0c0612"/>
+            <rect width="390" height="844" fill="url(#sp)"/>
+            <text x="195" y="170" text-anchor="middle" fill="#ffd23f" font-family="Orbitron,monospace" font-size="15" font-weight="900" letter-spacing="3">YOUR TURN</text>
+            <text x="195" y="198" text-anchor="middle" fill="#fff" opacity=".7" font-family="Inter,sans-serif" font-size="12" font-weight="700">Hit 3 of 7 · play the beat back</text>
+            <g><circle cx="133" cy="222" r="5" fill="#ffd23f"/><circle cx="154" cy="222" r="5" fill="#ffd23f"/><circle cx="175" cy="222" r="5" fill="#ffd23f"/><circle cx="196" cy="222" r="5" fill="rgba(255,255,255,.25)"/><circle cx="217" cy="222" r="5" fill="rgba(255,255,255,.25)"/><circle cx="238" cy="222" r="5" fill="rgba(255,255,255,.25)"/><circle cx="259" cy="222" r="5" fill="rgba(255,255,255,.25)"/></g>
+            <rect x="18" y="244" width="176" height="196" rx="30" fill="#d21f3c" opacity=".35" filter="url(#bl)"/><rect x="24" y="250" width="164" height="184" rx="26" fill="#d21f3c" opacity="1" stroke="#ffffff" stroke-width="4"/>
+<circle cx="106" cy="328" r="34" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><circle cx="106" cy="328" r="12" fill="#fff" opacity=".9"/>
+<text x="106" y="396" text-anchor="middle" fill="#fff" font-family="Orbitron,monospace" font-size="16" font-weight="900" letter-spacing="2">CONGA</text>
+<text x="106" y="416" text-anchor="middle" fill="#fff" opacity=".85" font-family="Inter,sans-serif" font-size="11" font-weight="700">low drum</text><rect x="202" y="250" width="164" height="184" rx="26" fill="#c98a00" opacity=".78" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<circle cx="284" cy="328" r="34" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><circle cx="284" cy="328" r="12" fill="#fff" opacity=".9"/>
+<text x="284" y="396" text-anchor="middle" fill="#fff" font-family="Orbitron,monospace" font-size="16" font-weight="900" letter-spacing="2">COWBELL</text>
+<text x="284" y="416" text-anchor="middle" fill="#fff" opacity=".85" font-family="Inter,sans-serif" font-size="11" font-weight="700">the bell</text><rect x="24" y="452" width="164" height="184" rx="26" fill="#1f7a4a" opacity=".78" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<circle cx="106" cy="530" r="34" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><circle cx="106" cy="530" r="12" fill="#fff" opacity=".9"/>
+<text x="106" y="598" text-anchor="middle" fill="#fff" font-family="Orbitron,monospace" font-size="16" font-weight="900" letter-spacing="2">ROTO-TOM</text>
+<text x="106" y="618" text-anchor="middle" fill="#fff" opacity=".85" font-family="Inter,sans-serif" font-size="11" font-weight="700">high drum</text><rect x="202" y="452" width="164" height="184" rx="26" fill="#3b5bdb" opacity=".78" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<circle cx="284" cy="530" r="34" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><circle cx="284" cy="530" r="12" fill="#fff" opacity=".9"/>
+<text x="284" y="598" text-anchor="middle" fill="#fff" font-family="Orbitron,monospace" font-size="16" font-weight="900" letter-spacing="2">TIMBALE</text>
+<text x="284" y="618" text-anchor="middle" fill="#fff" opacity=".85" font-family="Inter,sans-serif" font-size="11" font-weight="700">the snap</text>
+            <text x="195" y="690" text-anchor="middle" fill="#fff" opacity=".45" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="3">THE PADS ARE THE CONTROLS</text>
+            <rect x="0" y="720" width="390" height="124" fill="#1a0c14"/>
+            <g fill="#2a1520"><rect x="10" y="728" width="22" height="116" rx="4"/><rect x="40" y="728" width="22" height="116" rx="4"/><rect x="70" y="728" width="22" height="116" rx="4"/><rect x="100" y="728" width="22" height="116" rx="4"/><rect x="130" y="728" width="22" height="116" rx="4"/><rect x="160" y="728" width="22" height="116" rx="4"/><rect x="190" y="728" width="22" height="116" rx="4"/><rect x="220" y="728" width="22" height="116" rx="4"/><rect x="250" y="728" width="22" height="116" rx="4"/><rect x="280" y="728" width="22" height="116" rx="4"/><rect x="310" y="728" width="22" height="116" rx="4"/><rect x="340" y="728" width="22" height="116" rx="4"/><rect x="370" y="728" width="22" height="116" rx="4"/></g>
+            <text x="195" y="800" text-anchor="middle" fill="#fff" opacity=".35" font-family="Orbitron,monospace" font-size="12" font-weight="700" letter-spacing="4">ON THE BANDSTAND</text>
+          </svg>
+          <div class="topfade"></div>
+          <div class="readout" aria-label="Score readout">
+            <div class="readout-row">
+              <div><div class="ro-label">ROUND</div><div class="ro-value">7</div></div>
+              <div class="ro-center"><div class="ro-label">BEST</div><div class="ro-value small">12</div></div>
+              <div class="ro-right"><div class="ro-label">LIVES</div><div class="lives" aria-label="2 lives left"><span class="life">♥</span><span class="life">♥</span><span class="life" style="opacity:.25">♥</span></div></div>
+            </div>
+            <div class="wavebar"><span>SCORE <b>1,840</b> · SPEED <b>×1.3</b></span></div>
+          </div>
+          <button class="music" type="button" aria-label="Music on or off" aria-pressed="true" id="musicBtn">♪</button>
+        </div>
+      </div>
+      <div class="caption">Four pads fill the screen · conga lit mid-pattern · no thumb pad, the pads are the controls</div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-label">2 · Start screen</div>
+      <div class="phone" role="img" aria-label="Memory Reaction start screen with Easy and Hard choices and a big Play button">
+        <div class="screen start-screen">
+          <div class="start-kicker">PATTERN MEMORY · ON THE BANDSTAND</div>
+          <div class="start-title">MEMORY<br>REACTION</div>
+          <div class="start-sub">Hear it. See it. Play it back.</div>
+          <div class="start-art"><svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true"><rect x="8" y="4" width="64" height="54" rx="12" fill="#d21f3c" stroke="#fff" stroke-width="3"/><rect x="78" y="4" width="64" height="54" rx="12" fill="#c98a00" opacity=".8"/><rect x="8" y="62" width="64" height="54" rx="12" fill="#1f7a4a" opacity=".8"/><rect x="78" y="62" width="64" height="54" rx="12" fill="#3b5bdb" opacity=".8"/></svg></div>
+          <div class="diff-label">PICK YOUR TEMPO</div>
+          <div class="diff" role="group" aria-label="Difficulty">
+            <button type="button" id="easyBtn" aria-pressed="true"><strong>EASY</strong><span>Slow beat<br>Pattern replays on a miss</span></button>
+            <button type="button" id="hardBtn" aria-pressed="false"><strong>HARD</strong><span>Fast beat<br>Pads shuffle every 5 rounds</span></button>
+          </div>
+          <div class="meta-row"><span>♥ ♥ ♥ &nbsp;3 LIVES</span><span>TAP THE PADS</span><span>ONE MORE HIT EACH ROUND</span></div>
+          <div style="margin-top:auto;width:100%">
+            <button class="play" type="button" id="playBtn">▶ &nbsp;PLAY</button>
+            <p class="start-note">Miss a hit, lose a life. Three misses and the set is over.</p>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Easy / Hard up front · big Play button, fully on screen</div>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="How this game plays">
+    <article class="note"><h2>Controls</h2><p><strong>No thumb pad — the four drum pads are the controls.</strong> They fill the screen so every tap is easy to hit in portrait or landscape. Tap the dark edge above the pads to pause. One small music toggle.</p></article>
+    <article class="note"><h2>How it plays</h2><p>The band plays a pattern: pads <strong>light up and sound off</strong> — conga, cowbell, roto-tom, timbale. Play it back in order. Each round adds <strong>one more hit</strong>. Miss and you lose a life — you have <strong>3</strong>.</p></article>
+    <article class="note"><h2>What ramps</h2><p>The beat <strong>speeds up</strong> every few rounds. Hard mode starts faster and <strong>shuffles the pads</strong> every 5 rounds so you have to listen, not just watch. Round reached feeds your GameTraq points.</p></article>
+  </section>
+
+  <section class="verdict" aria-label="Your verdict on this picture">
+    <h2>Does this look right, Omar?</h2>
+    <p>Tap one — this is only about the picture. Nothing gets built until you say so.</p>
+    <div class="verdict-btns">
+      <button class="vbtn good" type="button" id="looksBtn" aria-pressed="false">✓ &nbsp;Looks right</button>
+      <button class="vbtn change" type="button" id="changesBtn" aria-pressed="false">Needs changes</button>
+    </div>
+    <div id="verdictMsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="foot">GameTraq picture standard, same as the games you already approved: full phone screen, digital score readout on the game itself, one big thumb pad only where the game moves, tap the screen to pause, Play Again only when the run is over.</p>
+</main>
+
+<script>
+  (function(){
+    var easy=document.getElementById('easyBtn'), hard=document.getElementById('hardBtn');
+    if(easy&&hard){
+      function setDiff(hardOn){
+        easy.setAttribute('aria-pressed', hardOn?'false':'true');
+        hard.setAttribute('aria-pressed', hardOn?'true':'false');
+      }
+      easy.addEventListener('click',function(){setDiff(false)});
+      hard.addEventListener('click',function(){setDiff(true)});
+    }
+    var music=document.getElementById('musicBtn');
+    if(music){ music.addEventListener('click',function(){
+      var on=music.getAttribute('aria-pressed')==='true';
+      music.setAttribute('aria-pressed', on?'false':'true');
+      music.textContent= on ? '♪̸' : '♪';
+      music.style.opacity= on ? '.55' : '1';
+    });}
+    var play=document.getElementById('playBtn');
+    if(play){ play.addEventListener('click',function(){
+      var old=play.innerHTML; play.textContent='PICTURE ONLY — NOT PLAYABLE YET';
+      setTimeout(function(){play.innerHTML=old},1600);
+    });}
+    var looks=document.getElementById('looksBtn'), changes=document.getElementById('changesBtn'), msg=document.getElementById('verdictMsg');
+    looks.addEventListener('click',function(){
+      looks.setAttribute('aria-pressed','true'); changes.setAttribute('aria-pressed','false');
+      msg.textContent='Got it — you tapped “Looks right” on this picture. Your call is noted here for the review.';
+    });
+    changes.addEventListener('click',function(){
+      changes.setAttribute('aria-pressed','true'); looks.setAttribute('aria-pressed','false');
+      msg.textContent='Got it — “Needs changes.” Tell us what to fix in the picture and we’ll redraw it.';
+    });
+  })();
+</script>
+
+</body>
+</html>

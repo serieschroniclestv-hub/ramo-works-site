@@ -19,15 +19,15 @@
   // Two buses with their own volume: music (tracks, or the stand-in beat while a track file is missing)
   // and effects (built in code, no files). Effects play over the music; big hits dip the music for a second.
   // The player shows the SONG NAME ONLY, credited "Various Artists" (Omar's rule) — never an artist name.
-  // Track files go in assets/music/ (see assets/music/README.md); set on: true once a file is added. LoveOnMe is excluded by Omar.
+  // Track files live in demo/gametraq/assets/music/ (see the README there); on: false skips a song. LoveOnMe is excluded by Omar.
   const TRACKS = [
-    { title: 'Looking at Me (Remix)', src: 'assets/music/looking-at-me-remix.mp3', on: false },
-    { title: 'FairyTales', src: 'assets/music/fairytales.mp3', on: false },
-    { title: 'Supposed To', src: 'assets/music/supposed-to.mp3', on: false },
-    { title: 'Ready / Stay for the Story', src: 'assets/music/ready-stay-for-the-story.mp3', on: false },
-    { title: 'SnicketRock-Lemonity', src: 'assets/music/snicketrock-lemonity.mp3', on: false },
-    { title: 'ADHDing', src: 'assets/music/adhding.mp3', on: false },
-    { title: 'Choose Me', src: 'assets/music/choose-me.mp3', on: false }
+    { title: 'Looking at Me (Remix)', src: '../assets/music/looking-at-me-remix.mp3', on: true },
+    { title: 'FairyTales', src: '../assets/music/fairytales.mp3', on: true },
+    { title: 'Supposed To', src: '../assets/music/supposed-to.mp3', on: true },
+    { title: 'Ready / Stay for the Story', src: '../assets/music/ready-stay-for-the-story.mp3', on: true },
+    { title: 'SnicketRock-Lemonity', src: '../assets/music/snicketrock-lemonity.mp3', on: true },
+    { title: 'ADHDing', src: '../assets/music/adhd-ing.mp3', on: true },
+    { title: 'Choose Me', src: '../assets/music/choose-me.mp3', on: true }
   ];
   const Audio = (() => {
     let ac = null, master = null, musicBus = null, duckBus = null, sfxBus = null, timer = null, step = 0, next = 0, layers = 4;
@@ -168,7 +168,14 @@
     it.push(['BEST', (profile().best[G.id] || 0).toLocaleString()]);
     return it.map(([l, v]) => `<div class="it"><small>${l}</small>${v}</div>`).join('');
   }
-  function refreshHud() { const s = hudItems(); if (s !== hudStr) { hudStr = s; hud.innerHTML = s + hudChipHTML; } }
+  function refreshHud() { const s = hudItems(); if (s !== hudStr) { hudStr = s; hud.innerHTML = s + hudChipHTML; fitHud(); } }
+  // keep every stat clear of the ♪ button: shrink the numbers a step at a time until the row fits
+  function fitHud() {
+    hud.style.fontSize = ''; const cs = getComputedStyle(hud); let fs = parseFloat(cs.fontSize);
+    const its = hud.querySelectorAll('.it'); if (!its.length || !hud.clientWidth) return;
+    const edge = () => hud.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+    while (its[its.length - 1].getBoundingClientRect().right > edge() + 1 && fs > 9) { fs -= 0.5; hud.style.fontSize = fs + 'px'; }
+  }
   // Narrow-screen sponsor chip: games that opt in (G.hudChip) keep ONE sponsor logo in the
   // HUD row when the in-field chip has no room. Same sponsors, same 15s cycle as GTS.autoChip;
   // gt.css only shows it at <=430px and hides the in-field chip there, so exactly one badge shows.
@@ -387,7 +394,7 @@
       window.addEventListener('keyup', e => { if (GT.running && G.key) G.key(e.key, false, e); });
       document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
       window.addEventListener('pagehide', persist);
-      window.addEventListener('resize', layout);
+      window.addEventListener('resize', () => { layout(); if (hud) fitHud(); });
       layout(); buildStart(); requestAnimationFrame(frame);
     }
   };

@@ -261,7 +261,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
   ];
   // where each bot sits on the rail, as an angle around the table (90 is straight down, where you sit),
   // clockwise from your left, for each number of bots
-  const ANGLES = { 1: [270], 2: [225, 315], 3: [180, 270, 0], 4: [180, 235, 305, 0], 5: [180, 225, 270, 315, 0], 6: [130, 180, 230, 310, 0, 50], 7: [125, 170, 215, 270, 325, 10, 55], 8: [120, 160, 200, 240, 300, 340, 20, 60] };
+  const ANGLES = { 1: [270], 2: [225, 315], 3: [180, 270, 0], 4: [180, 235, 305, 0], 5: [180, 225, 270, 315, 0], 6: [130, 180, 230, 310, 0, 50], 7: [115, 165, 215, 270, 325, 15, 65], 8: [115, 160, 200, 245, 295, 340, 20, 65] };
   const bot = name => BOTS.find(b => b.name === name);
   const minBuy = tb => tb.bb * 10;
 

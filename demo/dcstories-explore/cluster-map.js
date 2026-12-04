@@ -35,6 +35,12 @@ window.createExploreMap = function (coordinates, places, showStory) {
       badge.textContent = preferred;
       content.append(badge);
     }
+    const website = window.exploreWebsiteLink?.(place);
+    if (website) {
+      const action = document.createElement('p');
+      action.append(website);
+      content.append(action);
+    }
     return content;
   }
   function open(place) {

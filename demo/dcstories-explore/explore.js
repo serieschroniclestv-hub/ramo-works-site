@@ -6,6 +6,22 @@
     'The Parks at Walter Reed': ['', 'https://theparksdc.com/', 'Home of the June 19, 2027 Home Rule Music Festival.', 'festival-grounds'],
     'Events DC': ['', 'https://eventsdc.com/', 'Explore venues and events across the District.', 'events-dc']
   };
+  const websites = {
+    'eaton-dc': 'https://www.eatonworkshop.com/en-us/dc-washington-dc/',
+    'noma-bid': 'https://nomabid.org/',
+    'events-dc': 'https://eventsdc.com/',
+    'festival-grounds': 'https://theparksdc.com/',
+    'dcity-smokehouse': 'https://www.dcitysmokehouse.com/contact',
+    hrrecords: 'https://www.hrmfdc.org/shop',
+    gogomuseum: 'https://www.gogomuseumcafe.com/',
+    howard: 'https://howard.edu/',
+    bens: 'https://www.benschilibowl.com/locations',
+    dacha: 'https://www.dachabeergarden.com/shaw/',
+    som: 'https://somrecordsdc.com/',
+    smash: 'https://www.smashrecords.com/',
+    byrdland: 'https://byrdlandrecords.com/'
+  };
+  const websiteEventPrefix = 'click · Website referral: ';
   const matchingPlaces = {
     hrrecords: 'Home Rule Records',
     gogomuseum: 'Go-Go Museum & Café',
@@ -57,6 +73,50 @@
     return node;
   }
 
+  function websiteLink(name, url, label = 'Visit website') {
+    const link = element('a', label);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', 'Website referral: ' + name);
+    return link;
+  }
+
+  window.exploreWebsiteLink = place => {
+    const url = websites[place.id];
+    return url ? websiteLink(place.preferredName || place.name, url) : null;
+  };
+
+  function showWebsiteReferrals() {
+    const eventList = document.getElementById('aud-events');
+    if (!eventList || !window.__hrAnalytics) return;
+    const section = element('section');
+    const totals = element('div');
+    totals.id = 'aud-website-referrals';
+    section.append(element('h4', 'Business website clicks'), totals);
+    eventList.before(section);
+    function render() {
+      const counts = new Map();
+      for (const event of window.__hrAnalytics.state.events) {
+        if (event.type !== 'click' || !event.label.startsWith(websiteEventPrefix)) continue;
+        const name = event.label.slice(websiteEventPrefix.length);
+        counts.set(name, (counts.get(name) || 0) + 1);
+      }
+      totals.replaceChildren();
+      if (!counts.size) {
+        totals.append(element('p', 'No referrals recorded in this visit.'));
+        return;
+      }
+      const list = element('ul');
+      for (const [name, count] of Array.from(counts).sort((a, b) => b[1] - a[1])) {
+        list.append(element('li', name + ' — ' + count));
+      }
+      totals.append(list);
+    }
+    new MutationObserver(render).observe(eventList, {childList: true, subtree: true});
+    render();
+  }
+
   function openPlace(place, mapLayer) {
     window.__showPanel('map', true);
     window.__selectPlaceById(place.id);
@@ -77,6 +137,7 @@
   }
 
   function initialize() {
+    showWebsiteReferrals();
     const places = window.__placesList || [];
     const byId = new Map(places.map(place => [place.id, place]));
     const directory = document.getElementById('explore-areas');
@@ -113,8 +174,7 @@
       const row = element('div', name, 'explore-row');
       row.append(element('span', badge, 'explore-badge'));
       if (partners[name]) {
-        const link = element('a', 'Official website');
-        link.href = partners[name][1];
+        const link = websiteLink(name, partners[name][1], 'Official website');
         row.append(link);
       }
       groups.get(group).push(row);
@@ -130,8 +190,7 @@
     const cards = document.getElementById('explore-partners');
     for (const [name, [image, url, description, id]] of Object.entries(partners)) {
       const card = element('article', null, 'explore-partner');
-      const link = element('a', name);
-      link.href = url;
+      const link = websiteLink(name, url, name);
       card.append(link, element('p', description));
       if (id && byId.has(id)) card.append(placeRow(byId.get(id), 'preferred'));
       cards.append(card);

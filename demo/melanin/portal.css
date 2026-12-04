@@ -1,1 +1,22 @@
 :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;color:#edf1ef;background:#101513;--line:#36413c;--mint:#c4ebd3}*{box-sizing:border-box}body{margin:0}header{display:flex;gap:12px;align-items:center;padding:18px max(5vw,18px);border-bottom:1px solid var(--line);color:#c8d2cc;font-size:.83rem}.mark{font-size:1.25rem;font-weight:750;letter-spacing:-.12em;color:var(--mint);border-right:1px solid var(--line);padding-right:14px}main{max-width:680px;margin:auto;padding:clamp(28px,7vh,70px) 20px max(24px,env(safe-area-inset-bottom))}h1{font-size:clamp(2rem,8vw,3rem);line-height:1.08;letter-spacing:-.055em;margin:0 0 12px}p,small{color:#bbc7bf}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:24px 0}button,input,textarea{font:inherit;color:inherit}button{background:#202b25;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 14px;cursor:pointer;text-align:left}nav button{display:flex;align-items:center;justify-content:space-between;font-weight:600}nav span{color:var(--mint)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:2px}#chat{margin-top:20px;border:1px solid var(--line);background:#18201b;border-radius:18px;padding:15px}label{display:block;font-size:.9rem;margin-bottom:8px}.composer{display:flex;gap:8px;margin-bottom:8px}.composer input{flex:1;min-width:0}.composer button{background:var(--mint);color:#13251a;font-weight:700}input,textarea{border-radius:10px;border:1px solid var(--line);background:#101513;padding:10px;width:100%}textarea{min-height:120px}#voice{margin-left:8px}#back{margin-bottom:28px}#detail button,#thread button{margin:6px 6px 6px 0}.message,.card{overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding:14px 0}.message p,.card p{margin:5px 0 8px;white-space:pre-wrap}.message b{font-size:.83rem;color:var(--mint)}h2{font-size:1.1rem}#thread:empty{display:none}[hidden]{display:none!important}
+
+/* Chat-first workspace. Keep the existing tool routes inside the drawer. */
+body{min-height:100dvh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:10;background:#101513;min-height:64px;padding:10px 16px;gap:10px}
+#workspace-menu summary{cursor:pointer;list-style:none;font-size:1.5rem;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:10px}
+#workspace-menu summary::-webkit-details-marker{display:none}
+#workspace-menu summary:focus-visible{outline:3px solid var(--mint)}
+.drawer{position:absolute;top:100%;left:0;width:min(88vw,340px);max-height:calc(100dvh - 68px);overflow:auto;background:#18201b;border:1px solid var(--line);padding:22px;box-shadow:0 14px 48px #0008}
+.drawer a{display:block;color:var(--mint);padding:12px 0;text-decoration:none}
+.drawer nav{display:flex;flex-direction:column;margin:12px 0}
+.drawer nav button{width:100%}
+main{flex:1;width:100%;max-width:860px;display:flex;flex-direction:column;padding:18px 18px max(14px,env(safe-area-inset-bottom))}
+#home{display:flex;flex:1;flex-direction:column;min-height:0}
+#home h1{font-size:clamp(2rem,7vw,3.2rem);margin:auto 0 8px;text-align:center}
+#home .welcome{text-align:center;font-size:1.15rem;margin:0 0 auto}
+#home:has(#thread:not(:empty)) h1,#home:has(#thread:not(:empty)) .welcome{display:none}
+#thread{flex:1;padding:12px 0 20px}
+#chat{position:sticky;bottom:0;margin-top:auto;background:#18201b;padding:12px;box-shadow:0 -8px 24px #101513}
+#chat label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#chat input{font-size:16px}
+#panel{flex:1}

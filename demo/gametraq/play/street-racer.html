@@ -34,7 +34,7 @@ GT.boot({
   how: ['Hold the LEFT side to steer left, the RIGHT side to steer right.', 'Records fire automatically at whatever is ahead of you — they heat up if you spray nonstop.', 'From the 2nd stretch, rivals fire back: a red ring shows where it lands. Steer out or swipe up to hop.', 'Green cars are everyday drivers — don\'t hit or shoot them. 3 hits and you\'re out.'],
   easy: 'Slower traffic', hard: 'Rush hour',
   start(diff, opts, saved) {
-    steer = 0; ptrs.clear();
+    steer = 0; ptrs.clear(); GT.sfx('engine');
     if (saved) { st = saved; return; }
     const map = GT.store.get('gt_racer_map', 0);
     st = { stretch: Math.min(map, 6), d: 0, base: 0, sp: diff === 'hard' ? 320 : 260, x: GT.W / 2, obs: [], recs: [], shots: [], gap: 1, heat: 0, over: 0, cd: 0, spread: 0, hop: 0, inv: 0, t: 0, bonus: 0 };
@@ -63,7 +63,7 @@ GT.boot({
     for (const o of st.obs) {
       o.y += (mv / dt - (o.sp || 0)) * dt;
       for (const r of st.recs) if (!r.hit && !o.done && Math.abs(r.x - o.x) < 22 && Math.abs(r.y - o.y) < 28) {
-        if (o.kind === 'car') { r.hit = true; GT.add(-50); GT.sfx('bad'); GT.fact('That\'s an everyday driver! −50', 1.2, 'DON\'T HIT'); }
+        if (o.kind === 'car') { r.hit = true; GT.add(-50); GT.sfx('horn'); GT.fact('That\'s an everyday driver! −50', 1.2, 'DON\'T HIT'); }
         else if (o.hp) { r.hit = true; o.hp--; GT.sfx('hit'); if (o.hp <= 0) { o.done = true; GT.add({ rival: 150, pothole: 50, cone: 10 }[o.kind]); if (o.kind === 'rival') GT.sfx('point'); } }
       }
       if (o.kind === 'rival' && !o.done && st.stretch >= 1 && o.y > g.top + 20 && o.y < g.carY - 120) { o.fire -= dt; if (o.fire <= 0) { o.fire = GT.rand(1.8, 3) / (GT.hard ? 1.3 : 1); st.shots.push({ x: st.x, y: g.carY, t: 1.1 }); } }
@@ -74,7 +74,7 @@ GT.boot({
       if (o.kind === 'heart') { o.got = true; GT.gainLife(); GT.sfx('point'); continue; }
       if (st.hop > 0 && (o.kind === 'pothole' || o.kind === 'cone')) continue;
       if (st.inv > 0) continue;
-      o.done = true; st.inv = 1.2; GT.sfx('hit'); GT.loseLife();
+      o.done = true; st.inv = 1.2; GT.sfx('crash'); GT.loseLife();
     }
     st.obs = st.obs.filter(o => o.y < H + 60 && !o.got);
     // incoming rival shots: a warning ring, then it lands

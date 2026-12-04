@@ -15,29 +15,49 @@
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  // ---------- audio: a stand-in go-go pocket + sound effects, low in the background ----------
+  // ---------- audio: Omar's tracks low in the background + one shared sound-effects kit ----------
+  // Two buses with their own volume: music (tracks, or the stand-in beat while a track file is missing)
+  // and effects (built in code, no files). Effects play over the music; big hits dip the music for a second.
+  // The player shows the SONG NAME ONLY, credited "Various Artists" (Omar's rule) — never an artist name.
+  // Track files go in assets/music/ (see assets/music/README.md); set on: true once a file is added. LoveOnMe is excluded by Omar.
+  const TRACKS = [
+    { title: 'Looking at Me (Remix)', src: 'assets/music/looking-at-me-remix.mp3', on: false },
+    { title: 'FairyTales', src: 'assets/music/fairytales.mp3', on: false },
+    { title: 'Supposed To', src: 'assets/music/supposed-to.mp3', on: false },
+    { title: 'Ready / Stay for the Story', src: 'assets/music/ready-stay-for-the-story.mp3', on: false },
+    { title: 'SnicketRock-Lemonity', src: 'assets/music/snicketrock-lemonity.mp3', on: false },
+    { title: 'ADHDing', src: 'assets/music/adhding.mp3', on: false },
+    { title: 'Choose Me', src: 'assets/music/choose-me.mp3', on: false }
+  ];
   const Audio = (() => {
-    let ac = null, master = null, on = store.get('gt_music', true), timer = null, step = 0, next = 0, layers = 4;
+    let ac = null, master = null, musicBus = null, duckBus = null, sfxBus = null, timer = null, step = 0, next = 0, layers = 4;
+    let vm = store.get('gt_vol_music', 0.35), vs = store.get('gt_vol_sfx', 0.8);
+    if (store.get('gt_music', true) === false) vm = 0; // old ♪-off setting carries over as music off
+    let el = null, elSrc = null, ti = -1, playing = false, missing = {}, nowTitle = '', onTrack = null;
     const bpm = 98, s16 = 60 / bpm / 4;
     function ctx() {
       if (!ac) {
         const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-        ac = new C(); master = ac.createGain(); master.gain.value = 0.5; master.connect(ac.destination);
+        ac = new C(); master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
+        duckBus = ac.createGain(); duckBus.connect(master);
+        musicBus = ac.createGain(); musicBus.gain.value = vm; musicBus.connect(duckBus);
+        sfxBus = ac.createGain(); sfxBus.gain.value = vs; sfxBus.connect(master);
       }
       if (ac.state === 'suspended') ac.resume();
       return ac;
     }
     function env(g, t, a, d, peak) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
-    function tone(t, f, d, type, peak, f2) {
+    function tone(t, f, d, type, peak, f2, bus) {
       const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t);
-      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); env(g, t, 0.004, d, peak); o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); env(g, t, 0.004, d, peak); o.connect(g); g.connect(bus || musicBus); o.start(t); o.stop(t + d + 0.05);
     }
-    function noise(t, d, peak, hp) {
+    function noise(t, d, peak, hp, bus, lp) {
       const b = ac.createBuffer(1, Math.max(1, ac.sampleRate * d | 0), ac.sampleRate), a = b.getChannelData(0);
       for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1;
-      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = hp;
-      env(g, t, 0.002, d, peak); s.connect(f); f.connect(g); g.connect(master); s.start(t);
+      const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = lp ? 'lowpass' : 'highpass'; f.frequency.value = lp || hp;
+      env(g, t, 0.002, d, peak); s.connect(f); f.connect(g); g.connect(bus || musicBus); s.start(t);
     }
+    // stand-in go-go pocket (music bus) — only plays when no track file can be loaded
     const drum = {
       kick: (t, v = 1) => tone(t, 120, 0.22, 'sine', 0.55 * v, 40),
       snare: (t, v = 1) => { noise(t, 0.14, 0.22 * v, 1500); tone(t, 220, 0.08, 'triangle', 0.12 * v); },
@@ -46,7 +66,6 @@
       conga: (t, v = 1, hi) => tone(t, hi ? 330 : 240, 0.16, 'sine', 0.22 * v, hi ? 280 : 200),
       tom: (t, v = 1) => tone(t, 160, 0.25, 'sine', 0.35 * v, 90)
     };
-    // the go-go "pocket": kick, swung snare/hat, cowbell, congas; layers 1..4
     const K = [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0], SN = [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
       BL = [1,0,1,0, 0,1,0,1, 1,0,1,0, 0,0,1,0], CG = [0,0,1,1, 0,0,1,0, 0,1,0,1, 0,0,1,1];
     function sched() {
@@ -59,26 +78,69 @@
         step++; next += s16;
       }
     }
+    function beatOn() { if (timer) return; next = ac.currentTime + 0.05; step = 0; timer = setInterval(sched, 30); nowTitle = ''; onTrack && onTrack(); }
+    function beatOff() { clearInterval(timer); timer = null; }
+    // ---- tracks: shuffled, one after another; a missing file is skipped, all missing -> stand-in beat
+    function nextTrack() {
+      const left = TRACKS.map((t, i) => i).filter(i => TRACKS[i].on && !missing[i]);
+      if (!left.length) { beatOn(); return; }
+      let i = ti; if (left.length > 1) while (i === ti || missing[i]) i = left[Math.random() * left.length | 0]; else i = left[0];
+      ti = i; el.src = TRACKS[i].src; nowTitle = TRACKS[i].title; onTrack && onTrack();
+      const p = el.play(); if (p && p.catch) p.catch(() => { });
+    }
+    function trackEl() {
+      if (el) return;
+      el = new window.Audio(); el.preload = 'auto'; el.crossOrigin = 'anonymous';
+      el.addEventListener('ended', () => { if (playing) nextTrack(); });
+      el.addEventListener('error', () => { if (ti >= 0) missing[ti] = true; if (playing) nextTrack(); });
+      try { elSrc = ac.createMediaElementSource(el); elSrc.connect(musicBus); } catch (e) { el.volume = vm; }
+    }
+    // ---- effects kit (effects bus): one set for every game
+    const FX = {
+      tap: t => tone(t, 660, 0.05, 'triangle', 0.12, 0, sfxBus),
+      ui: t => tone(t, 1040, 0.04, 'sine', 0.1, 0, sfxBus),
+      point: t => { tone(t, 880, 0.07, 'square', 0.06, 0, sfxBus); tone(t + 0.06, 1320, 0.09, 'square', 0.05, 0, sfxBus); },
+      coin: t => { tone(t, 988, 0.06, 'square', 0.06, 0, sfxBus); tone(t + 0.07, 1480, 0.14, 'square', 0.06, 0, sfxBus); },
+      bounce: t => tone(t, 520, 0.07, 'sine', 0.22, 780, sfxBus),                                  // paddle
+      wall: t => tone(t, 300, 0.04, 'triangle', 0.1, 0, sfxBus),                                   // side wall
+      brick: t => { noise(t, 0.07, 0.16, 1800, sfxBus); tone(t, 720, 0.06, 'square', 0.05, 360, sfxBus); }, // brick break
+      hit: t => { noise(t, 0.08, 0.12, 900, sfxBus); tone(t, 300, 0.08, 'square', 0.06, 150, sfxBus); },
+      shoot: t => tone(t, 1400, 0.12, 'sawtooth', 0.05, 220, sfxBus),                              // laser
+      explode: t => { noise(t, 0.45, 0.3, 0, sfxBus, 900); tone(t, 110, 0.4, 'sine', 0.3, 40, sfxBus); },
+      crash: t => { noise(t, 0.35, 0.3, 300, sfxBus); tone(t, 180, 0.3, 'square', 0.08, 60, sfxBus); },
+      horn: t => { tone(t, 392, 0.32, 'square', 0.06, 0, sfxBus); tone(t, 494, 0.32, 'square', 0.05, 0, sfxBus); },
+      engine: t => { tone(t, 70, 0.6, 'sawtooth', 0.07, 160, sfxBus); tone(t, 140, 0.6, 'square', 0.03, 300, sfxBus); },
+      jump: t => tone(t, 300, 0.15, 'triangle', 0.12, 700, sfxBus),
+      bad: t => tone(t, 200, 0.25, 'sawtooth', 0.08, 90, sfxBus),                                  // life lost
+      die: t => { tone(t, 400, 0.5, 'sawtooth', 0.09, 60, sfxBus); noise(t, 0.3, 0.1, 400, sfxBus); },
+      win: t => [523, 659, 784, 1046].forEach((f, i) => tone(t + i * 0.09, f, 0.16, 'square', 0.06, 0, sfxBus))
+    };
+    const BIG = { crash: 1, bad: 1, die: 1, win: 1 }; // life lost, crash, game over, wall/level cleared
+    function duck() { const t = ac.currentTime, g = duckBus.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0.3, t + 0.05); g.setValueAtTime(0.3, t + 0.7); g.linearRampToValueAtTime(1, t + 1.2); }
     return {
-      get on() { return on; },
+      TRACKS,
+      get on() { return vm > 0 || vs > 0; },
+      get musicVol() { return vm; }, get sfxVol() { return vs; },
+      get nowPlaying() { return nowTitle; },
+      set onTrack(f) { onTrack = f; },
       unlock() { ctx(); },
-      start() { if (!on || !ctx()) return; if (timer) return; next = ac.currentTime + 0.05; step = 0; timer = setInterval(sched, 30); },
-      stop() { clearInterval(timer); timer = null; },
-      toggle() { on = !on; store.set('gt_music', on); on ? this.start() : this.stop(); return on; },
+      start() {
+        if (!ctx() || playing) return; playing = true; if (vm <= 0) return;
+        trackEl();
+        if (el.src && ti >= 0 && !missing[ti]) { const p = el.play(); if (p && p.catch) p.catch(() => { }); } else nextTrack();
+      },
+      stop() { playing = false; beatOff(); if (el) el.pause(); },
+      setMusic(v) { vm = Math.max(0, Math.min(1, v)); store.set('gt_vol_music', vm); store.set('gt_music', vm > 0);
+        if (!ac) return; musicBus.gain.setTargetAtTime(vm, ac.currentTime, 0.03); if (el && !elSrc) el.volume = vm;
+        if (playing) { if (vm <= 0) { beatOff(); if (el) el.pause(); } else if (!timer && (!el || el.paused)) { playing = false; this.start(); } } },
+      setSfx(v) { vs = Math.max(0, Math.min(1, v)); store.set('gt_vol_sfx', vs); if (ac) sfxBus.gain.setTargetAtTime(vs, ac.currentTime, 0.03); },
+      toggle() { this.setMusic(vm > 0 ? 0 : 0.35); return vm > 0; },
       layers(n) { layers = Math.max(1, Math.min(4, n)); },
       drum(name, v) { if (!ctx() || !drum[name]) return; drum[name](ac.currentTime + 0.001, v || 1); },
       sfx(name) {
-        if (!on || !ctx()) return; const t = ac.currentTime + 0.001;
-        ({
-          tap: () => tone(t, 660, 0.05, 'triangle', 0.12),
-          point: () => { tone(t, 880, 0.07, 'square', 0.06); tone(t + 0.06, 1320, 0.09, 'square', 0.05); },
-          hit: () => { noise(t, 0.08, 0.12, 900); tone(t, 300, 0.08, 'square', 0.06, 150); },
-          shoot: () => tone(t, 900, 0.08, 'square', 0.04, 300),
-          jump: () => tone(t, 300, 0.15, 'triangle', 0.12, 700),
-          bad: () => tone(t, 200, 0.25, 'sawtooth', 0.08, 90),
-          die: () => { tone(t, 400, 0.5, 'sawtooth', 0.09, 60); noise(t, 0.3, 0.1, 400); },
-          win: () => [523, 659, 784, 1046].forEach((f, i) => tone(t + i * 0.09, f, 0.16, 'square', 0.06))
-        }[name] || (() => { }))();
+        if (vs <= 0 || !ctx() || !FX[name]) return;
+        FX[name](ac.currentTime + 0.001);
+        if (BIG[name] && vm > 0) duck();
       }
     };
   })();
@@ -151,7 +213,7 @@
       <button type="button" data-v="hard" aria-pressed="${diff === 'hard'}"><strong>HARD</strong><span>${G.hard || 'Faster and tougher'}</span></button></div>`;
     if (saved && saved.state) h += `<button class="big" type="button" data-act="resume">▶ RESUME · ${Number(saved.score || 0).toLocaleString()}</button>`;
     h += `<button class="big${saved && saved.state ? ' alt' : ''}" type="button" data-act="play">▶ ${saved && saved.state ? 'NEW GAME' : 'PLAY'}</button>`;
-    h += `<div class="note">Music is a stand-in go-go beat until Home Rule's own tracks are added. Tap ♪ to turn it off.</div>`;
+    h += `<div class="note">Music: songs from Home Rule, Various Artists. Tap ♪ to set music and effects volume.</div>`;
     ovStart.innerHTML = h;
     if (G.bg) ovStart.style.backgroundImage = `linear-gradient(180deg,rgba(10,8,18,.55),rgba(10,8,18,.3) 30%,rgba(10,8,18,.95) 62%),url("${G.bg}")`;
     ovStart.style.backgroundSize = 'cover'; ovStart.style.backgroundPosition = 'center';
@@ -292,7 +354,21 @@
       ovStart.addEventListener('click', onStartClick);
       ovPause.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'leave') { persist(); location.href = '/demo/gametraq'; } else unpause(); });
       ovOver.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'again') begin(null); else { ovOver.hidden = true; buildStart(); } });
-      music.addEventListener('click', e => { e.stopPropagation(); Audio.unlock(); const on = Audio.toggle(); music.classList.toggle('off', !on); if (on && (!GT.running || G.noMusic)) Audio.stop(); });
+      // ♪ opens the sound panel: now playing (song name only, Various Artists) + music and effects volume
+      const snd = el('div', 'sndp'); snd.hidden = true; root.appendChild(snd);
+      snd.innerHTML = `<div class="np"><small>NOW PLAYING</small><b id="gtNp">—</b><span>Various Artists</span></div>
+        <label>Music <input type="range" min="0" max="100" step="5" id="gtVm"></label>
+        <label>Effects <input type="range" min="0" max="100" step="5" id="gtVs"></label>
+        <button type="button" id="gtSndX">Done</button>`;
+      const np = $('#gtNp', snd), vmIn = $('#gtVm', snd), vsIn = $('#gtVs', snd);
+      const syncBtn = () => music.classList.toggle('off', !Audio.on);
+      const showNp = () => { np.textContent = Audio.musicVol <= 0 ? 'Music off' : (Audio.nowPlaying || 'Go-go beat'); }; Audio.onTrack = showNp;
+      ['pointerdown', 'click', 'keydown'].forEach(t => snd.addEventListener(t, e => e.stopPropagation()));
+      vmIn.addEventListener('input', () => { Audio.unlock(); Audio.setMusic(vmIn.value / 100); if (GT.running && !G.noMusic) Audio.start(); else if (!GT.running) Audio.stop(); showNp(); syncBtn(); });
+      vsIn.addEventListener('input', () => { Audio.setSfx(vsIn.value / 100); syncBtn(); });
+      vsIn.addEventListener('change', () => Audio.sfx('point'));
+      $('#gtSndX', snd).addEventListener('click', () => { snd.hidden = true; });
+      music.addEventListener('click', e => { e.stopPropagation(); Audio.unlock(); vmIn.value = Math.round(Audio.musicVol * 100); vsIn.value = Math.round(Audio.sfxVol * 100); showNp(); snd.hidden = !snd.hidden; });
       hud.addEventListener('pointerdown', () => pause());
 
       const local = e => { const r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };

@@ -285,6 +285,8 @@
       [ovPause, ovOver, ovQ].forEach(o => o.hidden = true);
       root.append(ovStart, ovPause, ovOver, ovQ);
       if (G.credit) { const c = el('div', 'credit', G.credit); root.appendChild(c); }
+      // presenting-sponsor bug, only when sponsors.js is on the page; sits under the ♪ button, clear of the score row
+      if (window.GTS) { const bug = el('a', 'gts-bug'); bug.href = GTS.PRESENTING.url; bug.target = '_blank'; bug.rel = 'noopener'; bug.setAttribute('aria-label', 'Easyday Premium Gummies — learn more'); bug.innerHTML = `<img src="${GTS.PRESENTING.logo}" alt="">`; root.appendChild(bug); }
       if (G.hudChip) { root.classList.add('has-hudchip'); startHudChip(); }
 
       ovStart.addEventListener('click', onStartClick);

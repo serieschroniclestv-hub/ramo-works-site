@@ -42,7 +42,7 @@ const outDir = process.env.SHOTS || '';
       s = await page.evaluate(() => GT._test.state());
       if (!s.running || s.score < before || s.score > before * 1.2 + 60) throw new Error(`resume mismatch ${before} -> ${JSON.stringify(s)}`); step.push('resume');
       // pause by tapping the score readout, then keep playing
-      await page.mouse.click(60, 30); await page.waitForTimeout(150);
+      { const hb = await page.$eval('.hud', e => { const r = e.getBoundingClientRect(); return [r.left + 80, r.top + 24]; }); await page.mouse.click(hb[0], hb[1]); } await page.waitForTimeout(150); // the score row sits under the festival banner
       if (!(await page.evaluate(() => GT._test.state().paused))) throw new Error('HUD tap did not pause');
       await page.click('button[data-act="go"]'); step.push('pause');
       await page.evaluate(() => GT._test.kill()); await page.waitForTimeout(900);

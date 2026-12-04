@@ -67,7 +67,7 @@ nav.bottom svg{width:20px;height:20px}
 .seat .med img{width:100%;height:100%;display:block}
 .seat .tagbox{position:absolute;left:0;top:calc(var(--m)/-2);transform:translate(-50%,-50%);z-index:2}
 .seat .tag{font-size:calc(11px*var(--s));padding:calc(2px*var(--s) + 1px) calc(8px*var(--s))}
-.seat .np,.hero .np{position:absolute;left:0;top:calc(var(--m)/2 - 6px);transform:translateX(-50%);z-index:1;min-width:var(--pw);padding:calc(2px*var(--s) + 1px) calc(8px*var(--s)) calc(3px*var(--s) + 1px);border-radius:calc(11px*var(--s));background:var(--pill);border:1px solid var(--line);text-align:center;line-height:1.15;white-space:nowrap}
+.seat .np,.hero .np{position:absolute;left:0;top:calc(var(--m)/2 - 6px);transform:translateX(-50%);z-index:1;min-width:var(--pw);padding:calc(2px*var(--s) + 1px) calc(8px*var(--s)) calc(3px*var(--s) + 1px);border-radius:calc(11px*var(--s));background:var(--pill);border:1px solid var(--line);text-align:center;font-size:calc(11.5px*var(--s));line-height:1.15;white-space:nowrap}
 .seat .np b,.hero .np b{display:block;font-size:calc(12px*var(--s))}.seat .np span,.hero .np span{font-size:calc(11.5px*var(--s));color:var(--cream2);font-variant-numeric:tabular-nums}
 .seat .np .dbtn,.hero .np .dbtn{right:calc(-9px*var(--s));top:calc(-9px*var(--s));width:calc(18px*var(--s));height:calc(18px*var(--s));font-size:calc(10px*var(--s))}
 .tag{display:inline-block;padding:3px 9px;border-radius:10px;font-size:11.5px;font-weight:900;letter-spacing:.06em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
@@ -506,7 +506,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     return g;
   }
   function layout(W, Hh, s) {
-    const m = Math.round(46 * s), pw = Math.round(64 * s), ph = Math.round(31 * s), th = Math.round(20 * s);
+    // a name plate is two lines (12 and 11.5 at scale) plus its padding and border, so the solver keeps seats apart by its real height
+    const m = Math.round(46 * s), pw = Math.round(64 * s), ph = Math.round(32 * s + 4), th = Math.round(20 * s);
     const padX = Math.round(pw / 2 + 10 * s + 2);      // half a name plate, plus the dealer button that hangs off it
     const padT = Math.round(m / 2 + th / 2 + 2);       // the action tag sits on top of the picture
     // your seat is the bottom of the rail: a bigger picture with your plate under it and your cards above it
@@ -583,13 +584,14 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     if (potShown > 0) {
       // kept short so the pot never reaches the seats beside it: one winner by name, a split as split
       const to = !result ? '' : result.winners.length > 1 ? ' split' : ' to ' + (result.winners[0] === 0 ? 'you' : esc(T.players[result.winners[0]].name));
-      html += `<div class="pot" style="top:${potY}px"><i class="chip red"></i><span>Pot ${fmt(potShown)}${to}</span></div>`;
+      html += `<div class="pot" style="top:${potY}px"><i class="chip red"></i><span>${to ? '' : 'Pot '}${fmt(potShown)}${to}</span></div>`;
     }
     // the board on screen: during an all in run out the flop, turn and river come in one at a time
     html += `<div class="board" style="top:${boardY}px">` + [0, 1, 2, 3, 4].map(k => cardHTML(k < onTable ? T.board[k] : null)).join('') + '</div>';
     html += `<div class="brand" style="top:${Math.round(boardY + g.ch / 2 + 18 * g.s)}px">GAMETRAQ</div>`;
     felt.innerHTML = html;
     fitBoard(felt, g, boardY);
+    fitPot(felt);
     if (CHECK) { clearTimeout(render.chk); render.chk = setTimeout(checkOverlaps, 450); }
   }
 
@@ -632,6 +634,14 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       const r = brand.getBoundingClientRect();
       if (parts.some(q => q.left < r.right && r.left < q.right && q.top < r.bottom && r.top < q.bottom)) brand.style.display = 'none';
     }
+  }
+
+  // the pot label never cuts off: if a long pot or winner name runs past the board's width, the text steps down in size
+  function fitPot(felt) {
+    const span = felt.querySelector('.pot span');
+    if (!span) return;
+    const pot = span.parentNode, base = parseFloat(getComputedStyle(pot).fontSize);
+    for (let f = base; span.scrollWidth > span.clientWidth + 1 && f > base * .7; ) { f -= 1; pot.style.fontSize = f + 'px'; }
   }
 
   // ?check=1: outline in red anything that lands on something else or runs off the screen

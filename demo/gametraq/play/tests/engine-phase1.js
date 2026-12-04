@@ -144,7 +144,10 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     await page.setViewportSize({ width: 390, height: 844 });
   }
 
-  ok('music', 'each game opens on its own song (playlist rotates across the library)', new Set(Object.values(tracks)).size === 3, JSON.stringify(tracks));
+  { // rotation rule: a game opens on the song at its place in GT.CATALOG, wrapping around the 7-song playlist
+    await page.goto(base + 'index.html');
+    const want = await page.evaluate(() => { const on = GT.audio.TRACKS.filter(t => t.on), r = {}; ['street-racer', 'breakout', 'monument-skies'].forEach(id => r[id] = on[GT.CATALOG.findIndex(c => c.id === id) % on.length].title); return r; });
+    ok('music', 'each game opens on its own song from the rotation (its place in the library)', Object.keys(want).every(k => want[k] === tracks[k]) && new Set(Object.values(tracks)).size === 3, JSON.stringify(tracks)); }
 
   // ---------- 4. pause-freeze fix (engine game clock) ----------
   {

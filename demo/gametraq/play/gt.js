@@ -40,7 +40,8 @@
     { id: 'dc-rat-race', name: 'DC Rat Race', sub: 'Capitol Hill · Eastern Market', img: 'capitol-night-2', shelf: 'Action', controls: 'pad' },
     { id: 'dc-stories-maze', name: 'DC Stories Maze', sub: 'U Street · don\'t get towed', img: 'u-street-metro', shelf: 'Action', controls: 'pad' },
     { id: 'wheelie-city', name: 'Wheelie City', sub: 'Ride around DC', img: 'fourteenth-u', shelf: 'Action', controls: 'touch' },
-    { id: 'street-racer', name: 'DC Street Racer', sub: 'Drive around DC', img: 'adams-18th', shelf: 'Action', controls: 'pad' }
+    { id: 'street-racer', name: 'DC Street Racer', sub: 'Drive around DC', img: 'adams-18th', shelf: 'Action', controls: 'pad' },
+    { id: 'snake', name: 'Snake — Metro Trail', sub: 'Ride the Metro lines', img: 'u-street-metro', shelf: 'Action', controls: 'pad' }
   ];
 
   // ---------- audio: Omar's tracks low in the background + one shared sound-effects kit ----------
@@ -485,7 +486,15 @@
         <button type="button" id="gtSndX">Done</button>`;
       const np = $('#gtNp', snd), vmIn = $('#gtVm', snd), vsIn = $('#gtVs', snd);
       const syncBtn = () => music.classList.toggle('off', !Audio.on);
-      const showNp = () => { np.textContent = Audio.musicVol <= 0 ? 'Music off' : (Audio.nowPlaying || 'Go-go beat'); }; Audio.onTrack = showNp;
+      const showNp = () => { np.textContent = Audio.musicVol <= 0 ? 'Music off' : (Audio.nowPlaying || 'Go-go beat'); };
+      // on-screen "Now Playing" card: each time a song starts it shows the title for a few seconds, then fades
+      const npCard = el('div', 'npcard'); npCard.setAttribute('role', 'status'); npCard.setAttribute('aria-live', 'polite'); root.appendChild(npCard);
+      let npT = 0;
+      Audio.onTrack = () => {
+        showNp(); if (!Audio.nowPlaying || Audio.musicVol <= 0) return;
+        npCard.innerHTML = `<small>♪ NOW PLAYING</small><b>${esc(Audio.nowPlaying)}</b><span>Various Artists</span>`;
+        npCard.classList.add('on'); clearTimeout(npT); npT = setTimeout(() => npCard.classList.remove('on'), 5000);
+      };
       ['pointerdown', 'click', 'keydown'].forEach(t => snd.addEventListener(t, e => e.stopPropagation()));
       vmIn.addEventListener('input', () => { Audio.unlock(); Audio.setMusic(vmIn.value / 100); if (GT.running && !G.noMusic) Audio.start(); else if (!GT.running) Audio.stop(); showNp(); syncBtn(); });
       vsIn.addEventListener('input', () => { Audio.setSfx(vsIn.value / 100); syncBtn(); });

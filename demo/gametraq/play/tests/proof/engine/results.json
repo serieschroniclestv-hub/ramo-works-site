@@ -151,7 +151,7 @@
  },
  {
   "game": "music",
-  "what": "each game opens on its own song (playlist rotates across the library)",
+  "what": "each game opens on its own song from the rotation (its place in the library)",
   "pass": true,
   "note": "{\"street-racer\":\"SnicketRock-Lemonity\",\"breakout\":\"FairyTales\",\"monument-skies\":\"ADHDing\"}"
  },

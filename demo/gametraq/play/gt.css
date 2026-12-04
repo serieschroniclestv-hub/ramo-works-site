@@ -117,3 +117,9 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 .achp b{font:900 13px Archivo,Inter,sans-serif;color:#ffd23f}
 .achp[hidden]{display:none}
 .land .achp{bottom:calc(env(safe-area-inset-bottom) + 70px)}
+/* "Now Playing" card on the game: shows the song title for 5 seconds when a song starts, then fades */
+.npcard{position:absolute;z-index:34;left:10px;top:calc(var(--fest-h) + 60px);max-width:min(70vw,280px);background:rgba(8,12,24,.88);border:1px solid var(--gold-hi);border-radius:12px;padding:7px 12px;opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.npcard.on{opacity:1;transform:none}
+.npcard small{display:block;font:800 8.5px Inter,sans-serif;letter-spacing:.18em;color:var(--gold-hi)}
+.npcard b{display:block;font:900 14px Archivo,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npcard span{font-size:10.5px;opacity:.75}

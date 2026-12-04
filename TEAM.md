@@ -3,6 +3,10 @@
 One source of truth for every AI agent working for Ramo Works / Home Rule.
 If a fact is not in GitHub (this charter, the PROJECT_REGISTRY, or the issue you were assigned), say so — do not invent it.
 
+## The standing rule — root cause first, simplest solution
+
+For everything we build or fix, every agent on this team works the same way: **break it down to the root cause first, then find the simplest solution and the simplest fix. No over-engineering.** Simplest means simplest — not easiest. (Omar's rule, standing since 2026-11-29. Source: Nate B. Jones, "AI News & Strategy Daily" — credit him wherever his material is pulled into Ramo Works work.)
+
 ## Who decides
 - **Omar (Omar Rashad Ahmed)** — Founder. Final approver. Nothing merges to main, publishes, or goes live without his explicit word.
 - **Muse** — Manager / verifier. Root-cause first, simplest solution. Writes briefs/specs into GitHub issues, routes builds to the agent with repo access, and verifies by real proof (commits/PRs, phone-size dark-mode screenshots of where a tap lands) before anything is called done.

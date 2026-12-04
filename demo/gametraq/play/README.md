@@ -1,6 +1,6 @@
 # GameTraq playable games (demo only)
 
-19 games built from the approved pictures for issue #47, plus U Street Hold'em (poker against DC bots, play chips only). Jet Fighter is not in this build.
+19 games built from the approved pictures for issue #47. U Street Hold'em (poker) and Jet Fighter are not in this build.
 Snake already lives in the main app.
 
 - `gt.js` / `gt.css`: the shared shell, so every game follows the same rules:
@@ -26,16 +26,3 @@ node tests/playthrough.js http://localhost:8765/ rat-leap # one game
 ```
 
 Each game: start → play → leave and Resume (score kept) → pause by tapping the score → game over → Play Again → sideways. Fails on any console error.
-
-## U Street Hold'em (`holdem/`)
-
-No-limit Texas Hold'em against seven DC bots, phone first, no server, play chips only (saved on the phone).
-
-- `holdem/engine.js`: the rules, with no screen code: blinds, minimum raises, short all-in raises that don't reopen betting, uncalled bets returned, side pots, split pots (odd chip left of the button), a 7-card hand evaluator, and the bots.
-- `holdem/index.html`: Lobby with Quick Seat and four DC tables, your turn with a 30 second clock, raise sheet, hand result.
-- `holdem/art/`: the approved art (backdrop, table, nine DC avatars).
-- Playing with friends at real tables needs a game server and is the next build.
-
-```bash
-node --test demo/gametraq/play/holdem/tests/*.test.js
-```

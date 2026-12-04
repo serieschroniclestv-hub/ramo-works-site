@@ -583,13 +583,14 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     if (potShown > 0) {
       // kept short so the pot never reaches the seats beside it: one winner by name, a split as split
       const to = !result ? '' : result.winners.length > 1 ? ' split' : ' to ' + (result.winners[0] === 0 ? 'you' : esc(T.players[result.winners[0]].name));
-      html += `<div class="pot" style="top:${potY}px"><i class="chip red"></i><span>Pot ${fmt(potShown)}${to}</span></div>`;
+      html += `<div class="pot" style="top:${potY}px"><i class="chip red"></i><span>${to ? '' : 'Pot '}${fmt(potShown)}${to}</span></div>`;
     }
     // the board on screen: during an all in run out the flop, turn and river come in one at a time
     html += `<div class="board" style="top:${boardY}px">` + [0, 1, 2, 3, 4].map(k => cardHTML(k < onTable ? T.board[k] : null)).join('') + '</div>';
     html += `<div class="brand" style="top:${Math.round(boardY + g.ch / 2 + 18 * g.s)}px">GAMETRAQ</div>`;
     felt.innerHTML = html;
     fitBoard(felt, g, boardY);
+    fitPot(felt);
     if (CHECK) { clearTimeout(render.chk); render.chk = setTimeout(checkOverlaps, 450); }
   }
 
@@ -632,6 +633,14 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       const r = brand.getBoundingClientRect();
       if (parts.some(q => q.left < r.right && r.left < q.right && q.top < r.bottom && r.top < q.bottom)) brand.style.display = 'none';
     }
+  }
+
+  // the pot label never cuts off: if a long pot or winner name runs past the board's width, the text steps down in size
+  function fitPot(felt) {
+    const span = felt.querySelector('.pot span');
+    if (!span) return;
+    const pot = span.parentNode, base = parseFloat(getComputedStyle(pot).fontSize);
+    for (let f = base; span.scrollWidth > span.clientWidth + 1 && f > base * .7; ) { f -= 1; pot.style.fontSize = f + 'px'; }
   }
 
   // ?check=1: outline in red anything that lands on something else or runs off the screen

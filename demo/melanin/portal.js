@@ -36,8 +36,9 @@ function render(){
     p.append(node('p','This demo saves a setup request locally. Account authorization happens separately.'));
     p.append(button(setup.requested?'View connection status':'Save setup request',()=>{api.request(setup.id);open(({analytics:'numbers',website:'website',email:'email',store:'store'})[setup.id]||'social')}));
   }else if(pg){
-    const link=node('a','Open website section');link.href=pg.url;p.append(link);editor(p,pg.url,'Draft a change to '+pg.title);
+    const link=node('a','Open '+pg.title+' on the website');link.href=pg.url;p.append(link);editor(p,pg.url,'Draft a change to '+pg.title);
   }else if(id==='website'){
+    if (profile.website) {const link=node('a','Visit '+profile.name);link.href=profile.website;p.append(link)}
     connectCard(p,'website');
     if(!api.pages().length)p.append(node('p','The verified website address and page list are pending. Name the page or section you want to change.'));
     api.pages().forEach((page,i)=>p.append(button(page.title,()=>open('page-'+i))));
@@ -59,9 +60,25 @@ function renderThread(){
     for(const a of m.actions||[])row.append(button(a.label,()=>open(a.id)));log.append(row)
   }
 }
+function matchPage(pages, query) {
+  const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const words = ' ' + normalize(query) + ' ';
+  let best = -1;
+  let length = 0;
+  pages.forEach((page, i) => {
+    for (const label of [page.title, ...(page.keywords || [])]) {
+      const term = normalize(label);
+      if (term.length > length && words.includes(' ' + term + ' ')) {
+        best = i;
+        length = term.length;
+      }
+    }
+  });
+  return best;
+}
 function send(value){
   const q=value.trim();if(!q)return;api.message('You',q);const words=q.toLowerCase();
-  const pages=api.pages();const i=pages.findIndex(p=>[p.title,...(p.keywords||[])].some(k=>words.includes(k.toLowerCase())));
+  const pages=api.pages();const i=matchPage(pages,words);
   let body,actions;
   if(i>=0){body='Open '+pages[i].title+' to visit the exact section or draft a change.';actions=[{label:pages[i].title,id:'page-'+i}]}
   else{

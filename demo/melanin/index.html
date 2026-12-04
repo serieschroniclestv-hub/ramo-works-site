@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Customer demo · Ramo Works</title><link rel="stylesheet" href="portal.css"></head>
+<body><header><span class="mark" aria-hidden="true">rw</span><span id="label"></span></header>
+<main><section id="home"><h1 id="greeting"></h1><p>What would you like to work on?</p><nav id="tools" aria-label="Workspace"></nav>
+<div id="thread" role="log" aria-label="Conversation" aria-live="polite"></div>
+<form id="chat"><label for="question">Message your guide</label><div class="composer"><input id="question" autocomplete="off" maxlength="1500" placeholder="Ask about your website or accounts" required><button>Send</button></div><button type="button" id="talk">Talk</button><small id="voice" role="status"></small></form></section>
+<section id="panel" hidden><button id="back">← Back to chat</button><h1 id="heading" tabindex="-1"></h1><div id="detail"></div></section></main><script type="module" src="portal.js"></script></body></html>

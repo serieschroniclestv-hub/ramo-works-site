@@ -260,9 +260,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     { id: 'navyyard', name: 'Navy Yard', sb: 100, bb: 200, bots: ['Keisha', 'Ray', 'Dee'] },
     { id: 'anacostia', name: 'Anacostia', sb: 10, bb: 20, bots: ['Marcus', 'Jay'] }
   ];
-  // a table always has 9 seats: yours straight down at 90 degrees, and these 8 around the rail,
-  // clockwise from your left. Bots spread over them and any seat left over is drawn open.
-  const SLOTS = [125, 165, 205, 245, 295, 335, 15, 55];
+  // a table always has 9 seats: yours straight down at the bottom of the rail and 8 more around it,
+  // clockwise from your left (worked out in layout()). Bots spread over them and any seat left over is drawn open.
   const slotsFor = n => Array.from({ length: n }, (_, k) => Math.floor((k + .5) * 8 / n));
   const bot = name => BOTS.find(b => b.name === name);
   const minBuy = tb => tb.bb * 10;
@@ -498,7 +497,15 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
   // measure the felt box and work out every size from it, so a short phone gets a smaller table, never a pile up
   function geometry() {
     const box = $('#felt'), W = box.clientWidth, Hh = box.clientHeight;
-    const s = Math.max(.74, Math.min(1.15, W / 360, Hh / 380));
+    let s = Math.max(.74, Math.min(1.15, W / 360, Hh / 380)), g;
+    // shrink the whole table a step at a time until the 8 other seats fit around the rail with no seat touching the next
+    for (let tries = 0; tries < 12; tries++, s = Math.max(.6, s - .04)) {
+      g = layout(W, Hh, s);
+      if (g.fits || s <= .6) break;
+    }
+    return g;
+  }
+  function layout(W, Hh, s) {
     const m = Math.round(46 * s), pw = Math.round(64 * s), ph = Math.round(31 * s), th = Math.round(20 * s);
     const padX = Math.round(pw / 2 + 10 * s + 2);      // half a name plate, plus the dealer button that hangs off it
     const padT = Math.round(m / 2 + th / 2 + 2);       // the action tag sits on top of the picture
@@ -508,11 +515,32 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     const rx = W / 2 - padX, ry = (Hh - padT - padB) / 2, cx = W / 2, cy = padT + ry;
     // the top of your seat, with room for an action tag over your cards: the board stays above it
     const heroTop = Math.round(cy + ry - hm * .15 - hh - 5 - th);
+    // a seat's box, from the top of its action tag to the bottom of its plate, with the dealer button beside it
+    const bw = Math.round(84 * s), up = m / 2 + th / 2 + 2, down = m / 2 - 6 + ph + 2;
+    const heroHalf = Math.max(hw * 1.78, pw) / 2 + 4, heroBot = cy + ry + hm / 2 - 4 + ph;
+    const at = deg => { const r = deg * Math.PI / 180; return [cx + rx * Math.cos(r), cy + ry * Math.sin(r)]; };
+    // the first seat on your left is the first spot on the rail whose box clears yours
+    let a0 = 95;
+    for (; a0 < 170; a0++) {
+      const [x, y] = at(a0);
+      if (Math.abs(x - cx) >= bw / 2 + heroHalf || y + down <= heroTop || y - up >= heroBot) break;
+    }
+    // then 3 more on your left going up, each one the same distance on from the last, measured in seat boxes
+    // so a seat on a steep side gets as much room as one on the flat top; the right side is the mirror of the left
+    const gap = (p, q) => { const [x1, y1] = at(p), [x2, y2] = at(q); return Math.max(Math.abs(x2 - x1) / bw, Math.abs(y2 - y1) / (up + down)); };
+    const leftSide = t => {
+      const out = [a0];
+      for (let d = a0 + .5; out.length < 4 && d < 270; d += .5) if (gap(out[out.length - 1], d) >= t) out.push(d);
+      return out.length === 4 && gap(out[3], 540 - out[3]) >= t ? out : null;
+    };
+    let lo = 0, hi = 3, left = [a0, a0 + 40, a0 + 80, a0 + 120];
+    for (let k = 0; k < 18; k++) { const t = (lo + hi) / 2, l = leftSide(t); if (l) { lo = t; left = l; } else hi = t; }
+    const slots = left.concat(left.slice().reverse().map(d => (540 - d) % 360));
     // the board fits between the seats on the left and right rails
     const side = padX + pw / 2 + 12 * s + 6;
     const cw = Math.max(28, Math.min(Math.round(44 * s), Math.floor((W - 2 * side - 16) / 5)));
     const ch = Math.round(cw * 1.36), sw = Math.round(m * .6), sh = Math.round(sw * 1.36);
-    return { W, s, m, pw, rx, ry, cx, cy, cw, ch, sw, sh, hm, hw, hh, heroTop };
+    return { W, s, m, pw, rx, ry, cx, cy, cw, ch, sw, sh, hm, hw, hh, heroTop, slots, fits: lo >= 1.04 };
   }
 
   function render() {
@@ -532,13 +560,13 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     const ow = g.rx / .425, oh = g.ry / .452;
     let html = `<div class="oval" style="left:${g.cx - ow / 2}px;top:${g.cy - oh / 2}px;width:${ow}px;height:${oh}px"></div>`;
     // open seats first, so a full table and a short one look like the same 9 seat table
-    SLOTS.forEach((deg, k) => {
+    g.slots.forEach((deg, k) => {
       if (slots.indexOf(k) >= 0) return;
       const [x, y] = seatAt(deg);
       html += `<div class="seat empty" style="left:${x}px;top:${y}px"><div class="med"></div><div class="np"><b>Open</b><span>seat</span></div></div>`;
     });
     bots.slice(0, 8).forEach((p, k) => {
-      const i = k + 1, [x, y] = seatAt(SLOTS[slots[k]]);
+      const i = k + 1, [x, y] = seatAt(g.slots[slots[k]]);
       const cls = ['seat', p.folded && T.street !== 'idle' ? 'folded' : '', T.toAct === i && !result ? 'thinking' : '', result && result.winners.indexOf(i) >= 0 ? 'winner' : ''].join(' ');
       const tag = tagFor(p, i);
       const show = ((result && result.showdown) || revealing) && H.inHand(p) && p.hole.length;

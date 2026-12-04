@@ -16,3 +16,15 @@ export const api = {
   drafts: kind => data.drafts.filter(d => d.kind===kind),
   draft(kind,body) {data.drafts.push({kind,body});save()}
 };
+
+// Optional same-origin local model. Static previews keep their offline guide.
+export async function askModel(messages) {
+  const response = await fetch('./guide/chat', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({messages}), signal:AbortSignal.timeout(45000)
+  });
+  if (!response.ok) throw new Error('Guide unavailable');
+  const {reply} = await response.json();
+  if (typeof reply !== 'string' || !reply.trim()) throw new Error('Empty reply');
+  return reply;
+}

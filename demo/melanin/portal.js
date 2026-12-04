@@ -148,7 +148,8 @@ async function send(value){
       actions=[{label:'Prepare request for Omar',id:'brief-'+api.thread().length}];
     }
   }
-  if(!plan && location.hostname==='127.0.0.1' && (i>=0 || actions[0]?.id!=='brief-'+api.thread().length) && /^(what|when|where|who|why|how|can you explain|tell me|draft|write)\b/i.test(q)){
+  // Preserve direct tool navigation, but let open-ended questions reach the model even when they mention a known workspace topic.
+  if(!plan && (i>=0 || actions[0]?.id!=='brief-'+api.thread().length) && /^(what|when|where|who|why|how|can (you|i|we)|could (you|i|we)|would (you|i|we)|tell me|explain|draft|write|help me|give me|is there|are there)\b/i.test(q)){
     busy=true;
     try { body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body}))) }
     catch { body+=' The AI service is unavailable for a more detailed answer.' }

@@ -316,3 +316,22 @@ test('equity: aces beat a random hand about 85 percent of the time', () => {
   const e = H.equity(cards('As Ah'), [], 1, H.seededRandom(11), 3000);
   assert.ok(e > 0.8 && e < 0.9, String(e));
 });
+
+// Reported from the live game: king three of different suits on A8K83 was called three kings.
+test('one king in the hand and one on the board is two pair, not three kings', () => {
+  const hole = cards('Kh 3d'), board = cards('Ah 8h Ks 8s 3h');
+  const mine = H.evaluate(hole.concat(board));
+  assert.equal(H.describe(mine), 'two pair, kings and eights');
+  // the other hand at that table, kings in the hole, makes the full house
+  assert.equal(H.describe(H.evaluate(cards('Kd Kc').concat(board))), 'a full house, kings full of eights');
+  // a hole card is never counted twice: the same seven cards in any order give the same hand
+  assert.equal(H.evaluate(board.concat(hole)).value, mine.value);
+  assert.equal(H.evaluate(hole.concat(board).reverse()).value, mine.value);
+});
+
+test('words for each street use only the cards dealt so far', () => {
+  const hole = cards('Kh 3d'), board = cards('Ah 8h Ks 8s 3h');
+  assert.equal(H.describe(H.evaluate(hole.concat(board.slice(0, 3)))), 'a pair of kings');
+  assert.equal(H.describe(H.evaluate(hole.concat(board.slice(0, 4)))), 'two pair, kings and eights');
+  assert.equal(H.describe(H.evaluate(hole.concat(board))), 'two pair, kings and eights');
+});

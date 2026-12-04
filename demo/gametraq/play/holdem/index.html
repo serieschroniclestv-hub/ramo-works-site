@@ -114,7 +114,7 @@ nav.bottom svg{width:20px;height:20px}
 .mycards .card:nth-child(1){left:2px;top:6px;transform:rotate(-5deg)}
 .mycards .card:nth-child(2){left:56px;top:4px;transform:rotate(6deg)}
 .mycards.folded .card{opacity:.35;filter:grayscale(.6)}
-.peek{position:absolute;right:6px;bottom:-4px;font-size:12px;color:var(--cream2);font-weight:600}
+.peek{position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:12px;color:var(--cream2);font-weight:600;white-space:nowrap}
 .myst{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:13px;font-weight:800;white-space:nowrap;padding:2px 10px;border-radius:10px;background:var(--pill);font-variant-numeric:tabular-nums}
 .info{margin:10px 6px 0;padding:8px 12px;border-radius:16px;background:var(--pill);border:1px solid var(--line);text-align:center;min-height:52px}
 .info b{display:block;font-size:15px;color:#fbe7a6}.info span{font-size:13px;color:var(--cream)}
@@ -288,7 +288,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     const old = seen.has(key); seen.add(key);
     return `<div class="card${red ? ' red' : ''}${old ? ' old' : ''}${extra ? ' ' + extra : ''}" aria-label="${H.rankLabel(c.r)} of ${({ s: 'spades', h: 'hearts', d: 'diamonds', c: 'clubs' })[c.s]}"><span class="r">${H.rankLabel(c.r)}</span><span class="s1">${sym}</span><span class="s2">${sym}</span></div>`;
   }
-  const backHTML = () => '<div class="card back" aria-label="Card face down"></div>';
+  // a face-down card deals in once per hand, then stays still on every redraw
+  const backHTML = k => { const key = 'back' + k, old = seen.has(key); seen.add(key); return `<div class="card back${old ? ' old' : ''}" aria-label="Card face down"></div>`; };
   function holeWords(h) {
     const [a, b] = h[0].r >= h[1].r ? h : [h[1], h[0]];
     if (a.r === b.r) return 'a pair of ' + H.RANK_MANY[a.r];
@@ -483,7 +484,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
         html += `<div class="bet" style="left:${bx}%;top:${by}%"><i class="chip${p.allIn ? ' red' : ''}"></i>${fmt(p.bet)}</div>`;
       }
       if (result && result.showdown && H.inHand(p) && p.hole.length) {
-        html += `<div class="shown" style="left:${x}%;top:calc(${y}% - 38px)">${p.hole.map(c => cardHTML(c)).join('')}</div>`;
+        // near the top edge the cards go beside the player, so they never cover the table name
+        const pos = y < 15 ? `left:calc(${x}% + ${x <= 50 ? 62 : -62}px);top:calc(${y}% + 14px)` : `left:${x}%;top:calc(${y}% - 38px)`;
+        html += `<div class="shown" style="${pos}">${p.hole.map(c => cardHTML(c)).join('')}</div>`;
       }
     });
     const pot = H.potTotal(T);
@@ -502,8 +505,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     const myTurn = T.toAct === 0 && !result && timer;
     const C = 2 * Math.PI * 50;
     const tag = result && result.winners.indexOf(0) >= 0 ? '<span class="tag t-win">WIN</span>' : (me.lastAction ? tagFor(me, 0) : '');
-    const hideCards = prefs.peek;
-    const cards = me.hole.length ? me.hole.map(c => hideCards ? backHTML() : cardHTML(c)).join('') : '';
+    const hideCards = prefs.peek && !(result && result.showdown);
+    const cards = me.hole.length ? me.hole.map((c, k) => hideCards ? backHTML(k) : cardHTML(c)).join('') : '';
     $('#me').innerHTML = `
       <div class="mewrap">
         ${tag ? `<div class="tagpos">${tag}</div>` : ''}
@@ -516,7 +519,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     if (hideCards && me.hole.length) {
       const el = $('#mycards');
       const showUp = () => { el.querySelectorAll('.card').forEach((n, k) => { n.outerHTML = cardHTML(me.hole[k]); }); };
-      const hide = () => { el.querySelectorAll('.card').forEach(n => { n.outerHTML = backHTML(); }); };
+      const hide = () => { el.querySelectorAll('.card').forEach((n, k) => { n.outerHTML = backHTML(k); }); };
       el.addEventListener('pointerdown', e => { e.preventDefault(); showUp(); });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, hide));
     }
@@ -526,7 +529,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     const me = T.players[0], info = $('#info');
     if (result) { info.innerHTML = `<b>${esc(result.head)}</b><span>${esc(result.line)}</span>`; return; }
     if (!me.hole.length) { info.innerHTML = '<b>Shuffling up</b><span>Next hand coming.</span>'; return; }
-    const have = `You have ${handWords(me, T.board)}`;
+    // with hide my cards on, never print the hand where someone nearby can read it
+    const have = prefs.peek ? 'Your cards are hidden' : `You have ${handWords(me, T.board)}`;
     if (me.folded) { info.innerHTML = `<b>You folded</b><span>${esc(have)}. Next hand soon.</span>`; return; }
     if (T.toAct === 0 && timer) {
       const L = H.legal(T, 0);
@@ -551,7 +555,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
           box.innerHTML = '<button class="b-fold" id="showc">Show cards</button><button class="b-fold b-ghost" id="hidec">Keep hidden</button>';
           $('#showc').onclick = () => { choiceMade = 'shown'; result.left = Math.min(result.left, 3); toast(`You showed ${handWords(me, T.board)}.`); renderActions(); };
           $('#hidec').onclick = () => { choiceMade = 'hidden'; result.left = Math.min(result.left, 3); toast('Kept secret.'); renderActions(); };
-          choice.textContent = `Your choice: show your ${handWords(me, T.board).replace(/^an? /, '')} or keep it secret. Next hand in ${result.left}.`;
+          choice.textContent = `Your choice: show your ${prefs.peek ? 'cards' : handWords(me, T.board).replace(/^an? /, '')} or keep them secret. Next hand in ${result.left}.`;
           return;
         }
         choice.textContent = (choiceMade === 'shown' ? 'You showed your cards. ' : 'You kept your cards secret. ') + `Next hand in ${result.left}.`;
@@ -644,7 +648,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       <h2 style="margin-top:18px">Best hands, top to bottom</h2>
       <ol class="ranks"><li>Straight flush</li><li>Four of a kind</li><li>Full house</li><li>Flush</li><li>Straight</li><li>Three of a kind</li><li>Two pair</li><li>Pair</li><li>High card</li></ol>
       <button class="btn plain" id="sclose">Done</button></div>`, 'settings');
-    document.querySelectorAll('.sw').forEach(b => b.onclick = () => { const k = b.dataset.k; prefs[k] = !prefs[k]; savePrefs(); b.classList.toggle('on', prefs[k]); b.setAttribute('aria-checked', prefs[k]); if (T && k === 'peek') renderMe(); });
+    document.querySelectorAll('.sw').forEach(b => b.onclick = () => { const k = b.dataset.k; prefs[k] = !prefs[k]; savePrefs(); b.classList.toggle('on', prefs[k]); b.setAttribute('aria-checked', prefs[k]); if (T && k === 'peek') { renderMe(); renderInfo(); } });
     $('#sclose').onclick = closeSheet; dragToClose($('#grab'));
   }
   function openHands() {
@@ -685,7 +689,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     const me = T.players[0];
     const inPlay = T.street !== 'done' && T.street !== 'idle' && H.inHand(me) && me.hole.length;
     if (!inPlay) return leaveNow();
-    openSheet(`<div class="panel"><h2>Leave the table?</h2><p>You're still in this hand. Leaving now folds it, and the ${fmt(me.total)} you put in stays in the pot.</p>
+    openSheet(`<div class="panel"><h2>Leave the table?</h2><p>You're still in this hand. ${me.total ? `Leaving now folds it, and the ${fmt(me.total)} you put in stays in the pot.` : 'Leaving now folds it. You have no chips in this pot yet.'}</p>
       <button class="btn gold" id="lyes">Fold and leave</button><button class="btn plain" id="lno">Stay</button></div>`, 'leave');
     $('#lyes').onclick = () => { closeSheet(); leaveNow(); };
     $('#lno').onclick = closeSheet;

@@ -37,12 +37,14 @@
     }
   };
 
-  const areas = [
-    ['Anacostia', 'Go-go, river history and neighborhood art.', /anacostia/i],
-    ['U Street & Shaw', 'Historic music rooms and local gathering places.', /u street|shaw/i],
+  // DC neighborhoods. Patterns use whole words, and an address on
+  // "Anacostia Avenue" is not the Anacostia neighborhood (issue #10, bug 1).
+  const dcAreas = [
+    ['Anacostia', 'Go-go, river history and neighborhood art.', /anacostia(?! avenue)/i],
+    ['U Street & Shaw', 'Historic music rooms and local gathering places.', /\bu street\b|\bshaw\b/i],
     ['Georgetown', 'Potomac history and waterfront places.', /georgetown/i],
     ['Columbia Heights', 'Neighborhood gathering places and local history.', /columbia heights/i],
-    ['H Street NE', 'Music, food and neighborhood venues.', /h street/i],
+    ['H Street NE', 'Music, food and neighborhood venues.', /\bH Street\b/],
     ['Brookland', 'Neighborhood parks and cultural spaces.', /brookland/i],
     ['Petworth', 'Kennedy Street shops and nearby music spots.', /petworth|kennedy street/i],
     ['Capitol Hill', 'Markets and the stories behind the Capitol.', /capitol hill|eastern market/i],
@@ -51,10 +53,91 @@
     ['Congress Heights', 'Community spaces and local sports.', /congress heights/i],
     ['Downtown', 'Hotels, arts and gathering places around the city center.', /downtown|penn quarter/i],
     ['NoMa', 'Markets, parks and the Home Rule festival’s fall venue.', /\bnoma\b|alethia tanner|union market/i],
-    ['Walter Reed', 'The historic campus and the Home Rule Music Festival.', /walter reed/i],
-    ['Maryland', 'Maryland history, waterfront spots and venues.', /maryland|\bmd\b|national harbor/i],
-    ['Virginia', 'Potomac history, parks and Virginia venues.', /virginia|\bva\b|alexandria|arlington/i]
+    ['Walter Reed', 'The historic campus and the Home Rule Music Festival.', /walter reed/i]
   ];
+  // Maryland and Virginia places are grouped by the city in their address,
+  // then into the county or city it sits in.
+  const regions = {
+    MD: {
+      'Montgomery County': ['Wheaton', 'Silver Spring', 'Kensington', 'Gaithersburg', 'North Bethesda', 'Bethesda', 'Rockville', 'Takoma Park'],
+      "Prince George's County": ['Fort Washington', 'National Harbor', 'Oxon Hill', 'Landover', 'College Park', 'Bowie', 'Upper Marlboro', 'Hyattsville', 'Largo']
+    },
+    VA: {
+      'Alexandria': ['Alexandria', 'Old Town Alexandria'],
+      'Fairfax County': ['Springfield', 'Vienna', 'Centreville', 'Chantilly', 'Fairfax', 'Mount Vernon', 'McLean', 'Reston']
+    }
+  };
+  const stateNames = {DC: 'Washington, DC', MD: 'Maryland', VA: 'Virginia'};
+  // Only photos already in the repo that show that area.
+  const areaPhotos = {
+    'walter-reed': '/dcstories/assets/walter-reed-magnolias.svg',
+    noma: '/dcstories/assets/tanner-park-aerial.svg',
+    petworth: '/dcstories/assets/hr-records-storefront.svg'
+  };
+  window.__placePhotos = {
+    hrrecords: '/dcstories/assets/hr-records-storefront.svg',
+    'festival-grounds': '/dcstories/assets/festival-couple-walter-reed-2025.svg'
+  };
+  const slug = text => text.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  window.__exploreSlug = slug;
+  const catLabels = {music: 'music', venues: 'venues', history: 'history', trails: 'trails', universities: 'universities', events: 'events', sponsors: 'sponsors'};
+
+  // Where a place is: DC, or a Maryland or Virginia city taken from a
+  // ", Maryland" / ", MD" / ", Virginia" / ", VA" part of its address.
+  // "Maryland Avenue SW" or "the Virginia shore" stay in DC.
+  window.__placeState = place => {
+    for (const part of (place.where || '').split(/·|—|\(/)) {
+      const match = part.match(/,\s*(Maryland|MD|Virginia|VA)\b/);
+      if (!match) continue;
+      const state = /^M/.test(match[1]) ? 'MD' : 'VA';
+      const city = part.slice(0, match.index).split(',').pop().trim();
+      return {state, city};
+    }
+    return {state: 'DC', city: ''};
+  };
+
+  function regionOf(state, city) {
+    for (const [region, cities] of Object.entries(regions[state] || {})) {
+      if (cities.includes(city)) return region;
+    }
+    return city || stateNames[state];
+  }
+
+  function describe(entries) {
+    const kinds = new Set();
+    for (const place of entries) {
+      for (const token of (place.cat || '').split(/\s+/)) if (catLabels[token]) kinds.add(catLabels[token]);
+    }
+    const list = Array.from(kinds).slice(0, 3);
+    if (!list.length) return 'Places and stories.';
+    const text = list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list[0];
+    return text.charAt(0).toUpperCase() + text.slice(1) + '.';
+  }
+
+  function buildAreas(places) {
+    const result = [];
+    const dcPlaces = places.filter(place => window.__placeState(place).state === 'DC');
+    for (const [name, summary, matches] of dcAreas) {
+      const entries = dcPlaces.filter(place => matches.test(place.name + ' ' + place.where));
+      if (entries.length) result.push({slug: slug(name), name, summary, state: 'DC', entries});
+    }
+    for (const state of ['MD', 'VA']) {
+      const groups = new Map();
+      for (const place of places) {
+        const where = window.__placeState(place);
+        if (where.state !== state) continue;
+        const region = regionOf(state, where.city);
+        if (!groups.has(region)) groups.set(region, []);
+        groups.get(region).push(place);
+      }
+      const ordered = Array.from(groups).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+      for (const [name, entries] of ordered) {
+        result.push({slug: slug(name + ' ' + state), name, summary: describe(entries), state, entries});
+      }
+    }
+    for (const area of result) area.photo = areaPhotos[area.slug] || '';
+    return result;
+  }
   const community = ['bens', 'dacha', 'som', 'smash', 'byrdland', 'unionmarket', 'easyday'];
   const category = place => {
     if (place.id === 'eaton-dc') return 'Stays';
@@ -136,28 +219,44 @@
     return button;
   }
 
+  function areaCard(area) {
+    const card = element('button', null, 'explore-card');
+    card.type = 'button';
+    card.dataset.area = area.slug;
+    const media = element('span', null, 'explore-card-media state-' + area.state.toLowerCase());
+    if (area.photo) {
+      const image = element('img');
+      image.src = area.photo;
+      image.alt = '';
+      image.loading = 'lazy';
+      media.append(image);
+    } else {
+      media.append(element('span', area.name.charAt(0), 'explore-card-letter'));
+    }
+    media.append(element('span', '→', 'explore-card-arrow'));
+    const text = element('span', null, 'explore-card-text');
+    text.append(element('strong', area.name), element('span', area.summary), element('small', area.entries.length + (area.entries.length === 1 ? ' place and story' : ' places and stories')));
+    card.append(media, text);
+    card.addEventListener('click', () => window.fsOpen ? window.fsOpen('area', area.slug) : null);
+    return card;
+  }
+
+  window.__exploreOpenPlace = openPlace;
+
   function initialize() {
     showWebsiteReferrals();
     const places = window.__placesList || [];
     const byId = new Map(places.map(place => [place.id, place]));
     const directory = document.getElementById('explore-areas');
-    const result = document.getElementById('explore-result');
-    for (const [name, summary, matches] of areas) {
-      const entries = places.filter(place => matches.test(place.name + ' ' + place.where));
-      if (!entries.length) continue;
-      const button = element('button', name, 'explore-row');
-      button.type = 'button';
-      button.setAttribute('aria-controls', 'explore-result');
-      button.append(element('small', summary + ' · ' + entries.length + ' places and stories'));
-      button.addEventListener('click', () => {
-        result.hidden = false;
-        const heading = element('h3', name);
-        heading.tabIndex = -1;
-        result.replaceChildren(heading, ...entries.map(place => placeRow(place, 'all')));
-        heading.focus({preventScroll: true});
-        result.scrollIntoView({block: 'start'});
-      });
-      directory.append(button);
+    const areas = buildAreas(places);
+    window.__exploreAreas = areas;
+    for (const state of ['DC', 'MD', 'VA']) {
+      const inState = areas.filter(area => area.state === state);
+      if (!inState.length) continue;
+      directory.append(element('h3', stateNames[state], 'explore-state'));
+      const list = element('div', null, 'explore-cards');
+      for (const area of inState) list.append(areaCard(area));
+      directory.append(list);
     }
 
     const sponsors = document.getElementById('explore-preferred');

@@ -151,7 +151,7 @@ async function send(value){
   if(!plan && location.hostname==='127.0.0.1' && (i>=0 || actions[0]?.id!=='brief-'+api.thread().length) && /^(what|when|where|who|why|how|can you explain|tell me|draft|write)\b/i.test(q)){
     busy=true;
     try { body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body}))) }
-    catch { body+=' The local AI service is unavailable for a more detailed answer.' }
+    catch { body+=' The AI service is unavailable for a more detailed answer.' }
     finally { busy=false }
   }
   api.message('Guide',body,actions);if($('question').value.trim()===q)$('question').value='';renderThread();$('chat').scrollIntoView({block:'nearest'})

@@ -434,7 +434,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
         line = `With ${r.hands[0].words}. You now have ${fmt(me.stack)}.`;
       } else {
         head = `${names[top]} wins ${fmt(r.won[top])}`;
-        const mine = !me.folded && r.hands[0] && !prefs.peek ? ` You had ${r.hands[0].words}.` : '';
+        const mine = !me.folded && r.hands[0] ? ` You had ${r.hands[0].words}.` : '';
         line = `With ${r.hands[top].words}.${mine} You have ${fmt(me.stack)}.`;
       }
     }

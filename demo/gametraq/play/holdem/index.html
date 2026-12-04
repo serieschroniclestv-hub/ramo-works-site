@@ -511,7 +511,11 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
 
   function render() {
     if (!T) return;
+    // the bottom first: how tall it is decides how much room the table gets
+    if (T.street !== 'done') onTable = T.board.length;
+    renderMe(); renderInfo(); renderActions();
     const felt = $('#felt'), g = geometry();
+    render.size = felt.clientWidth + 'x' + felt.clientHeight;
     [['--s', g.s], ['--m', g.m + 'px'], ['--pw', g.pw + 'px'], ['--cw', g.cw + 'px'], ['--ch', g.ch + 'px'], ['--sw', g.sw + 'px'], ['--sh', g.sh + 'px']].forEach(([k, v]) => felt.style.setProperty(k, v));
     const bots = T.players.slice(1);
     const angles = ANGLES[bots.length] || ANGLES[8];
@@ -539,12 +543,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       html += `<div class="pot" style="top:${potY}px"><i class="chip red"></i>Pot ${fmt(potShown)}${to}</div>`;
     }
     // the board on screen: during an all in run out the flop, turn and river come in one at a time
-    if (T.street !== 'done') onTable = T.board.length;
     html += `<div class="board" style="top:${boardY}px">` + [0, 1, 2, 3, 4].map(k => cardHTML(k < onTable ? T.board[k] : null)).join('') + '</div>';
     html += `<div class="brand" style="top:${Math.round(boardY + g.ch / 2 + 18 * g.s)}px">GAMETRAQ</div>`;
     felt.innerHTML = html;
     fitBoard(felt, g, boardY);
-    renderMe(); renderInfo(); renderActions();
     if (CHECK) { clearTimeout(render.chk); render.chk = setTimeout(checkOverlaps, 450); }
   }
 
@@ -615,6 +617,11 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     tag.textContent = `${vw}x${vh} ${found.length ? 'Overlaps: ' + Array.from(new Set(found)).join(', ') : 'No overlaps'}`;
   }
   window.addEventListener('resize', () => { if (T && !$('#table').classList.contains('hidden')) render(); });
+  // when the bottom grows on its own (a longer result line, the show or hide choice), lay the table out again
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    const f = $('#felt');
+    if (T && !$('#table').classList.contains('hidden') && f.clientWidth + 'x' + f.clientHeight !== render.size) render();
+  }).observe($('#felt'));
 
   function renderMe() {
     const me = T.players[0];

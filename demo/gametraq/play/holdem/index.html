@@ -88,7 +88,7 @@ nav.bottom svg{width:20px;height:20px}
 .shown .card .r{left:3px;top:3px}.shown .card .s2{right:3px;bottom:2px}
 .chip{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,transparent 31%),repeating-conic-gradient(#2fae6b 0 30deg,#fffbe9 30deg 45deg);box-shadow:0 0 0 1px #1d7f4e}
 .chip.red{background:radial-gradient(circle,#fff 0 30%,transparent 31%),repeating-conic-gradient(#d1263b 0 30deg,#fffbe9 30deg 45deg);box-shadow:0 0 0 1px #8d1424}
-.pot{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:calc(4px*var(--s)) calc(12px*var(--s)) calc(4px*var(--s)) calc(5px*var(--s));border-radius:16px;background:var(--pill);border:1px solid var(--line);font-size:calc(15px*var(--s));font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pot{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;max-width:calc(var(--cw)*5 + 16px);padding:calc(4px*var(--s)) calc(12px*var(--s)) calc(4px*var(--s)) calc(5px*var(--s));border-radius:16px;background:var(--pill);border:1px solid var(--line);font-size:calc(15px*var(--s));font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.pot span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .board{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:flex-start;gap:4px}
 .board .slot{flex:none;width:var(--cw);height:var(--ch);border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,251,233,.35)}
 .board .card{width:var(--cw);height:var(--ch);font-size:calc(var(--cw)*.4)}
@@ -581,8 +581,9 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     const potShown = result ? T.result.pots.reduce((s, q) => s + q.amount, 0) : pot;
     const boardY = Math.round(Math.min(g.cy + g.ch * .1, g.heroTop - g.ch / 2 - 8)), potY = Math.round(boardY - g.ch / 2 - 8 - 14 * g.s);
     if (potShown > 0) {
-      const to = result ? ' to ' + (result.youWon > 0 && result.winners.length === 1 ? 'you' : esc(result.winners.map(i => i === 0 ? 'you' : T.players[i].name).join(' and '))) : '';
-      html += `<div class="pot" style="top:${potY}px"><i class="chip red"></i>Pot ${fmt(potShown)}${to}</div>`;
+      // kept short so the pot never reaches the seats beside it: one winner by name, a split as split
+      const to = !result ? '' : result.winners.length > 1 ? ' split' : ' to ' + (result.winners[0] === 0 ? 'you' : esc(T.players[result.winners[0]].name));
+      html += `<div class="pot" style="top:${potY}px"><i class="chip red"></i><span>Pot ${fmt(potShown)}${to}</span></div>`;
     }
     // the board on screen: during an all in run out the flop, turn and river come in one at a time
     html += `<div class="board" style="top:${boardY}px">` + [0, 1, 2, 3, 4].map(k => cardHTML(k < onTable ? T.board[k] : null)).join('') + '</div>';

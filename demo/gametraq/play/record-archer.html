@@ -27,7 +27,7 @@ function land(a) {
   if (pts) { st.stuck.push({ dx: a.x - g.tx, dy: a.y - g.ty, ang: Math.atan2(a.vy, a.vx) }); GT.sfx(pts > 100 ? 'win' : 'point'); } else GT.sfx('bad');
   GT.add(pts); st.rscore += pts; st.pop = { lab, t: 1.1 };
   st.arrow = null;
-  if (st.left <= 0) setTimeout(endRound, 700);
+  if (st.left <= 0) GT.after(700, endRound);
 }
 function endRound() {
   if (!GT.running) return;

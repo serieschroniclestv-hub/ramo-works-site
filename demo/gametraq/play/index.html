@@ -18,37 +18,39 @@ a.g b{display:block;font:900 17px/1.05 Archivo,sans-serif;text-transform:upperca
 a.g small{display:block;font-size:11px;opacity:.85;margin-top:3px}
 a.g i{position:absolute;z-index:1;top:8px;right:8px;font:900 10px Orbitron;font-style:normal;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:6px;color:var(--gold)}
 footer{max-width:980px;margin:auto;padding:0 16px 30px;font-size:11px;opacity:.6}
+.rec{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.rec a.g{flex:0 0 46%;max-width:220px;scroll-snap-align:start}
+a.g em{position:absolute;z-index:1;top:8px;left:8px;font:900 10px Orbitron;font-style:normal;background:#26c25a;color:#06210f;padding:3px 7px;border-radius:6px}
+.rec a.g.res i{top:34px}
+.pts small{display:block;font:700 11px Inter;color:#fff;opacity:.7;margin-top:3px;letter-spacing:0}
 </style></head><body>
 <header><a href="/demo/gametraq" style="display:inline-block;margin-bottom:12px;background:var(--red);color:#fff;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.04em;padding:9px 14px;border-radius:999px;text-decoration:none">← GameTraq Home</a><img src="../assets/hrmf-logo.svg" alt="Home Rule Music &amp; Film" style="width:56px;height:56px;border-radius:12px;display:block;margin-bottom:10px"><div class="k">GameTraq · Home Rule · demo build</div><h1>Pick a game</h1>
-<p>Built from the approved pictures. Demo only — nothing here is live. Music is a stand-in go-go beat until Home Rule's tracks are added.</p>
+<p>Every game in one arcade. Your spot, your score and your points save on this phone — tap a game in Recently Played to pick up exactly where you left off. Demo only — nothing here is live.</p>
 <div class="pts" id="pts"></div></header>
 <main id="m"></main>
 <footer>Street and stage photos: see assets/CREDITS.json. U Street Hold'em (poker) and Jet Fighter are not in this build.</footer>
+<script src="gt.js"></script>
 <script>
-const G = [
-  ['Tap & think', [
-    ['memory-match', 'Memory Match', 'Historic DMV places', 'u-street-metro'], ['tic-tac-dmv', 'Tic-Tac-DMV', 'Stars vs stripes', 'capitol-night-2'],
-    ['word-hunt', 'Word Hunt', 'DC words', 'fourteenth-u'], ['bar-trivia', 'DC Bar Trivia', '10 questions, fast', 'fourteenth-retail'],
-    ['sign-match', 'DMV Sign Match', 'Clear the stack', 'penn-11th'], ['build-the-block', 'Build the Block', 'Presented by Ledo Pizza', 'rowhouses'],
-    ['checkers', 'Park Table Checkers', 'Every square a neighborhood', 'sheridan'], ['in-the-pocket', 'In the Pocket', 'Go-go drum patterns', 'stage-band']]],
-  ['Action', [
-    ['breakout', 'Go-Go Breakout', 'Break the sponsor wall', 'stage-band'], ['rat-leap', 'Rat Leap', 'Jump the alley rats', 'rowhouses'],
-    ['cross-mass', 'Cross Mass', 'Four real DC crossings', 'mass-2501'], ['langley-launch', 'Langley Launch', 'NASA Langley · Hidden Figures', 'nasa-langley'],
-    ['monument-skies', 'Monument Skies', 'Saucers over the Mall', 'monument-night'], ['record-archer', 'Record Archer', 'Home Rule Music Festival', 'stage-group'],
-    ['corner-pocket', 'Corner Pocket', 'Daily pool challenge', 'fourteenth-retail'], ['dc-rat-race', 'DC Rat Race', 'Capitol Hill · Eastern Market', 'capitol-night-2'],
-    ['dc-stories-maze', 'DC Stories Maze', 'U Street · don\'t get towed', 'u-street-metro'], ['wheelie-city', 'Wheelie City', 'Ride around DC', 'fourteenth-u'],
-    ['street-racer', 'DC Street Racer', 'Drive around DC', 'adams-18th']]]
-];
-let best = {}, pts = 0; try { const p = JSON.parse(localStorage.getItem('gt_profile') || '{}'); best = p.best || {}; pts = p.points || 0; } catch (e) { }
-document.getElementById('pts').textContent = pts ? `Your GameTraq points: ${pts.toLocaleString()}` : '';
-const m = document.getElementById('m');
-G.forEach(([sec, list]) => {
+// The shelf comes from the engine's one game list (GT.CATALOG in gt.js), so a new game shows up here by itself.
+const P = GT.profile(), m = document.getElementById('m');
+const n = Object.keys(P.ach || {}).length;
+document.getElementById('pts').innerHTML = `Your GameTraq points: ${P.points.toLocaleString()}<small>${n} achievement${n === 1 ? '' : 's'} · one profile across every game · saved on this phone</small>`;
+function card(c, resume) {
+  const a = document.createElement('a'); a.className = 'g'; a.href = c.id + '.html' + (resume ? '?resume=1' : ''); a.style.backgroundImage = `url(assets/${c.img}.jpg)`;
+  const sp = document.createElement('span'), b = document.createElement('b'), s = document.createElement('small'); b.textContent = c.name; s.textContent = c.sub; sp.append(b, s); a.appendChild(sp);
+  if (P.best[c.id]) { const i = document.createElement('i'); i.textContent = 'BEST ' + Number(P.best[c.id]).toLocaleString(); a.appendChild(i); }
+  if (resume) { a.classList.add('res'); const e = document.createElement('em'); e.textContent = '▶ RESUME · ' + Number(resume.score || 0).toLocaleString(); a.appendChild(e); }
+  return a;
+}
+const saveOf = id => { const v = GT.store.get('gt_save_' + id, null); return v && v.state ? v : null; };
+const recent = (P.recent || []).map(id => GT.CATALOG.find(c => c.id === id)).filter(Boolean);
+if (recent.length) {
+  const h = document.createElement('h2'); h.textContent = 'RECENTLY PLAYED'; m.appendChild(h);
+  const row = document.createElement('div'); row.className = 'rec'; row.id = 'recent';
+  recent.forEach(c => row.appendChild(card(c, saveOf(c.id)))); m.appendChild(row);
+}
+[...new Set(GT.CATALOG.map(c => c.shelf))].forEach(sec => {
   const h = document.createElement('h2'); h.textContent = sec.toUpperCase(); m.appendChild(h);
-  list.forEach(([id, name, sub, img]) => {
-    const a = document.createElement('a'); a.className = 'g'; a.href = id + '.html'; a.style.backgroundImage = `url(assets/${img}.jpg)`;
-    const sp = document.createElement('span'), b = document.createElement('b'), s = document.createElement('small'); b.textContent = name; s.textContent = sub; sp.append(b, s); a.appendChild(sp);
-    if (best[id]) { const i = document.createElement('i'); i.textContent = 'BEST ' + Number(best[id]).toLocaleString(); a.appendChild(i); }
-    m.appendChild(a);
-  });
+  GT.CATALOG.filter(c => c.shelf === sec).forEach(c => m.appendChild(card(c, null)));
 });
 </script></body></html>

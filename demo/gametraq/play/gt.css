@@ -97,3 +97,23 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 .sndp label{display:grid;grid-template-columns:62px 1fr;align-items:center;font:800 12px Inter,sans-serif}
 .sndp input[type=range]{width:100%;accent-color:var(--gold-hi);height:28px}
 .sndp button{border:0;border-radius:10px;padding:9px;font:800 13px Inter,sans-serif;background:#2a3246;color:#fff;cursor:pointer}
+
+/* ---- engine phase 1 (issue #13) ---- */
+/* top-scores board on the game-over card (one GameTraq profile, this phone) */
+.ov .lb{width:min(320px,86vw);margin:2px auto 4px;text-align:left}
+.ov .lb small{display:block;font:800 9.5px Orbitron,monospace;letter-spacing:.16em;opacity:.7;margin-bottom:4px;text-align:center}
+.ov .lb ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.ov .lb li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border-radius:8px;padding:5px 10px;font:700 13px Inter,sans-serif}
+.ov .lb li span{font:900 11px Orbitron,monospace;opacity:.6;width:14px}
+.ov .lb li b{flex:1;font:900 14px Orbitron,monospace}
+.ov .lb li small{margin:0;font-size:9px;opacity:.6}
+.ov .lb li.me{background:rgba(255,210,63,.22);outline:1px solid #ffd23f}
+/* controller: show which button the d-pad is on */
+#gt button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+/* thumb pad docked to the side in landscape (games that set padDock:'side'), clear of the road/board */
+.land .pad.side{left:auto;right:calc(env(safe-area-inset-right) + 10px);transform:none;width:min(21vw,180px);height:min(48vh,190px)}
+/* achievement pill: own spot above the pad / slider, never under a game's message */
+.achp{position:absolute;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 190px);display:flex;flex-direction:column;align-items:center;gap:1px;background:rgba(20,16,4,.92);border:1px solid #ffd23f;border-radius:14px;padding:7px 14px;color:#fff;font:600 11px Inter,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.achp b{font:900 13px Archivo,Inter,sans-serif;color:#ffd23f}
+.achp[hidden]{display:none}
+.land .achp{bottom:calc(env(safe-area-inset-bottom) + 70px)}

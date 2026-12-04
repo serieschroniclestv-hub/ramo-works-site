@@ -117,7 +117,7 @@ GT.boot({
         const sp = Math.hypot(b.vx, b.vy), k = (sp + 6) / sp; b.vx *= k; b.vy *= k;
         const nr = rowsCleared();
         if (nr > st.rows) { st.rows = nr; GT.audio.layers(1 + nr); GT.add(100); GT.fact(nr < 4 ? 'Row cleared — another drum joins the beat.' : 'The whole pocket is rolling!', 1.8, 'ROW ' + nr); }
-        if (st.bricks.every(x => !x)) { const won = prizeCheck(st.level); st.level++; st.speed += 40; st.bricks = Array(ROWS * COLS).fill(1); st.rows = 0; GT.audio.layers(1); GT.add(500); GT.sfx('win'); if (!won) GT.fact('Wall cleared! The next wall comes faster.', 2.5, 'LEVEL ' + st.level); serve(); return; }
+        if (st.bricks.every(x => !x)) { GT.achieve('breakout:wall' + st.level, 'Cleared wall ' + st.level, 50); const won = prizeCheck(st.level); st.level++; st.speed += 40; st.bricks = Array(ROWS * COLS).fill(1); st.rows = 0; GT.audio.layers(1); GT.add(500); GT.sfx('win'); if (!won) GT.fact('Wall cleared! The next wall comes faster.', 2.5, 'LEVEL ' + st.level); serve(); return; }
         break;
       }
     }

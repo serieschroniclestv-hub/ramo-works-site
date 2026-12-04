@@ -145,8 +145,16 @@
   function eventCard(event) {
     const card = button('', 'fs-item fs-event');
     const media = el('span', null, 'fs-item-media fs-date');
-    const month = (event.date.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b/) || ['', 'NOW'])[1];
-    media.append(el('span', month.toUpperCase()));
+    if (event.img) {
+      const image = el('img');
+      image.src = event.img;
+      image.alt = '';
+      image.loading = 'lazy';
+      media.append(image);
+    } else {
+      const month = (event.date.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b/) || ['', 'NOW'])[1];
+      media.append(el('span', month.toUpperCase()));
+    }
     const text = el('span', null, 'fs-item-text');
     text.append(el('small', event.date.toUpperCase()), el('strong', event.name), el('span', event.place));
     card.append(media, text);

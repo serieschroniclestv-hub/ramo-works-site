@@ -410,6 +410,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     };
     later(go, 900);
   }
+  // while the run out deals, stacks show what each player had before the pot was paid
+  const stackNow = i => revealing && T.result ? T.players[i].stack - T.result.won[i] : T.players[i].stack;
   function handDone() {
     if (T.board.length > onTable) return runOut();
     const r = T.result, me = T.players[0];
@@ -493,7 +495,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       const cls = ['seat', p.folded && T.street !== 'idle' ? 'folded' : '', T.toAct === i && !result ? 'thinking' : '', result && result.winners.indexOf(i) >= 0 ? 'winner' : ''].join(' ');
       const tag = tagFor(p, i);
       html += `<div class="${cls}" style="left:${x}%;top:${y}%"><div class="med"><img src="art/${p.art}.svg" alt="${esc(p.name)}"></div>
-        <div class="stackcol">${tag}<div class="np"><b>${esc(p.name)}</b><span>${p.stack ? fmt(p.stack) : 'All in'}</span></div></div></div>`;
+        <div class="stackcol">${tag}<div class="np"><b>${esc(p.name)}</b><span>${stackNow(i) ? fmt(stackNow(i)) : 'All in'}</span></div></div></div>`;
       if (T.button === i) html += `<div class="dbtn" style="left:calc(${x}% + ${x < 50 ? 24 : -44}px);top:calc(${y}% + 20px)">D</div>`;
       if (p.bet > 0 && !result) {
         const bx = x + (center[0] - x) * .34, by = y + (center[1] - y) * .34 + 5;
@@ -531,7 +533,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
         <svg class="ring" viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="50"/>${myTurn ? `<circle id="ringfg" class="fg" cx="55" cy="55" r="50" stroke-dasharray="${C}" stroke-dashoffset="0"/>` : ''}</svg>
         <div class="bigmed"><img src="art/conga.svg" alt="You"></div>
         ${T.button === 0 ? '<div class="dbtn">D</div>' : ''}
-        ${myTurn ? `<div class="secs" id="secs">${TURN_MS / 1000}s</div>` : `<div class="myst">${fmt(me.stack)}</div>`}
+        ${myTurn ? `<div class="secs" id="secs">${TURN_MS / 1000}s</div>` : `<div class="myst">${fmt(stackNow(0))}</div>`}
       </div>
       <div class="mycards${me.folded ? ' folded' : ''}" id="mycards">${cards}${hideCards && me.hole.length ? '<div class="peek">Hold to peek, let go to hide</div>' : ''}</div>`;
     if (hideCards && me.hole.length) {
@@ -548,7 +550,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     if (result) { info.innerHTML = `<b>${esc(result.head)}</b><span>${esc(result.line)}</span>`; return; }
     if (!me.hole.length) { info.innerHTML = '<b>Shuffling up</b><span>Next hand coming.</span>'; return; }
     // with hide my cards on, never print the hand where someone nearby can read it
-    const have = prefs.peek ? 'Your cards are hidden' : `You have ${handWords(me, T.board.slice(0, onTable))}`;
+    const have = prefs.peek && !revealing ? 'Your cards are hidden' : `You have ${handWords(me, T.board.slice(0, onTable))}`;
     if (me.folded) { info.innerHTML = `<b>You folded</b><span>${esc(have)}. Next hand soon.</span>`; return; }
     if (T.toAct === 0 && timer) {
       const L = H.legal(T, 0);

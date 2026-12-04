@@ -12,8 +12,8 @@ const STRETCHES = [
 ];
 STRETCHES.forEach(s => s.im = GT.img(`assets/${s.img}.jpg`));
 const LEN = 1200, CARCOL = ['#2a5bd7', '#ecf0f1', '#7f8c8d', '#c98a00', '#1a1a1a'];
-let st, steer = 0, ptrs = new Map();
-function geo() { const W = GT.W, H = GT.H, land = W > H, top = land ? H * .3 : H * .34; const rw = Math.min(W * (land ? .55 : .92), 520); return { top, rx: (W - rw) / 2, rw, lane: rw / 4, carY: H - (land ? 70 : 120), land }; }
+let st, steer = 0, padSteer = 0, padY0 = null, ptrs = new Map();
+function geo() { const W = GT.W, H = GT.H, land = W > H, top = land ? H * .3 : H * .34; const rw = Math.min(W * (land ? .55 : .92), 520); return { top, rx: (W - rw) / 2, rw, lane: rw / 4, carY: land ? H - 70 : Math.min(H - 120, GT.padTop - 46), land }; }
 function hop() { if (st.hop <= 0) { st.hop = .75; GT.sfx('jump'); } }
 function spawn() {
   const g = geo(), k = Math.random(), lvl = st.stretch, lane = Math.random() * 4 | 0, x = g.rx + (lane + .5) * g.lane;
@@ -28,14 +28,14 @@ function spawn() {
   st.gap = GT.rand(.55, 1.2) * (GT.hard ? .75 : 1) * Math.max(.55, 1 - lvl * .06);
 }
 GT.boot({
-  id: 'street-racer', title: 'DC Street<br>Racer', kicker: 'GameTraq · drive around DC', bg: 'assets/fourteenth-retail.jpg', lives: 3, twoFingerPause: false,
+  id: 'street-racer', title: 'DC Street<br>Racer', kicker: 'GameTraq · drive around DC', bg: 'assets/fourteenth-retail.jpg', lives: 3, twoFingerPause: false, pad: 'steer', padLabel: 'DRAG TO STEER · FLICK UP TO HOP',
   sub: 'Your car flings HR records by itself. You steer. Rivals fire back.',
   goal: 'Drive each stretch to unlock the next DC street. Knock out rival rides, fill potholes — and don\'t hit everyday drivers.',
-  how: ['Hold the LEFT side to steer left, the RIGHT side to steer right.', 'Records fire automatically at whatever is ahead of you — they heat up if you spray nonstop.', 'From the 2nd stretch, rivals fire back: a red ring shows where it lands. Steer out or swipe up to hop.', 'Green cars are everyday drivers — don\'t hit or shoot them. 3 hits and you\'re out.'],
+  how: ['Drag your thumb left or right on the pad to steer (or hold the left / right side of the road). Flick up on the pad to hop.', 'Records fire automatically at whatever is ahead of you — they heat up if you spray nonstop.', 'From the 2nd stretch, rivals fire back: a red ring shows where it lands. Steer out or swipe up to hop.', 'Green cars are everyday drivers — don\'t hit or shoot them. 3 hits and you\'re out.'],
   easy: 'Slower traffic', hard: 'Rush hour',
   start(diff, opts, saved) {
-    steer = 0; ptrs.clear(); GT.sfx('engine');
-    if (saved) { st = saved; return; }
+    steer = 0; padSteer = 0; padY0 = null; ptrs.clear(); GT.sfx('engine');
+    if (saved) { st = saved; st.inv = Math.max(st.inv || 0, 1.5); return; } // safe window on resume
     const map = GT.store.get('gt_racer_map', 0);
     st = { stretch: Math.min(map, 6), d: 0, base: 0, sp: diff === 'hard' ? 320 : 260, x: GT.W / 2, obs: [], recs: [], shots: [], gap: 1, heat: 0, over: 0, cd: 0, spread: 0, hop: 0, inv: 0, t: 0, bonus: 0 };
     GT.fact('Drive ' + STRETCHES[st.stretch].name + '. Records fire on their own — just steer.', 3, 'STRETCH ' + (st.stretch + 1) + ' OF 7');
@@ -43,11 +43,13 @@ GT.boot({
   down(x, y, e) { ptrs.set(e.pointerId, { side: x < GT.W / 2 ? -1 : 1, y0: y }); steer = [...ptrs.values()].reduce((a, p) => a + p.side, 0); },
   move(x, y, e) { const p = ptrs.get(e.pointerId); if (p && p.y0 - y > 45) { p.y0 = -1e9; hop(); } },
   up(x, y, e) { ptrs.delete(e.pointerId); steer = [...ptrs.values()].reduce((a, p) => a + p.side, 0); },
+  // thumb pad: how far left/right of centre = how hard you steer; a quick flick up = hop
+  padDown(x, y) { padY0 = y; }, padMove(x, y) { padSteer = Math.abs(x) < .15 ? 0 : x; if (padY0 != null && padY0 - y > .7) { padY0 = null; hop(); } }, padUp() { padSteer = 0; padY0 = null; },
   key(k, d) { if (k === 'ArrowLeft') steer = d ? -1 : 0; if (k === 'ArrowRight') steer = d ? 1 : 0; if (k === 'ArrowUp' && d) hop(); },
   update(dt) {
     const g = geo(), H = GT.H; st.t += dt; st.inv = Math.max(0, st.inv - dt); st.hop = Math.max(0, st.hop - dt); st.spread = Math.max(0, st.spread - dt);
     st.sp += dt * (GT.hard ? 4 : 2.5); const mv = st.sp * dt; st.d += mv / 10;
-    st.x = GT.clamp(st.x + Math.sign(steer) * 330 * dt, g.rx + 20, g.rx + g.rw - 20);
+    st.x = GT.clamp(st.x + GT.clamp(Math.sign(steer) + padSteer * 1.4, -1, 1) * 330 * dt, g.rx + 20, g.rx + g.rw - 20);
     if ((st.gap -= dt) <= 0) spawn();
     // auto-fire at whatever is ahead
     st.heat = Math.max(0, st.heat - dt * 22); st.over = Math.max(0, st.over - dt); st.cd -= dt;
@@ -83,7 +85,7 @@ GT.boot({
     if (st.d - st.base >= LEN) {
       st.base = st.d; GT.add(400); const next = st.stretch + 1; GT.store.set('gt_racer_map', Math.max(GT.store.get('gt_racer_map', 0), Math.min(next, 6)));
       if (next > 6) { GT.gameOver({ win: true, title: 'DROVE ALL OF DC!', msg: 'All 7 stretches unlocked.' }); return; }
-      st.stretch = next; GT.sfx('win'); GT.fact(next === 1 ? 'Rival rides fire back from here on. Watch for the red ring!' : 'Next stretch unlocked on the map.', 3, `UNLOCKED ${next + 1} OF 7 · ${STRETCHES[next].name}`);
+      st.stretch = next; GT.sfx('win'); GT.achieve('street-racer:stretch' + (next + 1), 'Unlocked ' + STRETCHES[next].name, 50); GT.fact(next === 1 ? 'Rival rides fire back from here on. Watch for the red ring!' : 'Next stretch unlocked on the map.', 3, `UNLOCKED ${next + 1} OF 7 · ${STRETCHES[next].name}`);
     }
   },
   draw(c, W, H) {
@@ -118,7 +120,7 @@ GT.boot({
     // heat meter + controls
     c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(W - 22, g.top + 20, 8, 110); c.fillStyle = st.over > 0 ? '#ff3355' : '#ffb020'; c.fillRect(W - 22, g.top + 130 - Math.min(110, st.heat * 1.1), 8, Math.min(110, st.heat * 1.1));
     c.fillStyle = '#fff'; c.font = '800 8px Inter'; c.fillText('HEAT', W - 18, g.top + 140);
-    c.font = '800 11px Inter'; c.fillStyle = 'rgba(255,255,255,.75)'; c.textAlign = 'left'; c.fillText('◀ HOLD LEFT', 12, H - 18); c.textAlign = 'right'; c.fillText('HOLD RIGHT ▶', W - 12, H - 18); c.textAlign = 'center'; c.fillText('↑ SWIPE UP = HOP', W / 2, H - 18);
+    if (g.land) { c.font = '800 11px Inter'; c.fillStyle = 'rgba(255,255,255,.75)'; c.textAlign = 'left'; c.fillText('◀ HOLD LEFT', 12, H - 18); c.textAlign = 'right'; c.fillText('HOLD RIGHT ▶', W - 12, H - 18); c.textAlign = 'center'; c.fillText('↑ SWIPE UP = HOP', W / 2, H - 18); }
   },
   hud: () => [['DIST', Math.floor(st.d) + 'm'], ['STRETCH', (st.stretch + 1) + '/7']],
   save: () => st

@@ -11,7 +11,7 @@ const LOGO = GT.img('assets/logo-hrmf.png'); // the logo slot on the mothership 
 const FACTS = ['The Washington Monument is 555 feet tall — the tallest stone structure in the world when it was finished in 1884.',
   'Look closely: the Monument\'s stone changes color about a third of the way up, where building stopped during the Civil War.',
   'DC law keeps most buildings short, so the Monument still owns the skyline.'];
-let st, tx = null;
+let st, tx = null, tp = null;
 function wave() {
   st.wave++; st.inv = []; const cols = 7, rows = Math.min(5, 3 + Math.floor(st.wave / 2));
   for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) st.inv.push({ cx: k, r, alive: true, kind: r === 0 ? 2 : r < 2 ? 1 : 0 });
@@ -27,19 +27,20 @@ function drawSaucer(c, x, y, s, kind, t) {
   c.fillStyle = '#fff'; for (let i = -2; i <= 2; i++) { c.globalAlpha = .5 + .5 * Math.sin(t * 6 + i); c.beginPath(); c.arc(x + i * s * .16, y + s * .02, s * .035, 0, 7); c.fill(); } c.globalAlpha = 1;
 }
 GT.boot({
-  id: 'monument-skies', title: 'Monument<br>Skies', kicker: 'GameTraq · sky defense', bg: 'assets/monument-night.jpg', lives: 3, pad: 'steer', padLabel: 'DRAG TO MOVE · AUTO-FIRE',
+  id: 'monument-skies', title: 'Monument<br>Skies', kicker: 'GameTraq · sky defense', bg: 'assets/monument-night.jpg', lives: 3,
   sub: 'Saucers over the Mall. Defend the Monument.',
   goal: 'Shoot down every saucer before they reach the ground.',
-  how: ['Drag on the pad to slide your launcher left and right.', 'You fire automatically while you hold the pad.', 'Hit the big mothership for a bonus. Get hit and you lose a heart.'],
+  how: ['Touch and drag anywhere on the sky — your launcher follows your finger.', 'You fire automatically while your finger is down.', 'Hit the big mothership for a bonus. Get hit and you lose a heart.'],
   easy: 'Slower saucers', hard: 'Faster saucers, more shots',
   start(diff, opts, saved) {
-    tx = null;
-    if (saved) st = saved; else { st = { x: GT.W / 2, wave: 0, shots: [], bombs: [], cd: 0, hold: false, iv: 0, boom: [] }; wave(); }
+    tx = null; tp = null;
+    if (saved) { st = saved; st.iv = Math.max(st.iv || 0, 1.5); } else { st = { x: GT.W / 2, wave: 0, shots: [], bombs: [], cd: 0, hold: false, iv: 0, boom: [] }; wave(); }
   },
-  padDown() { st.hold = true; }, padMove(x, y, f) { tx = f * GT.W; }, padUp() { tx = null; st.hold = false; },
+  // touch: one finger on the board steers and fires; a second finger is the shell's two-finger pause
+  down(x, y, e) { if (tp != null) return; tp = e.pointerId; tx = x; st.hold = true; }, move(x, y, e) { if (e.pointerId === tp) tx = x; }, up(x, y, e) { if (e.pointerId !== tp) return; tp = null; tx = null; st.hold = false; },
   key(k, d) { if (k === 'ArrowLeft' && d) st.x -= 30; if (k === 'ArrowRight' && d) st.x += 30; if (k === ' ') st.hold = d; },
   update(dt) {
-    const W = GT.W, H = GT.H, gy = H - Math.min(H * .22, 150) - 50, g = geo();
+    const W = GT.W, H = GT.H, gy = H - (W > H ? 60 : 130), g = geo();
     if (tx != null) st.x += (tx - st.x) * Math.min(1, dt * 14); st.x = GT.clamp(st.x, 20, W - 20); st.iv = Math.max(0, st.iv - dt);
     st.cd -= dt; if (st.hold && st.cd <= 0) { st.cd = .32; st.shots.push({ x: st.x, y: gy - 20 }); GT.sfx('shoot'); }
     st.shots.forEach(s => s.y -= 520 * dt); st.shots = st.shots.filter(s => s.y > 60 && !s.hit);
@@ -53,14 +54,14 @@ GT.boot({
     st.bombs.forEach(b => { b.y += (GT.hard ? 210 : 170) * dt; if (st.iv <= 0 && !b.hit && Math.abs(b.x - st.x) < 18 && Math.abs(b.y - gy) < 14) { b.hit = true; st.iv = 1.5; GT.loseLife(); } });
     st.bombs = st.bombs.filter(b => b.y < H && !b.hit);
     st.ufoT -= dt; if (st.ufoT <= 0 && !st.ufo) { st.ufo = { x: -40, d: 1 }; st.ufoT = GT.rand(10, 16); }
-    if (st.ufo) { st.ufo.x += 90 * dt; for (const s of st.shots) if (!s.hit && Math.abs(s.x - st.ufo.x) < 34 && Math.abs(s.y - 78) < 18) { s.hit = true; GT.add(300); GT.sfx('point'); GT.fact('Mothership down! +300', 1.5, 'BONUS'); st.ufo = null; break; } if (st.ufo && st.ufo.x > W + 50) st.ufo = null; }
+    if (st.ufo) { st.ufo.x += 90 * dt; for (const s of st.shots) if (!s.hit && Math.abs(s.x - st.ufo.x) < 34 && Math.abs(s.y - 78) < 18) { s.hit = true; GT.add(300); GT.sfx('point'); GT.fact('Mothership down! +300', 1.5, 'BONUS'); st.ufo = null; GT.achieve('monument-skies:mothership', 'Shot down the mothership', 50); break; } if (st.ufo && st.ufo.x > W + 50) st.ufo = null; }
     st.boom.forEach(b => b.t -= dt); st.boom = st.boom.filter(b => b.t > 0);
-    if (!st.inv.some(i => i.alive)) { GT.add(200); GT.sfx('win'); wave(); }
+    if (!st.inv.some(i => i.alive)) { GT.add(200); GT.sfx('win'); if (st.wave === 4) GT.achieve('monument-skies:wave5', 'Reached wave 5', 50); wave(); }
   },
   draw(c, W, H) {
     GT.cover(c, BG, 0, 0, W, H, W > H ? .3 : .02, .6) || (c.fillStyle = '#0a1028', c.fillRect(0, 0, W, H));
     c.fillStyle = 'rgba(5,8,25,.15)'; c.fillRect(0, 0, W, H);
-    const g = geo(), gy = H - Math.min(H * .22, 150) - 50, t = performance.now() / 1000;
+    const g = geo(), gy = H - (W > H ? 60 : 130), t = performance.now() / 1000;
     st.inv.forEach(i => { if (i.alive) { const [x, y] = pos(i); drawSaucer(c, x, y, g.cw, i.kind, t + i.cx); } });
     if (st.ufo) { const x = st.ufo.x; c.fillStyle = '#d21f3c'; c.beginPath(); c.ellipse(x, 80, 38, 12, 0, 0, 7); c.fill();
       c.fillStyle = '#fff'; GT.rr(c, x - 18, 62, 36, 18, 4); c.fill(); if (LOGO.complete && LOGO.naturalWidth) c.drawImage(LOGO, x - 16, 63, 32, 16); }

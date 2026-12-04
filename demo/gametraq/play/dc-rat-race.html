@@ -68,7 +68,7 @@ GT.boot({
       delete st.crumbs[k];
       if (v === 1) { GT.add(10); if (Math.random() < .3) GT.sfx('tap'); }
       else { GT.add(50); st.fright = GT.hard ? 5 : 7; st.chain = 0; st.rats.forEach(r => { r.scared = true; r.dir = [-r.dir[0], -r.dir[1]]; }); GT.sfx('point'); GT.fact('Half-smoke! The rats run from you now.', 1.5, 'HALF-SMOKE'); }
-      if (!Object.keys(st.crumbs).length) { st.level++; GT.add(500); GT.sfx('win'); GT.fact('Block cleared! The rats get faster.', 2.5, 'LEVEL ' + st.level); st.crumbs = fresh(); place(); }
+      if (!Object.keys(st.crumbs).length) { st.level++; GT.add(500); GT.sfx('win'); GT.fact('Block cleared! The rats get faster.', 2.5, 'LEVEL ' + st.level); GT.achieve('dc-rat-race:level' + Math.min(st.level, 5), st.level >= 5 ? 'Reached level 5' : 'Cleared block ' + (st.level - 1), 50); st.crumbs = fresh(); place(); }
     });
     if (st.fright > 0) { st.fright -= dt; if (st.fright <= 0) st.rats.forEach(r => r.scared = false); }
     for (const r of st.rats) {

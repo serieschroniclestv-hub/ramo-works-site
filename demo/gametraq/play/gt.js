@@ -15,6 +15,35 @@
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // ---------- the library: every game in one list ----------
+  // The library home (index.html) draws its shelf from this, the playlist hands each game its own song from
+  // its place in this list, and `controls` says which control layer a game gets:
+  //   tap = tap the board (board, word, memory, trivia games)  touch = drag on the board itself
+  //   pad = the big thumb pad (only games that really steer)   slider = the bottom slider (Breakout)
+  // Every game also takes a Bluetooth/USB controller and the keyboard through the same keys.
+  const CATALOG = [
+    { id: 'memory-match', name: 'Memory Match', sub: 'Historic DMV places', img: 'u-street-metro', shelf: 'Tap & think', controls: 'tap' },
+    { id: 'tic-tac-dmv', name: 'Tic-Tac-DMV', sub: 'Stars vs stripes', img: 'capitol-night-2', shelf: 'Tap & think', controls: 'tap' },
+    { id: 'word-hunt', name: 'Word Hunt', sub: 'DC words', img: 'fourteenth-u', shelf: 'Tap & think', controls: 'tap' },
+    { id: 'bar-trivia', name: 'DC Bar Trivia', sub: '10 questions, fast', img: 'fourteenth-retail', shelf: 'Tap & think', controls: 'tap' },
+    { id: 'sign-match', name: 'DMV Sign Match', sub: 'Clear the stack', img: 'penn-11th', shelf: 'Tap & think', controls: 'tap' },
+    { id: 'build-the-block', name: 'Build the Block', sub: 'Presented by Ledo Pizza', img: 'rowhouses', shelf: 'Tap & think', controls: 'touch' },
+    { id: 'checkers', name: 'Park Table Checkers', sub: 'Every square a neighborhood', img: 'sheridan', shelf: 'Tap & think', controls: 'tap' },
+    { id: 'in-the-pocket', name: 'In the Pocket', sub: 'Go-go drum patterns', img: 'stage-band', shelf: 'Tap & think', controls: 'tap' },
+    { id: 'breakout', name: 'Go-Go Breakout', sub: 'Break the sponsor wall', img: 'stage-band', shelf: 'Action', controls: 'slider' },
+    { id: 'rat-leap', name: 'Rat Leap', sub: 'Jump the alley rats', img: 'rowhouses', shelf: 'Action', controls: 'tap' },
+    { id: 'cross-mass', name: 'Cross Mass', sub: 'Four real DC crossings', img: 'mass-2501', shelf: 'Action', controls: 'touch' },
+    { id: 'langley-launch', name: 'Langley Launch', sub: 'NASA Langley · Hidden Figures', img: 'nasa-langley', shelf: 'Action', controls: 'pad' },
+    { id: 'monument-skies', name: 'Monument Skies', sub: 'Saucers over the Mall', img: 'monument-night', shelf: 'Action', controls: 'touch' },
+    { id: 'record-archer', name: 'Record Archer', sub: 'Home Rule Music Festival', img: 'stage-group', shelf: 'Action', controls: 'pad' },
+    { id: 'corner-pocket', name: 'Corner Pocket', sub: 'Daily pool challenge', img: 'fourteenth-retail', shelf: 'Action', controls: 'touch' },
+    { id: 'dc-rat-race', name: 'DC Rat Race', sub: 'Capitol Hill · Eastern Market', img: 'capitol-night-2', shelf: 'Action', controls: 'pad' },
+    { id: 'dc-stories-maze', name: 'DC Stories Maze', sub: 'U Street · don\'t get towed', img: 'u-street-metro', shelf: 'Action', controls: 'pad' },
+    { id: 'wheelie-city', name: 'Wheelie City', sub: 'Ride around DC', img: 'fourteenth-u', shelf: 'Action', controls: 'touch' },
+    { id: 'street-racer', name: 'DC Street Racer', sub: 'Drive around DC', img: 'adams-18th', shelf: 'Action', controls: 'pad' },
+    { id: 'snake', name: 'Snake — Metro Trail', sub: 'Ride the Metro lines', img: 'u-street-metro', shelf: 'Action', controls: 'pad' }
+  ];
+
   // ---------- audio: Omar's tracks low in the background + one shared sound-effects kit ----------
   // Two buses with their own volume: music (tracks, or the stand-in beat while a track file is missing)
   // and effects (built in code, no files). Effects play over the music; big hits dip the music for a second.
@@ -31,9 +60,10 @@
   ];
   const Audio = (() => {
     let ac = null, master = null, musicBus = null, duckBus = null, sfxBus = null, timer = null, step = 0, next = 0, layers = 4;
-    let vm = store.get('gt_vol_music', 0.35), vs = store.get('gt_vol_sfx', 0.8);
+    // music sits low under play (~25%) unless the player has set their own level
+    let vm = store.get('gt_vol_music', 0.25), vs = store.get('gt_vol_sfx', 0.8);
     if (store.get('gt_music', true) === false) vm = 0; // old ♪-off setting carries over as music off
-    let el = null, elSrc = null, ti = -1, playing = false, missing = {}, nowTitle = '', onTrack = null;
+    let el = null, elSrc = null, ti = -1, seed = 0, playing = false, missing = {}, nowTitle = '', onTrack = null;
     const bpm = 98, s16 = 60 / bpm / 4;
     function ctx() {
       if (!ac) {
@@ -80,11 +110,12 @@
     }
     function beatOn() { if (timer) return; next = ac.currentTime + 0.05; step = 0; timer = setInterval(sched, 30); nowTitle = ''; onTrack && onTrack(); }
     function beatOff() { clearInterval(timer); timer = null; }
-    // ---- tracks: shuffled, one after another; a missing file is skipped, all missing -> stand-in beat
+    // ---- tracks: the playlist rotates across the library — each game opens on its own song (its place in
+    // CATALOG), then rolls to the next song in order. A missing file is skipped; all missing -> stand-in beat.
     function nextTrack() {
       const left = TRACKS.map((t, i) => i).filter(i => TRACKS[i].on && !missing[i]);
       if (!left.length) { beatOn(); return; }
-      let i = ti; if (left.length > 1) while (i === ti || missing[i]) i = left[Math.random() * left.length | 0]; else i = left[0];
+      const i = ti < 0 ? left[seed % left.length] : (left.find(x => x > ti) ?? left[0]);
       ti = i; el.src = TRACKS[i].src; nowTitle = TRACKS[i].title; onTrack && onTrack();
       const p = el.play(); if (p && p.catch) p.catch(() => { });
     }
@@ -123,6 +154,9 @@
       get musicVol() { return vm; }, get sfxVol() { return vs; },
       get nowPlaying() { return nowTitle; },
       set onTrack(f) { onTrack = f; },
+      get track() { return ti; },
+      get probe() { return { title: nowTitle, playing: !!(el && !el.paused), t: el ? el.currentTime : 0, ctx: ac ? ac.state : 'none', music: vm, sfx: vs, beat: !!timer }; },
+      seed(n) { seed = Math.max(0, n | 0); },
       unlock() { ctx(); },
       start() {
         if (!ctx() || playing) return; playing = true; if (vm <= 0) return;
@@ -134,7 +168,7 @@
         if (!ac) return; musicBus.gain.setTargetAtTime(vm, ac.currentTime, 0.03); if (el && !elSrc) el.volume = vm;
         if (playing) { if (vm <= 0) { beatOff(); if (el) el.pause(); } else if (!timer && (!el || el.paused)) { playing = false; this.start(); } } },
       setSfx(v) { vs = Math.max(0, Math.min(1, v)); store.set('gt_vol_sfx', vs); if (ac) sfxBus.gain.setTargetAtTime(vs, ac.currentTime, 0.03); },
-      toggle() { this.setMusic(vm > 0 ? 0 : 0.35); return vm > 0; },
+      toggle() { this.setMusic(vm > 0 ? 0 : 0.25); return vm > 0; },
       layers(n) { layers = Math.max(1, Math.min(4, n)); },
       drum(name, v) { if (!ctx() || !drum[name]) return; drum[name](ac.currentTime + 0.001, v || 1); },
       sfx(name) {
@@ -146,11 +180,61 @@
   })();
 
   // ---------- shell state ----------
-  let G = null, root, stage, canvas, ctx2d, hud, padEl, knob, music, toastEl, ovStart, ovPause, ovOver, ovQ;
+  let G = null, root, stage, canvas, ctx2d, hud, padEl, knob, music, toastEl, achEl, achT = 0, ovStart, ovPause, ovOver, ovQ;
   let W = 0, H = 0, dpr = 1, running = false, paused = false, over = false, last = 0, score = 0, lives = 0, diff = 'easy', opts = {};
   let started = false, saveTick = 0, hudStr = '', hudChipHTML = '', pointers = new Map(), toastT = 0, asking = false;
-  const profile = () => store.get('gt_profile', { points: 0, best: {}, played: {} });
+  // ONE GameTraq profile for every game: points balance, best per game, plays, recently played,
+  // a top-10 board per game and achievements. Lives on this device for phase 1 (cloud sync is a later phase).
+  const profile = () => Object.assign({ points: 0, best: {}, played: {}, recent: [], board: {}, ach: {} }, store.get('gt_profile', {}));
   const saveKey = () => 'gt_save_' + G.id;
+
+  // ---------- game clock ----------
+  // Root cause of the pause freezes (Checkers, Tic-Tac-DMV, Record Archer, In the Pocket): their CPU moves and
+  // next rounds were plain setTimeouts that gave up if the game was paused when they fired, so after Resume the
+  // game waited forever for a move that never came. GT.after() runs on the game's own clock instead: it stops
+  // while paused (or a bonus question is up) and fires on resume. A new game or a Resume clears the old ones.
+  let timers = [], timerId = 0;
+  function tickTimers(dt) {
+    if (!timers.length) return;
+    timers.forEach(t => t.left -= dt * 1000);
+    const due = timers.filter(t => t.left <= 0); timers = timers.filter(t => t.left > 0);
+    due.forEach(t => { try { t.fn(); } catch (e) { console.error(e); } });
+  }
+
+  // ---------- controllers (Gamepad API) ----------
+  // A Bluetooth/USB controller drives every game through the keys games already read:
+  // d-pad / left stick = arrow keys, A = Space, B = Enter, Start = pause / resume.
+  // On a menu, the d-pad moves between buttons and A presses one.
+  const PADMAP = [['ArrowLeft', (b, a) => b(14) || a(0) < -0.4], ['ArrowRight', (b, a) => b(15) || a(0) > 0.4],
+    ['ArrowUp', (b, a) => b(12) || a(1) < -0.5], ['ArrowDown', (b, a) => b(13) || a(1) > 0.5], [' ', b => b(0)], ['Enter', b => b(1)]];
+  const held = {}, rep = {};
+  function pollPad(dt) {
+    if (!navigator.getGamepads) return;
+    let gp = null; for (const g of navigator.getGamepads()) if (g && g.connected) { gp = g; break; }
+    if (!gp) return;
+    const b = i => !!(gp.buttons[i] && gp.buttons[i].pressed), a = i => gp.axes[i] || 0;
+    if (b(9) && !held.start) { paused ? unpause() : pause(); } held.start = b(9);
+    const ov = [ovQ, ovPause, ovOver, ovStart].find(o => o && !o.hidden);
+    if (ov) { // menus: d-pad moves focus, A presses
+      const btns = [...ov.querySelectorAll('button')].filter(x => x.offsetParent), i = btns.indexOf(document.activeElement);
+      const up = PADMAP[2][1](b, a), dn = PADMAP[3][1](b, a);
+      if (dn && !held.mdn && btns.length) btns[(i + 1) % btns.length].focus();
+      if (up && !held.mup && btns.length) btns[(i - 1 + btns.length) % btns.length].focus();
+      if (b(0) && !held.ma) { const t = i >= 0 ? btns[i] : (ov.querySelector('button.big') || btns[0]); t && t.click(); }
+      held.mdn = dn; held.mup = up; held.ma = b(0);
+      PADMAP.forEach(([k, on]) => held[k] = on(b, a)); // a button still down from the menu doesn't fire in-game
+      return;
+    }
+    held.ma = b(0);
+    if (!GT.running || !G.key) return;
+    PADMAP.forEach(([k, on]) => {
+      const now = on(b, a), ev = { key: k, preventDefault() { }, fromPad: true };
+      if (now && !held[k]) { G.key(k, true, ev); rep[k] = 0.18; }
+      else if (now) { if ((rep[k] -= dt) <= 0) { rep[k] = 0.05; G.key(k, true, ev); } } // held = key repeat
+      else if (held[k]) G.key(k, false, ev);
+      held[k] = now;
+    });
+  }
 
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 
@@ -189,13 +273,16 @@
 
   function frame(t) {
     const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    pollPad(dt);
     if (running && !paused && !over && !asking) {
+      tickTimers(dt);
       G.update && G.update(dt);
       saveTick += dt; if (saveTick > 2) { saveTick = 0; persist(); }
     }
     if (canvas && G.draw && started) { ctx2d.save(); G.draw(ctx2d, W, H, dt); ctx2d.restore(); }
     refreshHud();
     if (toastT > 0 && (toastT -= dt) <= 0) toastEl.hidden = true;
+    if (achT > 0 && (achT -= dt) <= 0) achEl.hidden = true;
     requestAnimationFrame(frame);
   }
 
@@ -242,14 +329,15 @@
   function begin(saved) {
     Audio.unlock();
     ovStart.hidden = true; ovOver.hidden = true; ovPause.hidden = true;
-    over = false; paused = false; root.classList.remove('gt-paused'); running = true; asking = false; started = true;
+    over = false; paused = false; root.classList.remove('gt-paused'); running = true; asking = false; started = true; timers = []; if (achEl) { achEl.hidden = true; achT = 0; }
     if (saved) { diff = saved.diff; opts = saved.opts || {}; score = saved.score || 0; lives = saved.lives; }
     else { score = 0; lives = G.lives || 0; store.del(saveKey()); }
+    if (padEl) padEl.hidden = false;
     layout();
     G.start(diff, opts, saved ? saved.state : null);
-    if (padEl) padEl.hidden = false;
     Audio.layers(G.layers0 || 4); if (!G.noMusic) Audio.start();
-    const p = profile(); p.played[G.id] = (p.played[G.id] || 0) + (saved ? 0 : 1); store.set('gt_profile', p);
+    const p = profile(); p.played[G.id] = (p.played[G.id] || 0) + (saved ? 0 : 1);
+    p.recent = [G.id, ...p.recent.filter(x => x !== G.id)].slice(0, 8); store.set('gt_profile', p);
     if (!saved && G.intro) GT.fact(G.intro, 4.5);
   }
 
@@ -267,14 +355,26 @@
   function gameOver(o = {}) {
     if (over) return; over = true; running = false; store.del(saveKey()); Audio.stop();
     Audio.sfx(o.win ? 'win' : 'die');
-    const p = profile(), prev = p.best[G.id] || 0, isBest = score > prev;
-    if (isBest) p.best[G.id] = score;
-    const earned = Math.max(0, Math.round(score / (G.pointsDiv || 10)));
-    p.points += earned; store.set('gt_profile', p);
+    // the shell records the result (called after any bonus question, so its points count too)
+    const record = () => {
+      const p = profile(), prev = p.best[G.id] || 0, isBest = score > prev;
+      if (isBest) p.best[G.id] = score;
+      const earned = Math.max(0, Math.round(score / (G.pointsDiv || 10)));
+      p.points += earned;
+      const at = Date.now(), list = (p.board[G.id] || []).concat({ s: score, d: diff, at }).sort((x, y) => y.s - x.s || x.at - y.at).slice(0, 10);
+      p.board[G.id] = list; store.set('gt_profile', p);
+      const name = G.title.replace(/<[^>]+>/g, ' ');
+      if (!p.ach['first:' + G.id]) GT.achieve('first:' + G.id, 'First finished game of ' + name, 25);
+      if (o.win) GT.achieve('win:' + G.id, 'Won ' + name, 100); // every game that can be won reports it the same way
+      return { p: profile(), prev, isBest, earned, rank: list.findIndex(r => r.at === at) };
+    };
     const show = () => {
+      const { p, prev, isBest, earned, rank } = record();
+      const rows = (p.board[G.id] || []).slice(0, 5).map((r, i) => `<li${i === rank ? ' class="me"' : ''}><span>${i + 1}</span><b>${r.s.toLocaleString()}</b><small>${r.d === 'hard' ? 'HARD' : 'EASY'}</small></li>`).join('');
       ovOver.innerHTML = `<img class="hrmf-mark" src="../assets/hrmf-logo.svg" alt="Home Rule Music &amp; Film"><div class="kicker">${esc(G.title.replace(/<[^>]+>/g, ' '))}</div><div class="ttl">${o.title || (o.win ? 'CLEARED!' : 'GAME OVER')}</div>
         ${o.msg ? `<div class="sub">${o.msg}</div>` : ''}<div class="score-big">${score.toLocaleString()}</div>
         <div class="sub">${isBest ? '<b style="color:#ffd23f">New best!</b> · ' : 'Best ' + Math.max(prev, score).toLocaleString() + ' · '}+${earned} GameTraq points · balance ${p.points.toLocaleString()}</div>
+        <div class="lb"><small>TOP SCORES · ON THIS PHONE</small><ol>${rows}</ol></div>
         <button class="big" type="button" data-act="again">▶ PLAY AGAIN</button><button class="big alt" type="button" data-act="menu">CHANGE LEVEL</button>
         <a class="note" href="/demo/gametraq" style="color:#fff">← GameTraq home</a>`;
       ovOver.hidden = false;
@@ -295,6 +395,19 @@
     loseLife() { if (!G.lives) return 1; lives--; Audio.sfx(lives > 0 ? 'bad' : 'die'); if (lives <= 0) { gameOver(); return 0; } return lives; },
     gainLife() { if (G.lives && lives < G.lives) lives++; },
     gameOver, pause,
+    CATALOG, profile,
+    // game clock: like setTimeout, but it waits while the game is paused and fires on resume
+    after(ms, fn) { const id = ++timerId; timers.push({ id, left: ms, fn }); return id; },
+    cancel(id) { timers = timers.filter(t => t.id !== id); },
+    // where the thumb pad starts (stage y), so a game can keep its player clear of it; H when there's no pad
+    get padTop() { if (!padEl || padEl.hidden || !stage) return H; const r = padEl.getBoundingClientRect(), s = stage.getBoundingClientRect(); return r.top - s.top; },
+    // achievements: every game reports into the one GameTraq profile; each is earned once, with a points bonus
+    achieve(key, label, pts = 50) {
+      const p = profile(); if (p.ach[key]) return false;
+      p.ach[key] = { label, at: Date.now() }; p.points += pts; store.set('gt_profile', p);
+      // its own pill, so a game's own message at the same moment doesn't cover it
+      if (achEl) { achEl.innerHTML = `<b>🏆 ${esc(label)}</b><span>+${pts} GameTraq points</span>`; achEl.hidden = false; achT = 2.8; } Audio.sfx('coin'); return true;
+    },
     fact(text, secs = 3.5, head = 'DID YOU KNOW?') { toastEl.innerHTML = `<b>${head}</b>${text}`; toastEl.hidden = false; toastT = secs; },
     // bonus question: pauses the game, resolves true/false
     ask(q) {
@@ -315,12 +428,15 @@
     },
     // test hooks: Playwright drives these to prove the full loop
     _test: {
-      state: () => ({ running, paused, over, score, lives, asking }),
+      state: () => ({ running, paused, over, score, lives, asking, timers: timers.length, track: Audio.track }),
+      audio: () => Audio.probe,
       kill() { if (G.lives) { lives = 1; GT.loseLife(); } else gameOver(); },
       leave() { persist(); location.reload(); }
     },
     boot(game) {
       G = game;
+      const ci = CATALOG.findIndex(c => c.id === G.id);
+      Audio.seed(ci >= 0 ? ci : [...G.id].reduce((h, ch) => h + ch.charCodeAt(0), 0)); // this game's song in the rotation
       document.title = (G.title.replace(/<[^>]+>/g, ' ') + ' — GameTraq');
       root = el('div'); root.id = 'gt'; document.body.appendChild(root);
       // Home Rule Festival + sponsor banner: one slim rotating strip at the very top of every game
@@ -339,6 +455,7 @@
       const back = el('button', 'bbtn', '←'); back.type = 'button'; back.setAttribute('aria-label', 'Back to GameTraq home'); root.appendChild(back);
       back.addEventListener('click', e => { e.stopPropagation(); persist(); location.href = '/demo/gametraq'; });
       toastEl = el('div', 'toast'); toastEl.hidden = true; root.appendChild(toastEl);
+      achEl = el('div', 'achp'); achEl.hidden = true; achEl.setAttribute('role', 'status'); root.appendChild(achEl);
       if (G.pad === 'steer' || G.pad === 'jump') {
         padEl = el('div', 'pad', G.padLabel || (G.pad === 'jump' ? 'TAP TO JUMP' : 'DRAG TO STEER'));
         knob = el('div', 'knob'); knob.style.opacity = 0; padEl.appendChild(knob); padEl.hidden = true; root.appendChild(padEl);
@@ -403,7 +520,11 @@
       document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
       window.addEventListener('pagehide', persist);
       window.addEventListener('resize', () => { layout(); if (hud) fitHud(); });
+      window.addEventListener('gamepadconnected', () => GT.fact('Controller connected. D-pad or stick to move, A to act, Start to pause.', 3, '🎮 CONTROLLER'));
       layout(); buildStart(); requestAnimationFrame(frame);
+      // Recently Played on the library opens a game with ?resume=1: drop straight back into the saved spot,
+      // held on the pause card — the KEEP PLAYING tap is what starts the music (browsers need a tap first).
+      if (/[?&]resume=1/.test(location.search)) { const s = store.get(saveKey(), null); if (s && s.state) { begin(s); pause(); } }
     }
   };
 

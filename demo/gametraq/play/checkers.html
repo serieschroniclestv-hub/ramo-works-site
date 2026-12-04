@@ -53,7 +53,7 @@ async function youMove(m) {
     const more = moves(st.b, 1).filter(n => n[0] === m[1] && n[2] >= 0);
     if (more.length) { sel = m[1]; return; }
   }
-  if (!end()) { busy = true; setTimeout(cpu, 550); }
+  if (!end()) { busy = true; GT.after(550, cpu); }
 }
 function cpu() {
   if (!GT.running) { busy = false; return; }
@@ -65,7 +65,7 @@ function cpu() {
     m = ms.sort((a, b) => score(b) - score(a))[0];
   } else m = GT.pick(ms);
   apply(st.b, m); GT.sfx(m[2] >= 0 ? 'bad' : 'tap');
-  if (m[2] >= 0) { let more = moves(st.b, 2).filter(n => n[0] === m[1] && n[2] >= 0); if (more.length) { setTimeout(() => { apply(st.b, more[0]); busy = false; end(); }, 450); return; } }
+  if (m[2] >= 0) { let more = moves(st.b, 2).filter(n => n[0] === m[1] && n[2] >= 0); if (more.length) { GT.after(450, () => { apply(st.b, more[0]); busy = false; end(); }); return; } }
   busy = false; end();
 }
 function end() {

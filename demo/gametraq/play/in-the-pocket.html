@@ -31,14 +31,14 @@ function flash(i, ms = 260) {
 }
 function playSeq() {
   showing = true; st.pos = 0; render();
-  timers.forEach(clearTimeout); timers = [];
+  timers.forEach(GT.cancel); timers = [];
   const gap = Math.max(260, (GT.hard ? 420 : 560) - st.seq.length * 12);
-  st.seq.forEach((p, k) => timers.push(setTimeout(() => flash(p), 700 + k * gap)));
-  timers.push(setTimeout(() => { showing = false; render(); }, 700 + st.seq.length * gap));
+  st.seq.forEach((p, k) => timers.push(GT.after(700 + k * gap, () => flash(p))));
+  timers.push(GT.after(700 + st.seq.length * gap, () => { showing = false; render(); }));
 }
 function grow() {
   st.seq.push(Math.random() * 4 | 0);
-  if (st.seq.length > 1 && (st.seq.length - 1) % 3 === 0) { st.stage++; GT.fact('New act on stage — keep the pocket going.', 2, 'HOME RULE MUSIC FESTIVAL'); }
+  if (st.seq.length > 1 && (st.seq.length - 1) % 3 === 0) { st.stage++; GT.fact('New act on stage — keep the pocket going.', 2, 'HOME RULE MUSIC FESTIVAL'); GT.achieve('in-the-pocket:act' + Math.min(st.stage, 3), 'Brought act ' + (Math.min(st.stage, 3) + 1) + ' on stage', 50); }
   playSeq();
 }
 function hit(i) {
@@ -46,10 +46,10 @@ function hit(i) {
   flash(i, 150);
   if (st.seq[st.pos] === i) {
     st.pos++;
-    if (st.pos === st.seq.length) { GT.add(st.seq.length * (GT.hard ? 20 : 10)); GT.sfx('point'); showing = true; setTimeout(() => GT.running && grow(), 650); }
+    if (st.pos === st.seq.length) { GT.add(st.seq.length * (GT.hard ? 20 : 10)); GT.sfx('point'); showing = true; GT.after(650, grow); }
   } else {
     showing = true;
-    if (GT.loseLife() > 0) setTimeout(() => GT.running && playSeq(), 900);
+    if (GT.loseLife() > 0) GT.after(900, playSeq);
   }
 }
 GT.boot({

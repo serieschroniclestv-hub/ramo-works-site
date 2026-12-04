@@ -1,6 +1,6 @@
 # GameTraq music (Omar's tracks)
 
-`play/gt.js` plays these songs low in the background, shuffled, one after another. The player shows the **song name only**, credited **Various Artists**. Music and effects each have their own volume under the ♪ button.
+`play/gt.js` plays these songs low in the background (25% to start). The playlist rotates across the library: each game opens on its own song (by its place in `GT.CATALOG`), then rolls to the next one. The player shows the **song name only**, credited **Various Artists**. Music and effects each have their own volume under the ♪ button.
 
 | File | Song (as shown in the player) |
 |---|---|

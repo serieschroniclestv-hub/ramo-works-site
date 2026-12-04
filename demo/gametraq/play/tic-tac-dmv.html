@@ -47,10 +47,10 @@ function play(i) {
     else GT.add(100);
     const msg = w[0] === 'draw' ? 'Draw!' : (w[0] === 'S' ? 'Stars' : 'Stripes') + ' take round ' + st.round;
     GT.fact(msg, 1.6, 'ROUND ' + st.round);
-    setTimeout(nextRound, 1500); return;
+    GT.after(1500, nextRound); return;
   }
   st.turn = st.turn === 'S' ? 'B' : 'S'; render();
-  if (st.turn === 'B' && GT.opts.mode !== 'pass') setTimeout(() => GT.running && cpuMove(), 550);
+  if (st.turn === 'B' && GT.opts.mode !== 'pass') GT.after(550, cpuMove);
 }
 function nextRound() {
   if (st.wins.S >= 2 || st.wins.B >= 2 || st.round >= 3) {
@@ -62,7 +62,7 @@ function nextRound() {
     return;
   }
   st.round++; st.b = Array(9).fill(''); st.done = false; st.turn = st.round % 2 ? 'S' : 'B'; render();
-  if (st.turn === 'B' && GT.opts.mode !== 'pass') setTimeout(() => GT.running && cpuMove(), 650);
+  if (st.turn === 'B' && GT.opts.mode !== 'pass') GT.after(650, cpuMove);
 }
 GT.boot({
   id: 'tic-tac-dmv', hudChip: true, title: 'Tic-Tac-<br>DMV', kicker: 'GameTraq · stars vs stripes', canvas: false, bg: 'assets/capitol-night-2.jpg',
@@ -78,7 +78,7 @@ GT.boot({
     st = saved || { b: Array(9).fill(''), turn: 'S', round: 1, wins: { S: 0, B: 0 }, done: false };
     st.done = false; if (winner(st.b)) { st.b = Array(9).fill(''); }
     render();
-    if (st.turn === 'B' && GT.opts.mode !== 'pass') setTimeout(cpuMove, 600);
+    if (st.turn === 'B' && GT.opts.mode !== 'pass') GT.after(600, cpuMove);
   },
   hud: () => [['ROUND', Math.min(3, st.round) + '/3']],
   save: () => st

@@ -1,0 +1,176 @@
+[
+ {
+  "game": "street-racer",
+  "what": "music starts on the Play tap",
+  "pass": true,
+  "note": "\"SnicketRock-Lemonity\" playing=true vol=0.25"
+ },
+ {
+  "game": "street-racer",
+  "what": "car sits clear of the thumb pad",
+  "pass": true,
+  "note": "pad top 680px"
+ },
+ {
+  "game": "street-racer",
+  "what": "thumb pad steers the car (right, then left)",
+  "pass": true,
+  "note": "x 195 → 354 → 108"
+ },
+ {
+  "game": "street-racer",
+  "what": "Bluetooth/USB controller d-pad steers (simulated Gamepad API)",
+  "pass": true,
+  "note": "x 108 → 279"
+ },
+ {
+  "game": "street-racer",
+  "what": "BEST readout clear of the ♪ button",
+  "pass": true,
+  "note": "BEST right edge 336px, ♪ starts 346px"
+ },
+ {
+  "game": "street-racer",
+  "what": "tap the score = pause, music stops",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "game": "street-racer",
+  "what": "KEEP PLAYING resumes with music",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "game": "street-racer",
+  "what": "music slider 0 + effects 0 = fully silent",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "game": "library",
+  "what": "Recently Played shows Street Racer with RESUME",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "game": "street-racer",
+  "what": "Recently Played tap lands on the saved spot (paused, same score)",
+  "pass": true,
+  "note": "score 2400 → 2400"
+ },
+ {
+  "game": "street-racer",
+  "what": "KEEP PLAYING from the library card starts play + music",
+  "pass": true,
+  "note": "\"SnicketRock-Lemonity\""
+ },
+ {
+  "game": "street-racer",
+  "what": "game over shows top scores + points",
+  "pass": true,
+  "note": "1 row(s)"
+ },
+ {
+  "game": "street-racer",
+  "what": "landscape: pad docks to the side, road full-height",
+  "pass": true,
+  "note": "pad left 657px of 844"
+ },
+ {
+  "game": "breakout",
+  "what": "music starts on the Play tap",
+  "pass": true,
+  "note": "\"FairyTales\""
+ },
+ {
+  "game": "breakout",
+  "what": "slider: paddle follows the finger 1:1",
+  "pass": true,
+  "note": "paddle 330 then 60"
+ },
+ {
+  "game": "breakout",
+  "what": "tap serves, ball in play, bricks breaking",
+  "pass": true,
+  "note": "score 10"
+ },
+ {
+  "game": "breakout",
+  "what": "controller d-pad moves the paddle (simulated Gamepad API)",
+  "pass": true,
+  "note": "paddle 60 → 260"
+ },
+ {
+  "game": "breakout",
+  "what": "wall cleared → achievement saved to the GameTraq profile and shown",
+  "pass": true,
+  "note": "🏆 Cleared wall 1+50 GameTraq points"
+ },
+ {
+  "game": "breakout",
+  "what": "leave + Resume keeps the spot and score",
+  "pass": true,
+  "note": "670 → 670"
+ },
+ {
+  "game": "monument-skies",
+  "what": "music starts on the Play tap",
+  "pass": true,
+  "note": "\"ADHDing\""
+ },
+ {
+  "game": "monument-skies",
+  "what": "no thumb pad (touch game)",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "game": "monument-skies",
+  "what": "drag on the sky moves the launcher, holding fires",
+  "pass": true,
+  "note": "x 320 → 70, 3 shot(s) in the air"
+ },
+ {
+  "game": "monument-skies",
+  "what": "saucers shot down for points",
+  "pass": true,
+  "note": "score 90"
+ },
+ {
+  "game": "monument-skies",
+  "what": "two-finger tap = pause",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "game": "monument-skies",
+  "what": "controller Start resumes (simulated Gamepad API)",
+  "pass": true,
+  "note": ""
+ },
+ {
+  "game": "music",
+  "what": "each game opens on its own song from the rotation (its place in the library)",
+  "pass": true,
+  "note": "{\"street-racer\":\"SnicketRock-Lemonity\",\"breakout\":\"FairyTales\",\"monument-skies\":\"ADHDing\"}"
+ },
+ {
+  "game": "tic-tac-dmv",
+  "what": "pause mid-CPU-turn, resume → CPU still moves (was a freeze)",
+  "pass": true,
+  "note": "CPU stripes on board: while paused 0, after resume 1"
+ },
+ {
+  "game": "in-the-pocket",
+  "what": "finish a pattern, pause before the next round, resume → next round plays (was a freeze)",
+  "pass": true,
+  "note": "round 2: \"Your turn — play it back\""
+ },
+ {
+  "game": "all",
+  "what": "no page errors",
+  "pass": true,
+  "note": ""
+ }
+]

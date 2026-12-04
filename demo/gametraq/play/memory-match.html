@@ -91,7 +91,7 @@ function flip(i, el) {
     }
   } else {
     lock = true; st.miss++; GT.sfx('bad');
-    setTimeout(() => { board.querySelectorAll('.card.up').forEach(c => { if (!st.done.includes(+c.dataset.i)) c.classList.remove('up'); }); open = []; lock = false; }, 750);
+    GT.after(750, () => { board.querySelectorAll('.card.up').forEach(c => { if (!st.done.includes(+c.dataset.i)) c.classList.remove('up'); }); open = []; lock = false; });
   }
 }
 </script></body></html>

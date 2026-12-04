@@ -44,12 +44,12 @@ function place(t, gx, gy) {
   if (lines) {
     rows.forEach(r => { for (let j = 0; j < N; j++) st.grid[r * N + j] = -1; flash.push({ r, t: 1, p: st.partner % PARTNERS.length }); st.partner++; });
     cols.forEach(cc => { for (let j = 0; j < N; j++) st.grid[j * N + cc] = -1; flash.push({ c: cc, t: 1, p: st.partner % PARTNERS.length }); st.partner++; });
-    GT.add(lines * 80 * lines); st.lines += lines; GT.sfx('point');
+    GT.add(lines * 80 * lines); st.lines += lines; GT.sfx('point'); if (st.lines >= 10) GT.achieve('build-the-block:lines10', 'Cleared 10 lines on the block', 50);
     GT.fact('Thanks to ' + PARTNERS[(st.partner - 1) % PARTNERS.length].name + ' for supporting DC culture.', 2.2, 'BLOCK CLEARED');
-    if (lines >= 2) setTimeout(() => GT.running && GT.ask({ head: 'DOUBLE CLEAR BONUS', pts: GT.hard ? 200 : 100, ...GT.pick(Q) }), 400);
+    if (lines >= 2) GT.after(400, () => GT.ask({ head: 'DOUBLE CLEAR BONUS', pts: GT.hard ? 200 : 100, ...GT.pick(Q) }));
   }
   if (st.tray.every(x => !x)) newTray();
-  if (!st.tray.some(p => p && anyFit(p.s))) setTimeout(() => GT.gameOver({ title: 'BLOCK IS FULL', msg: `${st.lines} lines cleared` }), 500);
+  if (!st.tray.some(p => p && anyFit(p.s))) GT.after(500, () => GT.gameOver({ title: 'BLOCK IS FULL', msg: `${st.lines} lines cleared` }));
 }
 function drawPiece(c, s, col, cx, cy, size, alpha = 1) {
   const cells = SHAPES[s], w = Math.max(...cells.map(p => p[0])) + 1, h = Math.max(...cells.map(p => p[1])) + 1;

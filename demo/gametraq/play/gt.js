@@ -19,15 +19,15 @@
   // Two buses with their own volume: music (tracks, or the stand-in beat while a track file is missing)
   // and effects (built in code, no files). Effects play over the music; big hits dip the music for a second.
   // The player shows the SONG NAME ONLY, credited "Various Artists" (Omar's rule) — never an artist name.
-  // Track files live in demo/gametraq/assets/music/ (see the README there); on: false skips a song. LoveOnMe is excluded by Omar.
+  // Track files live in demo/gametraq/play/assets/music/ (see demo/gametraq/assets/music/README.md); on: false skips a song. LoveOnMe is excluded by Omar.
   const TRACKS = [
-    { title: 'Looking at Me (Remix)', src: '../assets/music/looking-at-me-remix.mp3', on: true },
-    { title: 'FairyTales', src: '../assets/music/fairytales.mp3', on: true },
-    { title: 'Supposed To', src: '../assets/music/supposed-to.mp3', on: true },
-    { title: 'Ready / Stay for the Story', src: '../assets/music/ready-stay-for-the-story.mp3', on: true },
-    { title: 'SnicketRock-Lemonity', src: '../assets/music/snicketrock-lemonity.mp3', on: true },
-    { title: 'ADHDing', src: '../assets/music/adhd-ing.mp3', on: true },
-    { title: 'Choose Me', src: '../assets/music/choose-me.mp3', on: true }
+    { title: 'Looking at Me (Remix)', src: 'assets/music/looking-at-me-remix.mp3', on: true },
+    { title: 'FairyTales', src: 'assets/music/fairytales.mp3', on: true },
+    { title: 'Supposed To', src: 'assets/music/supposed-to.mp3', on: true },
+    { title: 'Ready / Stay for the Story', src: 'assets/music/ready-stay-for-the-story.mp3', on: true },
+    { title: 'SnicketRock-Lemonity', src: 'assets/music/snicketrock-lemonity.mp3', on: true },
+    { title: 'ADHDing', src: 'assets/music/adhd-ing.mp3', on: true },
+    { title: 'Choose Me', src: 'assets/music/choose-me.mp3', on: true }
   ];
   const Audio = (() => {
     let ac = null, master = null, musicBus = null, duckBus = null, sfxBus = null, timer = null, step = 0, next = 0, layers = 4;

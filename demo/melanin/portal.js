@@ -11,7 +11,7 @@ $('greeting').textContent='Hi, '+profile.firstName+'.';
 for (const id of ['website','store','numbers','email','requests']) {
   const b=button(titles[id],()=>open(id));const arrow=node('span','↗');arrow.setAttribute('aria-hidden','true');b.append(arrow);$('tools').append(b)
 }
-function open(id){location.hash=id}
+function open(id){const menu=$('workspace-menu');if(menu)menu.open=false;location.hash=id}
 function connectCard(parent,id) {
   const c=api.connections().find(c=>c.id===id);
   if (!c) return;
@@ -168,4 +168,4 @@ $('talk').onclick=()=>{
   recognition.onend=()=>{listening=false;$('talk').textContent='Talk';if($('voice').textContent==='Listening…')$('voice').textContent='Listening ended.'};
   try{recognition.start();listening=true;$('talk').textContent='Stop listening';$('voice').textContent='Listening…'}catch{$('voice').textContent='Voice input could not start.'}
 };
-window.addEventListener('hashchange',render);render();
+window.addEventListener('hashchange',()=>{const menu=$('workspace-menu');if(menu)menu.open=false;render()});render();

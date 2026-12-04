@@ -325,6 +325,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     $('#tname').textContent = tb.name;
     $('#tsub').textContent = `Blinds ${fmt(tb.sb)} / ${fmt(tb.bb)}, ${players.length} of 9 seated`;
     show('table');
+    render();
     later(nextHand, 350);
   }
 
@@ -432,7 +433,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       hist.unshift({ at: Date.now(), table: cfg.name, net: r.net[0], words: T.board.length ? H.describe(H.evaluate(me.hole.concat(T.board))) : holeWords(me.hole), folded: me.folded });
       store.set('ush_hands', hist.slice(0, 25));
     }
-    countdown(youWon && !r.showdown ? 5 : 4);
+    countdown(youWon && !r.showdown && dealtIn ? 8 : 4);
   }
   function countdown(n) {
     result.left = n; render();
@@ -548,8 +549,8 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
       if (result.youWon > 0 && !result.showdown && me.hole.length) {
         if (!choiceMade) {
           box.innerHTML = '<button class="b-fold" id="showc">Show cards</button><button class="b-fold b-ghost" id="hidec">Keep hidden</button>';
-          $('#showc').onclick = () => { choiceMade = 'shown'; toast(`You showed ${handWords(me, T.board)}.`); renderActions(); };
-          $('#hidec').onclick = () => { choiceMade = 'hidden'; toast('Kept secret.'); renderActions(); };
+          $('#showc').onclick = () => { choiceMade = 'shown'; result.left = Math.min(result.left, 3); toast(`You showed ${handWords(me, T.board)}.`); renderActions(); };
+          $('#hidec').onclick = () => { choiceMade = 'hidden'; result.left = Math.min(result.left, 3); toast('Kept secret.'); renderActions(); };
           choice.textContent = `Your choice: show your ${handWords(me, T.board).replace(/^an? /, '')} or keep it secret. Next hand in ${result.left}.`;
           return;
         }

@@ -295,7 +295,12 @@ test('bots play 300 full hands without breaking the chip count or the rules', ()
     while (t.street !== 'done') {
       const i = t.toAct;
       assert.ok(i >= 0 && H.canAct(t.players[i]), 'someone must be able to act');
-      H.act(t, i, H.botDecide(t, i, styles[i % 3], rand));
+      const d = H.botDecide(t, i, styles[i % 3], rand);
+      if (d.type === 'raise') {
+        const L = H.legal(t, i);
+        assert.ok(d.to % 25 === 0 || d.to === L.maxRaiseTo || d.to === L.minRaiseTo, 'bots raise in round numbers, got ' + d.to);
+      }
+      H.act(t, i, d);
       assert.ok(++guard < 200, 'betting must end');
     }
     const end = t.players.reduce((s, p) => s + p.stack, 0);

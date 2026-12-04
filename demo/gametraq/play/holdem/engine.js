@@ -350,6 +350,13 @@
   }
 
   // style: { tight 0..1, aggro 0..1, bluff 0..1 }. Returns an action for act().
+  // bots bet round numbers (a multiple of the small blind) unless going all in
+  function roundTo(L, to, unit) {
+    if (to >= L.maxRaiseTo) return L.maxRaiseTo;
+    const r = Math.round(to / unit) * unit;
+    return Math.min(L.maxRaiseTo, Math.max(L.minRaiseTo, r));
+  }
+
   function botDecide(t, i, style, rand) {
     rand = rand || Math.random;
     style = style || { tight: 0.5, aggro: 0.5, bluff: 0.1 };
@@ -376,10 +383,10 @@
       const share = strength > 0.85 ? (rand() < 0.3 ? 1 : 0.75) : (rand() < 0.5 ? 0.5 : 0.34);
       let to = potRaiseTo(t, i, share);
       if (t.board.length === 0 && L.currentBet <= bb) to = Math.max(to, Math.min(L.maxRaiseTo, bb * (2 + Math.round(rand() * 2))));
-      return { type: 'raise', to };
+      return { type: 'raise', to: roundTo(L, to, t.sb) };
     }
     if (L.canCheck) {
-      if (L.canRaise && t.board.length > 0 && rand() < style.bluff * 0.5) return { type: 'raise', to: potRaiseTo(t, i, 0.34) };
+      if (L.canRaise && t.board.length > 0 && rand() < style.bluff * 0.5) return { type: 'raise', to: roundTo(L, potRaiseTo(t, i, 0.34), t.sb) };
       return { type: 'check' };
     }
     if (strength >= callBar && !(big && strength < 0.55)) return { type: 'call' };

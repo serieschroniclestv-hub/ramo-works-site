@@ -28,14 +28,14 @@ function spawn() {
   st.gap = GT.rand(.55, 1.2) * (GT.hard ? .75 : 1) * Math.max(.55, 1 - lvl * .06);
 }
 GT.boot({
-  id: 'street-racer', title: 'DC Street<br>Racer', kicker: 'GameTraq · drive around DC', bg: 'assets/fourteenth-retail.jpg', lives: 3, twoFingerPause: false, pad: 'steer', padDock: 'side', padLabel: 'DRAG TO STEER · FLICK UP TO HOP',
+  id: 'street-racer', title: 'DC Street<br>Racer', kicker: 'GameTraq · drive around DC', bg: 'assets/fourteenth-retail.jpg', lives: 3, twoFingerPause: false, pad: 'steer', padLabel: 'DRAG TO STEER · FLICK UP TO HOP',
   sub: 'Your car flings HR records by itself. You steer. Rivals fire back.',
   goal: 'Drive each stretch to unlock the next DC street. Knock out rival rides, fill potholes — and don\'t hit everyday drivers.',
   how: ['Drag your thumb left or right on the pad to steer (or hold the left / right side of the road). Flick up on the pad to hop.', 'Records fire automatically at whatever is ahead of you — they heat up if you spray nonstop.', 'From the 2nd stretch, rivals fire back: a red ring shows where it lands. Steer out or swipe up to hop.', 'Green cars are everyday drivers — don\'t hit or shoot them. 3 hits and you\'re out.'],
   easy: 'Slower traffic', hard: 'Rush hour',
   start(diff, opts, saved) {
     steer = 0; padSteer = 0; padY0 = null; ptrs.clear(); GT.sfx('engine');
-    if (saved) { st = saved; return; }
+    if (saved) { st = saved; st.inv = Math.max(st.inv || 0, 1.5); return; } // safe window on resume
     const map = GT.store.get('gt_racer_map', 0);
     st = { stretch: Math.min(map, 6), d: 0, base: 0, sp: diff === 'hard' ? 320 : 260, x: GT.W / 2, obs: [], recs: [], shots: [], gap: 1, heat: 0, over: 0, cd: 0, spread: 0, hop: 0, inv: 0, t: 0, bonus: 0 };
     GT.fact('Drive ' + STRETCHES[st.stretch].name + '. Records fire on their own — just steer.', 3, 'STRETCH ' + (st.stretch + 1) + ' OF 7');

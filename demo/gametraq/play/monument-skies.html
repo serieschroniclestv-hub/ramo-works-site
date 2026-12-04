@@ -34,7 +34,7 @@ GT.boot({
   easy: 'Slower saucers', hard: 'Faster saucers, more shots',
   start(diff, opts, saved) {
     tx = null; tp = null;
-    if (saved) st = saved; else { st = { x: GT.W / 2, wave: 0, shots: [], bombs: [], cd: 0, hold: false, iv: 0, boom: [] }; wave(); }
+    if (saved) { st = saved; st.iv = Math.max(st.iv || 0, 1.5); } else { st = { x: GT.W / 2, wave: 0, shots: [], bombs: [], cd: 0, hold: false, iv: 0, boom: [] }; wave(); }
   },
   // touch: one finger on the board steers and fires; a second finger is the shell's two-finger pause
   down(x, y, e) { if (tp != null) return; tp = e.pointerId; tx = x; st.hold = true; }, move(x, y, e) { if (e.pointerId === tp) tx = x; }, up(x, y, e) { if (e.pointerId !== tp) return; tp = null; tx = null; st.hold = false; },

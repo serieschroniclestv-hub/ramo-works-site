@@ -56,11 +56,10 @@ function answer(k, btn) {
   root.querySelectorAll('.a button').forEach(b => { if (+b.dataset.k === st.qs[st.i][2]) b.classList.add('right'); });
   root.querySelector('.pts').textContent = ok ? `+${pts} · speed bonus` : (btn ? 'Not quite' : 'Time!');
   if (ok) { GT.add(pts); st.right++; GT.sfx('point'); } else GT.sfx('bad');
-  setTimeout(() => {
-    if (!GT.running && !GT._test.state().paused) return;
+  GT.after(1100, () => {
     st.i++; st.t = 0;
     if (st.i >= 10) GT.gameOver({ win: st.right >= 6, title: st.right >= 6 ? 'LAST CALL!' : 'TAB CLOSED', msg: `${st.right} of 10 right` }); else render();
-  }, 1100);
+  });
 }
 GT.boot({
   id: 'bar-trivia', hudChip: true, title: 'DC Bar<br>Trivia', kicker: 'GameTraq · trivia night', canvas: false, bg: 'assets/fourteenth-retail.jpg',

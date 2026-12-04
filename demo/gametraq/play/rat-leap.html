@@ -91,19 +91,21 @@ function spawnScenery() {
   st.gap = GT.rand(.9, 1.8) * Math.max(.55, 1 - L * .07) * (280 / st.sp) + .35;
 }
 GT.boot({
-  id: 'rat-leap', title: 'Rat<br>Leap', kicker: 'GameTraq · runner', bg: 'assets/rowhouses.jpg', lives: 3, pad: 'jump', padLabel: 'TAP TO JUMP',
+  id: 'rat-leap', title: 'Rat<br>Leap', kicker: 'GameTraq · runner', bg: 'assets/rowhouses.jpg', lives: 3,
   sub: 'Run the block. The rats are coming out.',
   goal: 'Run as far as you can. Rats come out of storm drains, trash cans and basement vents — jump them.',
-  how: ['Tap the pad (or anywhere) to jump. On Easy, tap again in the air for a second hop.', 'Rats scurry toward you. Some leap out of trash cans. Later they come in packs.', 'Touch a rat and you lose a heart. You have 3. Distance is your score.'],
+  how: ['Tap anywhere to jump. On Easy, tap again in the air for a second hop.', 'Rats scurry toward you. Some leap out of trash cans. Later they come in packs.', 'Touch a rat and you lose a heart. You have 3. Distance is your score.'],
   easy: 'Double jump on', hard: 'Single jump, faster rats',
   start(diff, opts, saved) {
+    // resuming from a save: a short safe window (the same flash as after a hit) so a rat that was right on you can't hit before you can react
+    if (saved) saved.p.inv = Math.max(saved.p.inv || 0, 1.5);
     st = saved || { d: 0, sp: diff === 'hard' ? 290 : 240, rats: [], scen: [], gap: 1, p: { y: 0, vy: 0, dbl: diff !== 'hard', used: false, inv: 0 }, t: 0, bonus: 0, lvl: 1 };
   },
   padDown: jump, down: jump, key(k, d) { if (d && (k === ' ' || k === 'ArrowUp')) jump(); },
   update(dt) {
     st.t += dt; st.d += st.sp * dt; st.sp += dt * (GT.hard ? 5 : 3.5);
     const L = level(), px = GT.W * .25, mv = st.sp * dt;
-    if (L > st.lvl) { st.lvl = L; GT.fact(FACTS[(L - 2) % FACTS.length], 3, 'BLOCK ' + L + ' · RATS GET BOLDER'); }
+    if (L > st.lvl) { st.lvl = L; GT.fact(FACTS[(L - 2) % FACTS.length], 3, 'BLOCK ' + L + ' · RATS GET BOLDER'); GT.achieve('rat-leap:block' + Math.min(L, 5), 'Ran to block ' + Math.min(L, 5), 50); }
     GT.setScore(Math.floor(st.d / 10) + st.bonus);
     const p = st.p; p.vy -= 1700 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.vy = 0; p.used = false; }
     p.inv = Math.max(0, p.inv - dt);

@@ -39,16 +39,16 @@ function hop(dc, dr) {
   if (nr === 9) {
     if (st.spots.includes(nc)) { GT.sfx('bad'); p.r = 8; return; }
     st.spots.push(nc); GT.add(100 + Math.round(st.timer) * 5); GT.sfx('point'); st.best = 0;
-    if (st.spots.length === 5) { st.lvl++; st.spots = []; GT.add(500); GT.fact(XINGS[st.lvl % 4].fact, 3, 'NEXT CROSSING · ' + XINGS[st.lvl % 4].name.toUpperCase()); seed(); }
+    if (st.spots.length === 5) { st.lvl++; st.spots = []; GT.add(500); GT.achieve('cross-mass:crossing' + Math.min(st.lvl, 4), st.lvl >= 4 ? 'Crossed all 4 DC crossings' : 'Cleared crossing ' + st.lvl, 50); GT.fact(XINGS[st.lvl % 4].fact, 3, 'NEXT CROSSING · ' + XINGS[st.lvl % 4].name.toUpperCase()); seed(); }
     reset();
   }
 }
 let sw = null;
 GT.boot({
-  id: 'cross-mass', title: 'Cross<br>Mass', kicker: 'GameTraq · street crossing', bg: 'assets/mass-2501.jpg', lives: 3, pad: 'steer', padLabel: 'TAP = HOP UP · SWIPE TO HOP ANY WAY',
+  id: 'cross-mass', title: 'Cross<br>Mass', kicker: 'GameTraq · street crossing', bg: 'assets/mass-2501.jpg', lives: 3,
   sub: 'Cross four real DC streets. Watch the Metrobus.',
   goal: 'Get across to all 5 bus-stop spots on each street, then move on to the next crossing.',
-  how: ['Tap the pad to hop forward. Swipe left, right or down to hop that way.', 'Dodge Metrobuses, Circulators, cars and bikes. Rest on the median.', 'Each street has 5 safe spots at the top. Fill them all to move on.'],
+  how: ['Tap the street to hop forward. Swipe left, right or down to hop that way.', 'Dodge Metrobuses, Circulators, cars and bikes. Rest on the median.', 'Each street has 5 safe spots at the top. Fill them all to move on.'],
   easy: 'Slower traffic, more time', hard: 'Faster traffic, less time',
   options: [{ key: 'who', label: 'PLAY AS', choices: [{ v: 'rat', label: 'THE RAT', desc: 'Small and quick' }, { v: 'person', label: 'A PERSON', desc: 'Walk the crosswalk' }] }],
   start(diff, opts, saved) {

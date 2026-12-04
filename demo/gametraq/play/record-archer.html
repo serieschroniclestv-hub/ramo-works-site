@@ -32,7 +32,7 @@ function land(a) {
 function endRound() {
   if (!GT.running) return;
   if (st.rscore >= need()) {
-    st.round++; GT.add(200); newRound();
+    st.round++; GT.add(200); newRound(); GT.achieve('record-archer:round' + Math.min(st.round, 5), 'Reached round ' + Math.min(st.round, 5), 50);
     GT.fact('NOW ON STAGE' + (ARTISTS[(st.round - 1) % ARTISTS.length] ? ' · ' + ARTISTS[(st.round - 1) % ARTISTS.length] : '') + ' — a new act, a new target. Watch the wind.', 3, 'HOME RULE MUSIC FESTIVAL · ROUND ' + st.round);
   } else GT.gameOver({ title: 'SET\'S OVER', msg: `Round ${st.round}: ${st.rscore} of ${need()} needed` });
 }

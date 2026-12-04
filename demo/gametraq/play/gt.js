@@ -27,19 +27,19 @@
     { id: 'word-hunt', name: 'Word Hunt', sub: 'DC words', img: 'fourteenth-u', shelf: 'Tap & think', controls: 'tap' },
     { id: 'bar-trivia', name: 'DC Bar Trivia', sub: '10 questions, fast', img: 'fourteenth-retail', shelf: 'Tap & think', controls: 'tap' },
     { id: 'sign-match', name: 'DMV Sign Match', sub: 'Clear the stack', img: 'penn-11th', shelf: 'Tap & think', controls: 'tap' },
-    { id: 'build-the-block', name: 'Build the Block', sub: 'Presented by Ledo Pizza', img: 'rowhouses', shelf: 'Tap & think', controls: 'tap' },
+    { id: 'build-the-block', name: 'Build the Block', sub: 'Presented by Ledo Pizza', img: 'rowhouses', shelf: 'Tap & think', controls: 'touch' },
     { id: 'checkers', name: 'Park Table Checkers', sub: 'Every square a neighborhood', img: 'sheridan', shelf: 'Tap & think', controls: 'tap' },
     { id: 'in-the-pocket', name: 'In the Pocket', sub: 'Go-go drum patterns', img: 'stage-band', shelf: 'Tap & think', controls: 'tap' },
     { id: 'breakout', name: 'Go-Go Breakout', sub: 'Break the sponsor wall', img: 'stage-band', shelf: 'Action', controls: 'slider' },
-    { id: 'rat-leap', name: 'Rat Leap', sub: 'Jump the alley rats', img: 'rowhouses', shelf: 'Action', controls: 'pad' },
+    { id: 'rat-leap', name: 'Rat Leap', sub: 'Jump the alley rats', img: 'rowhouses', shelf: 'Action', controls: 'tap' },
     { id: 'cross-mass', name: 'Cross Mass', sub: 'Four real DC crossings', img: 'mass-2501', shelf: 'Action', controls: 'touch' },
-    { id: 'langley-launch', name: 'Langley Launch', sub: 'NASA Langley · Hidden Figures', img: 'nasa-langley', shelf: 'Action', controls: 'touch' },
+    { id: 'langley-launch', name: 'Langley Launch', sub: 'NASA Langley · Hidden Figures', img: 'nasa-langley', shelf: 'Action', controls: 'pad' },
     { id: 'monument-skies', name: 'Monument Skies', sub: 'Saucers over the Mall', img: 'monument-night', shelf: 'Action', controls: 'touch' },
     { id: 'record-archer', name: 'Record Archer', sub: 'Home Rule Music Festival', img: 'stage-group', shelf: 'Action', controls: 'pad' },
     { id: 'corner-pocket', name: 'Corner Pocket', sub: 'Daily pool challenge', img: 'fourteenth-retail', shelf: 'Action', controls: 'touch' },
-    { id: 'dc-rat-race', name: 'DC Rat Race', sub: 'Capitol Hill · Eastern Market', img: 'capitol-night-2', shelf: 'Action', controls: 'touch' },
-    { id: 'dc-stories-maze', name: 'DC Stories Maze', sub: 'U Street · don\'t get towed', img: 'u-street-metro', shelf: 'Action', controls: 'touch' },
-    { id: 'wheelie-city', name: 'Wheelie City', sub: 'Ride around DC', img: 'fourteenth-u', shelf: 'Action', controls: 'pad' },
+    { id: 'dc-rat-race', name: 'DC Rat Race', sub: 'Capitol Hill · Eastern Market', img: 'capitol-night-2', shelf: 'Action', controls: 'pad' },
+    { id: 'dc-stories-maze', name: 'DC Stories Maze', sub: 'U Street · don\'t get towed', img: 'u-street-metro', shelf: 'Action', controls: 'pad' },
+    { id: 'wheelie-city', name: 'Wheelie City', sub: 'Ride around DC', img: 'fourteenth-u', shelf: 'Action', controls: 'touch' },
     { id: 'street-racer', name: 'DC Street Racer', sub: 'Drive around DC', img: 'adams-18th', shelf: 'Action', controls: 'pad' }
   ];
 
@@ -328,7 +328,7 @@
   function begin(saved) {
     Audio.unlock();
     ovStart.hidden = true; ovOver.hidden = true; ovPause.hidden = true;
-    over = false; paused = false; root.classList.remove('gt-paused'); running = true; asking = false; started = true; timers = [];
+    over = false; paused = false; root.classList.remove('gt-paused'); running = true; asking = false; started = true; timers = []; if (achEl) { achEl.hidden = true; achT = 0; }
     if (saved) { diff = saved.diff; opts = saved.opts || {}; score = saved.score || 0; lives = saved.lives; }
     else { score = 0; lives = G.lives || 0; store.del(saveKey()); }
     if (padEl) padEl.hidden = false;
@@ -362,7 +362,9 @@
       p.points += earned;
       const at = Date.now(), list = (p.board[G.id] || []).concat({ s: score, d: diff, at }).sort((x, y) => y.s - x.s || x.at - y.at).slice(0, 10);
       p.board[G.id] = list; store.set('gt_profile', p);
-      if (!p.ach['first:' + G.id]) GT.achieve('first:' + G.id, 'First finished game of ' + G.title.replace(/<[^>]+>/g, ' '), 25);
+      const name = G.title.replace(/<[^>]+>/g, ' ');
+      if (!p.ach['first:' + G.id]) GT.achieve('first:' + G.id, 'First finished game of ' + name, 25);
+      if (o.win) GT.achieve('win:' + G.id, 'Won ' + name, 100); // every game that can be won reports it the same way
       return { p: profile(), prev, isBest, earned, rank: list.findIndex(r => r.at === at) };
     };
     const show = () => {
@@ -454,7 +456,7 @@
       toastEl = el('div', 'toast'); toastEl.hidden = true; root.appendChild(toastEl);
       achEl = el('div', 'achp'); achEl.hidden = true; achEl.setAttribute('role', 'status'); root.appendChild(achEl);
       if (G.pad === 'steer' || G.pad === 'jump') {
-        padEl = el('div', 'pad' + (G.padDock === 'side' ? ' side' : ''), G.padLabel || (G.pad === 'jump' ? 'TAP TO JUMP' : 'DRAG TO STEER'));
+        padEl = el('div', 'pad', G.padLabel || (G.pad === 'jump' ? 'TAP TO JUMP' : 'DRAG TO STEER'));
         knob = el('div', 'knob'); knob.style.opacity = 0; padEl.appendChild(knob); padEl.hidden = true; root.appendChild(padEl);
         let pid = null;
         const vec = e => { const r = padEl.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;

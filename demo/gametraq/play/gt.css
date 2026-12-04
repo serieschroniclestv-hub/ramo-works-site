@@ -6,8 +6,11 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 #stage{position:absolute;top:var(--fest-h);left:0;right:0;bottom:0}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* score readout ON the board: stats along the top over a soft dark fade (Snake's approved style) */
-.hud{position:absolute;left:0;right:0;top:var(--fest-h);z-index:20;display:flex;gap:16px;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) 56px 26px 64px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:auto;font-family:Orbitron,monospace;font-weight:900;font-size:15px;letter-spacing:.04em;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.5)}
-.hud .it small{display:block;font-size:8.5px;letter-spacing:.18em;opacity:.78;margin-bottom:1px}
+.hud{position:absolute;left:0;right:0;top:var(--fest-h);z-index:20;display:flex;gap:clamp(.45em,2.6vw,1em);align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) 54px 26px 62px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:auto;font-family:Archivo,Inter,sans-serif;font-weight:900;font-size:16px;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.5)}
+/* the row never runs under the ♪ button: stats tighten on narrow phones, and gt.js fitHud() steps the size down if still too full */
+.hud .it{flex:none;white-space:nowrap}
+/* digits use Archivo: Orbitron draws 0 as a hollow box. Labels keep Orbitron (letters only). */
+.hud .it small{display:block;font-family:Orbitron,monospace;font-size:.54em;letter-spacing:.16em;opacity:.78;margin-bottom:1px}
 .hud .hearts{color:#ff4d5e;letter-spacing:2px}.hud .hearts i{font-style:normal;opacity:.25}
 .mbtn{position:absolute;z-index:30;top:calc(var(--fest-h) + 8px);right:10px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.4);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;padding:0}
 .mbtn.off{opacity:.55;text-decoration:line-through}
@@ -31,7 +34,7 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 .big.alt{background:linear-gradient(180deg,#3a4256,#232838);box-shadow:0 6px 0 #151821}
 .big:active{transform:translateY(3px);box-shadow:0 3px 0 #145233}
 .note{font-size:11px;opacity:.7;text-align:center;max-width:440px}
-.score-big{font:900 46px Orbitron,monospace;color:var(--gold-hi)}
+.score-big{font:900 48px Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
 .toast{position:absolute;z-index:35;left:14px;right:14px;top:calc(var(--fest-h) + 58px);margin:auto;max-width:460px;background:rgba(8,12,24,.9);border:1px solid var(--gold-hi);border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.4;font-weight:600;transition:opacity .3s;pointer-events:none}
 .toast b{display:block;color:var(--gold-hi);font:900 10px Orbitron,monospace;letter-spacing:.12em;margin-bottom:2px}
 .toast[hidden]{display:none}
@@ -84,3 +87,13 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
   .hud-chip{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:2px 6px;border-radius:6px;background:#f4f2ee;margin-left:auto;flex:0 1 auto;min-width:0;align-self:center}
   .hud-chip img{height:17px;max-width:52px;object-fit:contain;display:block}
 }
+
+/* sound panel under the ♪ button: song name only (Various Artists), separate music and effects volume */
+.sndp{position:absolute;z-index:70;top:calc(var(--fest-h) + 50px);right:10px;width:min(260px,80vw);background:rgba(8,12,24,.96);border:1px solid var(--gold-hi);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.5);touch-action:auto}
+.sndp[hidden]{display:none}
+.sndp .np small{display:block;font:800 9px Inter,sans-serif;letter-spacing:.18em;color:var(--gold-hi)}
+.sndp .np b{display:block;font:900 15px Archivo,Inter,sans-serif;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sndp .np span{font-size:11px;opacity:.75}
+.sndp label{display:grid;grid-template-columns:62px 1fr;align-items:center;font:800 12px Inter,sans-serif}
+.sndp input[type=range]{width:100%;accent-color:var(--gold-hi);height:28px}
+.sndp button{border:0;border-radius:10px;padding:9px;font:800 13px Inter,sans-serif;background:#2a3246;color:#fff;cursor:pointer}

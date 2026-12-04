@@ -162,7 +162,7 @@
     '.gts-badge b{font-size:14px}' +
     '.gts-badge em{font-style:normal;font-size:11px;font-weight:800;color:#ffd23f}' +
     /* small always-on logo while playing */
-    '.gts-bug{position:absolute;z-index:31;right:52px;top:calc(var(--fest-h,54px) + 8px);width:34px;height:34px;border-radius:50%;opacity:.92;box-shadow:0 4px 12px rgba(0,0,0,.45)}' +
+    '.gts-bug{position:absolute;z-index:31;right:10px;top:calc(var(--fest-h,54px) + 48px);width:34px;height:34px;border-radius:50%;opacity:.92;box-shadow:0 4px 12px rgba(0,0,0,.45)}' +
     '.gts-bug img{width:100%;height:100%;display:block}' +
     /* in-game "Sponsored by" chip (DOM games) — sits in free space only */
     '.gts-chip{display:inline-flex;align-items:center;gap:8px;margin:8px auto 0;padding:4px 6px 4px 10px;border-radius:999px;background:rgba(10,14,24,.82);border:1px solid rgba(255,255,255,.18);color:#e3e8ef;pointer-events:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25)}' +

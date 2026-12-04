@@ -25,6 +25,7 @@
   #bkSetup .note{font-size:11.5px;color:#9aa3b5;text-align:center;margin:0}
 </style>
 </head><body>
+<script src="../sponsors.js"></script>
 <script src="gt.js"></script>
 <script>
 /* Sponsor-wall Breakout — the wall is painted with logos (Omar's design,
@@ -58,7 +59,9 @@ function wallLogo(level) {
 let st, g = {}, target = null;
 function geo() {
   const W = GT.W, H = GT.H, top = 84, bw = Math.min(W - 16, 620) / COLS;
-  g = { bw, bh: Math.min(46, bw * .62), bx: (W - bw * COLS) / 2, by: top, pw: Math.min(W * .26, 130) * (GT.hard ? .8 : 1), py: H - Math.min(H * .22, 150) - 42 };
+  // slider track sits low; the paddle rides just above it (no thumb pad, nothing blurred over it)
+  const ty = Math.round(H - Math.max(34, Math.min(H * .07, 56)));
+  g = { bw, bh: Math.min(46, bw * .62), bx: (W - bw * COLS) / 2, by: top, pw: Math.round(Math.min(W * .26, 130) * (GT.hard ? .8 : 1)), ph: 16, py: ty - 58, ty };
 }
 function serve() { st.ball = { x: st.px, y: g.py - 14, vx: 0, vy: 0, stuck: true }; }
 function launch() { if (!st.ball.stuck) return; const sp = st.speed; st.ball.stuck = false; st.ball.vx = sp * GT.rand(-.5, .5); st.ball.vy = -sp; }
@@ -75,10 +78,10 @@ function prizeCheck(level) {
   return true;
 }
 GT.boot({
-  id: 'breakout', title: 'Go-Go<br>Breakout', kicker: 'GameTraq · brick breaker', bg: 'assets/stage-band.jpg', lives: 3, pad: 'steer', padLabel: 'DRAG TO MOVE · TAP TO SERVE', layers0: 1,
+  id: 'breakout', title: 'Go-Go<br>Breakout', kicker: 'GameTraq · brick breaker', bg: 'assets/stage-band.jpg', lives: 3, layers0: 1,
   sub: 'Break the sponsor wall. Every cleared row adds a layer to the beat.',
   goal: 'Clear every brick in the wall. The ball speeds up as you go.',
-  how: ['Drag on the pad to slide the paddle. Tap the pad to serve.', 'The bricks are sponsor logos — knock the whole wall down, piece by piece.', 'Each row you clear brings in another drum to the go-go beat.', 'Miss the ball and you lose a heart. You have 3.', 'Staff: Venue Setup (below) loads your own logo onto the wall and sets prizes.'],
+  how: ['Slide your finger along the bottom — the paddle follows it exactly. Tap to serve.', 'The bricks are sponsor logos — knock the whole wall down, piece by piece.', 'Each row you clear brings in another drum to the go-go beat.', 'Miss the ball and you lose a heart. You have 3.', 'Staff: Venue Setup (below) loads your own logo onto the wall and sets prizes.'],
   easy: 'Wide paddle, slower ball', hard: 'Narrow paddle, faster ball',
   start(diff, opts, saved) {
     geo(); loadVenueImg();
@@ -87,27 +90,28 @@ GT.boot({
     GT.audio.layers(1 + st.rows);
   },
   resize() { if (st) geo(); },
-  padDown() { launch(); },
-  padMove(x, y, f) { target = f * GT.W; },
-  padUp() { target = null; },
+  // touch: slide anywhere on the board, the paddle follows your finger 1:1; a tap serves
+  down(x) { target = x; launch(); },
+  move(x) { if (target != null) target = x; },
+  up() { target = null; },
   key(k, down) { if (!down) return; if (k === 'ArrowLeft') st.px -= 40; if (k === 'ArrowRight') st.px += 40; if (k === ' ') launch(); },
   update(dt) {
-    if (target != null) st.px += (target - st.px) * Math.min(1, dt * 18);
+    if (target != null) st.px = target;
     st.px = GT.clamp(st.px, g.pw / 2, GT.W - g.pw / 2);
     const b = st.ball;
     if (b.stuck) { b.x = st.px; b.y = g.py - 14; return; }
     const steps = 3;
     for (let s = 0; s < steps; s++) {
       b.x += b.vx * dt / steps; b.y += b.vy * dt / steps;
-      if (b.x < 8) { b.x = 8; b.vx = Math.abs(b.vx); } if (b.x > GT.W - 8) { b.x = GT.W - 8; b.vx = -Math.abs(b.vx); }
-      if (b.y < 70) { b.y = 70; b.vy = Math.abs(b.vy); }
-      if (b.vy > 0 && b.y > g.py - 8 && b.y < g.py + 10 && Math.abs(b.x - st.px) < g.pw / 2 + 8) {
+      if (b.x < 8) { b.x = 8; b.vx = Math.abs(b.vx); GT.sfx('wall'); } if (b.x > GT.W - 8) { b.x = GT.W - 8; b.vx = -Math.abs(b.vx); GT.sfx('wall'); }
+      if (b.y < 70) { b.y = 70; b.vy = Math.abs(b.vy); GT.sfx('wall'); }
+      if (b.vy > 0 && b.y > g.py - 8 && b.y < g.py + g.ph + 4 && Math.abs(b.x - st.px) < g.pw / 2 + 8) {
         const off = (b.x - st.px) / (g.pw / 2), sp = Math.hypot(b.vx, b.vy);
-        b.vx = sp * off * .8; b.vy = -Math.sqrt(sp * sp - b.vx * b.vx); GT.sfx('tap');
+        b.vx = sp * off * .8; b.vy = -Math.sqrt(sp * sp - b.vx * b.vx); GT.sfx('bounce');
       }
       const c = Math.floor((b.x - g.bx) / g.bw), r = Math.floor((b.y - g.by) / g.bh);
       if (c >= 0 && c < COLS && r >= 0 && r < ROWS && st.bricks[r * COLS + c]) {
-        st.bricks[r * COLS + c] = 0; GT.add(10 * (ROWS - r) * st.level); GT.sfx('hit');
+        st.bricks[r * COLS + c] = 0; GT.add(10 * (ROWS - r) * st.level); GT.sfx('brick');
         const cx = g.bx + (c + .5) * g.bw, cy = g.by + (r + .5) * g.bh;
         if (Math.abs(b.x - cx) / g.bw > Math.abs(b.y - cy) / g.bh) b.vx *= -1; else b.vy *= -1;
         const sp = Math.hypot(b.vx, b.vy), k = (sp + 6) / sp; b.vx *= k; b.vy *= k;
@@ -138,12 +142,22 @@ GT.boot({
         c.fillStyle = ROWCOL[r]; c.fillRect(x + 5, y + g.bh - 6, g.bw - 10, 3);
       }
     }
-    // paddle
-    c.fillStyle = '#ffd23f'; GT.rr(c, st.px - g.pw / 2, g.py, g.pw, 14, 7); c.fill();
-    c.fillStyle = '#14171d'; c.font = '900 9px Orbitron, monospace'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GO-GO', st.px, g.py + 7);
+    // slider track: shows where to slide; the thumb is always under the paddle
+    const px = Math.round(st.px), pl = px - g.pw / 2;
+    c.fillStyle = 'rgba(255,255,255,.22)'; GT.rr(c, 14, g.ty - 3, W - 28, 6, 3); c.fill();
+    c.fillStyle = '#ffd23f'; GT.rr(c, pl, g.ty - 3, g.pw, 6, 3); c.fill();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(px, g.ty, 11, 0, 7); c.fill();
+    c.strokeStyle = '#14171d'; c.lineWidth = 3; c.stroke();
+    // paddle: solid, outlined, sharp — readable on any background
+    c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 0; c.shadowOffsetY = 3;
+    c.fillStyle = '#14171d'; GT.rr(c, pl - 2, g.py - 2, g.pw + 4, g.ph + 4, 9); c.fill();
+    c.shadowColor = 'transparent'; c.shadowOffsetY = 0;
+    c.fillStyle = '#ffd23f'; GT.rr(c, pl, g.py, g.pw, g.ph, 7); c.fill();
+    c.fillStyle = '#fff6c4'; c.fillRect(pl + 6, g.py + 2, g.pw - 12, 3);
+    c.fillStyle = '#14171d'; c.font = '900 10px Archivo, Inter, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('GO-GO', px, g.py + g.ph / 2 + 1);
     // ball as a little record
     const b = st.ball; c.fillStyle = '#111'; c.beginPath(); c.arc(b.x, b.y, 8, 0, 7); c.fill(); c.fillStyle = '#d21f3c'; c.beginPath(); c.arc(b.x, b.y, 3, 0, 7); c.fill();
-    if (b.stuck) { c.fillStyle = '#fff'; c.font = '800 12px Inter, sans-serif'; c.fillText('TAP THE PAD TO SERVE', W / 2, g.py - 40); }
+    if (b.stuck) { c.fillStyle = '#fff'; c.font = '800 12px Inter, sans-serif'; c.fillText('SLIDE TO AIM · TAP TO SERVE', W / 2, g.py - 40); }
   },
   hud: () => [['LEVEL', st.level], ['BEAT', (1 + Math.min(3, st.rows)) + '/4']],
   save: () => st

@@ -47,7 +47,7 @@ GT.boot({
     st.ox += st.dir * speed * dt;
     const xs = alive.map(i => pos(i)[0]); if (xs.length && (Math.max(...xs) > W - 20 && st.dir > 0 || Math.min(...xs) < 20 && st.dir < 0)) { st.dir *= -1; st.oy += g.cw * .45; }
     alive.forEach(i => { const [x, y] = pos(i);
-      for (const s of st.shots) if (!s.hit && Math.abs(s.x - x) < g.cw * .45 && Math.abs(s.y - y) < g.cw * .25) { s.hit = true; i.alive = false; GT.add([10, 20, 40][i.kind] * st.wave); GT.sfx('hit'); st.boom.push({ x, y, t: .4 }); }
+      for (const s of st.shots) if (!s.hit && Math.abs(s.x - x) < g.cw * .45 && Math.abs(s.y - y) < g.cw * .25) { s.hit = true; i.alive = false; GT.add([10, 20, 40][i.kind] * st.wave); GT.sfx('explode'); st.boom.push({ x, y, t: .4 }); }
       if (y > gy - 20) { st.inv.forEach(j => j.alive = false); if (GT.loseLife() > 0) { st.wave--; wave(); } } });
     if (alive.length && Math.random() < dt * (GT.hard ? 1.4 : .8) * (1 + st.wave * .2)) { const i = GT.pick(alive), [x, y] = pos(i); st.bombs.push({ x, y }); }
     st.bombs.forEach(b => { b.y += (GT.hard ? 210 : 170) * dt; if (st.iv <= 0 && !b.hit && Math.abs(b.x - st.x) < 18 && Math.abs(b.y - gy) < 14) { b.hit = true; st.iv = 1.5; GT.loseLife(); } });

@@ -548,25 +548,39 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radiu
     if (CHECK) { clearTimeout(render.chk); render.chk = setTimeout(checkOverlaps, 450); }
   }
 
-  // the board shrinks until no seat beside it touches it: measured, since name plates grow with long names
+  // the board shrinks until no seat beside it touches it: measured, since name plates grow with long names.
+  // On a tall table it may also slide down into the gap between the side seats, where it can stay bigger.
   function fitBoard(felt, g, boardY) {
     const fr = felt.getBoundingClientRect(), cx = fr.left + g.cx;
     const parts = Array.from(felt.querySelectorAll('.seat .med,.seat .np,.seat .tag')).map(el => el.getBoundingClientRect());
-    let cw = g.cw;
-    for (let pass = 0; pass < 3; pass++) {
-      const ch = Math.round(cw * 1.36), top = fr.top + boardY - ch / 2 - 6, bot = fr.top + boardY + ch / 2 + 6;
-      let half = g.W / 2;
-      parts.forEach(r => { if (r.bottom > top && r.top < bot) half = Math.min(half, r.right < cx ? cx - r.right : r.left > cx ? r.left - cx : 0); });
-      const fit = Math.max(24, Math.min(g.cw, Math.floor((2 * (half - 6) - 16) / 5)));
-      if (fit >= cw) break;
-      cw = fit;
+    const widest = y => {
+      let cw = g.cw;
+      for (let pass = 0; pass < 3; pass++) {
+        const ch = Math.round(cw * 1.36), top = fr.top + y - ch / 2 - 6, bot = fr.top + y + ch / 2 + 6;
+        let half = g.W / 2;
+        parts.forEach(r => { if (r.bottom > top && r.top < bot) half = Math.min(half, r.right < cx ? cx - r.right : r.left > cx ? r.left - cx : 0); });
+        const fit = Math.max(24, Math.min(g.cw, Math.floor((2 * (half - 6) - 16) / 5)));
+        if (fit >= cw) break;
+        cw = fit;
+      }
+      return cw;
+    };
+    let best = { y: boardY, cw: widest(boardY) };
+    for (let k = 1; k <= 6 && best.cw < g.cw; k++) {
+      const y = Math.round(boardY + k * g.ch * .15), cw = widest(y);
+      if (cw > best.cw) best = { y, cw };
     }
-    if (cw === g.cw) return;
-    const ch = Math.round(cw * 1.36);
-    felt.style.setProperty('--cw', cw + 'px'); felt.style.setProperty('--ch', ch + 'px');
-    const pot = felt.querySelector('.pot'), brand = felt.querySelector('.brand');
-    if (pot) pot.style.top = Math.round(boardY - ch / 2 - 8 - 14 * g.s) + 'px';
-    if (brand) brand.style.top = Math.round(boardY + ch / 2 + 18 * g.s) + 'px';
+    if (best.cw === g.cw && best.y === boardY) return;
+    const ch = Math.round(best.cw * 1.36);
+    felt.style.setProperty('--cw', best.cw + 'px'); felt.style.setProperty('--ch', ch + 'px');
+    const board = felt.querySelector('.board'), pot = felt.querySelector('.pot'), brand = felt.querySelector('.brand');
+    board.style.top = best.y + 'px';
+    if (pot) pot.style.top = Math.round(best.y - ch / 2 - 8 - 14 * g.s) + 'px';
+    if (brand) {
+      brand.style.top = Math.round(best.y + ch / 2 + 18 * g.s) + 'px';
+      const r = brand.getBoundingClientRect();
+      if (parts.some(q => q.left < r.right && r.left < q.right && q.top < r.bottom && r.top < q.bottom)) brand.style.display = 'none';
+    }
   }
 
   // ?check=1: outline in red anything that lands on something else or runs off the screen

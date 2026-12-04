@@ -23,9 +23,11 @@ footer{max-width:980px;margin:auto;padding:0 16px 30px;font-size:11px;opacity:.6
 <p>Built from the approved pictures. Demo only — nothing here is live. Music is a stand-in go-go beat until Home Rule's tracks are added.</p>
 <div class="pts" id="pts"></div></header>
 <main id="m"></main>
-<footer>Street and stage photos: see assets/CREDITS.json. U Street Hold'em (poker) and Jet Fighter are not in this build.</footer>
+<footer>Street and stage photos: see assets/CREDITS.json. U Street Hold'em is play chips only, against DC bots. Jet Fighter is not in this build.</footer>
 <script>
 const G = [
+  ['Cards', [
+    ['holdem', "U Street Hold'em", 'Poker vs the DC crew · play chips', 'u-street-metro', 'holdem/']]],
   ['Tap & think', [
     ['memory-match', 'Memory Match', 'Historic DMV places', 'u-street-metro'], ['tic-tac-dmv', 'Tic-Tac-DMV', 'Stars vs stripes', 'capitol-night-2'],
     ['word-hunt', 'Word Hunt', 'DC words', 'fourteenth-u'], ['bar-trivia', 'DC Bar Trivia', '10 questions, fast', 'fourteenth-retail'],
@@ -44,10 +46,10 @@ document.getElementById('pts').textContent = pts ? `Your GameTraq points: ${pts.
 const m = document.getElementById('m');
 G.forEach(([sec, list]) => {
   const h = document.createElement('h2'); h.textContent = sec.toUpperCase(); m.appendChild(h);
-  list.forEach(([id, name, sub, img]) => {
-    const a = document.createElement('a'); a.className = 'g'; a.href = id + '.html'; a.style.backgroundImage = `url(assets/${img}.jpg)`;
+  list.forEach(([id, name, sub, img, href]) => {
+    const a = document.createElement('a'); a.className = 'g'; a.href = href || id + '.html'; a.style.backgroundImage = `url(assets/${img}.jpg)`;
     const sp = document.createElement('span'), b = document.createElement('b'), s = document.createElement('small'); b.textContent = name; s.textContent = sub; sp.append(b, s); a.appendChild(sp);
-    if (best[id]) { const i = document.createElement('i'); i.textContent = 'BEST ' + Number(best[id]).toLocaleString(); a.appendChild(i); }
+    if (best[id]) { const i = document.createElement('i'); i.textContent = (id === 'holdem' ? 'CHIPS ' : 'BEST ') + Number(best[id]).toLocaleString(); a.appendChild(i); }
     m.appendChild(a);
   });
 });

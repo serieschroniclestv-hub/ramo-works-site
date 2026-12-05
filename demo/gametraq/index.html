@@ -1974,8 +1974,9 @@
             <h3 class="cat-title">Arcade Action</h3>
             <p class="cat-desc">Fast hands, faster screens.</p>
           </div>
-          <article class="game-card g-sky" data-game="sky" data-cats="arcade quick" data-search="sky invaders space shooter rows aliens waves play sky invaders">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/sky-invaders.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Sky Invaders</span></div>
+
+          <article class="game-card g-sky" data-game="sky" data-cats="arcade quick" data-search="sky invaders monument skies saucers mall ufo space shooter dc play sky invaders">
+            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="play/assets/monument-night.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Sky Invaders</span></div>
             <h3>Sky Invaders</h3>
             <button class="play-btn" data-load="sky" type="button">Play Sky Invaders</button>
           </article>
@@ -2020,11 +2021,6 @@
             <h3 class="cat-title">Classics</h3>
             <p class="cat-desc">The timeless ones everybody knows.</p>
           </div>
-          <article class="game-card g-muncher" data-game="muncher" data-cats="arcade quick" data-search="maze muncher maze chomp ghosts dots pellet arcade play maze muncher">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/maze-muncher.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Maze Muncher</span></div>
-            <h3>Maze Muncher</h3>
-            <button class="play-btn" data-load="muncher" type="button">Play Maze Muncher</button>
-          </article>
 
           <article class="game-card g-dcmaze" data-game="dcmaze" data-cats="arcade quick" data-search="dc stories maze chuck gigi ava capitol cat free dc tokens go-go record flag sticker arcade play dc maze">
             <div class="tile-art" aria-hidden="true"><img class="tile-img" src="/gametraq/tiles/dc-stories-maze.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">DC Maze</span></div>
@@ -2213,7 +2209,6 @@
             <div class="lb-row"><span>Memory Reaction</span><b id="lb-reaction">No score yet</b></div>
             <div class="lb-row"><span>Tic-Tac-Toe</span><b id="lb-tictac">No match yet</b></div>
             <div class="lb-row"><span>Poker</span><b id="lb-poker">No hand yet</b></div>
-            <div class="lb-row"><span>Maze Muncher</span><b id="lb-muncher">No score yet</b></div>
             <div class="lb-row"><span>DC Stories Maze</span><b id="lb-dcmaze">No score yet</b></div>
             <div class="lb-row"><span>Rock Breaker</span><b id="lb-rock">No score yet</b></div>
             <div class="lb-row"><span>Sky Invaders</span><b id="lb-sky">No score yet</b></div>
@@ -2363,9 +2358,9 @@
       var GT_CANON = {
         trivia: "play/bar-trivia.html", snake: "play/snake.html", poker: "play/holdem/index.html",
         memory: "play/memory-match.html", breakout: "play/breakout.html",
-        tictac: "play/tic-tac-dmv.html", muncher: "new/maze-muncher.html",
+        tictac: "play/tic-tac-dmv.html",
         dcmaze: "play/dc-stories-maze.html", rock: "play/langley-launch.html",
-        sky: "new/sky-invaders.html", ratleap: "play/rat-leap.html",
+        sky: "play/monument-skies.html", ratleap: "play/rat-leap.html",
         racer: "play/street-racer.html", biker: "play/wheelie-city.html",
         wordhunt: "play/word-hunt.html", blockfit: "play/build-the-block.html",
         pool: "play/corner-pocket.html", checkers: "play/checkers.html",
@@ -2388,6 +2383,15 @@
         var hub = document.getElementById("gameHub");
         if (hub) hub.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
+      // Sky Invaders opens Monument Skies; show the best score saved on this device by the game shell.
+      (function () {
+        try {
+          var pr = JSON.parse(localStorage.getItem("gt_profile") || "null");
+          var best = pr && pr.best && pr.best["monument-skies"];
+          var el = document.getElementById("lb-sky");
+          if (el && best > 0) el.textContent = Number(best).toLocaleString() + " pts";
+        } catch (e) { /* no saved profile */ }
+      })();
       var loadBtns = document.querySelectorAll("[data-load]");
       for (var b = 0; b < loadBtns.length; b++) {
         loadBtns[b].addEventListener("click", function () { loadGame(this.getAttribute("data-load")); });
@@ -2563,16 +2567,11 @@
         { game: "poker", name: "Seated", desc: "Finish a hand at the poker table", test: function () { return !!bests.poker; } },
         { game: "poker", name: "Growing Stack", desc: "Grow your stack to 1,500+", test: function () { return bests.poker && bests.poker.raw >= 1500; } },
         { game: "poker", name: "High Roller", desc: "Grow your stack to 2,500+", test: function () { return bests.poker && bests.poker.raw >= 2500; } },
-        { game: "muncher", name: "First Chomps", desc: "Score 100+ in Maze Muncher", test: function () { return bests.muncher && bests.muncher.raw >= 100; } },
-        { game: "muncher", name: "Pellet Power", desc: "Score 500+ in Maze Muncher", test: function () { return bests.muncher && bests.muncher.raw >= 500; } },
-        { game: "muncher", name: "Maze Master", desc: "Score 1,000+ in Maze Muncher", test: function () { return bests.muncher && bests.muncher.raw >= 1000; } },
         { game: "dcmaze", name: "First Tokens", desc: "Score 100+ in DC Stories Maze", test: function () { return bests.dcmaze && bests.dcmaze.raw >= 100; } },
         { game: "dcmaze", name: "Rat Chaser", desc: "Score 500+ in DC Stories Maze", test: function () { return bests.dcmaze && bests.dcmaze.raw >= 500; } },
         { game: "dcmaze", name: "Street Legend", desc: "Score 1,000+ in DC Stories Maze", test: function () { return bests.dcmaze && bests.dcmaze.raw >= 1000; } },
         { game: "rock", name: "First Break", desc: "Score 300+ in Rock Breaker", test: function () { return bests.rock && bests.rock.raw >= 300; } },
         { game: "rock", name: "Rock Storm", desc: "Score 1,000+ in Rock Breaker", test: function () { return bests.rock && bests.rock.raw >= 1000; } },
-        { game: "sky", name: "First Wave", desc: "Score 300+ in Sky Invaders", test: function () { return bests.sky && bests.sky.raw >= 300; } },
-        { game: "sky", name: "Sky Defender", desc: "Score 900+ in Sky Invaders", test: function () { return bests.sky && bests.sky.raw >= 900; } },
         { game: "corridor", name: "First Duck", desc: "Score 300+ in Duck Shooter", test: function () { return bests.corridor && bests.corridor.raw >= 300; } },
         { game: "corridor", name: "Duck Hunter", desc: "Score 1,000+ in Duck Shooter", test: function () { return bests.corridor && bests.corridor.raw >= 1000; } },
         { game: "hopper", name: "First Crossing", desc: "Score 150+ in Road Hopper", test: function () { return bests.hopper && bests.hopper.raw >= 150; } },

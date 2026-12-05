@@ -240,7 +240,7 @@
     <section id="host">
       <div class="card">
         <h2>Your booking link</h2>
-        <p class="sub">Send this to anyone who should book time with you. It's your page — they pick a time, you approve it.</p>
+        <p class="sub" id="shareSub">Send this to anyone who should book time with you. It's your page — they pick a time, you approve it.</p>
         <div class="share-link" id="shareLink">https://ramoworks.com/demo/racal/</div>
         <button class="btn-ghost" style="width:100%" id="copyLink">Copy my booking link</button>
       </div>
@@ -379,9 +379,7 @@
       $("phoneTime").textContent = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: P.rules.timezone }).replace(/\s?[AP]M$/i, "");
       $("phoneDate").textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: P.rules.timezone });
       var reqs = A.listRequests();
-      var pending = reqs.filter(function (r) { return r.status === "pending"; });
-      var focus = pending.filter(function (r) { return r.id === lastAlert; })[0] ||
-        pending.slice().sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; })[0];
+      var focus = A.latestAlertRequest(lastAlert);
       if (focus) {
         var al = A.whatsappAlert(focus);
         $("waSlot").innerHTML = '<div class="wa"><div class="wa-head"><span class="wa-ic">✆</span>WhatsApp · now</div>' +
@@ -416,12 +414,14 @@
       var m = A.getMode();
       if ($("modeRequest")) $("modeRequest").checked = m === "request";
       if ($("modeAuto")) $("modeAuto").checked = m === "auto";
+      if ($("shareLink")) $("shareLink").textContent = A.bookingLink(m);
+      if ($("shareSub")) $("shareSub").textContent = "Send this to anyone who should book time with you. It's your page — " + (m === "auto" ? "they pick an open time and it's booked right away." : "they pick a time, you approve it.");
     }
     ["modeRequest", "modeAuto"].forEach(function (id) {
       var el = $(id);
       if (el) el.addEventListener("change", function () {
         A.setMode(el.value);
-        $("modeSaved").textContent = el.value === "auto" ? "Saved ✓ — new bookings now confirm automatically." : "Saved ✓ — you'll approve each request yourself.";
+        $("modeSaved").textContent = el.value === "auto" ? "Saved ✓ — your booking link above now books people right away. Copy it again and send that one." : "Saved ✓ — you'll approve each request yourself. Your link above is updated.";
         paintMode();
       });
     });

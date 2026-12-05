@@ -243,9 +243,9 @@
           <input type="text" id="vName" autocomplete="name" placeholder="First and last name" />
           <label for="vAbout">What the meeting is about</label>
           <textarea id="vAbout" placeholder="Briefly describe…"></textarea>
-          <button class="btn-orange" type="submit">Request this time</button>
+          <button class="btn-orange" type="submit" id="submitBtn">Request this time</button>
           <div class="err" id="formErr" role="alert"></div>
-          <p class="fine">Jamal accepts or declines. Nothing is booked until he says yes.</p>
+          <p class="fine" id="formFine">Jamal accepts or declines. Nothing is booked until he says yes.</p>
         </form>
       </div>
 
@@ -381,11 +381,21 @@
     function pickTime(h) {
       selHour = h;
       $("times").querySelectorAll("[data-hour]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.hour === h)); });
-      $("picked").innerHTML = "You're asking for <b>" + esc(F.dayLong(selDate)) + " at " + F.hourLabel(h) + " " + P.rules.tzLabel + "</b> with " + esc(P.owner.firstName) + ".";
+      paintModeCopy();
+      $("picked").innerHTML = (A.getMode() === "auto" ? "You're booking <b>" : "You're asking for <b>") + esc(F.dayLong(selDate)) + " at " + F.hourLabel(h) + " " + P.rules.tzLabel + "</b> with " + esc(P.owner.firstName) + ".";
       $("formErr").textContent = "";
       $("formCard").classList.remove("hidden");
       $("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
     }
+
+    // The button and fine print say what will actually happen in Jamal's mode.
+    function paintModeCopy() {
+      var auto = A.getMode() === "auto";
+      $("submitBtn").textContent = auto ? "Book this time" : "Request this time";
+      $("formFine").textContent = auto ? "This books right away — no approval needed." : P.owner.firstName + " accepts or declines. Nothing is booked until he says yes.";
+      $("bookAnother").textContent = auto ? "Book another time" : "Request another time";
+    }
+    paintModeCopy();
 
     $("reqForm").addEventListener("submit", function (e) {
       e.preventDefault();

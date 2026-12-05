@@ -121,9 +121,19 @@
   // ---- booking mode: the owner chooses ----------------------------------
   // "request" = owner approves each request. "auto" = picking an open time
   // books it on both calendars immediately. One setting, read everywhere.
+  // Jamal's booking link carries his choice (?book=auto), so every visitor on
+  // any phone gets the mode he picked. This static demo has no shared server;
+  // a real RaCaL account would serve this setting with his profile.
+  var linkMode = (/[?&]book=(auto|request)(?:&|$)/.exec(location.search) || [])[1] || null;
   function getMode() {
+    if (linkMode) return linkMode;
     var s = state().settings;
     return s && s.mode === "auto" ? "auto" : "request";
+  }
+  // The link Jamal shares: it carries his booking mode to every visitor.
+  function bookingLink(mode) {
+    var base = "https://ramoworks.com/demo/racal/";
+    return (mode || getMode()) === "auto" ? base + "?book=auto" : base;
   }
   function setMode(m) {
     var st = state();
@@ -297,7 +307,7 @@
       id: "r" + Date.now(), date: input.date, hour: input.hour, name: name, about: about,
       status: auto ? "accepted" : "pending", sample: false, createdAt: new Date().toISOString()
     };
-    if (auto) req.decidedAt = req.createdAt;
+    if (auto) { req.decidedAt = req.createdAt; req.auto = true; }
     st.requests.push(req);
     save();
     return { ok: true, request: req, alert: whatsappAlert(req) };
@@ -322,22 +332,35 @@
     });
   }
 
-  // The WhatsApp message Jamal WOULD get (simulated — not sent).
+  // The WhatsApp message Jamal WOULD get (simulated — not sent). It describes
+  // the booking itself, not whatever mode is set now.
   function whatsappAlert(r) {
     return {
       to: PROFILE.owner.name,
-      lines: [
+      lines: r.auto ? [
+        "📅 New RaCaL booking",
+        r.name + " booked " + dayShort(r.date) + " at " + hourLabel(r.hour) + " " + PROFILE.rules.tzLabel + ".",
+        "About: " + r.about,
+        "Booked automatically — it's on your calendar."
+      ] : [
         "📅 New RaCaL request",
         r.name + " wants " + dayShort(r.date) + " at " + hourLabel(r.hour) + " " + PROFILE.rules.tzLabel + ".",
         "About: " + r.about,
-        getMode() === "auto" ? "Booked automatically — it's on your calendar." : "Tap to Accept or Decline."
+        "Tap to Accept or Decline."
       ],
       simulated: true
     };
   }
+  // The newest thing a visitor did that Jamal should hear about: a request
+  // still waiting on him, or a booking made automatically.
+  function latestAlertRequest(preferId) {
+    var live = state().requests.filter(function (r) { return r.status === "pending" || r.auto; });
+    var pick = live.filter(function (r) { return r.id === preferId; })[0];
+    return pick || live.sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; })[0] || null;
+  }
 
   function resetDemo() {
-    var keepMode = getMode();
+    var keepMode = state().settings.mode === "auto" ? "auto" : "request";   // the saved choice, not a link override
     memory = { requests: [], settings: { mode: keepMode }, avail: defaultAvail() };
     seed(memory);
     save();
@@ -351,6 +374,7 @@
       openHours: openHours,
       requestSlot: requestSlot,
       getMode: getMode,
+      modeFromLink: function () { return linkMode; },
       setMode: setMode,
       getAvailability: getAvailability,
       setDay: setDay,
@@ -359,6 +383,8 @@
       decide: decide,
       listRequests: listRequests,
       whatsappAlert: whatsappAlert,
+      latestAlertRequest: latestAlertRequest,
+      bookingLink: bookingLink,
       resetDemo: resetDemo
     },
     fmt: { hourLabel: hourLabel, dayLong: dayLong, dayShort: dayShort, addDays: addDays, iso: iso, fromIso: fromIso }

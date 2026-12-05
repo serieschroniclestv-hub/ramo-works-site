@@ -1,0 +1,1050 @@
+[
+ {
+  "game": "breakout",
+  "beforePlay": 0,
+  "song": "FairyTales",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.029349149831167213,
+   "peak": 0.11775579303503036,
+   "n": 61
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "FairyTales",
+   "playing": false,
+   "t": 7.874667,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "brick",
+   "bad"
+  ],
+  "fxOnly": {
+   "rms": 0.0027699040908905855,
+   "peak": 0.16072799265384674
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 30,
+   "lives": 2,
+   "asking": false,
+   "timers": 0,
+   "track": 1
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 4,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "monument-skies",
+  "beforePlay": 0,
+  "song": "ADHDing",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.015717112976056304,
+   "peak": 0.07521659135818481,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "ADHDing",
+   "playing": false,
+   "t": 6.541333,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "shoot",
+   "explode",
+   "point",
+   "coin",
+   "bad"
+  ],
+  "fxOnly": {
+   "rms": 0.025752120774911073,
+   "peak": 0.28974077105522156
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 390,
+   "lives": 2,
+   "asking": false,
+   "timers": 0,
+   "track": 5
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 11,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "street-racer",
+  "beforePlay": 0,
+  "song": "SnicketRock-Lemonity",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.009630338961015063,
+   "peak": 0.07518662512302399,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "SnicketRock-Lemonity",
+   "playing": false,
+   "t": 6.272,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "shoot",
+   "hit",
+   "jump"
+  ],
+  "fxOnly": {
+   "rms": 0.00400331697440388,
+   "peak": 0.1078188419342041
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 0,
+   "lives": 3,
+   "asking": false,
+   "timers": 0,
+   "track": 4
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 15,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "snake",
+  "beforePlay": 0,
+  "song": "ADHDing",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.02105600177578815,
+   "peak": 0.27783846855163574,
+   "n": 60
+  },
+  "quietFx": [
+   "die",
+   "die"
+  ],
+  "quietMusic": {
+   "title": "ADHDing",
+   "playing": false,
+   "t": 5.72,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "die",
+   "coin",
+   "tap"
+  ],
+  "fxOnly": {
+   "rms": 0.003173479489813552,
+   "peak": 0.07868221402168274
+  },
+  "musicOffQuiet": {
+   "rms": 0.014252894230538958,
+   "peak": 0.18787771463394165
+  },
+  "st": {
+   "running": false,
+   "paused": false,
+   "over": true,
+   "score": 0,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 5
+  },
+  "err": "page.click: Timeout 30000ms exceeded.",
+  "pass": false
+ },
+ {
+  "game": "memory-match",
+  "beforePlay": 0,
+  "song": "-",
+  "ctx": "running",
+  "advancing": false,
+  "music": {
+   "rms": 0,
+   "peak": 0,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "",
+   "playing": false,
+   "t": 0,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "tap",
+   "bad"
+  ],
+  "fxOnly": {
+   "rms": 0.005458815403125066,
+   "peak": 0.09811275452375412
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 0,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": -1
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 6,
+  "panel": true,
+  "errs": [],
+  "pass": false
+ },
+ {
+  "game": "in-the-pocket",
+  "beforePlay": 0,
+  "song": "-",
+  "ctx": "running",
+  "advancing": false,
+  "music": {
+   "rms": 0,
+   "peak": 0,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "",
+   "playing": false,
+   "t": 0,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "drum:kick",
+   "bad",
+   "drum:hat",
+   "point"
+  ],
+  "fxOnly": {
+   "rms": 0.005744940735521063,
+   "peak": 0.09553338587284088
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 10,
+   "lives": 2,
+   "asking": false,
+   "timers": 2,
+   "track": -1
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 7,
+  "drumEffectsOnly": 0,
+  "drumMusicOnly": 0.04359789565205574,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "checkers",
+  "beforePlay": 0,
+  "song": "Choose Me",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.017778261041362993,
+   "peak": 0.07864327728748322,
+   "n": 61
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Choose Me",
+   "playing": false,
+   "t": 6.472,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "tap"
+  ],
+  "fxOnly": {
+   "rms": 0.0015544444597029468,
+   "peak": 0.07868221402168274
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 0,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 6
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 1,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "tic-tac-dmv",
+  "beforePlay": 0,
+  "song": "FairyTales",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.02938810118525636,
+   "peak": 0.11775579303503036,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "FairyTales",
+   "playing": false,
+   "t": 5.362667,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "tap"
+  ],
+  "fxOnly": {
+   "rms": 0.004206817163403687,
+   "peak": 0.07868221402168274
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 0,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 1
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 3,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "record-archer",
+  "beforePlay": 0,
+  "song": "Choose Me",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.017825476072623817,
+   "peak": 0.07864327728748322,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Choose Me",
+   "playing": false,
+   "t": 6.949333,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "shoot"
+  ],
+  "fxOnly": {
+   "rms": 0.000684839656399228,
+   "peak": 0.03281529247760773
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 0,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 6
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 2,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "wheelie-city",
+  "beforePlay": 0,
+  "song": "Ready / Stay for the Story",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.010678142358835728,
+   "peak": 0.08064675331115723,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Ready / Stay for the Story",
+   "playing": false,
+   "t": 6.202667,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "hit",
+   "bad",
+   "jump",
+   "point",
+   "tap"
+  ],
+  "fxOnly": {
+   "rms": 0.005693967105391939,
+   "peak": 0.1186472550034523
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 277,
+   "lives": 1,
+   "asking": false,
+   "timers": 0,
+   "track": 3
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 6,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "cross-mass",
+  "beforePlay": 0,
+  "song": "Ready / Stay for the Story",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.010556698608615595,
+   "peak": 0.08064675331115723,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Ready / Stay for the Story",
+   "playing": false,
+   "t": 7.76,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "jump",
+   "hit",
+   "bad",
+   "die",
+   "coin"
+  ],
+  "fxOnly": {
+   "rms": 0.009562880559626629,
+   "peak": 0.2962520122528076
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 40,
+   "lives": 3,
+   "asking": false,
+   "timers": 0,
+   "track": 3
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 19,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "langley-launch",
+  "beforePlay": 0,
+  "song": "SnicketRock-Lemonity",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.009545670767087714,
+   "peak": 0.07518662512302399,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "SnicketRock-Lemonity",
+   "playing": false,
+   "t": 6.970667,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "shoot",
+   "hit"
+  ],
+  "fxOnly": {
+   "rms": 0.002465551051323795,
+   "peak": 0.10185682773590088
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 20,
+   "lives": 3,
+   "asking": false,
+   "timers": 0,
+   "track": 4
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 2,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "rat-leap",
+  "beforePlay": 0,
+  "song": "Supposed To",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.01578213366050516,
+   "peak": 0.11145810782909393,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Supposed To",
+   "playing": false,
+   "t": 5.989209,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "jump",
+   "coin",
+   "point",
+   "die"
+  ],
+  "fxOnly": {
+   "rms": 0.009516703425714576,
+   "peak": 0.1936488300561905
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": false,
+   "paused": false,
+   "over": true,
+   "score": 229,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 2
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 8,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "dc-rat-race",
+  "beforePlay": 0,
+  "song": "FairyTales",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.029451616841417512,
+   "peak": 0.11775579303503036,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "FairyTales",
+   "playing": false,
+   "t": 6.392,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "tap",
+   "die",
+   "bad"
+  ],
+  "fxOnly": {
+   "rms": 0.004290244123627857,
+   "peak": 0.1755002737045288
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 70,
+   "lives": 2,
+   "asking": false,
+   "timers": 0,
+   "track": 1
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 2,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "dc-stories-maze",
+  "beforePlay": 0,
+  "song": "Supposed To",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.021537935475289007,
+   "peak": 0.11145810782909393,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Supposed To",
+   "playing": false,
+   "t": 6.581333,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "die",
+   "bad"
+  ],
+  "fxOnly": {
+   "rms": 0.0062136870687213835,
+   "peak": 0.1425616443157196
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 0,
+   "lives": 1,
+   "asking": false,
+   "timers": 0,
+   "track": 2
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 3,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "corner-pocket",
+  "beforePlay": 0,
+  "song": "Looking at Me (Remix)",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.02089106372743963,
+   "peak": 0.10922102630138397,
+   "n": 61
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Looking at Me (Remix)",
+   "playing": false,
+   "t": 6.63817,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "hit"
+  ],
+  "fxOnly": {
+   "rms": 0.0035540348297814876,
+   "peak": 0.10416794568300247
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 0,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 0
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 1,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "word-hunt",
+  "beforePlay": 0,
+  "song": "Supposed To",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.02156711324115775,
+   "peak": 0.11145810782909393,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Supposed To",
+   "playing": false,
+   "t": 5.613333,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "point"
+  ],
+  "fxOnly": {
+   "rms": 0.0025280810865507455,
+   "peak": 0.04059140756726265
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 156,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 2
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 1,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "sign-match",
+  "beforePlay": 0,
+  "song": "SnicketRock-Lemonity",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.009564113225484587,
+   "peak": 0.07518662512302399,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "SnicketRock-Lemonity",
+   "playing": false,
+   "t": 10.472,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "tap",
+   "point"
+  ],
+  "fxOnly": {
+   "rms": 0.002857717065459479,
+   "peak": 0.11913729459047318
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 20,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 4
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 8,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "build-the-block",
+  "beforePlay": 0,
+  "song": "ADHDing",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.01568347965351663,
+   "peak": 0.07521659135818481,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "ADHDing",
+   "playing": false,
+   "t": 7.253333,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "tap"
+  ],
+  "fxOnly": {
+   "rms": 0.003008255961498941,
+   "peak": 0.15749327838420868
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 14,
+   "lives": 0,
+   "asking": false,
+   "timers": 0,
+   "track": 5
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 5,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ },
+ {
+  "game": "bar-trivia",
+  "beforePlay": 0,
+  "song": "Ready / Stay for the Story",
+  "ctx": "running",
+  "advancing": true,
+  "music": {
+   "rms": 0.010181624537249283,
+   "peak": 0.08064675331115723,
+   "n": 60
+  },
+  "quietFx": [],
+  "quietMusic": {
+   "title": "Ready / Stay for the Story",
+   "playing": false,
+   "t": 5.773333,
+   "ctx": "running",
+   "music": 0,
+   "sfx": 0.8,
+   "beat": false
+  },
+  "fx": [
+   "point"
+  ],
+  "fxOnly": {
+   "rms": 0.0036133443082002094,
+   "peak": 0.04059140756726265
+  },
+  "musicOffQuiet": {
+   "rms": 0,
+   "peak": 0
+  },
+  "st": {
+   "running": true,
+   "paused": false,
+   "over": false,
+   "score": 160,
+   "lives": 0,
+   "asking": false,
+   "timers": 1,
+   "track": 3
+  },
+  "allOff": {
+   "rms": 0,
+   "peak": 0
+  },
+  "offFx": 2,
+  "panel": true,
+  "errs": [],
+  "pass": true
+ }
+]

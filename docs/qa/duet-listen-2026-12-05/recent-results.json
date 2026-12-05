@@ -1,0 +1,77 @@
+[
+ {
+  "g": "snake",
+  "scoreAtLeave": 0,
+  "landedOn": "/demo/gametraq/",
+  "homeShowsSavedGame": false,
+  "homeJumpBackIn": "play/bar-trivia.html",
+  "homeLinksToLibrary": false,
+  "recentFirst": {
+   "href": "snake.html?resume=1",
+   "chip": "▶ RESUME · 0"
+  },
+  "openedUrl": "/demo/gametraq/play/snake.html?resume=1",
+  "onOpen": {
+   "paused": true,
+   "score": 0
+  },
+  "sameSpot": true,
+  "afterKeepPlaying": {
+   "running": true,
+   "paused": false,
+   "score": 0
+  },
+  "pass": true,
+  "errs": []
+ },
+ {
+  "g": "checkers",
+  "scoreAtLeave": 0,
+  "landedOn": "/demo/gametraq/",
+  "homeShowsSavedGame": false,
+  "homeJumpBackIn": "play/bar-trivia.html",
+  "homeLinksToLibrary": false,
+  "recentFirst": {
+   "href": "checkers.html?resume=1",
+   "chip": "▶ RESUME · 0"
+  },
+  "openedUrl": "/demo/gametraq/play/checkers.html?resume=1",
+  "onOpen": {
+   "paused": true,
+   "score": 0
+  },
+  "sameSpot": true,
+  "afterKeepPlaying": {
+   "running": true,
+   "paused": false,
+   "score": 0
+  },
+  "pass": true,
+  "errs": []
+ },
+ {
+  "g": "breakout",
+  "scoreAtLeave": 40,
+  "landedOn": "/demo/gametraq/",
+  "homeShowsSavedGame": false,
+  "homeJumpBackIn": "play/bar-trivia.html",
+  "homeLinksToLibrary": false,
+  "recentFirst": {
+   "href": "breakout.html?resume=1",
+   "chip": "▶ RESUME · 40"
+  },
+  "openedUrl": "/demo/gametraq/play/breakout.html?resume=1",
+  "onOpen": {
+   "paused": true,
+   "score": 40
+  },
+  "sameSpot": true,
+  "afterKeepPlaying": {
+   "running": true,
+   "paused": false,
+   "score": 50
+  },
+  "pass": true,
+  "errs": []
+ }
+]

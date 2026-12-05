@@ -41,7 +41,8 @@
     { id: 'dc-stories-maze', name: 'DC Stories Maze', sub: 'U Street · don\'t get towed', img: 'u-street-metro', shelf: 'Action', controls: 'pad' },
     { id: 'wheelie-city', name: 'Wheelie City', sub: 'Ride around DC', img: 'fourteenth-u', shelf: 'Action', controls: 'touch' },
     { id: 'street-racer', name: 'DC Street Racer', sub: 'Drive around DC', img: 'adams-18th', shelf: 'Action', controls: 'pad' },
-    { id: 'snake', name: 'Snake — Metro Trail', sub: 'Ride the Metro lines', img: 'u-street-metro', shelf: 'Action', controls: 'pad' }
+    { id: 'snake', name: 'Snake — Metro Trail', sub: 'Ride the Metro lines', img: 'u-street-metro', shelf: 'Action', controls: 'pad' },
+    { id: 'record-shooter', name: 'HR Record Shooter', sub: 'Records over the DC skyline', img: 'monument-night', shelf: 'Action', controls: 'pad' }
   ];
 
   // ---------- audio: Omar's tracks low in the background + one shared sound-effects kit ----------

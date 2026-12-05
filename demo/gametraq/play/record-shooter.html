@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>HR Record Shooter — GameTraq</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gt.css">
+<style>
+/* Omar's locked layout: aim pad bottom left, big FIRE button bottom right, in portrait and landscape. */
+#gt .pad, #gt.land .pad{left:calc(env(safe-area-inset-left) + 12px);right:auto;transform:none;width:min(52vw,230px);height:min(22vh,150px)}
+.firebtn{position:absolute;z-index:16;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 22px);width:104px;height:104px;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:radial-gradient(circle at 35% 30%,#ff5d6c,#d21f3c 60%,#8d0f24);color:#fff;font:900 20px Orbitron,sans-serif;letter-spacing:.08em;box-shadow:0 6px 18px rgba(0,0,0,.45);touch-action:none;cursor:pointer}
+.firebtn small{display:block;font:800 9px Inter,sans-serif;letter-spacing:.18em;opacity:.85}
+.firebtn:active,.firebtn.hit{transform:scale(.93)}
+#gt.gt-paused .firebtn{visibility:hidden}
+</style>
+</head><body>
+<script src="gt.js"></script>
+<script>
+// HR Record Shooter, rebuilt on the shared shell (issue #13). Same rules as the standalone version:
+// records launch across the night sky like skeet over the DC skyline. Pad steers the crosshair, FIRE shoots.
+// Record 10, gold record 50, a streak of 5+ adds 5 a hit. Every record that gets away costs a heart (3).
+// Waves speed up every 18 seconds, endless. Easy = slower and fewer, Hard = faster and thicker.
+const BG = GT.img('assets/monument-night.jpg');
+const LABELS = ['#d21f3c', '#2a5bd7', '#1f7a4a', '#c98a00', '#7a3fd1', '#e0662b'];
+const DIFF = { easy: { speed: .82, spawn: 1.3 }, hard: { speed: 1.3, spawn: .72 } };
+let st, joy = [0, 0], fire;
+const d = () => DIFF[GT.hard ? 'hard' : 'easy'];
+const floorY = () => GT.padTop - 10; // records that drop into the controls have got away
+
+function spawn() {
+  const W = GT.W, top = 96, bot = Math.max(top + 60, floorY() - 120);
+  const gold = Math.random() < .14, size = gold ? 74 + Math.random() * 22 : 62 + Math.random() * 46;
+  const left = Math.random() < .5;
+  const base = (150 + st.wave * 22 + Math.random() * 90) * d().speed;
+  const wf = GT.clamp(W / 1000, .62, 1.25); // narrow phones get slower discs, so phone play is as fair as desktop
+  st.recs.push({ x: left ? -size / 2 - 6 : W + size / 2 + 6, y: top + Math.random() * (bot - top), vx: (left ? 1 : -1) * base * wf * (size < 78 ? 1.18 : .92),
+    vy: -(30 + Math.random() * 70), g: 55 + Math.random() * 40, r: size / 2, gold, label: gold ? '#f7c948' : GT.pick(LABELS), spin: Math.random() * 6, sp: 4 + Math.random() * 5 });
+}
+function shoot() {
+  if (!GT.running) return;
+  st.shots++; GT.sfx('shoot'); st.recoil = .12;
+  fire && (fire.classList.add('hit'), setTimeout(() => fire.classList.remove('hit'), 90));
+  let hit = null;
+  for (let i = st.recs.length - 1; i >= 0; i--) { const r = st.recs[i]; if ((st.ax - r.x) ** 2 + (st.ay - r.y) ** 2 <= r.r * r.r) { hit = r; break; } }
+  if (!hit) { st.combo = 0; st.puffs.push({ x: st.ax, y: st.ay, t: .35 }); return; }
+  st.hits++; st.combo++; st.best = Math.max(st.best, st.combo);
+  const pts = (hit.gold ? 50 : 10) + (st.combo >= 5 ? 5 : 0);
+  GT.add(pts); GT.sfx(hit.gold ? 'coin' : 'brick');
+  st.pops.push({ x: hit.x, y: hit.y, t: .8, lab: '+' + pts, gold: hit.gold });
+  for (let k = 0; k < 7; k++) { const a = Math.random() * 6.28, v = 80 + Math.random() * 160; st.shards.push({ x: hit.x, y: hit.y, vx: Math.cos(a) * v + hit.vx * .3, vy: Math.sin(a) * v - 60, a: Math.random() * 6, va: (Math.random() - .5) * 14, s: hit.r * (.3 + Math.random() * .35), gold: hit.gold, label: hit.label, t: .9 }); }
+  st.recs.splice(st.recs.indexOf(hit), 1);
+  if (hit.gold) GT.achieve('record-shooter:gold', 'Shattered a gold record', 25);
+  if (st.combo === 10) GT.achieve('record-shooter:streak10', '10 in a row', 50);
+}
+GT.boot({
+  id: 'record-shooter', title: 'HR Record<br>Shooter', kicker: 'GameTraq · Home Rule Records', bg: 'assets/monument-night.jpg', lives: 3, pad: 'steer', padLabel: 'AIM',
+  sub: 'Vinyl records launch across the night sky like skeet over the DC skyline. Shatter them before they get away.',
+  goal: 'Shatter every record before it flies off the screen.',
+  how: ['Aim: steer the crosshair with the pad, bottom left. Push the way you want to look.', 'Shoot: press the big red FIRE button, bottom right. Records are fast, a late shot is a miss.', 'Every record that gets away costs a heart. You have 3.', 'Record 10 · gold record 50 · 5 in a row adds 5 a hit. It speeds up as you go.'],
+  easy: 'Slower records, relaxed pace', hard: 'Faster records, thick and quick',
+  start(diff, opts, saved) {
+    joy = [0, 0];
+    if (saved) { st = saved; st.iv = 1.5; } // the shell's resume window: nothing gets away in the first 1.5 s back
+    else st = { t: 0, wave: 1, recs: [], shards: [], pops: [], puffs: [], cd: .8, ax: GT.W / 2, ay: GT.H * .38, combo: 0, best: 0, shots: 0, hits: 0, iv: 0, recoil: 0 };
+    if (!fire) {
+      fire = document.createElement('button'); fire.type = 'button'; fire.className = 'firebtn'; fire.setAttribute('aria-label', 'Fire');
+      fire.innerHTML = 'FIRE<small>SHOOT</small>';
+      fire.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); shoot(); });
+      document.getElementById('gt').appendChild(fire);
+    }
+  },
+  padMove(x, y) { joy = [x, y]; }, padUp() { joy = [0, 0]; },
+  key(k, dn) { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
+    if (m) { joy = dn ? m : [0, 0]; return; } if (k === ' ' && dn) shoot(); },
+  update(dt) {
+    const W = GT.W, H = GT.H;
+    st.t += dt; st.iv = Math.max(0, st.iv - dt); st.recoil = Math.max(0, st.recoil - dt);
+    const wave = 1 + Math.floor(st.t / 18);
+    if (wave > st.wave) { st.wave = wave; GT.sfx('point'); GT.fact('Records come faster now.', 1.6, 'WAVE ' + wave); if (wave === 5) GT.achieve('record-shooter:wave5', 'Reached wave 5', 50); }
+    // steer like aiming a gun: the pad sets the crosshair's speed and direction
+    st.ax = GT.clamp(st.ax + joy[0] * 640 * dt, 24, W - 24); st.ay = GT.clamp(st.ay + joy[1] * 640 * dt, 90, floorY() - 10);
+    st.cd -= dt;
+    if (st.cd <= 0) { spawn(); st.cd = Math.max(.4, (1.35 - st.wave * .11) * d().spawn) * (.7 + Math.random() * .6); }
+    for (let i = st.recs.length - 1; i >= 0; i--) {
+      const r = st.recs[i]; r.vy += r.g * dt; r.x += r.vx * dt; r.y += r.vy * dt; r.spin += r.sp * dt;
+      if ((r.vx > 0 && r.x - r.r > W + 10) || (r.vx < 0 && r.x + r.r < -10) || r.y - r.r > floorY()) {
+        st.recs.splice(i, 1); if (st.iv > 0) continue;
+        st.combo = 0; st.flash = .35; if (GT.loseLife() <= 0) return;
+      }
+    }
+    st.shards.forEach(s => { s.vy += 420 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.a += s.va * dt; s.t -= dt; }); st.shards = st.shards.filter(s => s.t > 0);
+    st.pops.forEach(p => { p.t -= dt; p.y -= 40 * dt; }); st.pops = st.pops.filter(p => p.t > 0);
+    st.puffs.forEach(p => p.t -= dt); st.puffs = st.puffs.filter(p => p.t > 0);
+    st.flash = Math.max(0, (st.flash || 0) - dt);
+  },
+  draw(c, W, H) {
+    GT.cover(c, BG, 0, 0, W, H, W > H ? .3 : .02, .7) || (c.fillStyle = '#0a1028', c.fillRect(0, 0, W, H));
+    const gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(5,8,25,.45)'); gr.addColorStop(.7, 'rgba(5,8,25,.1)'); gr.addColorStop(1, 'rgba(5,8,25,.75)'); c.fillStyle = gr; c.fillRect(0, 0, W, H);
+    st.recs.forEach(r => drawRecord(c, r));
+    st.shards.forEach(s => { c.save(); c.translate(s.x, s.y); c.rotate(s.a); c.globalAlpha = Math.min(1, s.t * 2);
+      c.fillStyle = s.gold ? '#3a2a08' : '#111'; c.beginPath(); c.moveTo(0, -s.s / 2); c.lineTo(s.s / 2, s.s / 3); c.lineTo(-s.s / 2, s.s / 2); c.closePath(); c.fill();
+      c.strokeStyle = s.gold ? 'rgba(255,211,106,.8)' : s.label; c.lineWidth = 1.5; c.stroke(); c.restore(); });
+    st.puffs.forEach(p => { c.strokeStyle = `rgba(255,255,255,${p.t * 2})`; c.lineWidth = 2; c.beginPath(); c.arc(p.x, p.y, (0.35 - p.t) * 50 + 4, 0, 7); c.stroke(); });
+    st.pops.forEach(p => { c.globalAlpha = Math.min(1, p.t * 2); c.fillStyle = p.gold ? '#ffd76e' : '#fff'; c.font = `900 ${p.gold ? 28 : 22}px Orbitron`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.lab, p.x, p.y); c.globalAlpha = 1; });
+    if (st.combo >= 3) { c.fillStyle = '#ffd23f'; c.font = '900 16px Orbitron'; c.textAlign = 'center'; c.fillText(`×${st.combo} STREAK${st.combo >= 5 ? ' · +5' : ''}`, W / 2, 104); }
+    // crosshair
+    const k = 1 + st.recoil * 2.5; c.save(); c.translate(st.ax, st.ay); c.scale(k, k);
+    c.strokeStyle = '#ff5d6c'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.stroke();
+    c.beginPath(); [[0, -30, 0, -10], [0, 10, 0, 30], [-30, 0, -10, 0], [10, 0, 30, 0]].forEach(([a, b, e, f]) => { c.moveTo(a, b); c.lineTo(e, f); }); c.stroke();
+    c.fillStyle = '#ff5d6c'; c.beginPath(); c.arc(0, 0, 2.5, 0, 7); c.fill(); c.restore();
+    if (st.flash > 0) { c.fillStyle = `rgba(210,31,60,${st.flash})`; c.fillRect(0, 0, W, H); }
+  },
+  hud: () => [['WAVE', st.wave], ['HITS', st.shots ? Math.round(st.hits / st.shots * 100) + '%' : '—']],
+  save: () => st
+});
+function drawRecord(c, r) {
+  c.save(); c.translate(r.x, r.y);
+  c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(4, 6, r.r, 0, 7); c.fill();
+  c.fillStyle = r.gold ? '#2b1f05' : '#0d0d0f'; c.beginPath(); c.arc(0, 0, r.r, 0, 7); c.fill();
+  c.strokeStyle = r.gold ? 'rgba(255,211,106,.85)' : 'rgba(255,255,255,.25)'; c.lineWidth = r.gold ? 3 : 1.5; c.stroke();
+  c.strokeStyle = r.gold ? 'rgba(255,211,106,.25)' : 'rgba(255,255,255,.08)'; c.lineWidth = 1;
+  for (let g = r.r * .48; g < r.r - 2; g += 4) { c.beginPath(); c.arc(0, 0, g, 0, 7); c.stroke(); }
+  c.rotate(r.spin); c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, r.r * .75, -.5, .2); c.stroke();
+  c.fillStyle = r.label; c.beginPath(); c.arc(0, 0, r.r * .38, 0, 7); c.fill();
+  c.fillStyle = '#fff'; c.font = `900 ${Math.max(7, r.r * .14)}px Inter`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(r.gold ? 'GOLD' : 'HR', 0, -r.r * .16);
+  c.fillStyle = '#0d0d0f'; c.beginPath(); c.arc(0, 0, Math.max(2, r.r * .06), 0, 7); c.fill();
+  c.restore();
+}
+// test hook (playthrough): park the crosshair on the nearest record and fire for a moment
+window.GT_TEST_PLAY = () => { let n = 0; const iv = setInterval(() => { const r = st.recs[0]; if (r) { st.ax = r.x; st.ay = r.y; } shoot(); if (++n > 8) clearInterval(iv); }, 150); };
+</script></body></html>

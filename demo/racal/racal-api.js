@@ -21,7 +21,7 @@
       firstName: "Jamal",
       headline: "Regional Sales Manager @ InterSolutions · Howard University · Washington, DC",
       // Replaceable: drop his LinkedIn photo at demo/racal/jamal.jpg and set this to "jamal.jpg".
-      photo: "",
+      photo: "/demo/racal/jamal.jpg",
       linkedin: "https://www.linkedin.com/in/jamalrahmed",
       quote: "Through every challenge, there is an opportunity.",
       // Owner's note to visitors (what he wants to talk about). Empty until Jamal writes it.

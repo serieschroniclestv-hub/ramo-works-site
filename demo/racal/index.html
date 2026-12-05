@@ -210,10 +210,6 @@
       <div class="owner-note hidden" id="ownerNote"></div>
     </header>
 
-    <div class="seg" role="tablist">
-      <button role="tab" id="tabVisitor" aria-selected="true">Book a time</button>
-      <button role="tab" id="tabHost" aria-selected="false">Jamal's view <span class="badge" id="pendingBadge">0</span></button>
-    </div>
 
     <!-- ================= VISITOR ================= -->
     <section id="visitor">
@@ -256,39 +252,6 @@
         <button class="linkbtn" id="seeHost">See what Jamal gets →</button><br />
         <button class="linkbtn" id="bookAnother" style="color:var(--ink-2)">Request another time</button>
       </div>
-    </section>
-
-    <!-- ================= HOST (Jamal) ================= -->
-    <section id="host" class="hidden">
-      <div class="card">
-        <h2>Requests</h2>
-        <p class="sub">Who wants your time and why. Accept puts it on your calendar. Decline frees the slot and sends a polite no.</p>
-        <div id="reqList"></div>
-      </div>
-      <div class="card">
-        <span class="tag-sim">Demo simulation</span>
-        <h2 style="margin-top:8px">Jamal's phone — WhatsApp alert</h2>
-        <p class="sub">This is the alert Jamal <b>would</b> get. The real WhatsApp send is not wired yet — it waits on WhatsApp Business verification. Nothing is sent from this demo.</p>
-        <div class="phone" aria-label="Simulated phone lock screen">
-          <div class="phone-screen">
-            <div class="phone-time" id="phoneTime"></div>
-            <div class="phone-date" id="phoneDate"></div>
-            <div id="waSlot"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="connect">
-          <div class="gcal" aria-hidden="true">31</div>
-          <div>
-            <h2 style="font-size:17px">Google Calendar</h2>
-            <p class="sub">Not connected. Jamal connects his own calendar himself. Until then, open times come from demo data.</p>
-          </div>
-        </div>
-        <button class="btn-ghost" style="width:100%;margin-top:12px" disabled title="Jamal connects this himself later">Connect Google Calendar — coming next</button>
-      </div>
-
     </section>
 
     <footer>
@@ -348,18 +311,6 @@
       return '<a href="' + esc(P.socials[k]) + '" target="_blank" rel="noopener">' + SOC[k] + "</a>";
     }).join("");
     if (P.owner.visitorNote) { $("ownerNote").textContent = P.owner.visitorNote; $("ownerNote").classList.remove("hidden"); }
-
-    // ---- tabs ----
-    function show(view) {
-      var host = view === "host";
-      $("visitor").classList.toggle("hidden", host);
-      $("host").classList.toggle("hidden", !host);
-      $("tabVisitor").setAttribute("aria-selected", String(!host));
-      $("tabHost").setAttribute("aria-selected", String(host));
-      if (host) renderHost(); else renderWeek();
-    }
-    $("tabVisitor").addEventListener("click", function () { show("visitor"); });
-    $("tabHost").addEventListener("click", function () { show("host"); });
 
     // ---- visitor: week ----
     var baseWeek = A.firstOpenWeekStart();
@@ -446,14 +397,15 @@
       renderWeek(); updateBadge();
       $("doneCard").scrollIntoView({ behavior: "smooth", block: "center" });
     });
-    $("seeHost").addEventListener("click", function () { show("host"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    $("seeHost").addEventListener("click", function () { window.location.href = "host/"; });
     $("bookAnother").addEventListener("click", function () { $("doneCard").classList.add("hidden"); });
 
     // ---- host ----
     function updateBadge() {
+      var b = $("pendingBadge"); if (!b) return;
       var n = A.listRequests().filter(function (r) { return r.status === "pending"; }).length;
-      $("pendingBadge").textContent = n;
-      $("pendingBadge").classList.toggle("hidden", n === 0);
+      b.textContent = n;
+      b.classList.toggle("hidden", n === 0);
     }
 
     function renderHost() {
@@ -497,7 +449,7 @@
       baseWeek = A.firstOpenWeekStart();
       ["timesCard", "formCard", "doneCard"].forEach(function (id) { $(id).classList.add("hidden"); });
       updateBadge();
-      show($("host").classList.contains("hidden") ? "visitor" : "host");
+      renderWeek();
     });
 
     updateBadge();

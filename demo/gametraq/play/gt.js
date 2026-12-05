@@ -56,7 +56,9 @@
     { title: 'Ready / Stay for the Story', src: 'assets/music/ready-stay-for-the-story.mp3', on: true },
     { title: 'SnicketRock-Lemonity', src: 'assets/music/snicketrock-lemonity.mp3', on: true },
     { title: 'ADHDing', src: 'assets/music/adhd-ing.mp3', on: true },
-    { title: 'Choose Me', src: 'assets/music/choose-me.mp3', on: true }
+    { title: 'Choose Me', src: 'assets/music/choose-me.mp3', on: true },
+    { title: 'Little Bit', src: 'assets/music/little-bit-family-vibe.mp3', on: true },
+    { title: 'Little Bit (Party Remix)', src: 'assets/music/little-bit-party-club-remix.mp3', on: true }
   ];
   const Audio = (() => {
     let ac = null, master = null, musicBus = null, duckBus = null, sfxBus = null, timer = null, step = 0, next = 0, layers = 4;
@@ -87,14 +89,15 @@
       const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = lp ? 'lowpass' : 'highpass'; f.frequency.value = lp || hp;
       env(g, t, 0.002, d, peak); s.connect(f); f.connect(g); g.connect(bus || musicBus); s.start(t);
     }
-    // stand-in go-go pocket (music bus) — only plays when no track file can be loaded
+    // one drum kit, two uses: the stand-in go-go pocket plays it on the music bus (only when no track file
+    // can be loaded); a player's own pad taps (In the Pocket) play it on the effects bus via drum() below.
     const drum = {
-      kick: (t, v = 1) => tone(t, 120, 0.22, 'sine', 0.55 * v, 40),
-      snare: (t, v = 1) => { noise(t, 0.14, 0.22 * v, 1500); tone(t, 220, 0.08, 'triangle', 0.12 * v); },
-      hat: (t, v = 1) => noise(t, 0.035, 0.07 * v, 7000),
-      bell: (t, v = 1) => { tone(t, 800, 0.09, 'square', 0.035 * v); tone(t, 540, 0.09, 'square', 0.03 * v); },
-      conga: (t, v = 1, hi) => tone(t, hi ? 330 : 240, 0.16, 'sine', 0.22 * v, hi ? 280 : 200),
-      tom: (t, v = 1) => tone(t, 160, 0.25, 'sine', 0.35 * v, 90)
+      kick: (t, v = 1, b) => tone(t, 120, 0.22, 'sine', 0.55 * v, 40, b),
+      snare: (t, v = 1, b) => { noise(t, 0.14, 0.22 * v, 1500, b); tone(t, 220, 0.08, 'triangle', 0.12 * v, 0, b); },
+      hat: (t, v = 1, b) => noise(t, 0.035, 0.07 * v, 7000, b),
+      bell: (t, v = 1, b) => { tone(t, 800, 0.09, 'square', 0.035 * v, 0, b); tone(t, 540, 0.09, 'square', 0.03 * v, 0, b); },
+      conga: (t, v = 1, b, hi) => tone(t, hi ? 330 : 240, 0.16, 'sine', 0.22 * v, hi ? 280 : 200, b),
+      tom: (t, v = 1, b) => tone(t, 160, 0.25, 'sine', 0.35 * v, 90, b)
     };
     const K = [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0], SN = [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
       BL = [1,0,1,0, 0,1,0,1, 1,0,1,0, 0,0,1,0], CG = [0,0,1,1, 0,0,1,0, 0,1,0,1, 0,0,1,1];
@@ -104,7 +107,7 @@
         if (K[i]) drum.kick(t, 0.5);
         if (layers >= 2) { drum.hat(t, i % 2 ? 0.5 : 0.8); if (SN[i]) drum.snare(t, 0.45); }
         if (layers >= 3 && BL[i]) drum.bell(t, 0.6);
-        if (layers >= 4 && CG[i]) drum.conga(t, 0.45, i % 4 === 3);
+        if (layers >= 4 && CG[i]) drum.conga(t, 0.45, musicBus, i % 4 === 3);
         step++; next += s16;
       }
     }
@@ -170,7 +173,7 @@
       setSfx(v) { vs = Math.max(0, Math.min(1, v)); store.set('gt_vol_sfx', vs); if (ac) sfxBus.gain.setTargetAtTime(vs, ac.currentTime, 0.03); },
       toggle() { this.setMusic(vm > 0 ? 0 : 0.25); return vm > 0; },
       layers(n) { layers = Math.max(1, Math.min(4, n)); },
-      drum(name, v) { if (!ctx() || !drum[name]) return; drum[name](ac.currentTime + 0.001, v || 1); },
+      drum(name, v) { if (vs <= 0 || !ctx() || !drum[name]) return; drum[name](ac.currentTime + 0.001, v || 1, sfxBus); }, // player's pads = effects
       sfx(name) {
         if (vs <= 0 || !ctx() || !FX[name]) return;
         FX[name](ac.currentTime + 0.001);

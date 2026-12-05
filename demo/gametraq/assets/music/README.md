@@ -11,6 +11,8 @@
 | `snicketrock-lemonity.mp3` | SnicketRock-Lemonity |
 | `adhd-ing.mp3` | ADHDing |
 | `choose-me.mp3` | Choose Me |
+| `little-bit-family-vibe.mp3` | Little Bit |
+| `little-bit-party-club-remix.mp3` | Little Bit (Party Remix) |
 
 **Excluded by Omar:** LoveOnMe. Do not add it.
 

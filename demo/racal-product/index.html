@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RaCaL — Booking that asks first · by Ramo Works</title>
+<meta name="description" content="RaCaL is Ramo Works' booking page: your photo, your times, your rules. Visitors request a time — you approve it, or let open times book themselves. Free to start." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ramo Works" />
+<meta property="og:title" content="RaCaL — Booking that asks first · by Ramo Works" />
+<meta property="og:description" content="Your photo, your times, your rules. Visitors request a time — you approve it, or let open times book themselves. Free to start." />
+<meta property="og:url" content="https://ramoworks.com/demo/racal-product/" />
+<meta property="og:image" content="https://ramoworks.com/demo/racal/racal-card.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="RaCaL — Booking that asks first · by Ramo Works" />
+<meta name="twitter:description" content="Your photo, your times, your rules. Free to start. Built by Ramo Works." />
+<meta name="twitter:image" content="https://ramoworks.com/demo/racal/racal-card.png" />
+<link rel="icon" href="/demo/racal/racal-logo.png" />
+<style>
+  :root { --bg:#0b1730; --bg-2:#12234a; --card:#ffffff; --ink:#14213d; --ink-2:#5a6a86; --orange:#f26522; --orange-dark:#d14e12; --gold:#ffb81c; --line:#e3e8f2; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  .demo-label { background:var(--gold); color:#231a00; text-align:center; font-weight:700; font-size:13.5px; letter-spacing:.02em; padding:8px 12px; }
+  .wrap { max-width:640px; margin:0 auto; padding:22px 16px 40px; }
+  .logo { display:block; width:230px; max-width:78%; margin:8px auto 14px; border-radius:16px; }
+  h1 { color:#fff; font-size:30px; line-height:1.15; text-align:center; margin:6px 0 8px; }
+  .lede { color:#c9d6f2; font-size:18px; line-height:1.45; text-align:center; margin:0 auto 20px; max-width:520px; }
+  .card { background:var(--card); border-radius:16px; padding:20px; margin:0 0 14px; box-shadow:0 6px 24px rgba(0,0,0,.25); }
+  .card h2 { font-size:20px; margin:0 0 10px; }
+  .card p, .card li { font-size:16.5px; line-height:1.5; color:var(--ink); }
+  .card ul { margin:8px 0 4px; padding-left:20px; }
+  .card li { margin:6px 0; }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; font-weight:700; font-size:18px; border-radius:12px; padding:15px 16px; margin:10px 0 0; border:0; cursor:pointer; }
+  .btn-orange { background:var(--orange); color:#fff; }
+  .btn-orange:active { background:var(--orange-dark); }
+  .btn-ghost { background:var(--bg-2); color:#fff; }
+  .btn-line { background:#fff; color:var(--ink); border:2px solid var(--line); }
+  label.flabel { display:block; font-size:15px; font-weight:600; margin:12px 0 6px; }
+  input[type="email"] { width:100%; font-size:17px; padding:13px 12px; border:2px solid var(--line); border-radius:10px; }
+  footer { text-align:center; color:#8fa5cf; font-size:14px; margin-top:22px; line-height:1.6; }
+  footer b { color:#fff; }
+</style>
+</head>
+<body>
+  <div class="demo-label">Ramo Works Customer Demo — RaCaL</div>
+  <div class="wrap">
+    <img class="logo" src="/demo/racal-product/racal-logo.webp" alt="RaCaL by Ramo Works" />
+    <h1>Booking that asks first.</h1>
+    <p class="lede">RaCaL is your own booking page — your photo, your times, your rules. No stranger ever lands on your calendar without you saying so.</p>
+
+    <div class="card">
+      <h2>How it works</h2>
+      <ul>
+        <li><b>You set the times.</b> Tap your days on or off, set your hours — visitors only ever see what's open.</li>
+        <li><b>They ask, with a reason.</b> Every request arrives with a name and what the meeting is about — on WhatsApp, one tap to accept or decline.</li>
+        <li><b>Or don't ask at all.</b> Flip one setting and open times book themselves, straight onto both calendars. Your choice, change it any time.</li>
+        <li><b>Your brand only.</b> Your photo and your name on the page — not ours.</li>
+      </ul>
+      <a class="btn btn-orange" href="https://ramoworks.com/demo/racal/">See a live demo</a>
+      <a class="btn btn-line" href="racal-vs-calendly.pdf">RaCaL vs Calendly — the one-page comparison (PDF)</a>
+    </div>
+
+    <div class="card">
+      <h2>Like a demo like this?</h2>
+      <p>Put your email in and we'll send you your own RaCaL demo — your photo, your times.</p>
+      <form id="demoForm">
+        <label class="flabel" for="demoEmail">Your email</label>
+        <input type="email" id="demoEmail" placeholder="you@example.com" autocomplete="email" />
+        <button class="btn btn-orange" type="submit">Send me my demo</button>
+      </form>
+      <p id="demoDone" style="display:none; font-weight:600;">Got it — your email app will open with the request ready to send. We'll take it from there.</p>
+    </div>
+
+    <footer>
+      <div><b>RaCaL</b> — Built by Ramo Works.</div>
+      <div>Free to start.</div>
+    </footer>
+  </div>
+<script>
+  document.getElementById("demoForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var em = document.getElementById("demoEmail").value.trim();
+    if (!em) { document.getElementById("demoEmail").focus(); return; }
+    var body = encodeURIComponent("Hi Ramo Works — I'd like my own RaCaL demo.\n\nMy email: " + em + "\n");
+    window.location.href = "mailto:serieschroniclestv@gmail.com?subject=" + encodeURIComponent("RaCaL demo request") + "&body=" + body;
+    document.getElementById("demoDone").style.display = "block";
+  });
+</script>
+</body>
+</html>

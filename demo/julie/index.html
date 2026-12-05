@@ -122,6 +122,25 @@
   .btn-amber{background:var(--gold);color:#2A1A05}
   .btn-amber:hover{background:#F2B45C}
   .btn-sm{padding:9px 18px;min-height:44px;font-size:15px}
+  .header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .btn-signin{background:var(--card);border-color:var(--teal);color:var(--teal)}
+  .btn-signin:hover{background:var(--amber-soft)}
+  @media (max-width:560px){ .header-actions{gap:8px} .header-actions .btn{padding:8px 14px;font-size:14.5px} }
+
+  /* Sign-in card */
+  .signin-overlay{position:fixed;inset:0;z-index:90;background:rgba(10,20,16,.58);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px}
+  .signin-overlay[hidden]{display:none}
+  .signin-card{position:relative;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:0 28px 70px rgba(0,0,0,.32);padding:34px 30px 28px;max-width:400px;width:100%;text-align:center}
+  .signin-avatar{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:var(--teal);color:#FFF8EA;display:grid;place-items:center;font-family:"Newsreader",Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.02em}
+  @media (prefers-color-scheme: dark){ .signin-avatar{color:#06231B} }
+  .signin-card h3{font-size:30px;line-height:1.1}
+  .signin-role{color:var(--ink-2);font-size:15.5px;margin-top:6px;line-height:1.45}
+  .signin-note{font-size:15px;color:var(--ink-2);background:var(--bg-soft);border-radius:14px;padding:13px 16px;margin:18px 0 20px;line-height:1.5}
+  .signin-note strong{color:var(--ink)}
+  .signin-big{width:100%;font-size:17px;padding:15px 24px;min-height:54px}
+  .signin-foot{font-size:13px;color:var(--ink-2);margin-top:16px;font-weight:600;letter-spacing:.02em}
+  .signin-close{position:absolute;top:10px;right:10px;background:none;border:none;font-size:24px;line-height:1;cursor:pointer;color:var(--ink-2);width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+  .signin-close:hover{background:var(--bg-soft);color:var(--ink)}
 
   /* Hero */
   .hero{padding:52px 0 60px;background:linear-gradient(180deg,var(--bg-soft),var(--bg))}
@@ -455,7 +474,10 @@
       <a href="#features">Features</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://ramoworks.com/demo/racal-julie" target="_blank" rel="noopener">Book a conversation</a>
+    <div class="header-actions">
+      <button class="btn btn-signin btn-sm" type="button" data-signin-open>Sign in</button>
+      <a class="btn btn-primary btn-sm" href="https://ramoworks.com/demo/racal-julie" target="_blank" rel="noopener">Book a conversation</a>
+    </div>
   </div>
 </header>
 
@@ -700,15 +722,15 @@
     <div class="wrap">
       <div class="portal-teaser-card">
         <div>
-          <p class="label">Her portal — on its own link</p>
-          <h2>Julie's portal lives separately from her website.</h2>
-          <p>Her website is for visitors. Her portal is just for her — booking requests, her shareable booking link, connections, and documents — on its own link, so she can open it, try it, and share the website without the portal in the way.</p>
+          <p class="label">Her portal</p>
+          <h2>This is where Julie's portal lives.</h2>
+          <p>Her website is for visitors. Her portal is her back end — booking requests, her shareable booking link, connections, and documents, all in one place. Signing in opens her back end, straight into her portal.</p>
         </div>
         <div class="portal-link-panel">
-          <p style="font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:8px">Her separate portal link</p>
-          <div class="portal-link-box">This page's address + #/portal</div>
-          <a class="btn btn-primary" href="#/portal" style="width:100%">Open Julie's portal ↗</a>
-          <p style="font-size:14px;color:var(--ink-2);margin-top:10px">Opens the portal on its own — her website steps aside until she comes back.</p>
+          <p style="font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:8px">Julie Chan · The Payer Table</p>
+          <div class="portal-link-box">Your portal — bookings, connections &amp; files</div>
+          <button class="btn btn-primary" type="button" data-signin-open style="width:100%">Sign in</button>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:10px">Signing in takes you straight into your portal — your back end.</p>
         </div>
       </div>
     </div>
@@ -719,8 +741,8 @@
     <div class="wrap">
       <div class="portal-page-head">
         <div>
-          <p class="portal-eyebrow">Julie Chan · Private portal · Separate link</p>
-          <p style="font-size:14.5px;color:var(--ink-2);margin-top:4px">This is Julie's portal on its own — not part of her public website.</p>
+          <p class="portal-eyebrow">Julie Chan · Your portal · Back end</p>
+          <p style="font-size:14.5px;color:var(--ink-2);margin-top:4px">You are in your portal — your back end for bookings, connections, and documents.</p>
         </div>
         <a class="back-link" href="#top">← Back to her website</a>
       </div>
@@ -966,6 +988,19 @@
       </div>
     </div>
   </section>
+
+<!-- Sign-in card: demo sign-in for Julie Chan -->
+<div class="signin-overlay" id="signinOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="signinTitle">
+  <div class="signin-card">
+    <button class="signin-close" type="button" id="signinClose" aria-label="Close sign in">✕</button>
+    <span class="signin-avatar" aria-hidden="true">JC</span>
+    <h3 id="signinTitle">Julie Chan</h3>
+    <p class="signin-role">The Payer Table · Market Access<br />Washington, DC</p>
+    <p class="signin-note"><strong>Your portal lives here.</strong> Signing in opens your back end — bookings, connections, and documents.</p>
+    <button class="btn btn-primary signin-big" type="button" id="signinAsJulie">Sign in as Julie</button>
+    <p class="signin-foot">Ramo Works Customer Demo — Julie Chan</p>
+  </div>
+</div>
 
 </main>
 
@@ -1381,6 +1416,44 @@
     });
 
     render();
+  })();
+</script>
+<script>
+  // Demo sign-in: Sign in opens Julie Chan's card; Sign in as Julie opens her portal (her back end).
+  (function () {
+    var overlay = document.getElementById('signinOverlay');
+    var closeBtn = document.getElementById('signinClose');
+    var signInBtn = document.getElementById('signinAsJulie');
+    var lastFocus = null;
+    function openSignIn() {
+      lastFocus = document.activeElement;
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (signInBtn) signInBtn.focus();
+    }
+    function closeSignIn() {
+      overlay.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    document.querySelectorAll('[data-signin-open]').forEach(function (b) {
+      b.addEventListener('click', openSignIn);
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeSignIn);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSignIn(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !overlay.hidden) closeSignIn();
+    });
+    if (signInBtn) {
+      signInBtn.addEventListener('click', function () {
+        closeSignIn();
+        if (window.location.hash === '#/portal') {
+          window.scrollTo(0, 0);
+        } else {
+          window.location.hash = '/portal';
+        }
+      });
+    }
   })();
 </script>
 </body>

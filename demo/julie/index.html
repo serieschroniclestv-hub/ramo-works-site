@@ -363,15 +363,7 @@
   .feat-out h3{font-size:20px;margin-bottom:10px}
   .feat-out pre{white-space:pre-wrap;font-family:inherit;font-size:15.5px;color:var(--ink-2);margin:0 0 16px}
 
-  /* ——— Separate portal view + softer Des-style portal ——— */
-  body[data-view="site"] #portal{display:none}
-  body[data-view="portal"] header.site,
-  body[data-view="portal"] .demo-bar,
-  body[data-view="portal"] footer,
-  body[data-view="portal"] #portal-teaser,
-  body[data-view="portal"] main>section:not(#portal){display:none}
-  body[data-view="portal"]{background:#FBF7EF}
-  body[data-view="portal"] #portal{background:linear-gradient(180deg,#FDF9F1 0%,#F3F6F1 100%);border-top:none;min-height:100vh;padding:28px 0 72px}
+  /* Portal teaser link box */
   .portal-page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
   .portal-page-head .back-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--teal);text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px}
   .portal-page-head .back-link:hover{background:var(--amber-soft)}
@@ -416,7 +408,7 @@
   .foot .credit{font-weight:700;color:var(--ink)}
 </style>
 </head>
-<body data-view="site">
+<body>
 
 <!-- Standard Ramo Works support strip: collapsed by default, one face per role -->
 <div class="support-strip">
@@ -470,7 +462,7 @@
       <a href="#about">About Julie Chan</a>
       <a href="#services">Services</a>
       <a href="#how">How I work</a>
-      <a href="#/portal">Her portal ↗</a>
+      <a href="#portal-teaser">Her portal</a>
       <a href="#features">Features</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -736,138 +728,6 @@
     </div>
   </section>
 
-  <!-- PORTAL: separate view, opened only via its own #/portal link -->
-  <section class="section portal" id="portal">
-    <div class="wrap">
-      <div class="portal-page-head">
-        <div>
-          <p class="portal-eyebrow">Julie Chan · Your portal · Back end</p>
-          <p style="font-size:14.5px;color:var(--ink-2);margin-top:4px">You are in your portal — your back end for bookings, connections, and documents.</p>
-        </div>
-        <a class="back-link" href="#top">← Back to her website</a>
-      </div>
-      <div class="section-head">
-        <h2>Welcome to your portal, Julie.</h2>
-        <p>One calm place for booking requests, your shareable link, your connections, and your documents. Try tapping Accept, copying the link, or asking the guide about your website — it knows your site, and only your site.</p>
-      </div>
-      <div class="portal-shell">
-        <div class="portal-layout">
-          <aside class="portal-rail">
-            <div class="rail-head">
-              <strong>Julie Chan's Portal</strong>
-              <span>The Payer Table · Ramo Works</span>
-            </div>
-            <nav class="rail-nav" aria-label="Portal sections">
-              <button class="rail-item active" type="button" data-rail="chat"><span aria-hidden="true">💬</span> Chat</button>
-              <button class="rail-item" type="button" data-rail="connections"><span aria-hidden="true">🔌</span> Account Connections</button>
-              <button class="rail-item" type="button" data-rail="website"><span aria-hidden="true">🌐</span> Website</button>
-              <button class="rail-item" type="button" data-rail="social"><span aria-hidden="true">📣</span> Social Media</button>
-              <button class="rail-item" type="button" data-rail="gallery"><span aria-hidden="true">🖼️</span> Photo Gallery</button>
-              <button class="rail-item" type="button" data-rail="files"><span aria-hidden="true">📁</span> Files &amp; Documents</button>
-              <button class="rail-item" type="button" data-rail="projects"><span aria-hidden="true">✅</span> Projects &amp; Tasks</button>
-              <button class="rail-item" type="button" data-rail="settings"><span aria-hidden="true">⚙️</span> Settings</button>
-            </nav>
-            <p class="rail-foot">Powered by OpenAI</p>
-          </aside>
-          <div class="portal-main">
-            <div class="portal-top">
-              <div>
-                <strong>Her portal home</strong><br />
-                <span>Ask anything about your website</span>
-              </div>
-            </div>
-            <div class="portal-body">
-          <h3 class="greet" id="greetText">Good morning, Julie.</h3>
-          <p class="greet-sub">Your guide knows your website — your story, your services, your booking page — and nothing else. Ask it about your site, or tap a card.</p>
-          <form class="ask-bar" id="askForm">
-            <label for="askInput" style="position:absolute;left:-9999px">Ask your portal guide about your website</label>
-            <input id="askInput" type="text" placeholder="Ask about your website — try &quot;What does my website say about pricing?&quot;" />
-            <button class="mic-btn" type="button" id="micBtn" aria-label="Ask by voice">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-            <button class="btn btn-primary btn-sm" type="submit" style="min-height:50px;padding-left:26px;padding-right:26px">Ask</button>
-          </form>
-          <div class="ask-answer" id="askAnswer" role="status" aria-live="polite"></div>
-          <div class="action-cards">
-            <button class="action-card" type="button" data-action="requests"><span class="ic" aria-hidden="true">📅</span><span><strong>Show my booking requests</strong><span>See who's asked for a conversation from your booking link.</span></span></button>
-            <button class="action-card" type="button" data-action="pricing"><span class="ic" aria-hidden="true">💲</span><span><strong>What my site says about pricing</strong><span>Your pricing &amp; negotiation service, in your site's own words.</span></span></button>
-            <button class="action-card" type="button" data-action="headline"><span class="ic" aria-hidden="true">✏️</span><span><strong>Update my headline</strong><span>Have the guide change your site's headline — right here.</span></span></button>
-            <button class="action-card" type="button" data-action="share"><span class="ic" aria-hidden="true">🔗</span><span><strong>Share my booking link</strong><span>Copy the link your visitors book through.</span></span></button>
-          </div>
-
-          <div class="portal-grid">
-            <div class="p-card" id="cardBookings">
-              <h3><span aria-hidden="true">📅</span> Booking requests · RaCaL</h3>
-              <p class="sub">Requests from Julie's personal booking link land here for her to accept or decline.</p>
-              <div class="req" data-req>
-                <strong>Intro call — new-medicine launch team</strong>
-                <span>Tuesday 10:30 AM · &quot;Positioning ahead of a pricing decision&quot;</span>
-                <div class="req-actions">
-                  <button class="mini-btn" type="button" data-accept>Accept</button>
-                  <button class="mini-btn ghost" type="button" data-decline>Decline</button>
-                  <span class="req-state" data-state>Pending</span>
-                </div>
-              </div>
-              <div class="req" data-req>
-                <strong>Reimbursement strategy — payer readiness</strong>
-                <span>Thursday 2:00 PM · &quot;What does the policymaker need from us?&quot;</span>
-                <div class="req-actions">
-                  <button class="mini-btn" type="button" data-accept>Accept</button>
-                  <button class="mini-btn ghost" type="button" data-decline>Decline</button>
-                  <span class="req-state" data-state>Pending</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-card" id="cardLink">
-              <h3><span aria-hidden="true">🔗</span> Her booking link</h3>
-              <p class="sub">One link to text, email, or put on a card — it always shows Julie's current availability.</p>
-              <div class="portal-link-box">ramoworks.com/demo/racal-julie</div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="mini-btn" type="button" id="portalCopyBtn">Copy booking link</button>
-                <a class="mini-btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="https://ramoworks.com/demo/racal-julie" target="_blank" rel="noopener">Open her page</a>
-              </div>
-              <p class="status" id="portalCopyStatus" role="status" aria-live="polite" style="margin-top:8px"></p>
-            </div>
-
-            <div class="p-card" id="cardConnections">
-              <h3><span aria-hidden="true">🔌</span> Account connections</h3>
-              <p class="sub">Connect once — bookings and reminders flow from there.</p>
-              <div class="conn-row"><div><strong>Google Calendar</strong><small>Availability &amp; booked conversations</small></div><span class="pill on">Connected</span></div>
-              <div class="conn-row"><div><strong>Email</strong><small>Booking confirmations &amp; requests</small></div><span class="pill on">Connected</span></div>
-              <div class="conn-row"><div><strong>Video calls</strong><small>Meet link added to every booking</small></div><span class="pill off">Not yet</span></div>
-            </div>
-
-            <div class="p-card" id="cardFiles">
-              <h3><span aria-hidden="true">📁</span> Files &amp; documents</h3>
-              <p class="sub">The working papers behind the practice, in one place.</p>
-              <div class="file-row"><div><strong>Positioning brief — template</strong><small>PDF</small></div><span aria-hidden="true">→</span></div>
-              <div class="file-row"><div><strong>Pricing scenario sheet</strong><small>Spreadsheet</small></div><span aria-hidden="true">→</span></div>
-              <div class="file-row"><div><strong>Negotiation prep checklist</strong><small>Doc</small></div><span aria-hidden="true">→</span></div>
-            </div>
-
-            <div class="p-card" id="cardActivity">
-              <h3><span aria-hidden="true">📊</span> Activity</h3>
-              <p class="sub">Which sections get opened and what gets clicked, tied only to the link tag it was sent with, never to who a visitor is. Your own taps add to the counters as you go.</p>
-              <div class="stat-grid">
-                <div class="stat"><b id="anVisits">12</b><span>Visits</span></div>
-                <div class="stat"><b id="anBookClicks">3</b><span>Booking clicks</span></div>
-                <div class="stat"><b id="anPortalOpens">5</b><span>Portal opens</span></div>
-              </div>
-              <p class="an-line"><strong>Top sections:</strong> <span id="anTopSections">Booking · About · Services</span></p>
-              <p class="an-line"><strong>Portal areas tapped:</strong> <span id="anPortalTaps">None yet in this visit</span></p>
-              <p class="an-line"><strong>Features picked:</strong> <span id="anFeatures">None yet in this visit</span></p>
-              <p class="an-line"><strong>Link tag:</strong> <span id="anRef">no ?ref= tag on this visit</span></p>
-              <p class="an-line"><strong>Privacy:</strong> <span>Anonymous — counts are tied only to the link’s ?ref= tag, never to a visitor’s identity.</span></p>
-            </div>
-          </div>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-top:18px">Julie Chan's portal holds her bookings, connections, and files, and her guide knows her website. And help is always one tap away: the <strong>Support strip at the very top</strong> — Ray (RaSupport) for trouble, Mo (MoSales) for features and upgrades — is right here in her portal too.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- FEATURES PICKER -->
   <section class="section" id="features" style="padding-top:0">
@@ -1113,157 +973,6 @@
     copyText(draftText.textContent, formStatus, 'Note copied — paste it anywhere, or bring it to your booked conversation.');
   });
 
-  // Portal preview: accept / decline sample requests
-  document.querySelectorAll('[data-req]').forEach(function (req) {
-    var state = req.querySelector('[data-state]');
-    req.querySelector('[data-accept]').addEventListener('click', function () {
-      state.textContent = 'Accepted · On the calendar';
-      state.className = 'req-state ok';
-    });
-    req.querySelector('[data-decline]').addEventListener('click', function () {
-      state.textContent = 'Declined';
-      state.className = 'req-state no';
-    });
-  });
-
-  // Portal preview: copy booking link
-  var portalCopyBtn = document.getElementById('portalCopyBtn');
-  var portalCopyStatus = document.getElementById('portalCopyStatus');
-  if (portalCopyBtn) {
-    portalCopyBtn.addEventListener('click', function () {
-      copyText(BOOKING_URL, portalCopyStatus, 'Copied — ready to share anywhere.');
-    });
-  }
-
-  // Portal guide: it knows Julie Chan's website — her story, services, booking, pages — and nothing else.
-  var askForm = document.getElementById('askForm');
-  var askAnswer = document.getElementById('askAnswer');
-  var askInput = document.getElementById('askInput');
-  function guideSay(html) {
-    askAnswer.innerHTML = '<strong>Guide:</strong> ' + html;
-    askAnswer.classList.add('show');
-  }
-  function scrollToCard(id) {
-    var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  var headlineChanged = false;
-  function updateHeadline() {
-    var h = document.getElementById('heroHeadline');
-    if (!headlineChanged && h) {
-      h.innerHTML = 'Meet Julie Chan.<br />She gets new medicines <em>covered, priced, and approved.</em>';
-      headlineChanged = true;
-      guideSay('Done — your headline now reads: “Meet Julie Chan. She gets new medicines covered, priced, and approved.” Tap “Back to her website” at the top to see it live. You ask, I update, you approve.');
-    } else {
-      guideSay('Your headline already reads “Meet Julie Chan. She gets new medicines covered, priced, and approved.” Want different words? Tell me them and I’ll swap them in.');
-    }
-  }
-  function showRequests() {
-    guideSay('You have 2 booking requests waiting, in the Booking requests card below: an intro call Tuesday 10:30 AM about positioning ahead of a pricing decision, and a reimbursement strategy call Thursday 2:00 PM. Accept either one and it lands on your calendar.');
-    scrollToCard('cardBookings');
-  }
-  function guideAnswer(raw) {
-    var q = (raw || '').trim().toLowerCase();
-    if (!q) {
-      guideSay('Ask me anything about your website — try “What does my website say about pricing?”, “Show my booking requests”, or “Update my headline”. I only know your site, so that’s where I shine.');
-      return;
-    }
-    if (q.indexOf('headline') !== -1 || q.indexOf('update') !== -1 || q.indexOf('edit') !== -1 || q.indexOf('change') !== -1) { updateHeadline(); return; }
-    if (q.indexOf('pric') !== -1 || q.indexOf('cost') !== -1) {
-      guideSay('Your website’s Pricing &amp; negotiation strategy service says: “setting a price that reflects a medicine’s value and survives a hard negotiation — and knowing, going in, where the other side can move and where it can’t.” It covers price positioning, negotiation preparation, reading the counterparty, and scenario planning for national reimbursement negotiations.');
-      return;
-    }
-    if (q.indexOf('request') !== -1 || q.indexOf('appointment') !== -1 || q.indexOf('who booked') !== -1 || q.indexOf('my booking') !== -1) { showRequests(); return; }
-    if (q.indexOf('service') !== -1 || q.indexOf('offer') !== -1) {
-      guideSay('Your website lists four services: new-product positioning for new medicines; pricing &amp; negotiation strategy; policymaker engagement for reimbursement; and regulatory approval guidance. Want me to read any one of them out in full?');
-      return;
-    }
-    if (q.indexOf('about') !== -1 || q.indexOf('story') !== -1 || q.indexOf('pfizer') !== -1 || q.indexOf('china') !== -1 || q.indexOf('who is') !== -1 || q.indexOf('bio') !== -1) {
-      guideSay('Your About section tells your story: years at Pfizer, chief consultant on pricing and negotiation in China, San Francisco roots, now based in Washington, DC — and a soccer player’s team-first style off the clock. It also links to your LinkedIn profile.');
-      return;
-    }
-    if (q.indexOf('linkedin') !== -1) {
-      guideSay('Your website links to your LinkedIn profile — linkedin.com/in/julie-chan-a3aa5070 — from your About section, your contact area, and the footer. It’s the one social profile your site points to.');
-      return;
-    }
-    if (q.indexOf('link') !== -1 || q.indexOf('share') !== -1 || q.indexOf('book a conversation') !== -1 || q.indexOf('how do people book') !== -1) {
-      guideSay('Your personal booking link is ramoworks.com/demo/racal-julie. Every “Book a conversation” button on your site goes straight to it, and visitors pick a time from your availability. Copy it from the card below and share it anywhere.');
-      scrollToCard('cardLink');
-      return;
-    }
-    if (q.indexOf('file') !== -1 || q.indexOf('document') !== -1 || q.indexOf('sheet') !== -1) {
-      guideSay('Your Files &amp; documents area holds your working papers — a positioning brief template, a pricing scenario sheet, and a negotiation prep checklist.');
-      scrollToCard('cardFiles');
-      return;
-    }
-    if (q.indexOf('connect') !== -1 || q.indexOf('google') !== -1 || q.indexOf('email') !== -1 || q.indexOf('video') !== -1 || q.indexOf('calendar') !== -1) {
-      guideSay('Your Account Connections: Google Calendar and email are connected; video calls are still to set up. You connect each once, right here.');
-      scrollToCard('cardConnections');
-      return;
-    }
-    if (q.indexOf('feature') !== -1 || q.indexOf('add') !== -1) {
-      guideSay('Your site can grow: the “What else should this site do?” section lists what Ramo Works can build in — a customer portal, CRM, payments, analytics, a photo gallery, and more. Mo (MoSales, in the strip at the top) is your person for features and upgrades.');
-      return;
-    }
-    if (q.indexOf('contact') !== -1 || q.indexOf('reach') !== -1) {
-      guideSay('People reach you two ways on your website: your booking link, or the note-draft form in the Contact section — you read those notes yourself. Your LinkedIn profile is linked there too.');
-      return;
-    }
-    guideSay('That’s outside your website, so it’s outside what I know. I’m your site guide — I know your story, your four services, your booking page, and this portal, and I can update your site’s words when you ask. Try “What does my website say about pricing?” or “Update my headline”.');
-  }
-  askForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    guideAnswer(askInput.value);
-  });
-  document.getElementById('micBtn').addEventListener('click', function () {
-    guideSay('Type your question about your website and I’ll handle it.');
-  });
-
-  // Greeting follows the time of day
-  (function () {
-    var hr = new Date().getHours();
-    var g = hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening');
-    document.getElementById('greetText').textContent = g + ', Julie.';
-  })();
-
-  // Big action cards
-  document.querySelectorAll('[data-action]').forEach(function (card) {
-    card.addEventListener('click', function () {
-      var a = card.getAttribute('data-action');
-      if (a === 'requests') showRequests();
-      else if (a === 'pricing') guideAnswer('What does my website say about pricing?');
-      else if (a === 'headline') updateHeadline();
-      else if (a === 'share') {
-        copyText(BOOKING_URL, portalCopyStatus, 'Copied — ready to share anywhere.');
-        guideSay('Copied — your booking link (ramoworks.com/demo/racal-julie) is ready to paste into a text, an email, or a card. It always shows your current availability.');
-        scrollToCard('cardLink');
-      }
-    });
-  });
-
-  // Left rail: each area answers from the website's world only
-  var railNotes = {
-    chat: 'This is home base. Ask me anything about your website — your story, your services, your booking page — or tap a card below and I’ll show you.',
-    connections: 'Account Connections is where Google Calendar, email, and video calls plug in — connect each once and your bookings flow from there.',
-    website: 'Your Website area holds your pages: Home, About Julie Chan, Services, How I Work, Booking, and Contact. Ask me to update any of the words — like your headline — and I’ll do it right here.',
-    social: 'Social Media is where your profiles connect. Right now your website links to one verified profile: your LinkedIn.',
-    gallery: 'Your Photo Gallery holds the photography from your site — the Capitol, the Golden Gate, and the warm meeting photos on your Home and About pages.',
-    files: 'Files &amp; Documents keeps your working papers in one place — positioning briefs, pricing sheets, negotiation checklists.',
-    projects: 'Projects &amp; Tasks is where work gets tracked — a launch you’re advising on, a negotiation you’re prepping for — each with its next step.',
-    settings: 'Settings holds your name, your availability, and how bookings reach you — your RaCaL page, your hours, your call links.'
-  };
-  document.querySelectorAll('[data-rail]').forEach(function (item) {
-    item.addEventListener('click', function () {
-      document.querySelectorAll('[data-rail]').forEach(function (i) { i.classList.remove('active'); });
-      item.classList.add('active');
-      var key = item.getAttribute('data-rail');
-      guideSay(railNotes[key] || railNotes.chat);
-      if (key === 'connections') scrollToCard('cardConnections');
-      if (key === 'files') scrollToCard('cardFiles');
-      if (key === 'chat') askInput.focus();
-    });
-  });
-
   // Features picker: tap cards, then draft the list to send Ramo Works
   var featForm = document.getElementById('featForm');
   var featOut = document.getElementById('featOut');
@@ -1310,116 +1019,7 @@
   });
 </script>
 <script>
-  // Separate portal view: the portal opens only on its own #/portal link.
-  // On the website link the portal is not on the page at all — just a pointer to it.
-  (function () {
-    function applyView() {
-      var isPortal = window.location.hash === '#/portal' || window.location.hash === '#portal';
-      document.body.setAttribute('data-view', isPortal ? 'portal' : 'site');
-      if (isPortal) window.scrollTo(0, 0);
-    }
-    window.addEventListener('hashchange', applyView);
-    applyView();
-  })();
-</script>
-<script>
-  // Demo analytics — automatic and anonymous. Counts behavior only (views, section
-  // opens, clicks, taps), tied only to the ?ref= tag of the link that was sent —
-  // never to a visitor's identity. Nothing is stored or sent anywhere; counters
-  // live on this page only.
-  (function () {
-    var BASE = { visits: 12, bookClicks: 3, portalOpens: 5 };
-    var live = { visits: 1, bookClicks: 0, portalOpens: 0 }; // this page view counts
-    var sectionCounts = {};
-    var sectionOrder = [];
-    var portalAreas = [];
-    var featuresPicked = [];
-    var portalCounted = false;
-
-    var anVisits = document.getElementById('anVisits');
-    var anBookClicks = document.getElementById('anBookClicks');
-    var anPortalOpens = document.getElementById('anPortalOpens');
-    var anTopSections = document.getElementById('anTopSections');
-    var anPortalTaps = document.getElementById('anPortalTaps');
-    var anFeatures = document.getElementById('anFeatures');
-    var anRef = document.getElementById('anRef');
-
-    var ref = null;
-    try { ref = new URLSearchParams(window.location.search).get('ref'); } catch (e) { ref = null; }
-    if (ref) anRef.textContent = '?ref=' + ref + ' — the tag on the link that was opened';
-
-    var LABELS = { about: 'About', services: 'Services', how: 'How I work', book: 'Booking', portal: 'Portal', features: 'Features', contact: 'Contact' };
-    function render() {
-      anVisits.textContent = BASE.visits + live.visits;
-      anBookClicks.textContent = BASE.bookClicks + live.bookClicks;
-      anPortalOpens.textContent = BASE.portalOpens + live.portalOpens;
-      if (sectionOrder.length) {
-        var top = sectionOrder.slice().sort(function (a, b) { return sectionCounts[b] - sectionCounts[a]; }).slice(0, 3);
-        anTopSections.textContent = top.map(function (k) { return LABELS[k] || k; }).join(' · ');
-      }
-      anPortalTaps.textContent = portalAreas.length ? portalAreas.join(' · ') : 'None yet in this visit';
-      anFeatures.textContent = featuresPicked.length ? featuresPicked.join(' · ') : 'None yet in this visit';
-    }
-    function on() { return true; }
-
-    // Sections opened
-    var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!on() || !en.isIntersecting) return;
-        var id = en.target.id;
-        if (id === 'portal' && !portalCounted) { portalCounted = true; live.portalOpens++; }
-        if (LABELS[id]) {
-          if (!sectionCounts[id]) { sectionCounts[id] = 0; sectionOrder.push(id); }
-          sectionCounts[id]++;
-        }
-        render();
-      });
-    }, { threshold: 0.3 }) : null;
-    if (io) ['about', 'services', 'how', 'book', 'portal', 'features', 'contact'].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-
-    // Booking button clicks
-    document.querySelectorAll('a[href*="racal-julie"]').forEach(function (a) {
-      a.addEventListener('click', function () { if (on()) { live.bookClicks++; render(); } });
-    });
-
-    // Portal areas tapped
-    function tap(label) {
-      if (!on()) return;
-      if (portalAreas.indexOf(label) === -1) portalAreas.push(label);
-      render();
-    }
-    document.querySelectorAll('[data-rail]').forEach(function (b) {
-      b.addEventListener('click', function () { tap(b.textContent.trim().replace(/\s+/g, ' ')); });
-    });
-    document.querySelectorAll('[data-action]').forEach(function (b) {
-      b.addEventListener('click', function () { tap('Action cards'); });
-    });
-    document.querySelectorAll('[data-accept]').forEach(function (b) { b.addEventListener('click', function () { tap('Booking requests'); }); });
-    document.querySelectorAll('[data-decline]').forEach(function (b) { b.addEventListener('click', function () { tap('Booking requests'); }); });
-    var pcb = document.getElementById('portalCopyBtn');
-    if (pcb) pcb.addEventListener('click', function () { tap('Booking link'); });
-    var af = document.getElementById('askForm');
-    if (af) af.addEventListener('submit', function () { tap('Chat'); });
-
-    // Features picked in the features picker
-    document.querySelectorAll('#featForm input[name="feature"]').forEach(function (box) {
-      box.addEventListener('change', function () {
-        var v = box.value.replace(/\s+/g, ' ').trim();
-        var i = featuresPicked.indexOf(v);
-        if (box.checked && i === -1) featuresPicked.push(v);
-        if (!box.checked && i !== -1) featuresPicked.splice(i, 1);
-        render();
-      });
-    });
-
-    render();
-  })();
-</script>
-<script>
-  // Demo sign-in: Sign in opens Julie Chan's card; Sign in as Julie opens her portal (her back end).
+  // Demo sign-in: Sign in opens Julie Chan's card; Sign in as Julie takes her to her standalone portal.
   (function () {
     var overlay = document.getElementById('signinOverlay');
     var closeBtn = document.getElementById('signinClose');
@@ -1447,11 +1047,7 @@
     if (signInBtn) {
       signInBtn.addEventListener('click', function () {
         closeSignIn();
-        if (window.location.hash === '#/portal') {
-          window.scrollTo(0, 0);
-        } else {
-          window.location.hash = '/portal';
-        }
+        window.location.assign('https://ramoworks.com/demo/julie-portal/');
       });
     }
   })();

@@ -1384,6 +1384,11 @@
 </style>
 <link rel="stylesheet" href="../../gametraq/dash/dash.css?v=2" />
 <link rel="stylesheet" href="../../gametraq/dash/home.css?v=2" />
+<style>/* demo: 1-on-1 cards with no game yet read Coming soon, no link (issue 13) */
+#gtdash .gd-duel.gd-soon{cursor:default;opacity:.78}
+#gtdash .gd-duel.gd-soon:hover{border-color:#2a4258}
+#gtdash .gd-duel .du-go.soon{color:#9db4c9;font-weight:700}
+</style>
 <section id="gtdash" aria-label="GameTraq dashboard">
   <div class="wrap">
 
@@ -1552,10 +1557,10 @@
     <div id="gd-duels" style="margin-top:22px">
       <h3 class="gd-h" style="margin-top:0;font-size:clamp(21px,3.4vw,26px)">1-on-1 — challenge a friend</h3>
       <div class="gd-duels">
-            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#b3392e" aria-hidden="true">♥</span><span><b>Tonk</b><span>Fast cards — knock before you're caught holding points.</span></span><span class="du-go">Challenge →</span></a>
-            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#14304d" aria-hidden="true">♠</span><span><b>Spades</b><span>Partners, bids, and books — the cookout classic.</span></span><span class="du-go">Challenge →</span></a>
-            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#1f6f6b" aria-hidden="true">♞</span><span><b>Chess</b><span>The quiet duel. Your move says everything.</span></span><span class="du-go">Challenge →</span></a>
-            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#3d2b52" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="11" y="4" width="16" height="30" rx="3" fill="#fff"/><line x1="11" y1="19" x2="27" y2="19" stroke="#3d2b52" stroke-width="2"/><circle cx="19" cy="11" r="2.6" fill="#3d2b52"/><circle cx="15" cy="27" r="2.4" fill="#3d2b52"/><circle cx="23" cy="27" r="2.4" fill="#3d2b52"/></svg></span><span><b>Dominoes</b><span>Bones on the table — first to empty their hand.</span></span><span class="du-go">Challenge →</span></a>
+            <div class="gd-duel gd-soon"><span class="du-glyph" style="background:#b3392e" aria-hidden="true">♥</span><span><b>Tonk</b><span>Fast cards — knock before you're caught holding points.</span></span><span class="du-go soon">Coming soon</span></div>
+            <div class="gd-duel gd-soon"><span class="du-glyph" style="background:#14304d" aria-hidden="true">♠</span><span><b>Spades</b><span>Partners, bids, and books — the cookout classic.</span></span><span class="du-go soon">Coming soon</span></div>
+            <div class="gd-duel gd-soon"><span class="du-glyph" style="background:#1f6f6b" aria-hidden="true">♞</span><span><b>Chess</b><span>The quiet duel. Your move says everything.</span></span><span class="du-go soon">Coming soon</span></div>
+            <div class="gd-duel gd-soon"><span class="du-glyph" style="background:#3d2b52" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="11" y="4" width="16" height="30" rx="3" fill="#fff"/><line x1="11" y1="19" x2="27" y2="19" stroke="#3d2b52" stroke-width="2"/><circle cx="19" cy="11" r="2.6" fill="#3d2b52"/><circle cx="15" cy="27" r="2.4" fill="#3d2b52"/><circle cx="23" cy="27" r="2.4" fill="#3d2b52"/></svg></span><span><b>Dominoes</b><span>Bones on the table — first to empty their hand.</span></span><span class="du-go soon">Coming soon</span></div>
             <a class="gd-duel" href="play/checkers.html"><span class="du-glyph" style="background:#8a5a12" aria-hidden="true"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="12" fill="#fff"/><circle cx="19" cy="19" r="7.5" fill="none" stroke="#8a5a12" stroke-width="2.5"/></svg></span><span><b>Checkers</b><span>Jump your way to the king row.</span></span><span class="du-go play">Play now ▶</span></a>
             <a class="gd-duel" href="play/corner-pocket.html"><span class="du-glyph" style="background:#7c231b" aria-hidden="true">8</span><span><b>Pool — eight-ball</b><span>Run the table, call the 8, sink it clean.</span></span><span class="du-go play">Play now ▶</span></a>
       </div>

@@ -1,0 +1,110 @@
+[
+ {
+  "tag": "gametraq",
+  "cards": [
+   {
+    "name": "Tonk",
+    "tag": "DIV",
+    "href": null,
+    "go": "Coming soon"
+   },
+   {
+    "name": "Spades",
+    "tag": "DIV",
+    "href": null,
+    "go": "Coming soon"
+   },
+   {
+    "name": "Chess",
+    "tag": "DIV",
+    "href": null,
+    "go": "Coming soon"
+   },
+   {
+    "name": "Dominoes",
+    "tag": "DIV",
+    "href": null,
+    "go": "Coming soon"
+   },
+   {
+    "name": "Checkers",
+    "tag": "A",
+    "href": "play/checkers.html",
+    "go": "Play now ▶"
+   },
+   {
+    "name": "Pool — eight-ball",
+    "tag": "A",
+    "href": "play/corner-pocket.html",
+    "go": "Play now ▶"
+   }
+  ],
+  "soonTapStays": true,
+  "lands": {
+   "Checkers": {
+    "url": "/demo/gametraq/play/checkers.html",
+    "playBtn": 1
+   },
+   "Pool": {
+    "url": "/demo/gametraq/play/corner-pocket.html",
+    "playBtn": 1
+   }
+  },
+  "errs": [],
+  "pass": true
+ },
+ {
+  "tag": "dcstories",
+  "cards": [
+   {
+    "name": "Tonk",
+    "tag": "DIV",
+    "href": null,
+    "go": "Coming soon"
+   },
+   {
+    "name": "Spades",
+    "tag": "DIV",
+    "href": null,
+    "go": "Coming soon"
+   },
+   {
+    "name": "Chess",
+    "tag": "DIV",
+    "href": null,
+    "go": "Coming soon"
+   },
+   {
+    "name": "Dominoes",
+    "tag": "DIV",
+    "href": null,
+    "go": "Coming soon"
+   },
+   {
+    "name": "Checkers",
+    "tag": "A",
+    "href": "../gametraq/play/checkers.html",
+    "go": "Play now ▶"
+   },
+   {
+    "name": "Pool — eight-ball",
+    "tag": "A",
+    "href": "../gametraq/play/corner-pocket.html",
+    "go": "Play now ▶"
+   }
+  ],
+  "soonTapStays": true,
+  "lands": {
+   "Checkers": {
+    "url": "/demo/gametraq/play/checkers.html",
+    "playBtn": 1
+   },
+   "Pool": {
+    "url": "/demo/gametraq/play/corner-pocket.html",
+    "playBtn": 1
+   }
+  },
+  "errs": [],
+  "pass": true
+ }
+]

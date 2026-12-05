@@ -56,7 +56,9 @@
     { title: 'Ready / Stay for the Story', src: 'assets/music/ready-stay-for-the-story.mp3', on: true },
     { title: 'SnicketRock-Lemonity', src: 'assets/music/snicketrock-lemonity.mp3', on: true },
     { title: 'ADHDing', src: 'assets/music/adhd-ing.mp3', on: true },
-    { title: 'Choose Me', src: 'assets/music/choose-me.mp3', on: true }
+    { title: 'Choose Me', src: 'assets/music/choose-me.mp3', on: true },
+    { title: 'Little Bit', src: 'assets/music/little-bit-family-vibe.mp3', on: true },
+    { title: 'Little Bit (Party Remix)', src: 'assets/music/little-bit-party-club-remix.mp3', on: true }
   ];
   const Audio = (() => {
     let ac = null, master = null, musicBus = null, duckBus = null, sfxBus = null, timer = null, step = 0, next = 0, layers = 4;

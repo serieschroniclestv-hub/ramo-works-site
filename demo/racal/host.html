@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b1730" />
+  <link rel="icon" href="data:," />
+  <title>RaCaL · Jamal's view · Demo</title>
+  <link rel="stylesheet" href="racal.css" />
+</head>
+<body>
+  <!-- Slim collapsible Support strip (collapsed by default). Faces appear only when opened. -->
+  <div class="support" id="support" data-open="false">
+    <div class="support-bar">
+      <button class="support-toggle" id="supportToggle" aria-expanded="false" aria-controls="supportAgents">
+        <span>Support</span><span class="chev" aria-hidden="true">▼</span>
+      </button>
+      <div class="support-agents" id="supportAgents">
+        <button class="agent-btn" data-agent="ra"><span class="face-ic"></span>RaSupport</button>
+        <button class="agent-btn" data-agent="mo"><span class="face-ic"></span>MoSales</button>
+      </div>
+    </div>
+  </div>
+  <div class="pop hidden" id="pop" role="dialog" aria-live="polite">
+    <div class="pop-face" id="popFace"></div>
+    <div><div class="pop-name" id="popName"></div><div class="pop-msg" id="popMsg"></div></div>
+    <button class="pop-close" id="popClose" aria-label="Close">×</button>
+  </div>
+
+  <div class="wrap">
+    <div class="demo-label" id="demoLabel"></div>
+
+    <!-- JAMAL'S SCREEN: his requests, his calendar, his hours. No booking form here. -->
+    <header class="host-top">
+      <div class="avatar" id="avatar"></div>
+      <div>
+        <h1 id="hostHi"></h1>
+        <p class="sub" id="hostSub"></p>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2>Requests</h2>
+      <p class="sub">Who wants your time and why. Accept puts it on your calendar. Decline frees the slot and sends a polite no.</p>
+      <div id="reqList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Your calendar</h2>
+      <p class="sub">Confirmed meetings coming up.</p>
+      <div id="upcoming"></div>
+    </div>
+
+    <!-- Availability editor: whatever Jamal sets here is exactly what visitors see. -->
+    <div class="card" id="availCard">
+      <h2>When you're available</h2>
+      <p class="sub">Tap a day to open or close it. Set the hours for each open day. Visitors only see times inside these.</p>
+      <div id="avDays" style="margin-top:6px"></div>
+      <div class="saved" id="avSaved" role="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Block time off</h2>
+      <p class="sub">Vacation or a day off. Pick one date, or a first and last date. Those days show no times to visitors.</p>
+      <div class="av-block" style="margin-top:12px">
+        <div><label for="blkFrom" style="margin-top:0">From</label><input type="date" id="blkFrom" /></div>
+        <div><label for="blkTo" style="margin-top:0">To (optional)</label><input type="date" id="blkTo" /></div>
+      </div>
+      <button class="btn-block" id="blkAdd" type="button">Block these days</button>
+      <div class="err" id="blkErr" role="alert"></div>
+      <div id="blkList"></div>
+    </div>
+
+    <div class="card">
+      <span class="tag-sim">Demo simulation</span>
+      <h2 style="margin-top:8px">Your phone — WhatsApp alert</h2>
+      <p class="sub">This is the alert you <b>would</b> get for a new request. The real WhatsApp send is not wired yet — it waits on WhatsApp Business verification. Nothing is sent from this demo.</p>
+      <div class="phone" aria-label="Simulated phone lock screen">
+        <div class="phone-screen">
+          <div class="phone-time" id="phoneTime"></div>
+          <div class="phone-date" id="phoneDate"></div>
+          <div id="waSlot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="connect">
+        <div class="gcal" aria-hidden="true">31</div>
+        <div>
+          <h2 style="font-size:17px">Google Calendar</h2>
+          <p class="sub">Not connected. You connect your own calendar yourself. Until then, busy times come from demo data.</p>
+        </div>
+      </div>
+      <button class="btn-ghost" style="width:100%;margin-top:12px" disabled title="Jamal connects this himself later">Connect Google Calendar — coming next</button>
+    </div>
+
+    <footer>
+      <div><b>RaCaL</b> — Built by Ramo Works.</div>
+      <button class="reset" id="resetDemo">Reset demo data</button>
+    </footer>
+  </div>
+
+  <script src="racal-api.js"></script>
+  <script src="racal-ui.js"></script>
+  <script>
+  /* JAMAL'S SCREEN — the host view. */
+  (function () {
+    "use strict";
+    var P = RaCaL.profile, A = RaCaL.api, F = RaCaL.fmt, UI = RaCaLUI, esc = UI.esc;
+    var $ = function (id) { return document.getElementById(id); };
+    UI.init({ view: "host" });
+    UI.avatar($("avatar"));
+    $("hostHi").textContent = "Hi, " + P.owner.firstName;
+    var today = F.iso(new Date());
+
+    // ---- requests + calendar ----
+    function renderRequests() {
+      var reqs = A.listRequests();
+      var pending = reqs.filter(function (r) { return r.status === "pending"; });
+      $("hostSub").textContent = pending.length ? pending.length + (pending.length === 1 ? " request waits" : " requests wait") + " for your answer." : "You're all caught up.";
+
+      $("reqList").innerHTML = reqs.length ? reqs.map(function (r) {
+        var when = F.dayShort(r.date) + " \u00b7 " + F.hourLabel(r.hour);
+        var foot;
+        if (r.status === "pending") foot = '<div class="req-actions"><button class="btn-accept" data-act="accepted" data-id="' + r.id + '">Accept</button><button class="btn-decline" data-act="declined" data-id="' + r.id + '">Decline</button></div>';
+        else if (r.status === "accepted") foot = '<div class="req-status ok">\u2713 Confirmed \u2014 on your calendar. Confirmation sent to both of you (simulated in demo).</div>';
+        else foot = '<div class="req-status no">Declined \u2014 slot freed. A polite no was sent (simulated in demo).</div>';
+        return '<div class="req is-' + r.status + '"><div class="req-top"><span class="req-name">' + esc(r.name) +
+          (r.sample ? '<span class="sample">sample</span>' : "") + '</span><span class="req-when">' + esc(when) + "</span></div>" +
+          '<p class="req-about">' + esc(r.about) + "</p>" + foot + "</div>";
+      }).join("") : '<p class="empty">No requests yet.</p>';
+      $("reqList").querySelectorAll("[data-act]").forEach(function (b) {
+        b.addEventListener("click", function () { A.decide(b.dataset.id, b.dataset.act); renderAll(); });
+      });
+
+      var up = reqs.filter(function (r) { return r.status === "accepted" && r.date >= today; })
+        .sort(function (a, b) { return a.date === b.date ? a.hour - b.hour : (a.date < b.date ? -1 : 1); });
+      $("upcoming").innerHTML = up.length ? up.map(function (r) {
+        return '<div class="upcoming"><b>' + esc(r.name) + '</b><span>' + esc(F.dayShort(r.date) + " \u00b7 " + F.hourLabel(r.hour)) + "</span></div>";
+      }).join("") : '<p class="empty">Nothing confirmed yet.</p>';
+
+      // WhatsApp alert preview: newest pending request.
+      var now = new Date();
+      $("phoneTime").textContent = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: P.rules.timezone }).replace(/\s?[AP]M$/i, "");
+      $("phoneDate").textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: P.rules.timezone });
+      var focus = pending.slice().sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; })[0];
+      $("waSlot").innerHTML = focus ? '<div class="wa"><div class="wa-head"><span class="wa-ic">\u2706</span>WhatsApp \u00b7 now</div>' +
+        A.whatsappAlert(focus).lines.map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + "</div>"
+        : '<div class="wa-empty">No new requests.</div>';
+    }
+
+    // ---- availability editor ----
+    var ORDER = [1, 2, 3, 4, 5, 6, 0];   // Mon first
+    function hourOptions(from, to, sel) {
+      var o = "";
+      for (var h = from; h <= to; h++) o += '<option value="' + h + '"' + (h === sel ? " selected" : "") + ">" + F.hourLabel(h) + "</option>";
+      return o;
+    }
+    var savedTimer;
+    function saved(msg, bad) {
+      $("avSaved").textContent = msg;
+      $("avSaved").style.color = bad ? "var(--red)" : "";
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(function () { $("avSaved").textContent = ""; }, 2500);
+    }
+    function renderAvail() {
+      var av = A.getAvailability();
+      $("avDays").innerHTML = ORDER.map(function (dow) {
+        var d = av.week[dow];
+        return '<div class="av-day">' +
+          '<button class="av-toggle" type="button" data-dow="' + dow + '" aria-pressed="' + d.on + '" aria-label="' + d.name + (d.on ? ", open. Tap to close" : ", closed. Tap to open") + '">' + d.short + "</button>" +
+          (d.on
+            ? '<div class="av-hours"><select data-dow="' + dow + '" data-k="start" aria-label="' + d.name + ' start">' + hourOptions(av.earliestHour, av.latestHour - 1, d.start) + "</select>" +
+              "<span>to</span>" +
+              '<select data-dow="' + dow + '" data-k="end" aria-label="' + d.name + ' end">' + hourOptions(av.earliestHour + 1, av.latestHour, d.end) + "</select></div>"
+            : '<div class="av-closed">Closed \u2014 no times shown</div>') +
+          "</div>";
+      }).join("");
+      $("avDays").querySelectorAll(".av-toggle").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var on = b.getAttribute("aria-pressed") !== "true";
+          A.setDay(+b.dataset.dow, { on: on });
+          renderAvail();
+          saved("Saved. " + av.week[+b.dataset.dow].name + (on ? " is open." : " is closed."));
+        });
+      });
+      $("avDays").querySelectorAll("select").forEach(function (sel) {
+        sel.addEventListener("change", function () {
+          var patch = {}; patch[sel.dataset.k] = +sel.value;
+          var res = A.setDay(+sel.dataset.dow, patch);
+          renderAvail();
+          saved(res.ok ? "Saved. Visitors see the new hours now." : res.error, !res.ok);
+        });
+      });
+
+      $("blkList").innerHTML = av.blocks.map(function (b) {
+        var txt = b.from === b.to ? F.dayLong(b.from) : F.dayShort(b.from) + " \u2013 " + F.dayShort(b.to);
+        return '<div class="blk"><span>Off: ' + esc(txt) + '</span><button type="button" data-blk="' + b.id + '">Remove</button></div>';
+      }).join("");
+      $("blkList").querySelectorAll("[data-blk]").forEach(function (b) {
+        b.addEventListener("click", function () { A.removeBlock(b.dataset.blk); renderAvail(); });
+      });
+    }
+    $("blkFrom").min = today; $("blkTo").min = today;
+    $("blkAdd").addEventListener("click", function () {
+      var res = A.addBlock($("blkFrom").value, $("blkTo").value);
+      if (!res.ok) { $("blkErr").textContent = res.error; return; }
+      $("blkErr").textContent = "";
+      $("blkFrom").value = ""; $("blkTo").value = "";
+      renderAvail();
+    });
+
+    function renderAll() { renderRequests(); renderAvail(); UI.refresh(); }
+    $("resetDemo").addEventListener("click", function () { A.resetDemo(); location.reload(); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) renderAll(); });
+    renderAll();
+  })();
+  </script>
+</body>
+</html>

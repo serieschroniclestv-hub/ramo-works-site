@@ -73,6 +73,8 @@
 
     /* ---- header (once) ---- */
     .hero { text-align: center; padding: 10px 6px 4px; }
+    .mode-row { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+    .mode-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--orange); flex: 0 0 auto; }
     .brand-logo { display: block; width: 190px; max-width: 72%; margin: 2px auto 12px; border-radius: 14px; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .share-link { font-size: 15px; word-break: break-all; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0 10px; }
@@ -224,6 +226,13 @@
         <button class="btn-ghost" style="width:100%" id="copyLink">Copy my booking link</button>
       </div>
       <div class="card">
+        <h2>How bookings work</h2>
+        <p class="sub">Your choice — change it any time. It applies the moment you pick it.</p>
+        <label class="mode-row"><input type="radio" name="bmode" id="modeRequest" value="request" /><span><b>Ask me to approve each one</b><br /><span class="sub">Every request waits for your Accept or Decline.</span></span></label>
+        <label class="mode-row"><input type="radio" name="bmode" id="modeAuto" value="auto" /><span><b>Book automatically</b><br /><span class="sub">When someone picks an open time, it's booked on both calendars right away — no extra tap.</span></span></label>
+        <p class="sub" id="modeSaved" style="margin-top:8px"></p>
+      </div>
+      <div class="card">
         <h2>Requests</h2>
         <p class="sub">Who wants your time and why. Accept puts it on your calendar. Decline frees the slot and sends a polite no.</p>
         <div id="reqList"></div>
@@ -357,10 +366,22 @@
       });
     }
 
-    $("resetDemo").addEventListener("click", function () { A.resetDemo(); lastAlert = null; updateBadge(); renderHost(); });
-      updateBadge();
-      show($("host").classList.contains("hidden") ? "visitor" : "host");
+    $("resetDemo").addEventListener("click", function () { A.resetDemo(); lastAlert = null; updateBadge(); renderHost(); paintMode(); });
+
+    function paintMode() {
+      var m = A.getMode();
+      if ($("modeRequest")) $("modeRequest").checked = m === "request";
+      if ($("modeAuto")) $("modeAuto").checked = m === "auto";
+    }
+    ["modeRequest", "modeAuto"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener("change", function () {
+        A.setMode(el.value);
+        $("modeSaved").textContent = el.value === "auto" ? "Saved ✓ — new bookings now confirm automatically." : "Saved ✓ — you'll approve each request yourself.";
+        paintMode();
+      });
     });
+    paintMode();
 
     var cl = $("copyLink");
     if (cl) cl.addEventListener("click", function () {

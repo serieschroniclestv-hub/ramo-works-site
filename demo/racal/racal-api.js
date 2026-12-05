@@ -108,8 +108,23 @@
   var memory = null;
   function state() {
     if (!memory) memory = load();
-    if (!memory) { memory = { requests: [] }; seed(memory); save(); }
+    if (!memory) { memory = { requests: [], settings: { mode: PROFILE.rules.mode } }; seed(memory); save(); }
+    if (!memory.settings) { memory.settings = { mode: PROFILE.rules.mode }; save(); }
     return memory;
+  }
+
+  // ---- booking mode: the owner chooses ----------------------------------
+  // "request" = owner approves each request. "auto" = picking an open time
+  // books it on both calendars immediately. One setting, read everywhere.
+  function getMode() {
+    var s = state().settings;
+    return s && s.mode === "auto" ? "auto" : "request";
+  }
+  function setMode(m) {
+    var st = state();
+    st.settings.mode = m === "auto" ? "auto" : "request";
+    save();
+    return st.settings.mode;
   }
   function save() {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(memory)); } catch (e) { /* ignore */ }
@@ -214,10 +229,12 @@
     if (openHours(input.date, st.requests).indexOf(input.hour) === -1) {
       return { ok: false, error: "That time was just taken. Please pick another." };
     }
+    var auto = getMode() === "auto";
     var req = {
       id: "r" + Date.now(), date: input.date, hour: input.hour, name: name, about: about,
-      status: "pending", sample: false, createdAt: new Date().toISOString()
+      status: auto ? "accepted" : "pending", sample: false, createdAt: new Date().toISOString()
     };
+    if (auto) req.decidedAt = req.createdAt;
     st.requests.push(req);
     save();
     return { ok: true, request: req, alert: whatsappAlert(req) };
@@ -250,14 +267,15 @@
         "📅 New RaCaL request",
         r.name + " wants " + dayShort(r.date) + " at " + hourLabel(r.hour) + " " + PROFILE.rules.tzLabel + ".",
         "About: " + r.about,
-        "Tap to Accept or Decline."
+        getMode() === "auto" ? "Booked automatically — it's on your calendar." : "Tap to Accept or Decline."
       ],
       simulated: true
     };
   }
 
   function resetDemo() {
-    memory = { requests: [] };
+    var keepMode = getMode();
+    memory = { requests: [], settings: { mode: keepMode } };
     seed(memory);
     save();
   }
@@ -269,6 +287,8 @@
       firstOpenWeekStart: firstOpenWeekStart,
       openHours: openHours,
       requestSlot: requestSlot,
+      getMode: getMode,
+      setMode: setMode,
       decide: decide,
       listRequests: listRequests,
       whatsappAlert: whatsappAlert,

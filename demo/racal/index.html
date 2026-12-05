@@ -251,7 +251,7 @@
 
       <div class="card done hidden" id="doneCard">
         <div class="tick">✓</div>
-        <h2>Request sent</h2>
+        <h2 id="doneTitle">Request sent</h2>
         <p class="sub" id="doneSub"></p>
         <button class="linkbtn" id="seeHost">See what Jamal gets →</button><br />
         <button class="linkbtn" id="bookAnother" style="color:var(--ink-2)">Request another time</button>
@@ -392,7 +392,13 @@
       var res = A.requestSlot({ date: selDate, hour: selHour, name: $("vName").value, about: $("vAbout").value });
       if (!res.ok) { $("formErr").textContent = res.error; return; }
       lastAlert = res.request.id;
-      $("doneSub").textContent = P.owner.firstName + " will accept or decline " + F.dayLong(selDate) + " at " + F.hourLabel(selHour) + " " + P.rules.tzLabel + ". You'll hear back either way.";
+      if (A.getMode && A.getMode() === "auto") {
+        $("doneTitle").textContent = "You're booked";
+        $("doneSub").textContent = F.dayLong(selDate) + " at " + F.hourLabel(selHour) + " " + P.rules.tzLabel + " is on " + P.owner.firstName + "'s calendar and yours (simulated in this demo).";
+      } else {
+        $("doneTitle").textContent = "Request sent";
+        $("doneSub").textContent = P.owner.firstName + " will accept or decline " + F.dayLong(selDate) + " at " + F.hourLabel(selHour) + " " + P.rules.tzLabel + ". You'll hear back either way.";
+      }
       $("vName").value = ""; $("vAbout").value = "";
       $("timesCard").classList.add("hidden");
       $("formCard").classList.add("hidden");

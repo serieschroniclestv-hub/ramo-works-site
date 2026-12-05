@@ -8,6 +8,11 @@
 <meta property="og:title" content="The Payer Table — Julie Chan | Market Access for New Medicines" />
 <meta property="og:description" content="Positioning, pricing & negotiation, and policymaker strategy so new medicines reach the patients waiting for them. Ramo Works Customer Demo — Julie Chan." />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="https://ramoworks.com/demo/julie/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ramoworks.com/demo/julie/og.jpg" />
 <link rel="icon" href="data:," />
 <title>The Payer Table — Julie Chan | Market Access for New Medicines</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -339,13 +344,60 @@
   .feat-out h3{font-size:20px;margin-bottom:10px}
   .feat-out pre{white-space:pre-wrap;font-family:inherit;font-size:15.5px;color:var(--ink-2);margin:0 0 16px}
 
+  /* ——— Separate portal view + softer Des-style portal ——— */
+  body[data-view="site"] #portal{display:none}
+  body[data-view="portal"] header.site,
+  body[data-view="portal"] .demo-bar,
+  body[data-view="portal"] footer,
+  body[data-view="portal"] #portal-teaser,
+  body[data-view="portal"] main>section:not(#portal){display:none}
+  body[data-view="portal"]{background:#FBF7EF}
+  body[data-view="portal"] #portal{background:linear-gradient(180deg,#FDF9F1 0%,#F3F6F1 100%);border-top:none;min-height:100vh;padding:28px 0 72px}
+  .portal-page-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+  .portal-page-head .back-link{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--teal);text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px}
+  .portal-page-head .back-link:hover{background:var(--amber-soft)}
+  .portal-eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--amber)}
+  /* Softer shell: light, airy, gentle shadows — no heavy dark blocks */
+  .portal-shell{border:1px solid #EDE4D3;border-radius:28px;box-shadow:0 24px 60px rgba(21,36,32,.08),0 2px 8px rgba(21,36,32,.04)}
+  .portal-layout{background:#FFFEFA}
+  @media (min-width:880px){ .portal-layout{grid-template-columns:218px 1fr} }
+  .portal-rail{background:#FFFEFA;color:var(--ink);border-right:1px solid #F0E8D8;padding:24px 16px;gap:18px}
+  @media (prefers-color-scheme: dark){ .portal-rail{background:var(--card)} }
+  .rail-head strong{color:var(--ink);font-size:19px}
+  .rail-head span{color:var(--ink-2)}
+  .rail-item{color:var(--ink-2);border-radius:999px;padding:10px 14px;font-weight:600}
+  .rail-item:hover{background:#F5EFE3}
+  .rail-item.active{background:#E7F1EB;color:var(--teal-deep)}
+  @media (prefers-color-scheme: dark){ .rail-item.active{background:#123B2D;color:#F4EFE4} .rail-item:hover{background:rgba(255,255,255,.07)} }
+  .rail-foot{color:#A79B84}
+  .portal-top{background:#FFFEFA;color:var(--ink);border-bottom:1px solid #F0E8D8;padding:20px 26px}
+  @media (prefers-color-scheme: dark){ .portal-top{background:var(--card)} }
+  .portal-top strong{color:var(--ink)}
+  .portal-top span{color:var(--ink-2)}
+  .portal-body{padding:28px 26px 30px}
+  .greet{font-weight:500}
+  .ask-bar input{border-color:#E7DCC6;background:#FFFEFA;box-shadow:inset 0 1px 3px rgba(21,36,32,.04)}
+  .ask-answer{background:#FDF3E3;border-radius:18px}
+  .action-card{border:1.5px solid #EFE7D6;border-radius:20px;box-shadow:0 3px 12px rgba(21,36,32,.04);padding:20px}
+  .action-card:hover{border-color:#BFD8CB;box-shadow:0 8px 22px rgba(21,36,32,.07)}
+  .p-card{border:1px solid #EFE7D6;border-radius:22px;background:#FFFEFA;box-shadow:0 3px 12px rgba(21,36,32,.04);padding:24px}
+  @media (prefers-color-scheme: dark){ .p-card,.action-card{background:var(--card)} }
+  .portal-link-box{border:1.5px dashed #DCCBA6;border-radius:14px;background:#FDF9F1}
+  .mini-btn{border-radius:999px}
+  /* Teaser on the website: a pointer only — the portal itself is not on this page */
+  .portal-teaser-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 36px rgba(21,36,32,.07);padding:30px;display:grid;gap:18px}
+  @media (min-width:860px){ .portal-teaser-card{grid-template-columns:1.15fr .85fr;align-items:center;padding:38px} }
+  .portal-teaser-card h2{font-size:clamp(28px,4.6vw,38px)}
+  .portal-teaser-card p{color:var(--ink-2);font-size:17px;margin-top:10px}
+  .portal-link-panel{background:var(--bg-soft);border-radius:18px;padding:20px}
+  .portal-link-panel .portal-link-box{margin-bottom:12px;background:var(--card)}
   footer{border-top:1px solid var(--line);padding:36px 0 44px;background:var(--bg-soft)}
   .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
   .foot p{font-size:14.5px;color:var(--ink-2);max-width:44em}
   .foot .credit{font-weight:700;color:var(--ink)}
 </style>
 </head>
-<body>
+<body data-view="site">
 
 <!-- Standard Ramo Works support strip: collapsed by default, one face per role -->
 <div class="support-strip">
@@ -364,7 +416,7 @@
       <div>
         <h3>Ray · RaSupport</h3>
         <p><strong>Hey, I'm Ray.</strong> Having trouble — booking link not behaving, portal question, something looks off? That's my job. Tell me what's stuck and I'll get it sorted.</p>
-        <p class="support-note">Demo: on Julie's live portal, tapping Ray opens a real support chat.</p>
+        <p class="support-note">On Julie's portal, tapping Ray opens a support chat.</p>
       </div>
       <button class="support-close" type="button" data-close aria-label="Close RaSupport panel">✕</button>
     </div></div>
@@ -375,14 +427,14 @@
       <div>
         <h3>Mo · MoSales</h3>
         <p><strong>Hey, I'm Mo.</strong> I handle the extras for your account — special features, upgrades, and making this site and portal do more as your practice grows. Want something added? Start with me.</p>
-        <p class="support-note">Demo: on Julie's live portal, tapping Mo opens a chat about features and upgrades for her account.</p>
+        <p class="support-note">On Julie's portal, tapping Mo opens a chat about features and upgrades for her account.</p>
       </div>
       <button class="support-close" type="button" data-close aria-label="Close MoSales panel">✕</button>
     </div></div>
   </div>
 </div>
 
-<div class="demo-bar">Ramo Works Customer Demo — <strong>Julie Chan</strong> &nbsp;·&nbsp; A preview built to show what's possible — not a live business yet</div>
+<div class="demo-bar">Ramo Works Customer Demo — <strong>Julie Chan</strong></div>
 
 <header class="site">
   <div class="wrap header-in">
@@ -399,7 +451,7 @@
       <a href="#about">About Julie Chan</a>
       <a href="#services">Services</a>
       <a href="#how">How I work</a>
-      <a href="#portal">Her portal</a>
+      <a href="#/portal">Her portal ↗</a>
       <a href="#features">Features</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -422,8 +474,9 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             Book a conversation with Julie Chan
           </a>
+          <a class="li-link" href="https://www.linkedin.com/in/julie-chan-a3aa5070" target="_blank" rel="noopener"><span class="li-badge" aria-hidden="true">in</span> Connect with me on LinkedIn</a>
         </div>
-        <p style="margin-top:12px;font-size:14px;color:var(--ink-2)">The booking button is Julie's <strong>personal RaCaL booking link</strong> — her own page, her own availability. Demo link.</p>
+        <p style="margin-top:12px;font-size:14px;color:var(--ink-2)">The booking button is Julie's <strong>personal RaCaL booking link</strong> — her own page, her own availability. Or connect with her first on LinkedIn.</p>
         <div class="chips" aria-label="Julie's background at a glance">
           <span class="chip"><b>◆</b> Years at Pfizer</span>
           <span class="chip"><b>◆</b> Led pricing &amp; negotiation work in China</span>
@@ -612,7 +665,7 @@
         <h2>Book a conversation with Julie Chan.</h2>
         <p>No email tag, no assistant, no form disappearing into an inbox. Julie has <strong>her own RaCaL booking page</strong> — the personal booking link every Ramo Works customer gets in their portal, carrying her name and her availability.</p>
         <p>Pick a time that works for you, say briefly what you're launching or deciding, and the request goes <strong>straight to Julie</strong> to accept. That's it.</p>
-        <p class="demo-note">Demo: this links to Julie's demo RaCaL page. On her live site, this same button opens her real calendar.</p>
+        <p class="demo-note">This button opens Julie's RaCaL booking page and her calendar.</p>
       </div>
       <div class="book-card">
         <div class="who">
@@ -642,13 +695,38 @@
     </div>
   </section>
 
-  <!-- PORTAL PREVIEW -->
+  <!-- PORTAL TEASER: the portal itself lives on its own link, not on this page -->
+  <section class="section" id="portal-teaser" style="padding-top:0">
+    <div class="wrap">
+      <div class="portal-teaser-card">
+        <div>
+          <p class="label">Her portal — on its own link</p>
+          <h2>Julie's portal lives separately from her website.</h2>
+          <p>Her website is for visitors. Her portal is just for her — booking requests, her shareable booking link, connections, and documents — on its own link, so she can open it, try it, and share the website without the portal in the way.</p>
+        </div>
+        <div class="portal-link-panel">
+          <p style="font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:8px">Her separate portal link</p>
+          <div class="portal-link-box">This page's address + #/portal</div>
+          <a class="btn btn-primary" href="#/portal" style="width:100%">Open Julie's portal ↗</a>
+          <p style="font-size:14px;color:var(--ink-2);margin-top:10px">Opens the portal on its own — her website steps aside until she comes back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL: separate view, opened only via its own #/portal link -->
   <section class="section portal" id="portal">
     <div class="wrap">
+      <div class="portal-page-head">
+        <div>
+          <p class="portal-eyebrow">Julie Chan · Private portal · Separate link</p>
+          <p style="font-size:14.5px;color:var(--ink-2);margin-top:4px">This is Julie's portal on its own — not part of her public website.</p>
+        </div>
+        <a class="back-link" href="#top">← Back to her website</a>
+      </div>
       <div class="section-head">
-        <p class="label">Her portal · Preview</p>
-        <h2>And behind the site: Julie Chan's own portal.</h2>
-        <p>Every Ramo Works customer gets a private portal with their site — one place for booking requests, her shareable link, her connections, and her documents. This is a light preview with sample data, so Julie Chan can see how hers would feel. Try tapping Accept, copying the link, or asking the guide about her website — it knows her site, and only her site.</p>
+        <h2>Welcome to your portal, Julie.</h2>
+        <p>One calm place for booking requests, your shareable link, your connections, and your documents. Try tapping Accept, copying the link, or asking the guide about your website — it knows your site, and only your site.</p>
       </div>
       <div class="portal-shell">
         <div class="portal-layout">
@@ -675,7 +753,6 @@
                 <strong>Her portal home</strong><br />
                 <span>Ask anything about your website</span>
               </div>
-              <span class="portal-badge">Preview · Sample data</span>
             </div>
             <div class="portal-body">
           <h3 class="greet" id="greetText">Good morning, Julie.</h3>
@@ -683,7 +760,7 @@
           <form class="ask-bar" id="askForm">
             <label for="askInput" style="position:absolute;left:-9999px">Ask your portal guide about your website</label>
             <input id="askInput" type="text" placeholder="Ask about your website — try &quot;What does my website say about pricing?&quot;" />
-            <button class="mic-btn" type="button" id="micBtn" aria-label="Ask by voice (demo)">
+            <button class="mic-btn" type="button" id="micBtn" aria-label="Ask by voice">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
             <button class="btn btn-primary btn-sm" type="submit" style="min-height:50px;padding-left:26px;padding-right:26px">Ask</button>
@@ -702,7 +779,7 @@
               <p class="sub">Requests from Julie's personal booking link land here for her to accept or decline.</p>
               <div class="req" data-req>
                 <strong>Intro call — new-medicine launch team</strong>
-                <span>Sample request · Tuesday 10:30 AM · &quot;Positioning ahead of a pricing decision&quot;</span>
+                <span>Tuesday 10:30 AM · &quot;Positioning ahead of a pricing decision&quot;</span>
                 <div class="req-actions">
                   <button class="mini-btn" type="button" data-accept>Accept</button>
                   <button class="mini-btn ghost" type="button" data-decline>Decline</button>
@@ -711,7 +788,7 @@
               </div>
               <div class="req" data-req>
                 <strong>Reimbursement strategy — payer readiness</strong>
-                <span>Sample request · Thursday 2:00 PM · &quot;What does the policymaker need from us?&quot;</span>
+                <span>Thursday 2:00 PM · &quot;What does the policymaker need from us?&quot;</span>
                 <div class="req-actions">
                   <button class="mini-btn" type="button" data-accept>Accept</button>
                   <button class="mini-btn ghost" type="button" data-decline>Decline</button>
@@ -734,22 +811,22 @@
             <div class="p-card" id="cardConnections">
               <h3><span aria-hidden="true">🔌</span> Account connections</h3>
               <p class="sub">Connect once — bookings and reminders flow from there.</p>
-              <div class="conn-row"><div><strong>Google Calendar</strong><small>Availability &amp; booked conversations</small></div><span class="pill on">Sample · Connected</span></div>
-              <div class="conn-row"><div><strong>Email</strong><small>Booking confirmations &amp; requests</small></div><span class="pill on">Sample · Connected</span></div>
-              <div class="conn-row"><div><strong>Video calls</strong><small>Meet link added to every booking</small></div><span class="pill off">Sample · Not yet</span></div>
+              <div class="conn-row"><div><strong>Google Calendar</strong><small>Availability &amp; booked conversations</small></div><span class="pill on">Connected</span></div>
+              <div class="conn-row"><div><strong>Email</strong><small>Booking confirmations &amp; requests</small></div><span class="pill on">Connected</span></div>
+              <div class="conn-row"><div><strong>Video calls</strong><small>Meet link added to every booking</small></div><span class="pill off">Not yet</span></div>
             </div>
 
             <div class="p-card" id="cardFiles">
               <h3><span aria-hidden="true">📁</span> Files &amp; documents</h3>
               <p class="sub">The working papers behind the practice, in one place.</p>
-              <div class="file-row"><div><strong>Positioning brief — template</strong><small>Sample document · PDF</small></div><span aria-hidden="true">→</span></div>
-              <div class="file-row"><div><strong>Pricing scenario sheet</strong><small>Sample document · Spreadsheet</small></div><span aria-hidden="true">→</span></div>
-              <div class="file-row"><div><strong>Negotiation prep checklist</strong><small>Sample document · Doc</small></div><span aria-hidden="true">→</span></div>
+              <div class="file-row"><div><strong>Positioning brief — template</strong><small>PDF</small></div><span aria-hidden="true">→</span></div>
+              <div class="file-row"><div><strong>Pricing scenario sheet</strong><small>Spreadsheet</small></div><span aria-hidden="true">→</span></div>
+              <div class="file-row"><div><strong>Negotiation prep checklist</strong><small>Doc</small></div><span aria-hidden="true">→</span></div>
             </div>
 
             <div class="p-card" id="cardActivity">
-              <h3><span aria-hidden="true">📊</span> Demo activity</h3>
-              <p class="sub">What a demo like this quietly learns — which sections get opened and what gets clicked, tied only to the link tag it was sent with, never to who a visitor is. Sample counters; your own taps in this preview add to them live.</p>
+              <h3><span aria-hidden="true">📊</span> Activity</h3>
+              <p class="sub">Which sections get opened and what gets clicked, tied only to the link tag it was sent with, never to who a visitor is. Your own taps add to the counters as you go.</p>
               <div class="stat-grid">
                 <div class="stat"><b id="anVisits">12</b><span>Visits</span></div>
                 <div class="stat"><b id="anBookClicks">3</b><span>Booking clicks</span></div>
@@ -762,7 +839,7 @@
               <p class="an-line"><strong>Privacy:</strong> <span>Anonymous — counts are tied only to the link’s ?ref= tag, never to a visitor’s identity.</span></p>
             </div>
           </div>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-top:18px">Portal preview only — every name, request, and document above is a sample. Julie Chan's live portal would hold her real bookings, connections, and files, and her guide would know her real website the way this one knows this demo site. And help is always one tap away: the <strong>Support strip at the very top of this page</strong> — Ray (RaSupport) for trouble, Mo (MoSales) for features and upgrades — ships with her portal too.</p>
+          <p style="font-size:13.5px;color:var(--ink-2);margin-top:18px">Julie Chan's portal holds her bookings, connections, and files, and her guide knows her website. And help is always one tap away: the <strong>Support strip at the very top</strong> — Ray (RaSupport) for trouble, Mo (MoSales) for features and upgrades — is right here in her portal too.</p>
             </div>
           </div>
         </div>
@@ -776,7 +853,7 @@
       <div class="section-head">
         <p class="label">Build it your way</p>
         <h2>What else should this site do?</h2>
-        <p>This demo is just the start. Ramo Works can build any of these into a site like Julie's. <strong>Tap the ones you like</strong> — then tell us, and we'll come back with <strong>overall pricing and how long the build takes</strong>.</p>
+        <p>Ramo Works can build any of these into a site like Julie's. <strong>Tap the ones you like</strong> — then tell us, and we'll come back with <strong>overall pricing and how long the build takes</strong>.</p>
       </div>
       <form id="featForm">
         <div class="feat-grid">
@@ -786,7 +863,7 @@
           </label>
           <label class="feat">
             <input type="checkbox" name="feature" value="Customer portal" />
-            <span><strong>Customer portal</strong><span>A private home base for your clients and your work — like the portal preview above.</span></span>
+            <span><strong>Customer portal</strong><span>A private home base for your clients and your work — on its own separate link, like Julie's portal.</span></span>
           </label>
           <label class="feat">
             <input type="checkbox" name="feature" value="CRM / client list" />
@@ -814,7 +891,7 @@
           </label>
           <label class="feat">
             <input type="checkbox" name="feature" value="Files &amp; documents" />
-            <span><strong>Files &amp; documents</strong><span>Share and keep documents with clients in one place — like the files card in the portal preview.</span></span>
+            <span><strong>Files &amp; documents</strong><span>Share and keep documents with clients in one place — like the files card in the portal.</span></span>
           </label>
         </div>
         <div class="feat-actions">
@@ -830,7 +907,7 @@
           <button class="btn btn-primary btn-sm" type="button" id="copyFeatBtn">Copy this list</button>
           <a class="btn btn-outline btn-sm" href="https://ramoworks.com/demo/racal-julie" target="_blank" rel="noopener">Book a conversation</a>
         </div>
-        <p style="font-size:14.5px;color:var(--ink-2);margin-top:14px">Send us this list and <strong>Ramo Works will come back with overall pricing and how long the build takes</strong> — no obligation. Demo note: nothing is sent or saved by this page; the list is yours to copy.</p>
+        <p style="font-size:14.5px;color:var(--ink-2);margin-top:14px">Send us this list and <strong>Ramo Works will come back with overall pricing and how long the build takes</strong> — no obligation. The list is yours to copy.</p>
       </div>
     </div>
   </section>
@@ -842,9 +919,11 @@
         <p class="label">Start the conversation</p>
         <h2>Have a medicine heading toward a hard decision?</h2>
         <p style="color:var(--ink-2);font-size:18px;margin-top:14px">The fastest route is Julie's booking link — grab a time and come as you are. Prefer to put it in writing first? Draft your note here and take it with you.</p>
-        <p style="margin-top:20px"><a class="btn btn-primary" href="https://ramoworks.com/demo/racal-julie" target="_blank" rel="noopener">Book a conversation with Julie Chan</a></p>
-        <p style="margin-top:12px;font-size:14.5px;color:var(--ink-2)">Her personal booking link (demo): ramoworks.com/demo/racal-julie — powered by RaCaL by Ramo Works.</p>
-        <p style="margin-top:18px"><a class="li-link" href="https://www.linkedin.com/in/julie-chan-a3aa5070" target="_blank" rel="noopener"><span class="li-badge" aria-hidden="true">in</span> View Julie Chan's LinkedIn profile</a></p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center">
+          <a class="btn btn-primary" href="https://ramoworks.com/demo/racal-julie" target="_blank" rel="noopener">Book a conversation with Julie Chan</a>
+          <a class="li-link" href="https://www.linkedin.com/in/julie-chan-a3aa5070" target="_blank" rel="noopener"><span class="li-badge" aria-hidden="true">in</span> Connect with me on LinkedIn</a>
+        </div>
+        <p style="margin-top:12px;font-size:14.5px;color:var(--ink-2)">Her personal booking link: ramoworks.com/demo/racal-julie — powered by RaCaL by Ramo Works.</p>
       </div>
       <div>
         <form class="draft" id="draftForm">
@@ -882,7 +961,7 @@
             <button class="btn btn-primary btn-sm" type="button" id="copyDraftBtn">Copy this note</button>
             <a class="btn btn-outline btn-sm" href="https://ramoworks.com/demo/racal-julie" target="_blank" rel="noopener">Now book the time</a>
           </div>
-          <p style="font-size:13.5px;color:var(--ink-2);margin-top:12px">Demo note: nothing is sent or saved by this page — the draft is yours to copy and bring to your booked conversation.</p>
+          <p style="font-size:13.5px;color:var(--ink-2);margin-top:12px">The draft is yours to copy and bring to your booked conversation.</p>
         </div>
       </div>
     </div>
@@ -894,9 +973,9 @@
   <div class="wrap foot">
     <div>
       <p class="credit">The Payer Table — a working name for Julie Chan's practice. Hers to keep, change, or replace.</p>
-      <p>Ramo Works Customer Demo — Julie Chan · Built by Ramo Works. This demo shows Julie Chan what her own site and personal booking link could look like; it is a preview, not a live business.</p>
+      <p>Ramo Works Customer Demo — Julie Chan · Built by Ramo Works.</p>
       <p style="margin-top:8px"><a href="https://www.linkedin.com/in/julie-chan-a3aa5070" target="_blank" rel="noopener">Julie Chan on LinkedIn</a></p>
-      <p style="margin-top:8px">This demo uses basic analytics to see what people click — anonymous, and tied only to the link tag it was sent with.</p>
+      <p style="margin-top:8px">This site uses basic analytics to see what people click — anonymous, and tied only to the link tag it was sent with.</p>
     </div>
     <a class="btn btn-outline btn-sm" href="https://ramoworks.com/demo/racal-julie" target="_blank" rel="noopener">Book a conversation</a>
   </div>
@@ -1039,13 +1118,13 @@
     if (!headlineChanged && h) {
       h.innerHTML = 'Meet Julie Chan.<br />She gets new medicines <em>covered, priced, and approved.</em>';
       headlineChanged = true;
-      guideSay('Done — in this demo, your headline now reads: “Meet Julie Chan. She gets new medicines covered, priced, and approved.” Scroll to the top of this page to see it live. On your real site it works the same way: you ask, I update, you approve.');
+      guideSay('Done — your headline now reads: “Meet Julie Chan. She gets new medicines covered, priced, and approved.” Tap “Back to her website” at the top to see it live. You ask, I update, you approve.');
     } else {
       guideSay('Your headline already reads “Meet Julie Chan. She gets new medicines covered, priced, and approved.” Want different words? Tell me them and I’ll swap them in.');
     }
   }
   function showRequests() {
-    guideSay('You have 2 sample booking requests waiting, in the Booking requests card below: an intro call Tuesday 10:30 AM about positioning ahead of a pricing decision, and a reimbursement strategy call Thursday 2:00 PM. Accept either one and it lands on your calendar.');
+    guideSay('You have 2 booking requests waiting, in the Booking requests card below: an intro call Tuesday 10:30 AM about positioning ahead of a pricing decision, and a reimbursement strategy call Thursday 2:00 PM. Accept either one and it lands on your calendar.');
     scrollToCard('cardBookings');
   }
   function guideAnswer(raw) {
@@ -1078,12 +1157,12 @@
       return;
     }
     if (q.indexOf('file') !== -1 || q.indexOf('document') !== -1 || q.indexOf('sheet') !== -1) {
-      guideSay('Your Files &amp; documents area holds your working papers — in this preview: a positioning brief template, a pricing scenario sheet, and a negotiation prep checklist.');
+      guideSay('Your Files &amp; documents area holds your working papers — a positioning brief template, a pricing scenario sheet, and a negotiation prep checklist.');
       scrollToCard('cardFiles');
       return;
     }
     if (q.indexOf('connect') !== -1 || q.indexOf('google') !== -1 || q.indexOf('email') !== -1 || q.indexOf('video') !== -1 || q.indexOf('calendar') !== -1) {
-      guideSay('Your Account Connections, in this sample: Google Calendar and email are connected; video calls are still to set up. On your live portal you’d connect each once, right here.');
+      guideSay('Your Account Connections: Google Calendar and email are connected; video calls are still to set up. You connect each once, right here.');
       scrollToCard('cardConnections');
       return;
     }
@@ -1102,7 +1181,7 @@
     guideAnswer(askInput.value);
   });
   document.getElementById('micBtn').addEventListener('click', function () {
-    guideSay('In this preview the mic is just a tap — on your live portal you’d hold it, talk, and I’d answer out loud. For now, type your question about your website and I’ll handle it.');
+    guideSay('Type your question about your website and I’ll handle it.');
   });
 
   // Greeting follows the time of day
@@ -1133,7 +1212,7 @@
     connections: 'Account Connections is where Google Calendar, email, and video calls plug in — connect each once and your bookings flow from there.',
     website: 'Your Website area holds your pages: Home, About Julie Chan, Services, How I Work, Booking, and Contact. Ask me to update any of the words — like your headline — and I’ll do it right here.',
     social: 'Social Media is where your profiles connect. Right now your website links to one verified profile: your LinkedIn.',
-    gallery: 'Your Photo Gallery would hold the photography from your site — the Capitol, the Golden Gate, and the warm meeting photos on your Home and About pages.',
+    gallery: 'Your Photo Gallery holds the photography from your site — the Capitol, the Golden Gate, and the warm meeting photos on your Home and About pages.',
     files: 'Files &amp; Documents keeps your working papers in one place — positioning briefs, pricing sheets, negotiation checklists.',
     projects: 'Projects &amp; Tasks is where work gets tracked — a launch you’re advising on, a negotiation you’re prepping for — each with its next step.',
     settings: 'Settings holds your name, your availability, and how bookings reach you — your RaCaL page, your hours, your call links.'
@@ -1194,6 +1273,19 @@
   document.getElementById('copyFeatBtn').addEventListener('click', function () {
     copyText(featText.textContent, featStatus, 'List copied — send it to Ramo Works and we\'ll come back with pricing and a timeline.');
   });
+</script>
+<script>
+  // Separate portal view: the portal opens only on its own #/portal link.
+  // On the website link the portal is not on the page at all — just a pointer to it.
+  (function () {
+    function applyView() {
+      var isPortal = window.location.hash === '#/portal' || window.location.hash === '#portal';
+      document.body.setAttribute('data-view', isPortal ? 'portal' : 'site');
+      if (isPortal) window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', applyView);
+    applyView();
+  })();
 </script>
 <script>
   // Demo analytics — automatic and anonymous. Counts behavior only (views, section

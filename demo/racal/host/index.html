@@ -73,6 +73,9 @@
 
     /* ---- header (once) ---- */
     .hero { text-align: center; padding: 10px 6px 4px; }
+    .brand-logo { display: block; width: 190px; max-width: 72%; margin: 2px auto 12px; border-radius: 14px; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .share-link { font-size: 15px; word-break: break-all; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0 10px; }
     .avatar { width: 92px; height: 92px; border-radius: 50%; margin: 6px auto 12px; background: linear-gradient(145deg, #2b4f8f, #1a3058); border: 2px solid rgba(255,255,255,.12); display: grid; place-items: center; font-size: 32px; font-weight: 700; color: #dfe8ff; overflow: hidden; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
     .hero h1 { font-size: 28px; margin: 0; letter-spacing: -.01em; }
@@ -201,6 +204,7 @@
 
     <!-- Jamal's header, once -->
     <header class="hero">
+      <img class="brand-logo" src="/demo/racal-product/racal-logo.webp" alt="RaCaL by Ramo Works" />
       <div class="avatar" id="avatar"></div>
       <h1 id="ownerName"></h1>
       <p class="headline" id="headline"></p>
@@ -213,6 +217,12 @@
 
     <!-- ================= HOST (Jamal) ================= -->
     <section id="host">
+      <div class="card">
+        <h2>Your booking link</h2>
+        <p class="sub">Send this to anyone who should book time with you. It's your page — they pick a time, you approve it.</p>
+        <div class="share-link" id="shareLink">https://ramoworks.com/demo/racal/</div>
+        <button class="btn-ghost" style="width:100%" id="copyLink">Copy my booking link</button>
+      </div>
       <div class="card">
         <h2>Requests</h2>
         <p class="sub">Who wants your time and why. Accept puts it on your calendar. Decline frees the slot and sends a polite no.</p>
@@ -350,6 +360,14 @@
     $("resetDemo").addEventListener("click", function () { A.resetDemo(); lastAlert = null; updateBadge(); renderHost(); });
       updateBadge();
       show($("host").classList.contains("hidden") ? "visitor" : "host");
+    });
+
+    var cl = $("copyLink");
+    if (cl) cl.addEventListener("click", function () {
+      var url = $("shareLink").textContent.trim();
+      function done() { cl.textContent = "Copied ✓ — send it to anyone"; setTimeout(function () { cl.textContent = "Copy my booking link"; }, 2200); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
+      else { var r = document.createRange(); r.selectNodeContents($("shareLink")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); } catch (e) {} done(); }
     });
 
     updateBadge();

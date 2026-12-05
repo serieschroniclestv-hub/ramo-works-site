@@ -1,44 +1,65 @@
-import { timingSafeEqual } from 'node:crypto';
+import {CLIENT_PROFILE as profile} from '../profile.js';
 
-// Operator-only smoke-test bridge. No browser credential, automatic retry, or
-// general customer chat access until durable authentication and quotas exist.
-const prompt = 'In one short sentence, explain why the sky looks blue. Then append the marker RW-PILOT.';
-const fail = (status, error) => ({status, body:{error}});
-function matches(actual, expected) {
-  if (typeof actual !== 'string' || typeof expected !== 'string' || expected.length < 32) return false;
-  const a = Buffer.from(actual), b = Buffer.from('Bearer ' + expected);
-  return a.length === b.length && timingSafeEqual(a,b);
-}
-export async function runSmoke({method, authorization, contentType, body}, env=process.env, request=fetch) {
-  if (method !== 'POST') return fail(405,'Method not allowed');
-  if (env.VERCEL_ENV !== 'preview' || env.DES_SMOKE_ENABLED !== 'yes' || !env.OPENAI_API_KEY || !env.DES_SMOKE_TOKEN) return fail(503,'Private smoke test disabled');
-  if (!matches(authorization, env.DES_SMOKE_TOKEN)) return fail(401,'Unauthorized');
-  if (typeof contentType !== 'string' || contentType.split(';')[0].trim() !== 'application/json') return fail(415,'JSON required');
-  if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).length !== 1 || body.confirm !== 'RW-PILOT') return fail(400,'Explicit smoke confirmation required');
+// Portal chat route for the PROTECTED Vercel preview only. Vercel deployment
+// protection (sign-in) is the access gate; this route also refuses to run
+// outside a preview deployment, bounds every request, and never retries.
+const QUESTION_WORDS = 1500, MAX_MESSAGES = 12, MAX_OUTPUT = 500;
+const INSTRUCTIONS = [
+  'You are the AI guide inside the Melanin Pickleball customer portal, a Ramo Works customer demo for Des.',
+  'Answer briefly and warmly, in plain language suited to a phone screen.',
+  'Use only the verified website facts below. If something is not listed, say it is not connected yet.',
+  'You can draft captions, posts, emails and briefs. You cannot post, publish, charge, or change any account; say the user copies the draft or asks Omar.',
+  'When asked where something is on the website, give the page name and its exact URL.',
+  'Verified website facts: ' + JSON.stringify({name: profile.name, website: profile.website, brand: profile.brand, photos: profile.photos, pages: profile.pages})
+].join('\n');
+
+const fail = (status, error) => ({status, body: {error}});
+let served = 0;
+
+export async function runChat({method, contentType, fetchSite, body}, env = process.env, request = fetch) {
+  if (method !== 'POST') return fail(405, 'Method not allowed');
+  if (env.VERCEL_ENV !== 'preview' || env.DES_CHAT_DISABLED === 'yes' || !env.OPENAI_API_KEY) return fail(503, 'Portal AI is disabled on this deployment');
+  if (fetchSite && fetchSite !== 'same-origin') return fail(403, 'Same-origin requests only');
+  if (typeof contentType !== 'string' || contentType.split(';')[0].trim() !== 'application/json') return fail(415, 'JSON required');
+  const messages = body?.messages;
+  if (!Array.isArray(messages) || !messages.length || messages.length > MAX_MESSAGES) return fail(400, 'Invalid conversation');
+  if (messages.some(m => !m || !['user', 'assistant'].includes(m.role) || typeof m.content !== 'string' || m.content.length > 4000)) return fail(400, 'Invalid message');
+  if (messages.at(-1).role !== 'user' || messages.at(-1).content.length > QUESTION_WORDS) return fail(400, 'Invalid question');
+  if (served >= Number(env.DES_CHAT_LIMIT || 200)) return fail(429, 'Demo AI limit reached for this server instance');
+  served++;
+  let response;
   try {
-    const response = await request('https://api.openai.com/v1/responses',{
-      method:'POST',
-      headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.OPENAI_API_KEY},
-      body:JSON.stringify({model:env.OPENAI_MODEL || 'gpt-5.4-mini',input:prompt,store:false,max_output_tokens:128}),
-      signal:AbortSignal.timeout(25000)
+    response = await request('https://api.openai.com/v1/responses', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + env.OPENAI_API_KEY},
+      body: JSON.stringify({model: env.OPENAI_MODEL || 'gpt-4.1-mini', instructions: INSTRUCTIONS, input: messages.map(({role, content}) => ({role, content})), store: false, max_output_tokens: MAX_OUTPUT}),
+      signal: AbortSignal.timeout(25000)
     });
-    if (!response.ok) return fail(502,'Model request failed');
-    const result=await response.json();
-    if (result.status !== 'completed') return fail(502,'Model response incomplete');
-    const reply=(result.output||[]).filter(x=>x.type==='message'&&x.role==='assistant').flatMap(x=>x.content||[]).filter(x=>x.type==='output_text').map(x=>x.text).join('\n');
-    if (!reply || !/RW-PILOT/i.test(reply)) return fail(502,'Smoke marker missing');
-    return {status:200,body:{reply}};
-  } catch {return fail(502,'Model unavailable');}
-}
-export default async function handler(req,res) {
-  res.setHeader('Cache-Control','no-store');
-  res.setHeader('Content-Type','application/json; charset=utf-8');
-  let body=req.body;
-  if(typeof body==='string'){
-    if(Buffer.byteLength(body)>1024) {res.statusCode=413;return res.end(JSON.stringify({error:'Request too large'}));}
-    try {body=JSON.parse(body)} catch {body=null;}
+  } catch (err) {
+    return fail(502, 'Model unreachable: ' + (err?.name || 'error'));
   }
-  const r=await runSmoke({method:req.method,authorization:req.headers.authorization,contentType:req.headers['content-type'],body});
-  res.statusCode=r.status;
+  let result;
+  try { result = await response.json(); } catch { result = null; }
+  if (!response.ok) {
+    // Provider status and error code only; never the key or the request.
+    const e = result?.error || {};
+    return fail(502, `OpenAI HTTP ${response.status}${e.code ? ' ' + e.code : ''}${e.type ? ' (' + e.type + ')' : ''}${e.message ? ': ' + String(e.message).slice(0, 200) : ''}`);
+  }
+  const reply = (result?.output || []).filter(x => x.type === 'message' && x.role === 'assistant')
+    .flatMap(x => x.content || []).filter(x => x.type === 'output_text').map(x => x.text).join('\n').trim();
+  if (!reply) return fail(502, 'Model returned no text (status ' + (result?.status || 'unknown') + ')');
+  return {status: 200, body: {reply, model: result.model}};
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  let body = req.body;
+  if (typeof body === 'string') {
+    if (Buffer.byteLength(body) > 65536) { res.statusCode = 413; return res.end(JSON.stringify({error: 'Request too large'})); }
+    try { body = JSON.parse(body); } catch { body = null; }
+  }
+  const r = await runChat({method: req.method, contentType: req.headers['content-type'], fetchSite: req.headers['sec-fetch-site'], body});
+  res.statusCode = r.status;
   return res.end(JSON.stringify(r.body));
 }

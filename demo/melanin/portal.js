@@ -74,221 +74,9 @@ function render(){
     p.append(node('p','Illustrative billing preview only. No real balance, subscription or payment processing.'));
     const initial=500;let balance=initial;
     const value=node('h2','');const status=node('p','');
-    function show(){value.textContent='Sample credit balance: 
-    const drafts=api.drafts('brief');
-    if (!drafts.length) p.append(node('p','Ask for a caption, video or other task in chat, or start your own brief here.'));
-    editor(p,'brief','New brief for Omar');
-  }else if(pg){
-    const link=node('a','Open '+pg.title+' on the website');link.href=pg.url;p.append(link);
-    if(pg.summary)p.append(node('p',pg.summary));
-    if(pg.title==='Photo gallery')for(const photo of profile.photos){
-      const a=node('a','');a.href=photo.url;
-      const img=node('img','');img.alt=photo.title;img.src=photo.url;img.loading='lazy';img.style.width='100%';
-      a.append(img,node('span',photo.title));p.append(a);
-    }
-    editor(p,pg.url,'Draft a change to '+pg.title);
-  }else if(id==='website'){
-    if (profile.website) {const link=node('a','Visit '+profile.name);link.href=profile.website;p.append(link)}
-    connectCard(p,'website');
-    if(!api.pages().length)p.append(node('p','The verified website address and page list are pending. Name the page or section you want to change.'));
-    api.pages().forEach((page,i)=>p.append(button(page.title,()=>open('page-'+i))));
-    editor(p,'website','Website change request');
-  }else if(id==='email'){
-    connectCard(p,'email');editor(p,'email','Draft an email');
-  }else if(id==='store'){
-    connectCard(p,'store');p.append(node('p','Products and sales will appear after the store connects.'));
-  }else if(id==='numbers'){
-    p.append(node('p','Figures are unavailable until your accounts connect.'));connectCard(p,'analytics');connectCard(p,'store');p.append(button('Social accounts',()=>open('social')));
-  }else for(const c of ['tiktok','instagram','youtube','facebook'])connectCard(p,c);
-  $('heading').focus();window.scrollTo(0,0)
-}
-$('back').onclick=()=>{open('chat');requestAnimationFrame(()=>$('question').focus())};
-function renderThread(){
-  const log=$('thread');log.replaceChildren();
-  for(const m of api.thread()){
-    const row=node('article','');row.className='message';row.append(node('b',m.who),node('p',m.body));
-    for(const a of m.actions||[])row.append(button(a.label,()=>open(a.id)));log.append(row)
-  }
-}
-function matchPage(pages, query) {
-  const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const words = ' ' + normalize(query) + ' ';
-  let best = -1;
-  let length = 0;
-  pages.forEach((page, i) => {
-    for (const label of [page.title, ...(page.keywords || [])]) {
-      const term = normalize(label);
-      if (term.length > length && words.includes(' ' + term + ' ')) {
-        best = i;
-        length = term.length;
-      }
-    }
-  });
-  return best;
-}
-let busy=false;
-async function send(value){
-  if(busy)return;
-  const q=value.trim();if(!q)return;api.message('You',q);const words=q.toLowerCase();
-  const pages=api.pages();const i=matchPage(pages,words);
-  let body,actions;
-  const plan=planRequest(q,profile,pages[i]);
-  if(plan){
-    body=plan.status+'\n\n'+plan.draft;
-    actions=[{label:'Edit or share this brief',id:'brief-'+(api.thread().length)}];
-  }else if(i>=0){body=(pages[i].summary ? pages[i].summary+' ' : '')+'Open '+pages[i].title+' to visit the exact section or draft a change.';actions=[{label:pages[i].title,id:'page-'+i}]}
-  else{
-    const rules=[
-      [/instagram|facebook|tiktok|youtube|social/,'social','Choose an account to see its connection status.'],
-      [/usage|credits|top.up|billing|subscription/,'usage','Explore the sample usage and billing workflow.'],
-      [/news|headlines/,'news','Open the public news links. Live personalized news is not connected yet.'],
-      [/numbers|metrics|sales|stats|analytics|followers|revenue/,'numbers','Your accounts need connecting before I can show figures.'],
-      [/website|site|homepage|home page|section|page|schedule/,'website',pages.length?'Choose a verified page to open it or draft a change.':'I don’t have a verified site map yet. You can save the page name and proposed change together.'],
-      [/email|mail|message to/,'email','You can compose an email and save it here for review.'],
-      [/shop|store|product/,'store','Your store needs connecting. Open its setup card here.']
-    ];
-    const hit=rules.find(([re])=>re.test(words));
-    if(hit){body=hit[2];actions=[{id:hit[1],label:titles[hit[1]]},{id:'brief-'+api.thread().length,label:'Ask Omar for help'}]}
-    else{
-      busy=true;const submit=$('chat').querySelector('button');submit.disabled=true;
-      $('question').value='';renderThread();$('voice').textContent='Checking your question…';
-      try{
-        body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body})));
-      }catch{
-        body='Open-ended AI needs the private model service, which is unavailable here. I can still help with listed website pages, social captions and video briefs. You can also send this question to Omar.';
-      }finally{busy=false;submit.disabled=false;$('voice').textContent=''}
-      actions=[{label:'Prepare request for Omar',id:'brief-'+api.thread().length}];
-    }
-  }
-  // Preserve direct tool navigation, but let open-ended questions reach the model even when they mention a known workspace topic.
-  if(!plan && (i>=0 || actions[0]?.id!=='brief-'+api.thread().length) && /^(what|when|where|who|why|how|can (you|i|we)|could (you|i|we)|would (you|i|we)|tell me|explain|draft|write|help me|give me|is there|are there)\b/i.test(q)){
-    busy=true;
-    try { body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body}))) }
-    catch { body+=' The AI service is unavailable for a more detailed answer.' }
-    finally { busy=false }
-  }
-  api.message('Guide',body,actions);if($('question').value.trim()===q)$('question').value='';renderThread();$('chat').scrollIntoView({block:'nearest'})
-}
-$('chat').onsubmit=e=>{e.preventDefault();send($('question').value)};
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-let listening=false,recognition;
-$('talk').onclick=()=>{
-  if(!Speech){$('voice').textContent='Voice input is unavailable in this browser. Type below or use keyboard dictation.';$('question').focus();return}
-  if(listening){recognition.stop();return}
-  recognition=new Speech();recognition.lang='en-US';recognition.onresult=e=>{const transcript=e.results[0][0].transcript;send(transcript);$('voice').textContent='Added to this conversation.'};
-  recognition.onerror=()=>{$('voice').textContent='Microphone unavailable. You can type your message.'};
-  recognition.onend=()=>{listening=false;$('talk').textContent='Talk';if($('voice').textContent==='Listening…')$('voice').textContent='Listening ended.'};
-  try{recognition.start();listening=true;$('talk').textContent='Stop listening';$('voice').textContent='Listening…'}catch{$('voice').textContent='Voice input could not start.'}
-};
-window.addEventListener('hashchange',()=>{const menu=$('workspace-menu');if(menu)menu.open=false;render()});render();
-+(balance/100).toFixed(2);}
+    function show(){value.textContent='Sample credit balance: $'+(balance/100).toFixed(2);}
     p.append(value,node('p','Try adding sample credits. No card is required and no money will be charged.'));
-    for(const cents of [500,1000,2500])p.append(button('Preview 
-    const drafts=api.drafts('brief');
-    if (!drafts.length) p.append(node('p','Ask for a caption, video or other task in chat, or start your own brief here.'));
-    editor(p,'brief','New brief for Omar');
-  }else if(pg){
-    const link=node('a','Open '+pg.title+' on the website');link.href=pg.url;p.append(link);
-    if(pg.summary)p.append(node('p',pg.summary));
-    if(pg.title==='Photo gallery')for(const photo of profile.photos){
-      const a=node('a','');a.href=photo.url;
-      const img=node('img','');img.alt=photo.title;img.src=photo.url;img.loading='lazy';img.style.width='100%';
-      a.append(img,node('span',photo.title));p.append(a);
-    }
-    editor(p,pg.url,'Draft a change to '+pg.title);
-  }else if(id==='website'){
-    if (profile.website) {const link=node('a','Visit '+profile.name);link.href=profile.website;p.append(link)}
-    connectCard(p,'website');
-    if(!api.pages().length)p.append(node('p','The verified website address and page list are pending. Name the page or section you want to change.'));
-    api.pages().forEach((page,i)=>p.append(button(page.title,()=>open('page-'+i))));
-    editor(p,'website','Website change request');
-  }else if(id==='email'){
-    connectCard(p,'email');editor(p,'email','Draft an email');
-  }else if(id==='store'){
-    connectCard(p,'store');p.append(node('p','Products and sales will appear after the store connects.'));
-  }else if(id==='numbers'){
-    p.append(node('p','Figures are unavailable until your accounts connect.'));connectCard(p,'analytics');connectCard(p,'store');p.append(button('Social accounts',()=>open('social')));
-  }else for(const c of ['tiktok','instagram','youtube','facebook'])connectCard(p,c);
-  $('heading').focus();window.scrollTo(0,0)
-}
-$('back').onclick=()=>{open('chat');requestAnimationFrame(()=>$('question').focus())};
-function renderThread(){
-  const log=$('thread');log.replaceChildren();
-  for(const m of api.thread()){
-    const row=node('article','');row.className='message';row.append(node('b',m.who),node('p',m.body));
-    for(const a of m.actions||[])row.append(button(a.label,()=>open(a.id)));log.append(row)
-  }
-}
-function matchPage(pages, query) {
-  const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const words = ' ' + normalize(query) + ' ';
-  let best = -1;
-  let length = 0;
-  pages.forEach((page, i) => {
-    for (const label of [page.title, ...(page.keywords || [])]) {
-      const term = normalize(label);
-      if (term.length > length && words.includes(' ' + term + ' ')) {
-        best = i;
-        length = term.length;
-      }
-    }
-  });
-  return best;
-}
-let busy=false;
-async function send(value){
-  if(busy)return;
-  const q=value.trim();if(!q)return;api.message('You',q);const words=q.toLowerCase();
-  const pages=api.pages();const i=matchPage(pages,words);
-  let body,actions;
-  const plan=planRequest(q,profile,pages[i]);
-  if(plan){
-    body=plan.status+'\n\n'+plan.draft;
-    actions=[{label:'Edit or share this brief',id:'brief-'+(api.thread().length)}];
-  }else if(i>=0){body=(pages[i].summary ? pages[i].summary+' ' : '')+'Open '+pages[i].title+' to visit the exact section or draft a change.';actions=[{label:pages[i].title,id:'page-'+i}]}
-  else{
-    const rules=[
-      [/instagram|facebook|tiktok|youtube|social/,'social','Choose an account to see its connection status.'],
-      [/numbers|metrics|sales|stats|analytics|followers|revenue/,'numbers','Your accounts need connecting before I can show figures.'],
-      [/website|site|homepage|home page|section|page|schedule/,'website',pages.length?'Choose a verified page to open it or draft a change.':'I don’t have a verified site map yet. You can save the page name and proposed change together.'],
-      [/email|mail|message to/,'email','You can compose an email and save it here for review.'],
-      [/shop|store|product/,'store','Your store needs connecting. Open its setup card here.']
-    ];
-    const hit=rules.find(([re])=>re.test(words));
-    if(hit){body=hit[2];actions=[{id:hit[1],label:titles[hit[1]]},{id:'brief-'+api.thread().length,label:'Ask Omar for help'}]}
-    else{
-      busy=true;const submit=$('chat').querySelector('button');submit.disabled=true;
-      $('question').value='';renderThread();$('voice').textContent='Checking your question…';
-      try{
-        body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body})));
-      }catch{
-        body='Open-ended AI needs the private model service, which is unavailable here. I can still help with listed website pages, social captions and video briefs. You can also send this question to Omar.';
-      }finally{busy=false;submit.disabled=false;$('voice').textContent=''}
-      actions=[{label:'Prepare request for Omar',id:'brief-'+api.thread().length}];
-    }
-  }
-  // Preserve direct tool navigation, but let open-ended questions reach the model even when they mention a known workspace topic.
-  if(!plan && (i>=0 || actions[0]?.id!=='brief-'+api.thread().length) && /^(what|when|where|who|why|how|can (you|i|we)|could (you|i|we)|would (you|i|we)|tell me|explain|draft|write|help me|give me|is there|are there)\b/i.test(q)){
-    busy=true;
-    try { body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body}))) }
-    catch { body+=' The AI service is unavailable for a more detailed answer.' }
-    finally { busy=false }
-  }
-  api.message('Guide',body,actions);if($('question').value.trim()===q)$('question').value='';renderThread();$('chat').scrollIntoView({block:'nearest'})
-}
-$('chat').onsubmit=e=>{e.preventDefault();send($('question').value)};
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-let listening=false,recognition;
-$('talk').onclick=()=>{
-  if(!Speech){$('voice').textContent='Voice input is unavailable in this browser. Type below or use keyboard dictation.';$('question').focus();return}
-  if(listening){recognition.stop();return}
-  recognition=new Speech();recognition.lang='en-US';recognition.onresult=e=>{const transcript=e.results[0][0].transcript;send(transcript);$('voice').textContent='Added to this conversation.'};
-  recognition.onerror=()=>{$('voice').textContent='Microphone unavailable. You can type your message.'};
-  recognition.onend=()=>{listening=false;$('talk').textContent='Talk';if($('voice').textContent==='Listening…')$('voice').textContent='Listening ended.'};
-  try{recognition.start();listening=true;$('talk').textContent='Stop listening';$('voice').textContent='Listening…'}catch{$('voice').textContent='Voice input could not start.'}
-};
-window.addEventListener('hashchange',()=>{const menu=$('workspace-menu');if(menu)menu.open=false;render()});render();
-+(cents/100)+' top-up',()=>{balance+=cents;show();status.textContent='Simulated credit added; no payment processed.';}));
+    for(const cents of [500,1000,2500])p.append(button('Preview $'+(cents/100)+' top-up',()=>{balance+=cents;show();status.textContent='Simulated credit added; no payment processed.';}));
     p.append(button('Reset preview',()=>{balance=initial;show();status.textContent='Preview reset.'}),status);show();
     card(p,'Additional services','Website changes and AI production are quoted separately. You review the price before paying.').append(button('Create service request',()=>open('requests')));
   }else if(id==='requests'){
@@ -348,7 +136,7 @@ async function send(value){
   if(busy)return;
   const q=value.trim();if(!q)return;api.message('You',q);const words=q.toLowerCase();
   const pages=api.pages();const i=matchPage(pages,words);
-  let body,actions;
+  let body,actions,asked=false;
   const plan=planRequest(q,profile,pages[i]);
   if(plan){
     body=plan.status+'\n\n'+plan.draft;
@@ -357,6 +145,8 @@ async function send(value){
   else{
     const rules=[
       [/instagram|facebook|tiktok|youtube|social/,'social','Choose an account to see its connection status.'],
+      [/usage|credits|top.up|billing|subscription/,'usage','Explore the sample usage and billing workflow.'],
+      [/news|headlines/,'news','Open the public news links. Live personalized news is not connected yet.'],
       [/numbers|metrics|sales|stats|analytics|followers|revenue/,'numbers','Your accounts need connecting before I can show figures.'],
       [/website|site|homepage|home page|section|page|schedule/,'website',pages.length?'Choose a verified page to open it or draft a change.':'I don’t have a verified site map yet. You can save the page name and proposed change together.'],
       [/email|mail|message to/,'email','You can compose an email and save it here for review.'],
@@ -365,7 +155,7 @@ async function send(value){
     const hit=rules.find(([re])=>re.test(words));
     if(hit){body=hit[2];actions=[{id:hit[1],label:titles[hit[1]]},{id:'brief-'+api.thread().length,label:'Ask Omar for help'}]}
     else{
-      busy=true;const submit=$('chat').querySelector('button');submit.disabled=true;
+      busy=true;asked=true;const submit=$('chat').querySelector('button');submit.disabled=true;
       $('question').value='';renderThread();$('voice').textContent='Checking your question…';
       try{
         body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body})));
@@ -375,12 +165,12 @@ async function send(value){
       actions=[{label:'Prepare request for Omar',id:'brief-'+api.thread().length}];
     }
   }
-  // Preserve direct tool navigation, but let open-ended questions reach the model even when they mention a known workspace topic.
-  if(!plan && (i>=0 || actions[0]?.id!=='brief-'+api.thread().length) && /^(what|when|where|who|why|how|can (you|i|we)|could (you|i|we)|would (you|i|we)|tell me|explain|draft|write|help me|give me|is there|are there)\b/i.test(q)){
-    busy=true;
-    try { body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body}))) }
-    catch { body+=' The AI service is unavailable for a more detailed answer.' }
-    finally { busy=false }
+  // Questions always go to the real model first; the offline answer above is only the fallback.
+  if(!asked && /^(what|when|where|who|why|how|can (you|i|we)|could (you|i|we)|would (you|i|we)|tell me|explain|draft|write|help me|give me|is there|are there)\b/i.test(q)){
+    busy=true;const submit=$('chat').querySelector('button');submit.disabled=true;$('voice').textContent='Checking your question…';
+    try { body=await askModel(api.thread().slice(-12).map(m=>({role:m.who==='You'?'user':'assistant',content:m.body}))); if(i>=0&&!actions.some(a=>a.id==='page-'+i))actions.unshift({label:pages[i].title,id:'page-'+i}) }
+    catch { body+='\n\n(Offline answer: the AI service is unavailable right now.)' }
+    finally { busy=false;submit.disabled=false;$('voice').textContent='' }
   }
   api.message('Guide',body,actions);if($('question').value.trim()===q)$('question').value='';renderThread();$('chat').scrollIntoView({block:'nearest'})
 }

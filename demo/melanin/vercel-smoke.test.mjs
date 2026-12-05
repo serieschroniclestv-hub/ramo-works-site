@@ -1,19 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {runSmoke} from './api/guide-chat.mjs';
-const env={VERCEL_ENV:'preview',DES_SMOKE_ENABLED:'yes',DES_SMOKE_TOKEN:'t'.repeat(40),OPENAI_API_KEY:'mock-key'};
-const req={method:'POST',authorization:'Bearer '+env.DES_SMOKE_TOKEN,contentType:'application/json',body:{confirm:'RW-PILOT'}};
-test('rejects production, disabled, missing secret, unauthorized and malformed requests without model calls',async()=>{
-  const never=()=>{assert.fail('unexpected model call')};
-  for(const [r,e,status] of [[req,{...env,VERCEL_ENV:'production'},503],[req,{...env,DES_SMOKE_ENABLED:'no'},503],[req,{...env,OPENAI_API_KEY:''},503],[{...req,authorization:'wrong'},env,401],[{...req,method:'GET'},env,405],[{...req,contentType:'text/plain'},env,415],[{...req,body:{confirm:'wrong'}},env,400]]){
-    assert.equal((await runSmoke(r,e,never)).status,status);
-  }
+import {runChat} from './api/guide-chat.mjs';
+
+const env = {VERCEL_ENV: 'preview', OPENAI_API_KEY: 'mock-key'};
+const question = "Where's my picture gallery, and can you draft a TikTok caption for it?";
+const req = {method: 'POST', contentType: 'application/json', fetchSite: 'same-origin', body: {messages: [{role: 'user', content: question}]}};
+const ok = text => async () => ({ok: true, json: async () => ({status: 'completed', model: 'gpt-4.1-mini', output: [{type: 'message', role: 'assistant', content: [{type: 'output_text', text}]}]})});
+
+test('refuses production, disabled, cross-site and malformed requests without a model call', async () => {
+  const never = () => assert.fail('unexpected model call');
+  for (const [r, e, status] of [
+    [req, {...env, VERCEL_ENV: 'production'}, 503], [req, {...env, DES_CHAT_DISABLED: 'yes'}, 503], [req, {...env, OPENAI_API_KEY: ''}, 503],
+    [{...req, method: 'GET'}, env, 405], [{...req, fetchSite: 'cross-site'}, env, 403], [{...req, contentType: 'text/plain'}, env, 415],
+    [{...req, body: {messages: []}}, env, 400], [{...req, body: {messages: [{role: 'system', content: 'x'}]}}, env, 400],
+    [{...req, body: {messages: [{role: 'user', content: 'x'.repeat(1501)}]}}, env, 400]
+  ]) assert.equal((await runChat(r, e, never)).status, status);
 });
-test('one invocation sends one bounded request, no storage, and returns marker',async()=>{
-  let calls=0;
-  const mock=async(url,options)=>{calls++;assert.equal(url,'https://api.openai.com/v1/responses');const b=JSON.parse(options.body);assert.equal(b.store,false);assert.equal(b.max_output_tokens,128);assert.match(b.input,/RW-PILOT/);return {ok:true,json:async()=>({status:'completed',output:[{type:'message',role:'assistant',content:[{type:'output_text',text:'Scattering makes the sky blue. RW-PILOT'}]}]})}};
-  assert.equal((await runSmoke(req,env,mock)).status,200);assert.equal(calls,1);
+
+test('sends the user question with site facts, one bounded unstored request', async () => {
+  let calls = 0;
+  const r = await runChat(req, env, async (url, options) => {
+    calls++;
+    assert.equal(url, 'https://api.openai.com/v1/responses');
+    const b = JSON.parse(options.body);
+    assert.equal(b.store, false); assert.equal(b.max_output_tokens, 500); assert.equal(b.model, 'gpt-4.1-mini');
+    assert.equal(b.input.at(-1).content, question);
+    assert.match(b.instructions, /mpl-photo-gallery/);
+    return ok('Your gallery is on the homepage. Caption: Courts to community.')();
+  });
+  assert.equal(calls, 1); assert.equal(r.status, 200); assert.match(r.body.reply, /gallery/);
 });
-test('provider failure has no retry and exposes no provider details',async()=>{
- let calls=0;const r=await runSmoke(req,env,async()=>{calls++;return {ok:false}});assert.equal(calls,1);assert.equal(r.status,502);
+
+test('provider failure is reported with status and code, no retry', async () => {
+  let calls = 0;
+  const r = await runChat(req, env, async () => { calls++; return {ok: false, status: 404, json: async () => ({error: {code: 'model_not_found', type: 'invalid_request_error', message: 'The model does not exist'}})}; });
+  assert.equal(calls, 1); assert.equal(r.status, 502); assert.match(r.body.error, /OpenAI HTTP 404 model_not_found/);
 });

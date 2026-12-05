@@ -17,9 +17,10 @@ export const api = {
   draft(kind,body) {data.drafts.push({kind,body});save()}
 };
 
-// Optional same-origin local model. Static previews keep their offline guide.
+// Same-origin model route: /api/guide-chat on the Vercel preview, /guide/chat on the local preview.mjs server.
+const route = location.hostname === '127.0.0.1' ? './guide/chat' : '/api/guide-chat';
 export async function askModel(messages) {
-  const response = await fetch('./guide/chat', {
+  const response = await fetch(route, {
     method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({messages}), signal:AbortSignal.timeout(45000)
   });

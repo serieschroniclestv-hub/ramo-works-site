@@ -178,6 +178,7 @@
     footer b { color: var(--ink-2); }
     .reset { background: none; border: 0; color: var(--ink-3); font-size: 12px; text-decoration: underline; margin-top: 6px; }
   </style>
+  <script src="/demo/assets/rw-analytics.js" data-product="racal"></script>
 </head>
 <body>
   <!-- Slim collapsible Support strip -->
@@ -362,6 +363,7 @@
 
     function pickDay(date) {
       selDate = date; selHour = null;
+      window.RWA && RWA.track("day_picked", date);
       renderWeek();
       var slots = A.openHours(date);
       $("timesTitle").textContent = F.dayLong(date);
@@ -380,6 +382,7 @@
 
     function pickTime(h) {
       selHour = h;
+      window.RWA && RWA.track("time_picked", String(h) + ":00");
       $("times").querySelectorAll("[data-hour]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.hour === h)); });
       $("picked").innerHTML = "You're asking for <b>" + esc(F.dayLong(selDate)) + " at " + F.hourLabel(h) + " " + P.rules.tzLabel + "</b> with " + esc(P.owner.firstName) + ".";
       $("formErr").textContent = "";
@@ -391,6 +394,7 @@
       e.preventDefault();
       var res = A.requestSlot({ date: selDate, hour: selHour, name: $("vName").value, about: $("vAbout").value });
       if (!res.ok) { $("formErr").textContent = res.error; return; }
+      window.RWA && RWA.track("request_submitted", selDate + " " + selHour + ":00");
       lastAlert = res.request.id;
       if (A.getMode && A.getMode() === "auto") {
         $("doneTitle").textContent = "You're booked";
@@ -448,6 +452,7 @@
       $("reqList").querySelectorAll("[data-act]").forEach(function (b) {
         b.addEventListener("click", function () {
           A.decide(b.dataset.id, b.dataset.act);
+          window.RWA && RWA.track("request_" + b.dataset.act, b.dataset.act);
           if (lastAlert === b.dataset.id) lastAlert = null;
           renderHost(); updateBadge();
         });

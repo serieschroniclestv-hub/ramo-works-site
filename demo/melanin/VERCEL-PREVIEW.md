@@ -8,6 +8,4 @@ Project `des-portal-demo`, root directory `demo/melanin`. Preview deployments on
 - Mock tests, no API cost: `node --test vercel-smoke.test.mjs`.
 - Not production-ready: real customer use still needs per-client sign-in and durable usage limits.
 
-## Deploy history
-
-- 2026-12-07: fresh commit requested by Vercel — the earlier preview deployment (8ZVkigqj9) was blocked while the project was paused and cannot be redeployed; Vercel asked for a fresh commit instead. This commit is that fresh commit (authored by Omar). Next step: deploy a NEW Preview (staging) deployment from this commit — do not redeploy the blocked one, and do not deploy this branch to Production.
+- 2026-12-07: fresh commit at Omar's request. The earlier preview deployment was blocked while the Vercel project was paused, and Vercel will not redeploy a blocked deployment ("try again from a fresh commit") — this commit is that fresh start. Code is otherwise unchanged from the verified repair.

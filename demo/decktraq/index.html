@@ -120,6 +120,58 @@
   .status{font-size:14px;color:var(--muted)}
   .status .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#888;margin-right:6px;vertical-align:middle}
   .status.ok .dot{background:var(--good)}
+  /* Image slides + handout overlay (screen + audience) */
+  .slide-img{display:none;position:absolute;inset:2vh 3vw;width:94vw;height:calc(100% - 4vh);object-fit:contain;border-radius:8px}
+  .stage.img .slide-img{display:block}
+  .stage.img .kicker,.stage.img .slide-title,.stage.img .slide-body,.stage.img .slide-points{display:none}
+  .slide-img.hl{box-shadow:0 0 0 6px #ffd166,0 0 40px #ffd166}
+  .docbox{position:absolute;inset:0;background:rgba(6,14,28,.96);display:none;flex-direction:column;z-index:5}
+  .docbox.on{display:flex}
+  .docbox .dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#fff;font-weight:800;font-size:18px;border-bottom:1px solid var(--line)}
+  .docbox .dp{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px;align-items:center}
+  .docbox .dp img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+  .docbox .dp p{color:var(--muted)}
+  .audjoin{display:none;flex-direction:column;gap:10px;align-items:center;width:100%;max-width:340px}
+  .waitbox.aud .audjoin{display:flex}
+  .waitbox.aud .scr{display:none}
+  /* My slides (upload + arrange) */
+  #myDeckView{display:none;max-width:900px;margin:0 auto;padding:16px 16px 120px}
+  #myDeckView.on{display:block}
+  .addbtn{width:100%;padding:22px;font-size:22px;border-radius:16px;margin-top:4px}
+  .mdhint{color:var(--muted);font-size:14px;margin:8px 2px 0;line-height:1.45}
+  #mdStatus{font-size:15px;color:#dbe5f5;margin:10px 2px 0;min-height:20px;line-height:1.45}
+  #mdStatus.bad{color:#ffb4a2}
+  .spacerow{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+  .spacerow select,.spacerow input{flex:1;min-width:0;background:var(--navy);border:1px solid var(--line);color:#fff;border-radius:12px;padding:11px;font-size:16px}
+  .mdgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  @media(min-width:640px){.mdgrid{grid-template-columns:1fr 1fr 1fr}}
+  .mdcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;user-select:none;-webkit-user-select:none}
+  .mdghost{opacity:.35}
+  .mdthumb{position:relative;aspect-ratio:16/10;background:#000;cursor:grab}
+  .mdthumb img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-touch-callout:none}
+  .mdnum{position:absolute;left:6px;bottom:6px;background:var(--orange);color:#1a1005;font-weight:800;border-radius:8px;padding:2px 8px;font-size:14px}
+  .mddel{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(6,14,28,.82);color:#fff;font-size:16px;font-weight:800}
+  .mdmeta{padding:8px 9px 10px}
+  .mdtitle{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mdtag{margin-top:6px;width:100%;text-align:left;background:var(--navy2);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px;font-size:13px}
+  .mdtag b{color:#fff}
+  .mddoc{font-size:12px;color:var(--orange2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mdbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,31,58,.96);border-top:1px solid var(--line);display:flex;gap:10px;justify-content:center;z-index:4}
+  .mdbar .btn{flex:1;max-width:420px}
+  .mdtoast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#fff;color:#0b1f3a;border-radius:12px;padding:10px 14px;font-weight:700;display:none;z-index:6;white-space:nowrap}
+  .mdtoast.on{display:block}
+  .mdtoast button{border:none;background:var(--orange);color:#1a1005;font-weight:800;border-radius:8px;padding:6px 10px;margin-left:8px}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:8}
+  .sheet.on{display:flex}
+  .sheet .in{background:var(--navy2);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  .sheet h3{margin:0 0 10px;font-size:17px}
+  .sheet img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#000;border-radius:10px}
+  .sheet label{display:block;font-weight:800;margin:14px 0 6px}
+  .sheet input{width:100%;background:var(--navy);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font-size:17px}
+  .sheet .sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .sheet p{color:var(--muted);font-size:14px;line-height:1.45;margin:6px 0 10px}
+  .sheet .muted{color:var(--muted);font-size:13px}
+  .decksel{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 </style>
 </head>
 <body>
@@ -149,6 +201,16 @@
       <p class="t">I'm presenting</p>
       <p class="d">Open this on your phone. Type the room code, tap Start Talking, and present — the screen keeps up with your voice.</p>
     </button>
+    <button class="mode" id="btnMyDeck">
+      <span class="icon">📂</span>
+      <p class="t">Add my own slides</p>
+      <p class="d">Upload a PowerPoint, PDF, or pictures. Drag them into order, set the word that pulls each one up, attach a handout.</p>
+    </button>
+    <button class="mode" id="btnAudience">
+      <span class="icon">👥</span>
+      <p class="t">I'm in the audience</p>
+      <p class="d">Type the room code to follow along on your own phone — slides and handouts show up as the presenter talks.</p>
+    </button>
   </div>
   <div class="how">
     <h2>How the voice part works</h2>
@@ -174,10 +236,22 @@
     <h1 class="slide-title" id="dTitle"></h1>
     <p class="slide-body" id="dBody"></p>
     <ul class="slide-points" id="dPoints"></ul>
+    <img class="slide-img" id="dImg" alt="">
+    <div class="docbox" id="docBox">
+      <div class="dh"><span id="docName">Handout</span><button class="btn ghost" id="btnDocClose" style="padding:8px 14px;font-size:15px">Close</button></div>
+      <div class="dp" id="docPages"></div>
+    </div>
     <div class="waitbox" id="waitBox">
-      <p>Your room code is</p>
-      <div class="code" id="roomCode">····</div>
-      <p>On your phone, open this same page, tap <b style="color:#fff">I'm presenting</b>,<br>and type the code.</p>
+      <p class="scr">Your room code is</p>
+      <div class="code scr" id="roomCode">····</div>
+      <p class="scr">On your phone, open this same page, tap <b style="color:#fff">I'm presenting</b>,<br>and type the code.</p>
+      <div class="audjoin">
+        <p>Type the room code showing on the screen.</p>
+        <div class="row" style="width:100%">
+          <input class="codein" id="audCodeIn" maxlength="4" placeholder="CODE" autocomplete="off">
+          <button class="btn" id="btnAudJoin">Join</button>
+        </div>
+      </div>
       <p id="dStatus" style="font-size:15px">Connecting this screen…</p>
     </div>
   </div>
@@ -205,7 +279,17 @@
   </div>
 
   <div class="card">
+    <h2>Which slides?</h2>
+    <div class="decksel">
+      <button class="pill on" id="deckDemo">DeckTraq demo deck</button>
+      <button class="pill" id="deckMine">My slides</button>
+    </div>
+    <p class="status" id="deckStatus" style="margin-top:10px">Presenting the built-in demo deck.</p>
+  </div>
+
+  <div class="card">
     <p class="now">On screen now: <b id="nowTitle">—</b></p>
+    <button class="btn ghost" id="btnDoc" style="display:none;width:100%;margin-top:12px"></button>
     <div class="navrow" style="margin-top:12px">
       <button class="btn ghost" id="btnPrev">← Back</button>
       <button class="btn" id="btnNext">Next →</button>
@@ -229,9 +313,54 @@
   <footer>DeckTraq demo • Built by Ramo Works</footer>
 </div>
 
+<!-- MY SLIDES: upload + arrange -->
+<div id="myDeckView">
+  <button class="btn ghost" id="btnBackMyDeck" style="margin:0 0 12px">← Back</button>
+  <h1 class="big" style="font-size:30px;margin-bottom:6px">My slides</h1>
+  <p class="mdhint" style="margin:0 2px 12px">Demo: your deck is saved in this browser only. Your slides travel to the room screen and audience phones only while you present.</p>
+  <div class="spacerow">
+    <select id="mdSpace" aria-label="Deck space"></select>
+    <button class="btn ghost" id="mdNewSpace" style="padding:11px 14px;font-size:15px">+ New</button>
+  </div>
+  <div class="spacerow" id="mdNewRow" style="display:none">
+    <input id="mdNewName" placeholder="Name this deck space (e.g. Acme Dental)" maxlength="40">
+    <button class="btn" id="mdNewGo" style="padding:11px 14px;font-size:15px">Create</button>
+  </div>
+  <button class="btn addbtn" id="mdAdd">＋ Add slides</button>
+  <input type="file" id="mdFile" multiple accept=".pptx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/*" hidden>
+  <p class="mdhint">PowerPoint (.pptx), PDF, or pictures. Each page or picture becomes one slide, in order. Add more any time — they go at the end.</p>
+  <p id="mdStatus" role="status"></p>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px">
+    <b>Arrange</b><span class="status" id="mdCount"></span>
+  </div>
+  <p class="mdhint" style="margin-top:2px">Press and hold a slide, then drag to reorder. ✕ deletes. Tap 🎙️ to set the word that pulls it up and attach a handout.</p>
+  <p class="mdhint" id="mdEmpty" style="text-align:center;padding:30px 0">No slides yet — tap <b>Add slides</b>.</p>
+  <div class="mdgrid" id="mdGrid"></div>
+  <div class="mdtoast" id="mdToast"></div>
+  <div class="mdbar"><button class="btn" id="mdPresent" disabled>Present these slides →</button></div>
+</div>
+
+<div class="sheet" id="mdSheet">
+  <div class="in">
+    <h3 id="shTitle">Slide</h3>
+    <img id="shImg" alt="">
+    <label for="shTags">🎙️ When I say… (separate with commas)</label>
+    <input id="shTags" autocomplete="off" placeholder="e.g. pricing, cost">
+    <div class="sug" id="shSug"></div>
+    <label>📎 Handout</label>
+    <div id="shDoc"></div>
+    <input type="file" id="shDocFile" accept=".pdf,application/pdf,image/*" hidden>
+    <div class="navrow" style="margin-top:16px">
+      <button class="btn ghost" id="shCancel">Cancel</button>
+      <button class="btn" id="shSave">Save</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="mydeck.js"></script>
 <script>
-const SLIDES = [
+const DEMO_SLIDES = [
   {kicker:"DeckTraq", title:"Present with your voice", body:"No PowerPoint. No clicker. No laptop fight. One link holds the whole talk — you speak, the screen follows.", points:["One link for every document","Your phone is the mic","The screen keeps up with you"], tags:["welcome","start","begin","decktraq","voice"]},
   {kicker:"The Problem", title:"Meetings start with a setup fight", body:"Cables, dongles, the wrong file, the mic that isn't there. Ten minutes gone before anyone says anything real.", points:["Every room is different","Every file lives somewhere else","The tech eats the meeting"], tags:["problem","setup","powerpoint","cables","frustration"]},
   {kicker:"How It Works", title:"One link. Talk. It follows.", body:"Open the link on the room screen. Open it on your phone. Your voice — or a Bluetooth headset — moves the presentation.", points:["Phone = mic + remote","Tags connect words to slides","Buttons always work as backup"], tags:["how it works","link","phone","mic","bluetooth","headset"]},
@@ -244,7 +373,8 @@ const SLIDES = [
   {kicker:"Pricing", title:"Simple, like everything we build", body:"DeckTraq rides inside the portal platform. One monthly price, no per-meeting fees, cancel any time.", points:["Demo is free","One price, whole platform","We set it up with you"], tags:["pricing","price","cost","money","subscription"]},
   {kicker:"Next Step", title:"Book a call with Omar", body:"Tell us the idea, the event, the business. We'll show you — in a working product, not a promise — what Ramo Works can do with it.", points:["ramoworks.com","Book a call: 24/7 — request anytime","Built by Ramo Works, Washington DC"], tags:["book","call","contact","next step","omar"]}
 ];
-const BROKER = "wss://broker.emqx.io:8084/mqtt";
+let SLIDES = DEMO_SLIDES;
+const BROKER = window.DECKTRAQ_BROKER || "wss://broker.emqx.io:8084/mqtt";
 const topicFor = code => "ramoworks/decktraq/v1/" + code;
 const $ = id => document.getElementById(id);
 let cur = 0;
@@ -256,12 +386,24 @@ function applyHl(){
   const ul = $("dPoints"); if(!ul) return;
   ul.classList.remove("hl");
   Array.prototype.forEach.call(ul.children, li=>li.classList.remove("hl-line"));
+  const im = $("dImg"); if(im) im.classList.toggle("hl", dHl.slide===cur && dHl.mode!=="off");
   if(dHl.slide!==cur || dHl.mode==="off") return;
   if(dHl.mode==="all"){ ul.classList.add("hl"); }
   else if(dHl.mode==="line" && dHl.n>=0 && dHl.n<ul.children.length){ ul.children[dHl.n].classList.add("hl-line"); }
 }
 function renderSlide(){
-  const s = SLIDES[cur];
+  const s = SLIDES[cur] || {kicker:"",title:"",body:"",points:[]};
+  const stage = document.querySelector("#displayView .stage");
+  if(s.img || s.pending){
+    stage.classList.add("img");
+    $("dImg").src = s.img || "";
+    $("dImg").alt = s.title || "";
+    $("dImg").style.visibility = s.img ? "visible" : "hidden";
+    if(!s.img) $("dCaption").textContent = "Loading slide " + (cur+1) + "…";
+    $("dCount").textContent = (cur+1) + " / " + SLIDES.length;
+    return;
+  }
+  stage.classList.remove("img");
   $("dKicker").textContent = s.kicker;
   $("dTitle").textContent = s.title;
   $("dBody").textContent = s.body;
@@ -275,35 +417,100 @@ function makeCode(){
   for(let i=0;i<4;i++) c+=abc[Math.floor(Math.random()*abc.length)];
   return c;
 }
-function startDisplay(){
+function goFullscreen(){ try{ const el = document.documentElement; if(!document.fullscreenElement && el.requestFullscreen){ const p = el.requestFullscreen(); if(p && p.catch) p.catch(()=>{}); } }catch(e){} }
+/* Screen and audience phones share one receiver: they show what the presenter sends. */
+let viewMode = "display", deckId = null, docs = {}, openDoc = null;
+function showDoc(key){
+  const d = docs[key]; if(!d) return;
+  openDoc = key;
+  $("docName").textContent = "📎 " + d.name;
+  const have = d.pages.filter(Boolean);
+  $("docPages").innerHTML = have.map(src=>'<img alt="">').join("") + (have.length < d.n ? '<p>Loading page ' + (have.length+1) + ' of ' + d.n + '…</p>' : "");
+  $("docPages").querySelectorAll("img").forEach((im,i)=>{ im.src = have[i]; });
+  $("docBox").classList.add("on");
+}
+function hideDoc(){ openDoc = null; $("docBox").classList.remove("on"); }
+function handleHlMsg(msg){
+  if(msg.type==="highlight"){ dHl = {mode:"all", n:-1, slide:(typeof msg.slide==="number"?msg.slide:cur)}; applyHl(); $("dCaption").textContent = "★ Highlight — the key points on this slide"; }
+  if(msg.type==="highlightLine" && typeof msg.n==="number"){ dHl = {mode:"line", n:msg.n, slide:(typeof msg.slide==="number"?msg.slide:cur)}; applyHl(); $("dCaption").textContent = "★ Highlight — line " + (msg.n+1); }
+  if(msg.type==="unhighlight"){ dHl = {mode:"off", n:-1, slide:-1}; applyHl(); }
+}
+function onPresenterMsg(msg){
+  if(msg.type==="hello" && viewMode==="display"){ $("waitBox").classList.add("hide"); dClient.publish(dTopic, JSON.stringify({from:"display", type:"ack"})); }
+  if(msg.type==="welcome" && viewMode==="audience"){ $("waitBox").classList.add("hide"); }
+  if(msg.type==="deck"){
+    if(msg.mine){
+      if(deckId !== msg.id){ deckId = msg.id; docs = {}; SLIDES = msg.titles.map(t=>({title:t, pending:true})); }
+    } else { deckId = null; docs = {}; SLIDES = DEMO_SLIDES; }
+    cur = Math.max(0, Math.min(SLIDES.length-1, cur)); hideDoc(); renderSlide();
+  }
+  if(msg.type==="slideimg" && msg.id===deckId && SLIDES[msg.i]){
+    SLIDES[msg.i] = {title:SLIDES[msg.i].title, img:msg.data};
+    if(msg.i===cur){ renderSlide(); $("dCaption").textContent = viewMode==="audience" ? "Following along" : "Waiting for the presenter to talk…"; }
+  }
+  if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); hideDoc(); renderSlide(); }
+  if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
+  if(msg.type==="fireworks"){ fireworks(); }
+  if(msg.type==="docpage" && msg.key){
+    const d = docs[msg.key] || (docs[msg.key] = {name:msg.name, n:msg.n, pages:[]});
+    d.pages[msg.i] = msg.data;
+    if(openDoc===msg.key) showDoc(msg.key);
+  }
+  if(msg.type==="showdoc" && msg.key){ if(!docs[msg.key]) docs[msg.key] = {name:msg.name, n:msg.n, pages:[]}; showDoc(msg.key); $("dCaption").textContent = "📎 Handout: " + msg.name; }
+  if(msg.type==="closedoc") hideDoc();
+}
+let dTopic = null;
+function openStage(mode){
+  goFullscreen();
+  viewMode = mode;
   $("homeView").style.display="none";
   $("presentView").classList.remove("on");
+  $("myDeckView").classList.remove("on");
   $("displayView").classList.add("on");
+  $("waitBox").classList.remove("hide");
+  $("waitBox").classList.toggle("aud", mode==="audience");
+  SLIDES = DEMO_SLIDES; deckId = null; docs = {}; cur = 0; hideDoc();
   window.scrollTo(0,0);
   renderSlide();
-  const code = makeCode();
-  $("roomCode").textContent = code;
+}
+function listen(code, onConnect){
   if(typeof mqtt==="undefined"){ $("dStatus").textContent = "Connection service did not load — check the internet and reload."; return; }
-  const topic = topicFor(code.toLowerCase());
-  dClient = mqtt.connect(BROKER, {clientId:"decktraq-screen-"+code+"-"+Math.random().toString(36).slice(2,8), reconnectPeriod:2000});
-  dClient.on("connect", ()=>{
-    dClient.subscribe(topic);
-    dClient.subscribe(topic + "/hl");
-    dClient.publish(topic, JSON.stringify({from:"display", type:"ready"}), {retain:true});
-    $("dStatus").textContent = "Screen ready — waiting for the presenter to connect.";
-  });
+  if(dClient){ try{dClient.end(true);}catch(e){} dClient=null; }
+  dTopic = topicFor(code.toLowerCase());
+  dClient = mqtt.connect(BROKER, {clientId:"decktraq-"+viewMode+"-"+code+"-"+Math.random().toString(36).slice(2,8), reconnectPeriod:2000});
+  dClient.on("connect", ()=>{ dClient.subscribe([dTopic, dTopic + "/hl"], ()=> onConnect()); });
   dClient.on("message", (t, payload)=>{
     let msg; try{ msg = JSON.parse(payload.toString()); }catch(e){ return; }
     if(!msg || msg.from!=="presenter") return;
-    if(msg.type==="hello"){ $("waitBox").classList.add("hide"); dClient.publish(topic, JSON.stringify({from:"display", type:"ack"})); }
-    if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); renderSlide(); }
-    if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
-    if(msg.type==="fireworks"){ fireworks(); }
-    if(msg.type==="highlight"){ dHl = {mode:"all", n:-1, slide:(typeof msg.slide==="number"?msg.slide:cur)}; applyHl(); $("dCaption").textContent = "★ Highlight — the key points on this slide"; }
-    if(msg.type==="highlightLine" && typeof msg.n==="number"){ dHl = {mode:"line", n:msg.n, slide:(typeof msg.slide==="number"?msg.slide:cur)}; applyHl(); $("dCaption").textContent = "★ Highlight — line " + (msg.n+1); }
-    if(msg.type==="unhighlight"){ dHl = {mode:"off", n:-1, slide:-1}; applyHl(); }
+    if(t===dTopic + "/hl"){ handleHlMsg(msg); return; }
+    onPresenterMsg(msg);
   });
-  dClient.on("error", ()=>{ $("dStatus").textContent = "Screen connection trouble — tap Back and open the screen again."; });
+  dClient.on("error", ()=>{ $("dStatus").textContent = "Connection trouble — tap Back and try again."; });
+}
+function startDisplay(){
+  openStage("display");
+  const code = makeCode();
+  $("roomCode").textContent = code;
+  $("dStatus").textContent = "Connecting this screen…";
+  listen(code, ()=>{
+    dClient.publish(dTopic, JSON.stringify({from:"display", type:"ready"}), {retain:true});
+    $("dStatus").textContent = "Screen ready — waiting for the presenter to connect.";
+  });
+}
+function startAudience(){
+  openStage("audience");
+  $("dStatus").textContent = "";
+  $("dCaption").textContent = "Join with the room code to follow along.";
+  setTimeout(()=> $("audCodeIn").focus(), 50);
+}
+function joinAudience(){
+  const code = $("audCodeIn").value.trim();
+  if(code.length!==4){ $("dStatus").textContent = "Type the 4-letter code first."; return; }
+  $("dStatus").textContent = "Joining…";
+  listen(code, ()=>{
+    dClient.publish(dTopic, JSON.stringify({from:"audience", type:"hello"}));
+    $("dStatus").textContent = "Joined — waiting for the presenter. If nothing shows, the presenter may not be connected yet.";
+  });
 }
 
 function fireworks(){
@@ -327,19 +534,59 @@ function fireworks(){
 
 /* ---------- PRESENTER ---------- */
 let pClient=null, pTopic=null, pLinked=false, auto=true, recog=null, listening=false, lastJump=0;
+let usingMine=false, myDeckId=null, docShown=null;
+function sendBig(obj){ if(pClient && pLinked){ obj.from = "presenter"; pClient.publish(pTopic, JSON.stringify(obj), {qos:1}); } }
+/* Send the whole deck once (screen + audience phones keep it); after that only slide numbers travel. */
+function sendDeck(){
+  if(!pLinked) return;
+  if(!usingMine){ send({type:"deck", mine:false}); send({type:"slide", n:cur}); return; }
+  send({type:"deck", mine:true, id:myDeckId, titles:SLIDES.map(s=>s.title)});
+  send({type:"slide", n:cur});
+  const order = SLIDES.map((s,i)=>i); order.sort((a,b)=> Math.abs(a-cur)-Math.abs(b-cur)); /* current slide first */
+  order.forEach(i=> sendBig({type:"slideimg", id:myDeckId, i, data:SLIDES[i].img}));
+}
+function docFor(i){ const s = SLIDES[i]; return s && s.docs && s.docs[0] ? s.docs[0] : null; }
+function showHandout(i){
+  const d = docFor(i); if(!d) return false;
+  const key = myDeckId + ":" + i;
+  send({type:"showdoc", key, name:d.name, n:d.pages.length});
+  d.pages.forEach((data,pi)=> sendBig({type:"docpage", key, name:d.name, n:d.pages.length, i:pi, data}));
+  docShown = i; syncDocBtn(); return true;
+}
+function closeHandout(){ send({type:"closedoc"}); docShown = null; syncDocBtn(); }
+function syncDocBtn(){
+  const d = usingMine ? docFor(cur) : null, b = $("btnDoc");
+  if(!d){ b.style.display = "none"; return; }
+  b.style.display = "";
+  b.textContent = docShown===cur ? "Close handout" : "📎 Show handout: " + d.name;
+}
+async function chooseDeck(mine){
+  if(mine){
+    const deck = window.MyDeck ? await window.MyDeck.deckForPresenting() : [];
+    if(!deck.length){ $("deckStatus").textContent = "No slides in “" + (window.MyDeck ? window.MyDeck.spaceName() : "My deck") + "” yet — go Back and tap Add my own slides."; return; }
+    SLIDES = deck; usingMine = true; myDeckId = Math.random().toString(36).slice(2,10);
+    $("deckStatus").textContent = "Presenting “" + window.MyDeck.spaceName() + "” — " + deck.length + " slide" + (deck.length===1?"":"s") + ". Your slides go to the screen when you connect.";
+  } else {
+    SLIDES = DEMO_SLIDES; usingMine = false; myDeckId = null;
+    $("deckStatus").textContent = "Presenting the built-in demo deck.";
+  }
+  $("deckMine").classList.toggle("on", mine); $("deckDemo").classList.toggle("on", !mine);
+  cur = 0; docShown = null; buildSlideList(); sendDeck();
+}
 function buildSlideList(){
   $("slideList").innerHTML = SLIDES.map((s,i)=>
     '<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'">'+(i+1)+'. '+s.title+
-    '<small>Tags: '+s.tags.join(", ")+'</small></button>').join("");
+    '<small>Tags: '+(s.tags.length ? s.tags.join(", ") : "none — set one in My slides")+(s.docs && s.docs.length ? " · 📎 "+s.docs[0].name : "")+'</small></button>').join("");
   document.querySelectorAll("#slideList button").forEach(b=>{
     b.onclick = ()=> goTo(parseInt(b.dataset.i,10));
   });
   $("nowTitle").textContent = SLIDES[cur].title;
   const np = $("nowPoints");
   if(np){
-    np.innerHTML = SLIDES[cur].points.map((p,i)=>'<li data-i="'+i+'" class="'+((hlOn||hlLine===i)?'lit':'')+'"><b>('+(i+1)+")</b>"+p+"</li>").join("");
+    np.innerHTML = (SLIDES[cur].points||[]).map((p,i)=>'<li data-i="'+i+'" class="'+((hlOn||hlLine===i)?'lit':'')+'"><b>('+(i+1)+")</b>"+p+"</li>").join("");
     np.querySelectorAll("li").forEach(li=>{ li.onclick = ()=> setHlLine(parseInt(li.dataset.i,10)); });
   }
+  syncDocBtn();
 }
 function send(obj){ if(pClient && pLinked){ obj.from = "presenter"; pClient.publish(pTopic, JSON.stringify(obj)); } }
 function sendHl(obj){ if(pClient && pLinked){ obj.from = "presenter"; obj.slide = cur; pClient.publish(pTopic + "/hl", JSON.stringify(obj), {retain:true}); } }
@@ -354,6 +601,7 @@ function setHlLine(i){
 function goTo(n){
   if(hlOn || hlLine>=0){ hlOn=false; hlLine=-1; const b=$("btnHl"); if(b) b.textContent="✨ Highlight"; sendHl({type:"unhighlight"}); }
   cur = Math.max(0, Math.min(SLIDES.length-1, n));
+  if(docShown!==null) docShown = null;
   send({type:"slide", n:cur});
   buildSlideList();
 }
@@ -378,7 +626,7 @@ function connectScreen(){
     $("joinStatus").classList.add("ok");
     $("btnMic").disabled = false;
     $("micStatus").textContent = "Ready. Tap Start Talking — then say next, back, show a topic, or highlight.";
-    goTo(cur);
+    sendDeck(); buildSlideList();
     if(hlOn) sendHl({type:"highlight"}); else if(hlLine>=0) sendHl({type:"highlightLine", n:hlLine});
   };
   pClient.on("connect", ()=>{
@@ -388,12 +636,14 @@ function connectScreen(){
   });
   pClient.on("message", (t, payload)=>{
     let msg; try{ msg = JSON.parse(payload.toString()); }catch(e){ return; }
-    if(!msg || msg.from!=="display") return;
+    if(!msg) return;
+    if(msg.from==="audience" && msg.type==="hello" && pLinked){ send({type:"welcome"}); sendDeck(); return; }
+    if(msg.from!=="display") return;
     if(msg.type==="ack" || msg.type==="ready") linked();
   });
   pClient.on("error", ()=> fail("Connection trouble — check your internet and try again"));
 }
-const NUMWORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11};
+const NUMWORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20};
 const ORD = {first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,one:1,two:2,three:3,four:4,five:5,six:6};
 function ordVal(w){ return ORD[w] || (parseInt(w,10) || 0); }
 function matchSlide(text){
@@ -407,7 +657,19 @@ function matchSlide(text){
   if(words<=2){ const bare = raw.match(/^(?:number\s+)?(first|second|third|fourth|fifth|sixth|one|two|three|four|five|six|\d{1,2})$/); if(bare){ const n = ordVal(bare[1]); if(n>=1 && n<=SLIDES[cur].points.length) return {cmd:"highlightLine", n:n-1}; } }
   if(/\bunhighlight\b/.test(t) || /\bremove (the )?highlight\b/.test(t)) return {cmd:"unhighlight"};
   if(/\bhighlight\b/.test(t) || /\bshow (a |the )?visual\b/.test(t)) return {cmd:"highlight"};
-  const slideNum = raw.match(/\bslide (number )?(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven)\b/);
+  /* handouts: "show the handout", "open the document", "close the handout" */
+  if(usingMine){
+    const docWord = /\b(handout|handouts|document|worksheet|attachment)\b/.test(t);
+    if(docWord && /\b(close|hide|put away)\b/.test(t)) return {cmd:"closedoc"};
+    if(docShown!==null && words<=3 && /\b(close|hide|done)\b/.test(t)) return {cmd:"closedoc"};
+    if(docWord){
+      if(docFor(cur)) return {cmd:"doc", n:cur};
+      const other = SLIDES.findIndex((s,i)=>docFor(i)); if(other>=0) return {cmd:"doc", n:other};
+    }
+    const named = SLIDES.findIndex((s,i)=>{ const d = docFor(i); return d && d.name.length>2 && t.includes(" "+d.name.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()+" "); });
+    if(named>=0 && /\b(show|open|bring up|pull up)\b/.test(t)) return {cmd:"doc", n:named};
+  }
+  const slideNum = raw.match(/\bslide (number )?(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b/);
   if(slideNum){ const n = NUMWORDS[slideNum[2]] || parseInt(slideNum[2],10); if(n>=1 && n<=SLIDES.length) return {cmd:"jump", n:n-1}; }
   const verb = raw.match(/\b(?:show|jump to|go to|open|bring up)\s+(.+)$/);
   if(/\bnext slide\b/.test(t) || /\bnext one\b/.test(t) || (words<=4 && /\bnext\b/.test(t))) return {cmd:"next"};
@@ -418,7 +680,8 @@ function matchSlide(text){
   SLIDES.forEach((s,i)=>{
     let score=0;
     s.tags.forEach(tag=>{ if(pool.includes(" "+tag+" ") || (verb && pool.includes(tag))) score += tag.includes(" ")?2:1; });
-    if(pool.includes(s.title.toLowerCase().split("—")[0].trim())) score+=2;
+    const head = s.title.toLowerCase().split("—")[0].trim();
+    if(head.length>3 && pool.includes(head)) score+=2;
     if(score>bestScore){ bestScore=score; best=i; }
   });
   if(best>=0 && bestScore>=1 && best!==cur) return {cmd:"jump", n:best};
@@ -439,7 +702,11 @@ function runCommand(m, sourceText){
   else if(m.cmd==="unhighlight"){ if(!hlOn && hlLine<0) return; if(lastHlCmd==="highlight" && Date.now()<hlLockUntil) return; hlOn=false; hlLine=-1; lastHlCmd="unhighlight"; hlLockUntil=Date.now()+2500; $("btnHl").textContent="✨ Highlight"; sendHl({type:"unhighlight"}); buildSlideList(); }
   else if(m.cmd==="highlightLine"){ setHlLine(m.n); }
   else if(m.cmd==="fireworks") send({type:"fireworks"});
+  else if(m.cmd==="doc"){ if(m.n!==cur) goTo(m.n); showHandout(m.n); }
+  else if(m.cmd==="closedoc") closeHandout();
 }
+/* test hook: feed a sentence as if the mic heard it (no mic needed) */
+window.__decktraq = { hear: text => { lastJump = 0; lastCmdKey = ""; const m = matchSlide(text); runCommand(m, text); return m; }, match: text => matchSlide(text) };
 function startMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ $("micStatus").textContent = "This browser can't hear speech — open this page in Safari or Chrome for voice, or use the buttons and slide list, they do the same job."; return; }
@@ -483,13 +750,29 @@ function syncMicBtn(){
 
 /* ---------- WIRING ---------- */
 $("btnDisplay").onclick = startDisplay;
-$("btnPresent").onclick = ()=>{ $("homeView").style.display="none"; $("presentView").classList.add("on"); window.scrollTo(0,0); buildSlideList(); };
+function openPresenter(mine){
+  goFullscreen();
+  $("homeView").style.display="none"; $("myDeckView").classList.remove("on"); $("presentView").classList.add("on"); window.scrollTo(0,0);
+  chooseDeck(!!mine);
+}
+$("btnPresent").onclick = ()=> openPresenter(false);
+$("btnAudience").onclick = startAudience;
+$("btnAudJoin").onclick = joinAudience;
+$("audCodeIn").addEventListener("input", e=>{ e.target.value = e.target.value.toUpperCase(); });
+$("btnDocClose").onclick = hideDoc;
+$("btnMyDeck").onclick = ()=>{ $("homeView").style.display="none"; $("myDeckView").classList.add("on"); window.scrollTo(0,0); window.MyDeck && window.MyDeck.open(); };
+$("btnBackMyDeck").onclick = ()=> goHome();
+$("mdPresent").onclick = ()=> openPresenter(true);
+$("deckDemo").onclick = ()=> chooseDeck(false);
+$("deckMine").onclick = ()=> chooseDeck(true);
+$("btnDoc").onclick = ()=>{ if(docShown===cur) closeHandout(); else showHandout(cur); };
 function goHome(){
   if(dClient){ try{dClient.end(true);}catch(e){} dClient=null; }
   if(pClient){ try{pClient.end(true);}catch(e){} pClient=null; pLinked=false; }
   if(listening){ listening=false; try{recog && recog.stop();}catch(e){} syncMicBtn(); }
   $("displayView").classList.remove("on");
   $("presentView").classList.remove("on");
+  $("myDeckView").classList.remove("on");
   $("homeView").style.display="";
   window.scrollTo(0,0);
 }

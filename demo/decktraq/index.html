@@ -49,6 +49,9 @@
   .how h2{margin:0 0 10px;font-size:19px}
   .how ol{margin:0;padding-left:22px;color:var(--muted);font-size:16px;line-height:1.65}
   .how b{color:var(--ink)}
+  .how .callnote{margin:14px 0 0;background:rgba(255,138,0,.12);border:2px solid var(--orange);
+    border-radius:12px;padding:14px 16px;color:var(--ink);font-size:16.5px;line-height:1.55}
+  .how .callnote b{color:var(--orange)}
   footer{color:var(--muted);font-size:13px;text-align:center;padding:18px;line-height:1.6}
   /* Display (screen) view */
   #displayView{display:none;min-height:100vh;flex-direction:column}
@@ -63,8 +66,15 @@
   .slide-points li{font-size:clamp(17px,2.4vw,24px);color:var(--muted);margin:8px 0;padding-left:26px;position:relative}
   .slide-points li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;
     border-radius:3px;background:var(--orange)}
-  .slide-points.hl li{color:#fff;font-weight:700}
-  .slide-points.hl li::before{background:#ffd166;box-shadow:0 0 14px #ffd166}
+  .slide-points.hl li{color:#0b1c33;font-weight:800;background:#ffd166;border-radius:8px;padding:6px 10px 6px 38px;box-shadow:0 0 22px rgba(255,209,102,.55)}
+  .slide-points.hl li::before{background:#0b1c33;left:13px}
+  .slide-points.hl{background:rgba(255,209,102,.16);border-radius:14px;box-shadow:0 0 0 2px rgba(255,209,102,.65),0 0 34px rgba(255,209,102,.35);padding:12px 14px}
+  .slide-points li.hl-line{color:#0b1c33;font-weight:800;background:#ffd166;border-radius:8px;padding:6px 10px 6px 38px;box-shadow:0 0 22px rgba(255,209,102,.55)}
+  .slide-points li.hl-line::before{background:#0b1c33;left:13px}
+  .nowpoints{list-style:none;margin:10px 0 0;padding:0}
+  .nowpoints li{padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;font-size:15px;color:var(--muted);cursor:pointer}
+  .nowpoints li b{color:var(--orange);font-weight:800;margin-right:6px}
+  .nowpoints li.lit{color:#fff;border-color:#ffd166;background:rgba(255,209,102,.12)}
   .caption{border-top:1px solid var(--line);background:rgba(6,14,28,.65);
     padding:14px 6vw;font-size:clamp(16px,2.2vw,22px);color:#fff;min-height:60px}
   .caption .who{color:var(--orange2);font-weight:700;margin-right:8px}
@@ -207,9 +217,10 @@
     <ol>
       <li>Every slide has <b>tags</b> — the words that belong to it.</li>
       <li>When you <b>talk about a topic</b>, its slide comes up. Automatically.</li>
-      <li>Say <b>"next"</b>, <b>"back"</b>, <b>"show booking"</b> (or any topic), <b>"slide three"</b>, or <b>"highlight"</b> any time. Or tap — the buttons always work.</li>
+      <li>Say <b>"next"</b>, <b>"back"</b>, <b>"show booking"</b> (or any topic), <b>"slide three"</b>, or <b>"highlight"</b> any time — <b>"highlight two"</b> lights just line two (say <b>"unhighlight"</b> to clear it) — or say <b>"fireworks"</b> for a celebration. Or tap — the buttons always work.</li>
       <li>Before a real talk, tag it your way: <b>"when I say this, show that."</b></li>
     </ol>
+    <p class="callnote"><b>On a phone call? Read this first.</b> If this phone is on any call — a regular call or a call inside an app — the call is holding the microphone, and voice control can't hear you. The deck will look broken, but it isn't. <b>Hang up the call, then tap Start Talking.</b> Need to talk and present at the same time? The Next and Back buttons always work during a call — or open "I'm presenting" on a second device and let that one listen.</p>
   </div>
   <footer>
     DeckTraq demo by Ramo Works. This demo tracks anonymous usage (pages opened, buttons tapped) so we can make it better — never who you are.<br>
@@ -245,7 +256,7 @@
     </div>
   </div>
   <div class="caption"><span class="who">LIVE</span><span id="dCaption">Waiting for the presenter to talk…</span></div>
-  <div class="dbar"><span>DeckTraq • Ramo Works</span><span id="dCount"></span></div>
+  <div class="dbar"><span>DeckTraq • Ramo Works · build HL4</span><span id="dCount"></span></div>
 </div>
 
 <!-- PRESENTER -->
@@ -282,7 +293,12 @@
     <div class="navrow" style="margin-top:12px">
       <button class="btn ghost" id="btnPrev">← Back</button>
       <button class="btn" id="btnNext">Next →</button>
+      <button class="btn ghost" id="btnFx">🎆 Fireworks</button>
+      <button class="btn ghost" id="btnHl">✨ Highlight</button>
     </div>
+    <p style="margin-top:16px;font-weight:700">Lines on this slide</p>
+    <p style="font-size:14px">Tap a line, or say <b style="color:#fff">"highlight two"</b>.</p>
+    <ul class="nowpoints" id="nowPoints"></ul>
     <div class="toggle" style="margin-top:14px">
       <span style="font-weight:700">Follow my voice automatically</span>
       <button class="pill on" id="autoPill">ON</button>
@@ -365,6 +381,16 @@ let cur = 0;
 
 /* ---------- DISPLAY ---------- */
 let dClient=null;
+let dHl = {mode:"off", n:-1, slide:-1};
+function applyHl(){
+  const ul = $("dPoints"); if(!ul) return;
+  ul.classList.remove("hl");
+  Array.prototype.forEach.call(ul.children, li=>li.classList.remove("hl-line"));
+  const im = $("dImg"); if(im) im.classList.toggle("hl", dHl.slide===cur && dHl.mode!=="off");
+  if(dHl.slide!==cur || dHl.mode==="off") return;
+  if(dHl.mode==="all"){ ul.classList.add("hl"); }
+  else if(dHl.mode==="line" && dHl.n>=0 && dHl.n<ul.children.length){ ul.children[dHl.n].classList.add("hl-line"); }
+}
 function renderSlide(){
   const s = SLIDES[cur] || {kicker:"",title:"",body:"",points:[]};
   const stage = document.querySelector("#displayView .stage");
@@ -382,13 +408,16 @@ function renderSlide(){
   $("dTitle").textContent = s.title;
   $("dBody").textContent = s.body;
   $("dPoints").innerHTML = s.points.map(p=>"<li>"+p+"</li>").join("");
+  $("dPoints").classList.remove("hl");
   $("dCount").textContent = (cur+1) + " / " + SLIDES.length;
+  applyHl();
 }
 function makeCode(){
   const abc="ABCDEFGHJKMNPQRSTUVWXYZ"; let c="";
   for(let i=0;i<4;i++) c+=abc[Math.floor(Math.random()*abc.length)];
   return c;
 }
+function goFullscreen(){ try{ const el = document.documentElement; if(!document.fullscreenElement && el.requestFullscreen){ const p = el.requestFullscreen(); if(p && p.catch) p.catch(()=>{}); } }catch(e){} }
 /* Screen and audience phones share one receiver: they show what the presenter sends. */
 let viewMode = "display", deckId = null, docs = {}, openDoc = null;
 function showDoc(key){
@@ -401,6 +430,11 @@ function showDoc(key){
   $("docBox").classList.add("on");
 }
 function hideDoc(){ openDoc = null; $("docBox").classList.remove("on"); }
+function handleHlMsg(msg){
+  if(msg.type==="highlight"){ dHl = {mode:"all", n:-1, slide:(typeof msg.slide==="number"?msg.slide:cur)}; applyHl(); $("dCaption").textContent = "★ Highlight — the key points on this slide"; }
+  if(msg.type==="highlightLine" && typeof msg.n==="number"){ dHl = {mode:"line", n:msg.n, slide:(typeof msg.slide==="number"?msg.slide:cur)}; applyHl(); $("dCaption").textContent = "★ Highlight — line " + (msg.n+1); }
+  if(msg.type==="unhighlight"){ dHl = {mode:"off", n:-1, slide:-1}; applyHl(); }
+}
 function onPresenterMsg(msg){
   if(msg.type==="hello" && viewMode==="display"){ $("waitBox").classList.add("hide"); dClient.publish(dTopic, JSON.stringify({from:"display", type:"ack"})); }
   if(msg.type==="welcome" && viewMode==="audience"){ $("waitBox").classList.add("hide"); }
@@ -416,12 +450,7 @@ function onPresenterMsg(msg){
   }
   if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); hideDoc(); renderSlide(); }
   if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
-  if(msg.type==="highlight"){
-    const pts = $("dPoints"), im = $("dImg");
-    pts.classList.add("hl"); im.classList.add("hl");
-    $("dCaption").textContent = "★ Highlight — the key points on this slide";
-    setTimeout(()=>{ pts.classList.remove("hl"); im.classList.remove("hl"); }, 2800);
-  }
+  if(msg.type==="fireworks"){ fireworks(); }
   if(msg.type==="docpage" && msg.key){
     const d = docs[msg.key] || (docs[msg.key] = {name:msg.name, n:msg.n, pages:[]});
     d.pages[msg.i] = msg.data;
@@ -432,6 +461,7 @@ function onPresenterMsg(msg){
 }
 let dTopic = null;
 function openStage(mode){
+  goFullscreen();
   viewMode = mode;
   $("homeView").style.display="none";
   $("presentView").classList.remove("on");
@@ -448,10 +478,12 @@ function listen(code, onConnect){
   if(dClient){ try{dClient.end(true);}catch(e){} dClient=null; }
   dTopic = topicFor(code.toLowerCase());
   dClient = mqtt.connect(BROKER, {clientId:"decktraq-"+viewMode+"-"+code+"-"+Math.random().toString(36).slice(2,8), reconnectPeriod:2000});
-  dClient.on("connect", ()=>{ dClient.subscribe(dTopic, ()=> onConnect()); });
+  dClient.on("connect", ()=>{ dClient.subscribe([dTopic, dTopic + "/hl"], ()=> onConnect()); });
   dClient.on("message", (t, payload)=>{
     let msg; try{ msg = JSON.parse(payload.toString()); }catch(e){ return; }
-    if(msg && msg.from==="presenter") onPresenterMsg(msg);
+    if(!msg || msg.from!=="presenter") return;
+    if(t===dTopic + "/hl"){ handleHlMsg(msg); return; }
+    onPresenterMsg(msg);
   });
   dClient.on("error", ()=>{ $("dStatus").textContent = "Connection trouble — tap Back and try again."; });
 }
@@ -479,6 +511,25 @@ function joinAudience(){
     dClient.publish(dTopic, JSON.stringify({from:"audience", type:"hello"}));
     $("dStatus").textContent = "Joined — waiting for the presenter. If nothing shows, the presenter may not be connected yet.";
   });
+}
+
+function fireworks(){
+  let cv = document.getElementById("fxCanvas");
+  if(!cv){ cv = document.createElement("canvas"); cv.id = "fxCanvas"; cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60"; document.body.appendChild(cv); }
+  const ctx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  $("dCaption").textContent = "\u{1F386} Fireworks!";
+  const colors = ["#ff8c1a","#ffd23f","#4fc3f7","#ff5a76","#9dff57","#ffffff"];
+  let parts = [], rockets = []; const start = Date.now();
+  function burst(x,y){ const c = colors[Math.floor(Math.random()*colors.length)]; for(let i=0;i<70;i++){ const a = Math.random()*Math.PI*2, s = 2+Math.random()*5; parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:c}); } }
+  function frame(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    if(Date.now()-start < 2600 && Math.random() < 0.3) rockets.push({x:Math.random()*cv.width, y:cv.height, vy:-(9+Math.random()*4)});
+    rockets = rockets.filter(r=>{ r.y += r.vy; r.vy += 0.15; ctx.fillStyle = "#ffffff"; ctx.fillRect(r.x-2, r.y-2, 4, 4); if(r.vy > -2){ burst(r.x, r.y); return false; } return true; });
+    parts = parts.filter(p=>{ p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.012; if(p.life <= 0) return false; ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7); ctx.fill(); return true; });
+    ctx.globalAlpha = 1;
+    if(Date.now()-start < 4200 || parts.length || rockets.length) requestAnimationFrame(frame); else ctx.clearRect(0,0,cv.width,cv.height);
+  }
+  frame();
 }
 
 /* ---------- PRESENTER ---------- */
@@ -530,10 +581,25 @@ function buildSlideList(){
     b.onclick = ()=> goTo(parseInt(b.dataset.i,10));
   });
   $("nowTitle").textContent = SLIDES[cur].title;
+  const np = $("nowPoints");
+  if(np){
+    np.innerHTML = (SLIDES[cur].points||[]).map((p,i)=>'<li data-i="'+i+'" class="'+((hlOn||hlLine===i)?'lit':'')+'"><b>('+(i+1)+")</b>"+p+"</li>").join("");
+    np.querySelectorAll("li").forEach(li=>{ li.onclick = ()=> setHlLine(parseInt(li.dataset.i,10)); });
+  }
   syncDocBtn();
 }
 function send(obj){ if(pClient && pLinked){ obj.from = "presenter"; pClient.publish(pTopic, JSON.stringify(obj)); } }
+function sendHl(obj){ if(pClient && pLinked){ obj.from = "presenter"; obj.slide = cur; pClient.publish(pTopic + "/hl", JSON.stringify(obj), {retain:true}); } }
+let hlOn = false, hlLine = -1, lastHlCmd = "", hlLockUntil = 0;
+function setHlLine(i){
+  if(i<0 || i>=SLIDES[cur].points.length) return;
+  hlLine = i; hlOn = false;
+  const b=$("btnHl"); if(b) b.textContent="✨ Highlight";
+  sendHl({type:"highlightLine", n:i});
+  buildSlideList();
+}
 function goTo(n){
+  if(hlOn || hlLine>=0){ hlOn=false; hlLine=-1; const b=$("btnHl"); if(b) b.textContent="✨ Highlight"; sendHl({type:"unhighlight"}); }
   cur = Math.max(0, Math.min(SLIDES.length-1, n));
   if(docShown!==null) docShown = null;
   send({type:"slide", n:cur});
@@ -561,6 +627,7 @@ function connectScreen(){
     $("btnMic").disabled = false;
     $("micStatus").textContent = "Ready. Tap Start Talking — then say next, back, show a topic, or highlight.";
     sendDeck(); buildSlideList();
+    if(hlOn) sendHl({type:"highlight"}); else if(hlLine>=0) sendHl({type:"highlightLine", n:hlLine});
   };
   pClient.on("connect", ()=>{
     pClient.subscribe(pTopic, ()=>{
@@ -577,11 +644,18 @@ function connectScreen(){
   pClient.on("error", ()=> fail("Connection trouble — check your internet and try again"));
 }
 const NUMWORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20};
+const ORD = {first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,one:1,two:2,three:3,four:4,five:5,six:6};
+function ordVal(w){ return ORD[w] || (parseInt(w,10) || 0); }
 function matchSlide(text){
-  const raw = text.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+  const raw = text.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim().replace(/\bun\s+highlight/g,"unhighlight");
   const t = " " + raw + " ";
   const words = raw.split(" ").filter(Boolean).length;
   /* --- explicit commands first --- */
+  if(/\bfireworks?\b/.test(t) || /\bcelebrat/.test(t)) return {cmd:"fireworks"};
+  const lineM = raw.match(/\bhighlight\s+(?:the\s+)?(?:line\s+)?(first|second|third|fourth|fifth|sixth|one|two|three|four|five|six|\d{1,2})\b/) || raw.match(/\bline\s+(first|second|third|fourth|fifth|sixth|one|two|three|four|five|six|\d{1,2})\b/);
+  if(lineM){ const n = ordVal(lineM[1]); if(n>=1 && n<=SLIDES[cur].points.length) return {cmd:"highlightLine", n:n-1}; }
+  if(words<=2){ const bare = raw.match(/^(?:number\s+)?(first|second|third|fourth|fifth|sixth|one|two|three|four|five|six|\d{1,2})$/); if(bare){ const n = ordVal(bare[1]); if(n>=1 && n<=SLIDES[cur].points.length) return {cmd:"highlightLine", n:n-1}; } }
+  if(/\bunhighlight\b/.test(t) || /\bremove (the )?highlight\b/.test(t)) return {cmd:"unhighlight"};
   if(/\bhighlight\b/.test(t) || /\bshow (a |the )?visual\b/.test(t)) return {cmd:"highlight"};
   /* handouts: "show the handout", "open the document", "close the handout" */
   if(usingMine){
@@ -624,7 +698,10 @@ function runCommand(m, sourceText){
   if(m.cmd==="next") goTo(cur+1);
   else if(m.cmd==="prev") goTo(cur-1);
   else if(m.cmd==="jump") goTo(m.n);
-  else if(m.cmd==="highlight") send({type:"highlight"});
+  else if(m.cmd==="highlight"){ if(hlOn) return; if(lastHlCmd==="unhighlight" && Date.now()<hlLockUntil) return; hlOn=true; hlLine=-1; lastHlCmd="highlight"; hlLockUntil=Date.now()+2500; $("btnHl").textContent="✨ Unhighlight"; sendHl({type:"highlight"}); buildSlideList(); }
+  else if(m.cmd==="unhighlight"){ if(!hlOn && hlLine<0) return; if(lastHlCmd==="highlight" && Date.now()<hlLockUntil) return; hlOn=false; hlLine=-1; lastHlCmd="unhighlight"; hlLockUntil=Date.now()+2500; $("btnHl").textContent="✨ Highlight"; sendHl({type:"unhighlight"}); buildSlideList(); }
+  else if(m.cmd==="highlightLine"){ setHlLine(m.n); }
+  else if(m.cmd==="fireworks") send({type:"fireworks"});
   else if(m.cmd==="doc"){ if(m.n!==cur) goTo(m.n); showHandout(m.n); }
   else if(m.cmd==="closedoc") closeHandout();
 }
@@ -651,7 +728,8 @@ function startMic(){
       /* commands also fire off interim speech so "next" reacts right away;
          runCommand dedupes so the final result won't fire it twice */
       const m = matchSlide(interim);
-      if(m && m.cmd!=="jump") runCommand(m, interim);
+      if(m && (m.cmd==="highlight" || m.cmd==="unhighlight" || m.cmd==="highlightLine")){ /* highlight commands wait for the final transcript - interim guesses made unhighlight flip back */ }
+      else if(m && m.cmd!=="jump") runCommand(m, interim);
       else if(m && m.cmd==="jump" && /\b(show|jump|go to|slide)\b/.test(interim.toLowerCase())) runCommand(m, interim);
     }
   };
@@ -673,6 +751,7 @@ function syncMicBtn(){
 /* ---------- WIRING ---------- */
 $("btnDisplay").onclick = startDisplay;
 function openPresenter(mine){
+  goFullscreen();
   $("homeView").style.display="none"; $("myDeckView").classList.remove("on"); $("presentView").classList.add("on"); window.scrollTo(0,0);
   chooseDeck(!!mine);
 }
@@ -704,6 +783,8 @@ $("btnConnect").onclick = connectScreen;
 $("btnMic").onclick = ()=>{ if(listening){ listening=false; recog && recog.stop(); syncMicBtn(); $("micStatus").textContent="Stopped."; } else startMic(); };
 $("btnNext").onclick = ()=> goTo(cur+1);
 $("btnPrev").onclick = ()=> goTo(cur-1);
+$("btnFx").onclick = ()=> send({type:"fireworks"});
+$("btnHl").onclick = ()=>{ hlOn=!hlOn; hlLine=-1; lastHlCmd = hlOn?"highlight":"unhighlight"; hlLockUntil=Date.now()+2500; sendHl({type: hlOn?"highlight":"unhighlight"}); $("btnHl").textContent = hlOn?"✨ Unhighlight":"✨ Highlight"; buildSlideList(); };
 $("autoPill").onclick = ()=>{ auto=!auto; $("autoPill").textContent = auto?"ON":"OFF"; $("autoPill").classList.toggle("on", auto); };
 </script>
 </body>

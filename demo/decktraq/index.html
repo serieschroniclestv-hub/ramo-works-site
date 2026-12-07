@@ -145,7 +145,7 @@
     <ol>
       <li>Every slide has <b>tags</b> — the words that belong to it.</li>
       <li>When you <b>talk about a topic</b>, its slide comes up. Automatically.</li>
-      <li>Say <b>"next"</b>, <b>"back"</b>, <b>"show booking"</b> (or any topic), <b>"slide three"</b>, or <b>"highlight"</b> any time — or say <b>"fireworks"</b> for a celebration. Or tap — the buttons always work.</li>
+      <li>Say <b>"next"</b>, <b>"back"</b>, <b>"show booking"</b> (or any topic), <b>"slide three"</b>, or <b>"highlight"</b> any time (say <b>"unhighlight"</b> to clear it) — or say <b>"fireworks"</b> for a celebration. Or tap — the buttons always work.</li>
       <li>Before a real talk, tag it your way: <b>"when I say this, show that."</b></li>
     </ol>
   </div>
@@ -272,7 +272,8 @@ function startDisplay(){
     if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); renderSlide(); }
     if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
     if(msg.type==="fireworks"){ fireworks(); }
-    if(msg.type==="highlight"){ const pts = $("dPoints"); pts.classList.add("hl"); $("dCaption").textContent = "★ Highlight — the key points on this slide"; setTimeout(()=>pts.classList.remove("hl"), 2800); }
+    if(msg.type==="highlight"){ $("dPoints").classList.add("hl"); $("dCaption").textContent = "★ Highlight — the key points on this slide"; }
+    if(msg.type==="unhighlight"){ $("dPoints").classList.remove("hl"); }
   });
   dClient.on("error", ()=>{ $("dStatus").textContent = "Screen connection trouble — tap Back and open the screen again."; });
 }
@@ -355,6 +356,7 @@ function matchSlide(text){
   const words = raw.split(" ").filter(Boolean).length;
   /* --- explicit commands first --- */
   if(/\bfireworks?\b/.test(t) || /\bcelebrat/.test(t)) return {cmd:"fireworks"};
+  if(/\bunhighlight\b/.test(t) || /\bremove (the )?highlight\b/.test(t)) return {cmd:"unhighlight"};
   if(/\bhighlight\b/.test(t) || /\bshow (a |the )?visual\b/.test(t)) return {cmd:"highlight"};
   const slideNum = raw.match(/\bslide (number )?(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven)\b/);
   if(slideNum){ const n = NUMWORDS[slideNum[2]] || parseInt(slideNum[2],10); if(n>=1 && n<=SLIDES.length) return {cmd:"jump", n:n-1}; }
@@ -385,6 +387,7 @@ function runCommand(m, sourceText){
   else if(m.cmd==="prev") goTo(cur-1);
   else if(m.cmd==="jump") goTo(m.n);
   else if(m.cmd==="highlight") send({type:"highlight"});
+  else if(m.cmd==="unhighlight") send({type:"unhighlight"});
   else if(m.cmd==="fireworks") send({type:"fireworks"});
 }
 function startMic(){

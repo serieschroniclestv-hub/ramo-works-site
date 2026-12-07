@@ -84,7 +84,8 @@
     color:#fff;font-size:24px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
     padding:12px;text-align:center;min-width:0}
   .btn{border:none;border-radius:12px;padding:14px 18px;font-size:17px;font-weight:800;
-    background:var(--orange);color:#1a1005}
+    background:var(--orange);color:#1a1005;touch-action:manipulation}
+  button{touch-action:manipulation}
   .btn.ghost{background:var(--navy2);color:var(--ink);border:1px solid var(--line)}
   .btn:disabled{opacity:.45}
   .micbtn{width:100%;padding:20px;font-size:20px;border-radius:16px}
@@ -164,6 +165,7 @@
       <p>Your room code is</p>
       <div class="code" id="roomCode">····</div>
       <p>On your phone, open this same page, tap <b style="color:#fff">I'm presenting</b>,<br>and type the code.</p>
+      <p id="dStatus" style="font-size:15px">Connecting this screen…</p>
     </div>
   </div>
   <div class="caption"><span class="who">LIVE</span><span id="dCaption">Waiting for the presenter to talk…</span></div>
@@ -209,7 +211,7 @@
   <footer>DeckTraq demo • Built by Ramo Works</footer>
 </div>
 
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
 const SLIDES = [
   {kicker:"DeckTraq", title:"Present with your voice", body:"No PowerPoint. No clicker. No laptop fight. One link holds the whole talk — you speak, the screen follows.", points:["One link for every document","Your phone is the mic","The screen keeps up with you"], tags:["welcome","start","begin","decktraq","voice"]},
@@ -224,12 +226,13 @@ const SLIDES = [
   {kicker:"Pricing", title:"Simple, like everything we build", body:"DeckTraq rides inside the portal platform. One monthly price, no per-meeting fees, cancel any time.", points:["Demo is free","One price, whole platform","We set it up with you"], tags:["pricing","price","cost","money","subscription"]},
   {kicker:"Next Step", title:"Book a call with Omar", body:"Tell us the idea, the event, the business. We'll show you — in a working product, not a promise — what Ramo Works can do with it.", points:["ramoworks.com","Book a call: 24/7 — request anytime","Built by Ramo Works, Washington DC"], tags:["book","call","contact","next step","omar"]}
 ];
-const PREFIX = "rwpt-";
+const BROKER = "wss://broker.emqx.io:8084/mqtt";
+const topicFor = code => "ramoworks/decktraq/v1/" + code;
 const $ = id => document.getElementById(id);
 let cur = 0;
 
 /* ---------- DISPLAY ---------- */
-let dPeer=null, dConn=null;
+let dClient=null;
 function renderSlide(){
   const s = SLIDES[cur];
   $("dKicker").textContent = s.kicker;
@@ -250,22 +253,26 @@ function startDisplay(){
   renderSlide();
   const code = makeCode();
   $("roomCode").textContent = code;
-  dPeer = new Peer(PREFIX + code.toLowerCase());
-  dPeer.on("connection", conn => {
-    dConn = conn;
-    conn.on("open", ()=> $("waitBox").classList.add("hide"));
-    conn.on("data", msg => {
-      if(!msg || typeof msg!=="object") return;
-      if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); renderSlide(); }
-      if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
-    });
-    conn.on("close", ()=> $("waitBox").classList.remove("hide"));
+  if(typeof mqtt==="undefined"){ $("dStatus").textContent = "Connection service did not load — check the internet and reload."; return; }
+  const topic = topicFor(code.toLowerCase());
+  dClient = mqtt.connect(BROKER, {clientId:"decktraq-screen-"+code+"-"+Math.random().toString(36).slice(2,8), reconnectPeriod:2000});
+  dClient.on("connect", ()=>{
+    dClient.subscribe(topic);
+    dClient.publish(topic, JSON.stringify({from:"display", type:"ready"}), {retain:true});
+    $("dStatus").textContent = "Screen ready — waiting for the presenter to connect.";
   });
-  dPeer.on("error", ()=>{ $("roomCode").textContent="····"; });
+  dClient.on("message", (t, payload)=>{
+    let msg; try{ msg = JSON.parse(payload.toString()); }catch(e){ return; }
+    if(!msg || msg.from!=="presenter") return;
+    if(msg.type==="hello"){ $("waitBox").classList.add("hide"); dClient.publish(topic, JSON.stringify({from:"display", type:"ack"})); }
+    if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); renderSlide(); }
+    if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
+  });
+  dClient.on("error", ()=>{ $("dStatus").textContent = "Screen connection trouble — tap Back and open the screen again."; });
 }
 
 /* ---------- PRESENTER ---------- */
-let pPeer=null, pConn=null, auto=true, recog=null, listening=false, lastJump=0;
+let pClient=null, pTopic=null, pLinked=false, auto=true, recog=null, listening=false, lastJump=0;
 function buildSlideList(){
   $("slideList").innerHTML = SLIDES.map((s,i)=>
     '<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'">'+(i+1)+'. '+s.title+
@@ -275,7 +282,7 @@ function buildSlideList(){
   });
   $("nowTitle").textContent = SLIDES[cur].title;
 }
-function send(obj){ if(pConn && pConn.open) pConn.send(obj); }
+function send(obj){ if(pClient && pLinked){ obj.from = "presenter"; pClient.publish(pTopic, JSON.stringify(obj)); } }
 function goTo(n){
   cur = Math.max(0, Math.min(SLIDES.length-1, n));
   send({type:"slide", n:cur});
@@ -284,29 +291,37 @@ function goTo(n){
 function connectScreen(){
   const code = $("codeIn").value.trim().toLowerCase();
   if(code.length!==4){ $("joinStatus").innerHTML='<span class="dot"></span>Type the 4-letter code first'; return; }
-  if(typeof Peer==="undefined"){ $("joinStatus").innerHTML='<span class="dot"></span>Connection service did not load — check your internet and reload this page'; return; }
-  if(pPeer) { try{pPeer.destroy();}catch(e){} }
+  if(typeof mqtt==="undefined"){ $("joinStatus").innerHTML='<span class="dot"></span>Connection service did not load — check your internet and reload this page'; return; }
+  if(pClient) { try{pClient.end(true);}catch(e){} pClient=null; }
+  pLinked = false;
   $("btnConnect").disabled = true;
   $("joinStatus").classList.remove("ok");
   $("joinStatus").innerHTML='<span class="dot"></span>Connecting to your screen…';
   let settled = false;
   const fail = msg => { if(settled) return; settled = true; $("btnConnect").disabled = false; $("joinStatus").innerHTML='<span class="dot"></span>'+msg; };
-  setTimeout(()=> fail("Still no answer from that screen — make sure the screen is open and showing this code, then tap Connect again"), 12000);
-  pPeer = new Peer();
-  pPeer.on("open", ()=>{
-    pConn = pPeer.connect(PREFIX + code, {reliable:true});
-    pConn.on("open", ()=>{
-      settled = true;
-      $("btnConnect").disabled = false;
-      $("joinStatus").innerHTML='<span class="dot"></span>Connected to your screen';
-      $("joinStatus").classList.add("ok");
-      $("btnMic").disabled = false;
-      $("micStatus").textContent = "Ready. Tap Start Talking and just present.";
-      goTo(cur);
+  setTimeout(()=> fail("Still no answer from that screen — make sure the screen is open, awake, and showing this code, then tap Connect again"), 12000);
+  pTopic = topicFor(code);
+  pClient = mqtt.connect(BROKER, {clientId:"decktraq-phone-"+code+"-"+Math.random().toString(36).slice(2,8), reconnectPeriod:2000});
+  const linked = ()=>{
+    if(settled) return; settled = true; pLinked = true;
+    $("btnConnect").disabled = false;
+    $("joinStatus").innerHTML='<span class="dot"></span>Connected to your screen';
+    $("joinStatus").classList.add("ok");
+    $("btnMic").disabled = false;
+    $("micStatus").textContent = "Ready. Tap Start Talking and just present.";
+    goTo(cur);
+  };
+  pClient.on("connect", ()=>{
+    pClient.subscribe(pTopic, ()=>{
+      pClient.publish(pTopic, JSON.stringify({from:"presenter", type:"hello"}));
     });
-    pConn.on("error", ()=> fail("Could not reach that screen — check the code"));
   });
-  pPeer.on("error", ()=> fail("Could not reach that screen — check the code and try again"));
+  pClient.on("message", (t, payload)=>{
+    let msg; try{ msg = JSON.parse(payload.toString()); }catch(e){ return; }
+    if(!msg || msg.from!=="display") return;
+    if(msg.type==="ack" || msg.type==="ready") linked();
+  });
+  pClient.on("error", ()=> fail("Connection trouble — check your internet and try again"));
 }
 function matchSlide(text){
   const t = " " + text.toLowerCase().replace(/[^a-z0-9 ]/g," ") + " ";
@@ -364,8 +379,8 @@ function syncMicBtn(){
 $("btnDisplay").onclick = startDisplay;
 $("btnPresent").onclick = ()=>{ $("homeView").style.display="none"; $("presentView").classList.add("on"); buildSlideList(); };
 function goHome(){
-  if(dPeer){ try{dPeer.destroy();}catch(e){} dPeer=null; }
-  if(pPeer){ try{pPeer.destroy();}catch(e){} pPeer=null; }
+  if(dClient){ try{dClient.end(true);}catch(e){} dClient=null; }
+  if(pClient){ try{pClient.end(true);}catch(e){} pClient=null; pLinked=false; }
   if(listening){ listening=false; try{recog && recog.stop();}catch(e){} syncMicBtn(); }
   $("displayView").classList.remove("on");
   $("presentView").classList.remove("on");

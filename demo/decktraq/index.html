@@ -178,7 +178,7 @@
     </div>
   </div>
   <div class="caption"><span class="who">LIVE</span><span id="dCaption">Waiting for the presenter to talk…</span></div>
-  <div class="dbar"><span>DeckTraq • Ramo Works · build HL2</span><span id="dCount"></span></div>
+  <div class="dbar"><span>DeckTraq • Ramo Works · build HL3</span><span id="dCount"></span></div>
 </div>
 
 <!-- PRESENTER -->
@@ -247,6 +247,15 @@ let cur = 0;
 
 /* ---------- DISPLAY ---------- */
 let dClient=null;
+let dHl = {mode:"off", n:-1, slide:-1};
+function applyHl(){
+  const ul = $("dPoints"); if(!ul) return;
+  ul.classList.remove("hl");
+  Array.prototype.forEach.call(ul.children, li=>li.classList.remove("hl-line"));
+  if(dHl.slide!==cur || dHl.mode==="off") return;
+  if(dHl.mode==="all"){ ul.classList.add("hl"); }
+  else if(dHl.mode==="line" && dHl.n>=0 && dHl.n<ul.children.length){ ul.children[dHl.n].classList.add("hl-line"); }
+}
 function renderSlide(){
   const s = SLIDES[cur];
   $("dKicker").textContent = s.kicker;
@@ -255,6 +264,7 @@ function renderSlide(){
   $("dPoints").innerHTML = s.points.map(p=>"<li>"+p+"</li>").join("");
   $("dPoints").classList.remove("hl");
   $("dCount").textContent = (cur+1) + " / " + SLIDES.length;
+  applyHl();
 }
 function makeCode(){
   const abc="ABCDEFGHJKMNPQRSTUVWXYZ"; let c="";
@@ -274,6 +284,7 @@ function startDisplay(){
   dClient = mqtt.connect(BROKER, {clientId:"decktraq-screen-"+code+"-"+Math.random().toString(36).slice(2,8), reconnectPeriod:2000});
   dClient.on("connect", ()=>{
     dClient.subscribe(topic);
+    dClient.subscribe(topic + "/hl");
     dClient.publish(topic, JSON.stringify({from:"display", type:"ready"}), {retain:true});
     $("dStatus").textContent = "Screen ready — waiting for the presenter to connect.";
   });
@@ -284,9 +295,9 @@ function startDisplay(){
     if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); renderSlide(); }
     if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
     if(msg.type==="fireworks"){ fireworks(); }
-    if(msg.type==="highlight"){ $("dPoints").classList.add("hl"); Array.prototype.forEach.call($("dPoints").children, li=>li.classList.remove("hl-line")); $("dCaption").textContent = "★ Highlight — the key points on this slide"; }
-    if(msg.type==="highlightLine" && typeof msg.n==="number"){ $("dPoints").classList.remove("hl"); Array.prototype.forEach.call($("dPoints").children, (li,i)=>li.classList.toggle("hl-line", i===msg.n)); $("dCaption").textContent = "★ Highlight — line " + (msg.n+1); }
-    if(msg.type==="unhighlight"){ $("dPoints").classList.remove("hl"); Array.prototype.forEach.call($("dPoints").children, li=>li.classList.remove("hl-line")); }
+    if(msg.type==="highlight"){ dHl = {mode:"all", n:-1, slide:(typeof msg.slide==="number"?msg.slide:cur)}; applyHl(); $("dCaption").textContent = "★ Highlight — the key points on this slide"; }
+    if(msg.type==="highlightLine" && typeof msg.n==="number"){ dHl = {mode:"line", n:msg.n, slide:(typeof msg.slide==="number"?msg.slide:cur)}; applyHl(); $("dCaption").textContent = "★ Highlight — line " + (msg.n+1); }
+    if(msg.type==="unhighlight"){ dHl = {mode:"off", n:-1, slide:-1}; applyHl(); }
   });
   dClient.on("error", ()=>{ $("dStatus").textContent = "Screen connection trouble — tap Back and open the screen again."; });
 }
@@ -327,16 +338,17 @@ function buildSlideList(){
   }
 }
 function send(obj){ if(pClient && pLinked){ obj.from = "presenter"; pClient.publish(pTopic, JSON.stringify(obj)); } }
+function sendHl(obj){ if(pClient && pLinked){ obj.from = "presenter"; obj.slide = cur; pClient.publish(pTopic + "/hl", JSON.stringify(obj), {retain:true}); } }
 let hlOn = false, hlLine = -1, lastHlCmd = "", hlLockUntil = 0;
 function setHlLine(i){
   if(i<0 || i>=SLIDES[cur].points.length) return;
   hlLine = i; hlOn = false;
   const b=$("btnHl"); if(b) b.textContent="✨ Highlight";
-  send({type:"highlightLine", n:i});
+  sendHl({type:"highlightLine", n:i});
   buildSlideList();
 }
 function goTo(n){
-  if(hlOn || hlLine>=0){ hlOn=false; hlLine=-1; const b=$("btnHl"); if(b) b.textContent="✨ Highlight"; }
+  if(hlOn || hlLine>=0){ hlOn=false; hlLine=-1; const b=$("btnHl"); if(b) b.textContent="✨ Highlight"; sendHl({type:"unhighlight"}); }
   cur = Math.max(0, Math.min(SLIDES.length-1, n));
   send({type:"slide", n:cur});
   buildSlideList();
@@ -363,6 +375,7 @@ function connectScreen(){
     $("btnMic").disabled = false;
     $("micStatus").textContent = "Ready. Tap Start Talking — then say next, back, show a topic, or highlight.";
     goTo(cur);
+    if(hlOn) sendHl({type:"highlight"}); else if(hlLine>=0) sendHl({type:"highlightLine", n:hlLine});
   };
   pClient.on("connect", ()=>{
     pClient.subscribe(pTopic, ()=>{
@@ -418,8 +431,8 @@ function runCommand(m, sourceText){
   if(m.cmd==="next") goTo(cur+1);
   else if(m.cmd==="prev") goTo(cur-1);
   else if(m.cmd==="jump") goTo(m.n);
-  else if(m.cmd==="highlight"){ if(hlOn) return; if(lastHlCmd==="unhighlight" && Date.now()<hlLockUntil) return; hlOn=true; hlLine=-1; lastHlCmd="highlight"; hlLockUntil=Date.now()+2500; $("btnHl").textContent="✨ Unhighlight"; send({type:"highlight"}); buildSlideList(); }
-  else if(m.cmd==="unhighlight"){ if(!hlOn && hlLine<0) return; if(lastHlCmd==="highlight" && Date.now()<hlLockUntil) return; hlOn=false; hlLine=-1; lastHlCmd="unhighlight"; hlLockUntil=Date.now()+2500; $("btnHl").textContent="✨ Highlight"; send({type:"unhighlight"}); buildSlideList(); }
+  else if(m.cmd==="highlight"){ if(hlOn) return; if(lastHlCmd==="unhighlight" && Date.now()<hlLockUntil) return; hlOn=true; hlLine=-1; lastHlCmd="highlight"; hlLockUntil=Date.now()+2500; $("btnHl").textContent="✨ Unhighlight"; sendHl({type:"highlight"}); buildSlideList(); }
+  else if(m.cmd==="unhighlight"){ if(!hlOn && hlLine<0) return; if(lastHlCmd==="highlight" && Date.now()<hlLockUntil) return; hlOn=false; hlLine=-1; lastHlCmd="unhighlight"; hlLockUntil=Date.now()+2500; $("btnHl").textContent="✨ Highlight"; sendHl({type:"unhighlight"}); buildSlideList(); }
   else if(m.cmd==="highlightLine"){ setHlLine(m.n); }
   else if(m.cmd==="fireworks") send({type:"fireworks"});
 }
@@ -484,7 +497,7 @@ $("btnMic").onclick = ()=>{ if(listening){ listening=false; recog && recog.stop(
 $("btnNext").onclick = ()=> goTo(cur+1);
 $("btnPrev").onclick = ()=> goTo(cur-1);
 $("btnFx").onclick = ()=> send({type:"fireworks"});
-$("btnHl").onclick = ()=>{ hlOn=!hlOn; hlLine=-1; lastHlCmd = hlOn?"highlight":"unhighlight"; hlLockUntil=Date.now()+2500; send({type: hlOn?"highlight":"unhighlight"}); $("btnHl").textContent = hlOn?"✨ Unhighlight":"✨ Highlight"; buildSlideList(); };
+$("btnHl").onclick = ()=>{ hlOn=!hlOn; hlLine=-1; lastHlCmd = hlOn?"highlight":"unhighlight"; hlLockUntil=Date.now()+2500; sendHl({type: hlOn?"highlight":"unhighlight"}); $("btnHl").textContent = hlOn?"✨ Unhighlight":"✨ Highlight"; buildSlideList(); };
 $("autoPill").onclick = ()=>{ auto=!auto; $("autoPill").textContent = auto?"ON":"OFF"; $("autoPill").classList.toggle("on", auto); };
 </script>
 </body>

@@ -63,12 +63,11 @@
   .slide-points li{font-size:clamp(17px,2.4vw,24px);color:var(--muted);margin:8px 0;padding-left:26px;position:relative}
   .slide-points li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;
     border-radius:3px;background:var(--orange)}
-  .slide-points.hl li{color:#fff;font-weight:700}
-  .slide-points.hl li::before{background:#ffd166;box-shadow:0 0 14px #ffd166}
-  .slide-points.hl{background:rgba(255,209,102,.10);border-radius:14px;box-shadow:0 0 0 2px rgba(255,209,102,.5),0 0 28px rgba(255,209,102,.28);padding:10px 14px}
-  .slide-points.hl li{background:rgba(255,209,102,.13);border-radius:8px;padding-top:4px;padding-bottom:4px}
-  .slide-points li.hl-line{color:#fff;font-weight:700;background:rgba(255,209,102,.16);border-radius:8px;padding-top:4px;padding-bottom:4px}
-  .slide-points li.hl-line::before{background:#ffd166;box-shadow:0 0 14px #ffd166}
+  .slide-points.hl li{color:#0b1c33;font-weight:800;background:#ffd166;border-radius:8px;padding:6px 10px 6px 38px;box-shadow:0 0 22px rgba(255,209,102,.55)}
+  .slide-points.hl li::before{background:#0b1c33;left:13px}
+  .slide-points.hl{background:rgba(255,209,102,.16);border-radius:14px;box-shadow:0 0 0 2px rgba(255,209,102,.65),0 0 34px rgba(255,209,102,.35);padding:12px 14px}
+  .slide-points li.hl-line{color:#0b1c33;font-weight:800;background:#ffd166;border-radius:8px;padding:6px 10px 6px 38px;box-shadow:0 0 22px rgba(255,209,102,.55)}
+  .slide-points li.hl-line::before{background:#0b1c33;left:13px}
   .nowpoints{list-style:none;margin:10px 0 0;padding:0}
   .nowpoints li{padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;font-size:15px;color:var(--muted);cursor:pointer}
   .nowpoints li b{color:var(--orange);font-weight:800;margin-right:6px}
@@ -179,7 +178,7 @@
     </div>
   </div>
   <div class="caption"><span class="who">LIVE</span><span id="dCaption">Waiting for the presenter to talk…</span></div>
-  <div class="dbar"><span>DeckTraq • Ramo Works</span><span id="dCount"></span></div>
+  <div class="dbar"><span>DeckTraq • Ramo Works · build HL2</span><span id="dCount"></span></div>
 </div>
 
 <!-- PRESENTER -->
@@ -323,7 +322,7 @@ function buildSlideList(){
   $("nowTitle").textContent = SLIDES[cur].title;
   const np = $("nowPoints");
   if(np){
-    np.innerHTML = SLIDES[cur].points.map((p,i)=>'<li data-i="'+i+'" class="'+(hlLine===i?'lit':'')+'"><b>('+(i+1)+")</b>"+p+"</li>").join("");
+    np.innerHTML = SLIDES[cur].points.map((p,i)=>'<li data-i="'+i+'" class="'+((hlOn||hlLine===i)?'lit':'')+'"><b>('+(i+1)+")</b>"+p+"</li>").join("");
     np.querySelectorAll("li").forEach(li=>{ li.onclick = ()=> setHlLine(parseInt(li.dataset.i,10)); });
   }
 }

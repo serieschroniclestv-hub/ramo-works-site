@@ -1,0 +1,139 @@
+[
+ {
+  "name": "Add slides: PDF(3) + PPTX(2) + 2 pictures = 7 slides in order",
+  "ok": true,
+  "detail": "Welcome to Acme Dental | Our Pricing Plans | Meet the Team | Insurance We Accept | Emergency Visits | office photo | book your visit"
+ },
+ {
+  "name": "PDF page titles read from the page text",
+  "ok": true
+ },
+ {
+  "name": "PowerPoint slide titles read",
+  "ok": true
+ },
+ {
+  "name": "Tags auto-suggested from slide titles",
+  "ok": true,
+  "detail": "welcome, acme | pricing, plans | meet, team | insurance, accept | emergency, visits | office | book, visit"
+ },
+ {
+  "name": "Drag reorders slides (slide 7 'book your visit' -> slide 3)",
+  "ok": true,
+  "detail": "Welcome to Acme Dental | Our Pricing Plans | book your visit | Meet the Team | Insurance We Accept | Emergency Visits | office photo"
+ },
+ {
+  "name": "Tap ✕ deletes, Undo brings it back",
+  "ok": true,
+  "detail": "6 then 7"
+ },
+ {
+  "name": "Delete keeps the rest in order",
+  "ok": true
+ },
+ {
+  "name": "Spoken tag saved + handout attached",
+  "ok": true,
+  "detail": "pricing, cost / 📎 price sheet / suggestions: "
+ },
+ {
+  "name": "Deck saved after reload (order kept)",
+  "ok": true,
+  "detail": "Welcome to Acme Dental | Our Pricing Plans | book your visit | Meet the Team | Insurance We Accept | Emergency Visits"
+ },
+ {
+  "name": "Each deck space holds only its own slides",
+  "ok": true,
+  "detail": "Riverside School = 0, My deck = 6"
+ },
+ {
+  "name": "Room screen shows MY slide 1 as a picture after pairing",
+  "ok": true,
+  "detail": "code BZAM"
+ },
+ {
+  "name": "Audience phone joins with the room code and sees the same slide",
+  "ok": true
+ },
+ {
+  "name": "Voice \"next\" → slide 2 on screen + audience",
+  "ok": true,
+  "detail": "2 / 6 / 2 / 6"
+ },
+ {
+  "name": "Voice \"slide four\" → slide 4",
+  "ok": true,
+  "detail": "4 / 6"
+ },
+ {
+  "name": "Talking about a tag word (\"cost\") pulls up Our Pricing Plans",
+  "ok": true,
+  "detail": "Our Pricing Plans"
+ },
+ {
+  "name": "\"show the handout\" opens it on the screen AND audience phones (2 pages)",
+  "ok": true
+ },
+ {
+  "name": "\"close the handout\" closes it everywhere",
+  "ok": true
+ },
+ {
+  "name": "\"highlight\" flashes the slide on screen",
+  "ok": true
+ },
+ {
+  "name": "Voice \"back\" → previous slide",
+  "ok": true,
+  "detail": "1 / 6"
+ },
+ {
+  "name": "\"show emergency\" (auto tag from PowerPoint title) jumps there",
+  "ok": true,
+  "detail": "Emergency Visits"
+ },
+ {
+  "name": "Next / Back buttons still drive the screen",
+  "ok": true,
+  "detail": "6 / 6 → 5 / 6"
+ },
+ {
+  "name": "Tap 📎 Show handout button opens it on screen",
+  "ok": true,
+  "detail": "Our Pricing Plans"
+ },
+ {
+  "name": "Tap Close handout closes it",
+  "ok": true
+ },
+ {
+  "name": "Switch back to the built-in demo deck → text slides return",
+  "ok": true,
+  "detail": "Present with your voice"
+ },
+ {
+  "name": "Demo deck regression: \"show booking\" → RaCaL slide",
+  "ok": true,
+  "detail": "RaCaL — booking that asks first"
+ },
+ {
+  "name": "Long sentence containing 'back' does not jump back",
+  "ok": true,
+  "detail": "null"
+ },
+ {
+  "name": "Out-of-range 'slide twelve' on an 11-slide deck is ignored",
+  "ok": true,
+  "detail": "null"
+ },
+ {
+  "name": "No page errors on presenter, screen, or audience",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "Largest relay message under 300 KB",
+  "ok": true,
+  "detail": "59 KB"
+ }
+]

@@ -49,6 +49,9 @@
   .how h2{margin:0 0 10px;font-size:19px}
   .how ol{margin:0;padding-left:22px;color:var(--muted);font-size:16px;line-height:1.65}
   .how b{color:var(--ink)}
+  .how .callnote{margin:14px 0 0;background:rgba(255,138,0,.12);border:2px solid var(--orange);
+    border-radius:12px;padding:14px 16px;color:var(--ink);font-size:16.5px;line-height:1.55}
+  .how .callnote b{color:var(--orange)}
   footer{color:var(--muted);font-size:13px;text-align:center;padding:18px;line-height:1.6}
   /* Display (screen) view */
   #displayView{display:none;min-height:100vh;flex-direction:column}
@@ -155,6 +158,7 @@
       <li>Say <b>"next"</b>, <b>"back"</b>, <b>"show booking"</b> (or any topic), <b>"slide three"</b>, or <b>"highlight"</b> any time — <b>"highlight two"</b> lights just line two (say <b>"unhighlight"</b> to clear it) — or say <b>"fireworks"</b> for a celebration. Or tap — the buttons always work.</li>
       <li>Before a real talk, tag it your way: <b>"when I say this, show that."</b></li>
     </ol>
+    <p class="callnote"><b>On a phone call? Read this first.</b> If this phone is on any call — a regular call or a call inside an app — the call is holding the microphone, and voice control can't hear you. The deck will look broken, but it isn't. <b>Hang up the call, then tap Start Talking.</b> Need to talk and present at the same time? The Next and Back buttons always work during a call — or open "I'm presenting" on a second device and let that one listen.</p>
   </div>
   <footer>
     DeckTraq demo by Ramo Works. This demo tracks anonymous usage (pages opened, buttons tapped) so we can make it better — never who you are.<br>
@@ -178,7 +182,7 @@
     </div>
   </div>
   <div class="caption"><span class="who">LIVE</span><span id="dCaption">Waiting for the presenter to talk…</span></div>
-  <div class="dbar"><span>DeckTraq • Ramo Works · build HL3</span><span id="dCount"></span></div>
+  <div class="dbar"><span>DeckTraq • Ramo Works · build HL4</span><span id="dCount"></span></div>
 </div>
 
 <!-- PRESENTER -->

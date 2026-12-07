@@ -1365,6 +1365,7 @@
   window.addEventListener("storage", function(e){ if (e.key === KEY) { if (read()) applyGT(); else applyGuest(); } });
 })();
 </script>
+<script src="/demo/assets/rw-analytics.js" data-product="gametraq"></script>
 </head>
   <body class="a11y-large a11y-contrast a11y-motion">
 <style>
@@ -1569,6 +1570,7 @@
 </section>
 <script src="../../gametraq/dash/dash.js?v=3" defer></script>
 <script src="../../gametraq/dash/home.js?v=2" defer></script>
+<script src="nav.js?v=1" defer></script>
 <!-- ================= /GAMETRAQ DASHBOARD ================= -->
 <div id="gt-hub" style="position:sticky;top:0;z-index:1200;background:#0d2136;border-bottom:2px solid #f5b921;font-family:Archivo,Inter,system-ui,sans-serif;color:#ffffff;">
   <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;flex-wrap:wrap;">
@@ -3769,7 +3771,7 @@
     </script>
     
     <footer style="text-align:center;padding:18px 12px;font-size:.85rem;">GameTraq — presented by <a href="https://ramoworks.com/">Ramo Works</a><br />Ramo Works Customer Demo — GameTraq</footer>
-<script>window.RW_VA_CONFIG = { site: "gametraq-demo", endpoint: "" };</script>
+<script>window.RW_VA_CONFIG = { site: "gametraq-demo", endpoint: "", noBanner: true }; /* demos: no banner, footer line instead (Omar, #13, 2026-12-05 22:40Z) */</script>
 <script>
 /* ===== Ramo Works Visitor Analytics plug-in (rw-va v1) =====
    One consent-gated plug-in for every Ramo Works site.
@@ -3800,7 +3802,7 @@
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function consent() { return lsGet(CONSENT_KEY) || ""; }
+  function consent() { return CFG.noBanner ? "accepted" : (lsGet(CONSENT_KEY) || ""); }
   function visitorId() {
     var v = lsGet(VID_KEY);
     if (!v) { v = "v_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); lsSet(VID_KEY, v); }
@@ -3941,6 +3943,7 @@
   /* ---------- Boot ---------- */
   function boot() {
     var c = consent();
+    if (CFG.noBanner) { startCapture(); return; }
     if (c === "accepted") { startCapture(); showCookiesTab(); }
     else if (c === "declined") { showCookiesTab(); }
     else showBanner();

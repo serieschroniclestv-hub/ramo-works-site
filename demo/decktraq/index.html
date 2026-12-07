@@ -154,6 +154,7 @@
 
 <!-- DISPLAY -->
 <div id="displayView">
+  <button class="btn ghost" id="btnBackDisplay" style="margin:10px 14px 0">← Back</button>
   <div class="stage">
     <p class="kicker" id="dKicker"></p>
     <h1 class="slide-title" id="dTitle"></h1>
@@ -171,6 +172,7 @@
 
 <!-- PRESENTER -->
 <div id="presentView">
+  <button class="btn ghost" id="btnBackPresent" style="margin:10px 14px 0">← Back</button>
   <div class="card" id="joinCard">
     <h2>Join your screen</h2>
     <p style="margin-bottom:12px">Type the room code showing on the screen.</p>
@@ -282,20 +284,29 @@ function goTo(n){
 function connectScreen(){
   const code = $("codeIn").value.trim().toLowerCase();
   if(code.length!==4){ $("joinStatus").innerHTML='<span class="dot"></span>Type the 4-letter code first'; return; }
+  if(typeof Peer==="undefined"){ $("joinStatus").innerHTML='<span class="dot"></span>Connection service did not load — check your internet and reload this page'; return; }
   if(pPeer) { try{pPeer.destroy();}catch(e){} }
+  $("btnConnect").disabled = true;
+  $("joinStatus").classList.remove("ok");
+  $("joinStatus").innerHTML='<span class="dot"></span>Connecting to your screen…';
+  let settled = false;
+  const fail = msg => { if(settled) return; settled = true; $("btnConnect").disabled = false; $("joinStatus").innerHTML='<span class="dot"></span>'+msg; };
+  setTimeout(()=> fail("Still no answer from that screen — make sure the screen is open and showing this code, then tap Connect again"), 12000);
   pPeer = new Peer();
   pPeer.on("open", ()=>{
     pConn = pPeer.connect(PREFIX + code, {reliable:true});
     pConn.on("open", ()=>{
+      settled = true;
+      $("btnConnect").disabled = false;
       $("joinStatus").innerHTML='<span class="dot"></span>Connected to your screen';
       $("joinStatus").classList.add("ok");
       $("btnMic").disabled = false;
       $("micStatus").textContent = "Ready. Tap Start Talking and just present.";
       goTo(cur);
     });
-    pConn.on("error", ()=>{ $("joinStatus").innerHTML='<span class="dot"></span>Could not reach that screen — check the code'; });
+    pConn.on("error", ()=> fail("Could not reach that screen — check the code"));
   });
-  pPeer.on("error", ()=>{ $("joinStatus").innerHTML='<span class="dot"></span>Connection trouble — check the code and try again'; });
+  pPeer.on("error", ()=> fail("Could not reach that screen — check the code and try again"));
 }
 function matchSlide(text){
   const t = " " + text.toLowerCase().replace(/[^a-z0-9 ]/g," ") + " ";
@@ -352,6 +363,18 @@ function syncMicBtn(){
 /* ---------- WIRING ---------- */
 $("btnDisplay").onclick = startDisplay;
 $("btnPresent").onclick = ()=>{ $("homeView").style.display="none"; $("presentView").classList.add("on"); buildSlideList(); };
+function goHome(){
+  if(dPeer){ try{dPeer.destroy();}catch(e){} dPeer=null; }
+  if(pPeer){ try{pPeer.destroy();}catch(e){} pPeer=null; }
+  if(listening){ listening=false; try{recog && recog.stop();}catch(e){} syncMicBtn(); }
+  $("displayView").classList.remove("on");
+  $("presentView").classList.remove("on");
+  $("homeView").style.display="";
+  window.scrollTo(0,0);
+}
+$("btnBackDisplay").onclick = goHome;
+$("btnBackPresent").onclick = goHome;
+$("codeIn").addEventListener("input", e=>{ e.target.value = e.target.value.toUpperCase(); });
 $("btnConnect").onclick = connectScreen;
 $("btnMic").onclick = ()=>{ if(listening){ listening=false; recog && recog.stop(); syncMicBtn(); $("micStatus").textContent="Stopped."; } else startMic(); };
 $("btnNext").onclick = ()=> goTo(cur+1);

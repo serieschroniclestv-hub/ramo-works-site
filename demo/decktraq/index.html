@@ -250,6 +250,7 @@ function startDisplay(){
   $("homeView").style.display="none";
   $("presentView").classList.remove("on");
   $("displayView").classList.add("on");
+  window.scrollTo(0,0);
   renderSlide();
   const code = makeCode();
   $("roomCode").textContent = code;
@@ -377,7 +378,7 @@ function syncMicBtn(){
 
 /* ---------- WIRING ---------- */
 $("btnDisplay").onclick = startDisplay;
-$("btnPresent").onclick = ()=>{ $("homeView").style.display="none"; $("presentView").classList.add("on"); buildSlideList(); };
+$("btnPresent").onclick = ()=>{ $("homeView").style.display="none"; $("presentView").classList.add("on"); window.scrollTo(0,0); buildSlideList(); };
 function goHome(){
   if(dClient){ try{dClient.end(true);}catch(e){} dClient=null; }
   if(pClient){ try{pClient.end(true);}catch(e){} pClient=null; pLinked=false; }

@@ -63,6 +63,8 @@
   .slide-points li{font-size:clamp(17px,2.4vw,24px);color:var(--muted);margin:8px 0;padding-left:26px;position:relative}
   .slide-points li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;
     border-radius:3px;background:var(--orange)}
+  .slide-points.hl li{color:#fff;font-weight:700}
+  .slide-points.hl li::before{background:#ffd166;box-shadow:0 0 14px #ffd166}
   .caption{border-top:1px solid var(--line);background:rgba(6,14,28,.65);
     padding:14px 6vw;font-size:clamp(16px,2.2vw,22px);color:#fff;min-height:60px}
   .caption .who{color:var(--orange2);font-weight:700;margin-right:8px}
@@ -143,7 +145,7 @@
     <ol>
       <li>Every slide has <b>tags</b> — the words that belong to it.</li>
       <li>When you <b>talk about a topic</b>, its slide comes up. Automatically.</li>
-      <li>Say <b>"next slide"</b> or <b>"go back"</b> any time. Or tap — the buttons always work.</li>
+      <li>Say <b>"next"</b>, <b>"back"</b>, <b>"show booking"</b> (or any topic), <b>"slide three"</b>, or <b>"highlight"</b> any time. Or tap — the buttons always work.</li>
       <li>Before a real talk, tag it your way: <b>"when I say this, show that."</b></li>
     </ol>
   </div>
@@ -268,6 +270,7 @@ function startDisplay(){
     if(msg.type==="hello"){ $("waitBox").classList.add("hide"); dClient.publish(topic, JSON.stringify({from:"display", type:"ack"})); }
     if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); renderSlide(); }
     if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
+    if(msg.type==="highlight"){ const pts = $("dPoints"); pts.classList.add("hl"); $("dCaption").textContent = "★ Highlight — the key points on this slide"; setTimeout(()=>pts.classList.remove("hl"), 2800); }
   });
   dClient.on("error", ()=>{ $("dStatus").textContent = "Screen connection trouble — tap Back and open the screen again."; });
 }
@@ -309,7 +312,7 @@ function connectScreen(){
     $("joinStatus").innerHTML='<span class="dot"></span>Connected to your screen';
     $("joinStatus").classList.add("ok");
     $("btnMic").disabled = false;
-    $("micStatus").textContent = "Ready. Tap Start Talking and just present.";
+    $("micStatus").textContent = "Ready. Tap Start Talking — then say next, back, show a topic, or highlight.";
     goTo(cur);
   };
   pClient.on("connect", ()=>{
@@ -324,23 +327,46 @@ function connectScreen(){
   });
   pClient.on("error", ()=> fail("Connection trouble — check your internet and try again"));
 }
+const NUMWORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11};
 function matchSlide(text){
-  const t = " " + text.toLowerCase().replace(/[^a-z0-9 ]/g," ") + " ";
-  if(/\b(next slide|next one)\b/.test(t)) return {cmd:"next"};
-  if(/\b(go back|previous slide|back one)\b/.test(t)) return {cmd:"prev"};
+  const raw = text.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+  const t = " " + raw + " ";
+  const words = raw.split(" ").filter(Boolean).length;
+  /* --- explicit commands first --- */
+  if(/\bhighlight\b/.test(t) || /\bshow (a |the )?visual\b/.test(t)) return {cmd:"highlight"};
+  const slideNum = raw.match(/\bslide (number )?(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven)\b/);
+  if(slideNum){ const n = NUMWORDS[slideNum[2]] || parseInt(slideNum[2],10); if(n>=1 && n<=SLIDES.length) return {cmd:"jump", n:n-1}; }
+  const verb = raw.match(/\b(?:show|jump to|go to|open|bring up)\s+(.+)$/);
+  if(/\bnext slide\b/.test(t) || /\bnext one\b/.test(t) || (words<=4 && /\bnext\b/.test(t))) return {cmd:"next"};
+  if(/\bgo back\b/.test(t) || /\bprevious slide\b/.test(t) || (words<=4 && /\b(back|previous)\b/.test(t))) return {cmd:"prev"};
+  /* --- "show booking" / "jump to pricing": match what follows the verb --- */
+  let pool = verb ? " " + verb[1] + " " : t;
   let best=-1, bestScore=0;
   SLIDES.forEach((s,i)=>{
     let score=0;
-    s.tags.forEach(tag=>{ if(t.includes(" "+tag+" ") || t.includes(tag)) score += tag.includes(" ")?2:1; });
-    if(t.includes(s.title.toLowerCase().split("—")[0].trim())) score+=2;
+    s.tags.forEach(tag=>{ if(pool.includes(" "+tag+" ") || (verb && pool.includes(tag))) score += tag.includes(" ")?2:1; });
+    if(pool.includes(s.title.toLowerCase().split("—")[0].trim())) score+=2;
     if(score>bestScore){ bestScore=score; best=i; }
   });
   if(best>=0 && bestScore>=1 && best!==cur) return {cmd:"jump", n:best};
   return null;
 }
+let lastCmdKey="", lastCmdAt=0;
+function runCommand(m, sourceText){
+  if(!m) return;
+  const key = m.cmd + ":" + (m.n ?? "");
+  const now = Date.now();
+  if(key===lastCmdKey && now-lastCmdAt<3000) return;
+  if(now-lastJump<900) return;
+  lastCmdKey = key; lastCmdAt = now; lastJump = now;
+  if(m.cmd==="next") goTo(cur+1);
+  else if(m.cmd==="prev") goTo(cur-1);
+  else if(m.cmd==="jump") goTo(m.n);
+  else if(m.cmd==="highlight") send({type:"highlight"});
+}
 function startMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ $("micStatus").textContent = "This browser can't hear speech — use the buttons and slide list, they do the same job."; return; }
+  if(!SR){ $("micStatus").textContent = "This browser can't hear speech — open this page in Safari or Chrome for voice, or use the buttons and slide list, they do the same job."; return; }
   if(listening){ recog && recog.stop(); return; }
   recog = new SR();
   recog.continuous = true; recog.interimResults = true; recog.lang = "en-US";
@@ -353,23 +379,25 @@ function startMic(){
     }
     const heard = (finalText + interim).trim();
     if(heard){ $("heardText").textContent = heard; send({type:"caption", text:heard}); }
-    if(finalText && auto){
-      const now = Date.now();
-      if(now - lastJump > 1200){
-        const m = matchSlide(finalText);
-        if(m){ lastJump = now;
-          if(m.cmd==="next") goTo(cur+1);
-          else if(m.cmd==="prev") goTo(cur-1);
-          else if(m.cmd==="jump") goTo(m.n);
-        }
-      }
+    if(!auto) return;
+    if(finalText) runCommand(matchSlide(finalText), finalText);
+    else if(interim){
+      /* commands also fire off interim speech so "next" reacts right away;
+         runCommand dedupes so the final result won't fire it twice */
+      const m = matchSlide(interim);
+      if(m && m.cmd!=="jump") runCommand(m, interim);
+      else if(m && m.cmd==="jump" && /\b(show|jump|go to|slide)\b/.test(interim.toLowerCase())) runCommand(m, interim);
     }
   };
-  recog.onend = ()=>{ if(listening){ try{recog.start();}catch(e){} } };
-  recog.onerror = e => { if(e.error==="not-allowed"){ listening=false; syncMicBtn(); $("micStatus").textContent="Mic permission was blocked — allow the microphone for this page, then tap Start Talking again."; } };
-  recog.start();
+  recog.onend = ()=>{ if(listening){ setTimeout(()=>{ if(listening){ try{recog.start();}catch(e){} } }, 250); } };
+  recog.onerror = e => {
+    if(e.error==="not-allowed" || e.error==="service-not-allowed"){ listening=false; syncMicBtn(); $("micStatus").textContent="Mic permission was blocked — allow the microphone for this page, then tap Start Talking again."; }
+    else if(e.error==="network"){ $("micStatus").textContent="Listening hit a network snag — it retries on its own. If it keeps happening, check the connection."; }
+    else if(e.error==="audio-capture"){ listening=false; syncMicBtn(); $("micStatus").textContent="No microphone available — if you're on a call, the call is holding the mic. Hang up and tap Start Talking again."; }
+  };
+  try{ recog.start(); }catch(e){ $("micStatus").textContent="Voice could not start — tap Start Talking again."; return; }
   listening = true; syncMicBtn();
-  $("micStatus").textContent = "Listening. Talk about a topic and watch the screen follow.";
+  $("micStatus").textContent = "Listening. Say: next · back · show booking · slide three · highlight — or just talk about a topic.";
 }
 function syncMicBtn(){
   $("btnMic").textContent = listening ? "Stop Talking" : "Start Talking";

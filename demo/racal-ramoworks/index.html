@@ -305,7 +305,6 @@
     document.title = P.brand.name + " · Book with " + P.owner.name + " · Demo";
     var av = $("avatar");
     if (P.owner.photo) { av.innerHTML = '<img src="' + esc(P.owner.photo) + '" alt="' + esc(P.owner.name) + '" />'; } else { av.textContent = P.owner.name.split(' ').map(function (w) { return w.charAt(0); }).join(''); av.style.fontWeight = '700'; }
-    else av.textContent = P.owner.name.split(" ").map(function (w) { return w[0]; }).join("");
     $("ownerName").textContent = P.owner.name;
     $("headline").textContent = P.owner.headline;
     $("liLink").href = P.owner.linkedin;

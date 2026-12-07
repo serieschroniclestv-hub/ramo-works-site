@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DeckTraq — Ramo Works Customer Demo</title>
+<meta name="description" content="DeckTraq by Ramo Works: no PowerPoint. One link holds the whole presentation, your phone is the mic, and the screen follows what you say.">
+<meta property="og:title" content="DeckTraq — Present With Your Voice">
+<meta property="og:description" content="One link. Your phone is the mic. The screen follows what you say. A Ramo Works demo.">
+<meta property="og:image" content="https://ramoworks.com/demo/racal/racal-card.png">
+<meta property="og:url" content="https://ramoworks.com/demo/decktraq/">
+<meta name="theme-color" content="#0b1f3a">
+<style>
+  :root{
+    --navy:#0b1f3a; --navy2:#12294d; --ink:#f4f6fb; --muted:#a9b8d0;
+    --orange:#ff7a1a; --orange2:#ffa25e; --card:#132c52; --line:#27406b;
+    --good:#37d67a; --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--navy);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  button{font-family:inherit; cursor:pointer}
+  .demo-label{background:var(--orange);color:#1a1005;text-align:center;font-weight:700;
+    font-size:13px;letter-spacing:.04em;padding:7px 10px}
+  /* Support strip */
+  .support{border-bottom:1px solid var(--line);background:var(--navy2)}
+  .support summary{list-style:none;display:flex;align-items:center;gap:10px;
+    padding:10px 16px;cursor:pointer;font-weight:600;font-size:15px}
+  .support summary::-webkit-details-marker{display:none}
+  .face{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;
+    justify-content:center;font-weight:800;font-size:14px;color:#fff;flex:0 0 auto}
+  .face.ray{background:#2456a6}.face.mo{background:var(--orange);color:#1a1005}
+  .support .panel{padding:4px 16px 14px;color:var(--muted);font-size:15px;line-height:1.45}
+  .support .panel b{color:var(--ink)}
+  /* Home / mode pick */
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 40px}
+  h1.logo{font-size:15px;letter-spacing:.14em;color:var(--orange2);margin:0 0 6px;font-weight:800}
+  .big{font-size:40px;line-height:1.08;margin:0 0 12px;font-weight:800}
+  .sub{color:var(--muted);font-size:18px;line-height:1.5;margin:0 0 26px}
+  .modes{display:grid;gap:14px}
+  @media(min-width:640px){.modes{grid-template-columns:1fr 1fr}}
+  .mode{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px;color:var(--ink)}
+  .mode .t{font-size:22px;font-weight:800;margin:0 0 6px}
+  .mode .d{color:var(--muted);font-size:16px;line-height:1.45;margin:0}
+  .mode .icon{font-size:30px;display:block;margin-bottom:10px}
+  .how{margin-top:28px;background:var(--navy2);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 22px}
+  .how h2{margin:0 0 10px;font-size:19px}
+  .how ol{margin:0;padding-left:22px;color:var(--muted);font-size:16px;line-height:1.65}
+  .how b{color:var(--ink)}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:18px;line-height:1.6}
+  /* Display (screen) view */
+  #displayView{display:none;min-height:100vh;flex-direction:column}
+  #displayView.on{display:flex}
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:center;
+    padding:5vh 6vw;position:relative}
+  .kicker{color:var(--orange2);font-weight:800;letter-spacing:.16em;font-size:clamp(13px,2vw,18px);
+    text-transform:uppercase;margin:0 0 14px}
+  .slide-title{font-size:clamp(38px,7.5vw,84px);line-height:1.04;font-weight:800;margin:0 0 20px}
+  .slide-body{font-size:clamp(19px,3vw,30px);line-height:1.5;color:#dbe5f5;max-width:900px;margin:0}
+  .slide-points{margin:22px 0 0;padding:0;list-style:none}
+  .slide-points li{font-size:clamp(17px,2.4vw,24px);color:var(--muted);margin:8px 0;padding-left:26px;position:relative}
+  .slide-points li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;
+    border-radius:3px;background:var(--orange)}
+  .caption{border-top:1px solid var(--line);background:rgba(6,14,28,.65);
+    padding:14px 6vw;font-size:clamp(16px,2.2vw,22px);color:#fff;min-height:60px}
+  .caption .who{color:var(--orange2);font-weight:700;margin-right:8px}
+  .dbar{display:flex;justify-content:space-between;align-items:center;
+    padding:12px 6vw;color:var(--muted);font-size:14px}
+  .waitbox{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;
+    align-items:center;justify-content:center;background:rgba(6,14,28,.88);text-align:center;padding:20px}
+  .waitbox .code{font-size:64px;font-weight:800;letter-spacing:.18em;color:#fff}
+  .waitbox p{color:var(--muted);font-size:18px;margin:0;line-height:1.5}
+  .waitbox.hide{display:none}
+  /* Presenter (phone) view */
+  #presentView{display:none;max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  #presentView.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+  .card h2{margin:0 0 8px;font-size:19px}
+  .card p{color:var(--muted);margin:0;font-size:15px;line-height:1.5}
+  .row{display:flex;gap:10px}
+  input.codein{flex:1;background:var(--navy);border:1px solid var(--line);border-radius:12px;
+    color:#fff;font-size:24px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    padding:12px;text-align:center;min-width:0}
+  .btn{border:none;border-radius:12px;padding:14px 18px;font-size:17px;font-weight:800;
+    background:var(--orange);color:#1a1005}
+  .btn.ghost{background:var(--navy2);color:var(--ink);border:1px solid var(--line)}
+  .btn:disabled{opacity:.45}
+  .micbtn{width:100%;padding:20px;font-size:20px;border-radius:16px}
+  .micbtn.live{background:var(--good);color:#06280f}
+  .heard{font-size:16px;line-height:1.5;color:#dbe5f5;min-height:48px}
+  .heard .lbl{color:var(--orange2);font-weight:700;display:block;font-size:13px;letter-spacing:.1em;margin-bottom:4px}
+  .navrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .navrow .btn{padding:18px;font-size:19px}
+  .now{font-size:15px;color:var(--muted)}
+  .now b{color:#fff;font-size:18px}
+  .slidelist{display:grid;gap:8px}
+  .slidelist button{text-align:left;background:var(--navy2);border:1px solid var(--line);
+    color:var(--ink);border-radius:12px;padding:12px 14px;font-size:16px;font-weight:600}
+  .slidelist button.cur{border-color:var(--orange);background:#1d3a68}
+  .slidelist small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:2px}
+  .toggle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pill{border-radius:999px;padding:8px 16px;font-weight:800;border:1px solid var(--line);
+    background:var(--navy2);color:var(--ink);font-size:15px}
+  .pill.on{background:var(--orange);color:#1a1005;border-color:var(--orange)}
+  .status{font-size:14px;color:var(--muted)}
+  .status .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#888;margin-right:6px;vertical-align:middle}
+  .status.ok .dot{background:var(--good)}
+</style>
+</head>
+<body>
+<div class="demo-label">Ramo Works Customer Demo — DeckTraq</div>
+
+<details class="support">
+  <summary><span class="face ray">R</span><span class="face mo">M</span> Support — Ray Support &amp; Mo Sales</summary>
+  <div class="panel">
+    <p><b>Ray Support:</b> having trouble? The screen and the phone just need the same room code. Presenter talks, the screen follows — that's the whole trick.</p>
+    <p><b>Mo Sales:</b> want DeckTraq for your school, business, or practice? This demo is the pitch — it runs itself while you talk.</p>
+  </div>
+</details>
+
+<!-- HOME -->
+<div class="wrap" id="homeView">
+  <p class="logo">RAMO WORKS</p>
+  <h1 class="big">DeckTraq</h1>
+  <p class="sub">No more PowerPoint. One link holds the whole presentation. Your phone is the mic — you talk, and the screen follows what you say.</p>
+  <div class="modes">
+    <button class="mode" id="btnDisplay">
+      <span class="icon">🖥️</span>
+      <p class="t">This is the screen</p>
+      <p class="d">Open this on the iPad, TV, or laptop in the room. It shows a room code and waits for the presenter.</p>
+    </button>
+    <button class="mode" id="btnPresent">
+      <span class="icon">🎙️</span>
+      <p class="t">I'm presenting</p>
+      <p class="d">Open this on your phone. Type the room code, tap Start Talking, and present — the screen keeps up with your voice.</p>
+    </button>
+  </div>
+  <div class="how">
+    <h2>How the voice part works</h2>
+    <ol>
+      <li>Every slide has <b>tags</b> — the words that belong to it.</li>
+      <li>When you <b>talk about a topic</b>, its slide comes up. Automatically.</li>
+      <li>Say <b>"next slide"</b> or <b>"go back"</b> any time. Or tap — the buttons always work.</li>
+      <li>Before a real talk, tag it your way: <b>"when I say this, show that."</b></li>
+    </ol>
+  </div>
+  <footer>
+    DeckTraq demo by Ramo Works. This demo tracks anonymous usage (pages opened, buttons tapped) so we can make it better — never who you are.<br>
+    Built by Ramo Works • Washington, DC
+  </footer>
+</div>
+
+<!-- DISPLAY -->
+<div id="displayView">
+  <div class="stage">
+    <p class="kicker" id="dKicker"></p>
+    <h1 class="slide-title" id="dTitle"></h1>
+    <p class="slide-body" id="dBody"></p>
+    <ul class="slide-points" id="dPoints"></ul>
+    <div class="waitbox" id="waitBox">
+      <p>Your room code is</p>
+      <div class="code" id="roomCode">····</div>
+      <p>On your phone, open this same page, tap <b style="color:#fff">I'm presenting</b>,<br>and type the code.</p>
+    </div>
+  </div>
+  <div class="caption"><span class="who">LIVE</span><span id="dCaption">Waiting for the presenter to talk…</span></div>
+  <div class="dbar"><span>DeckTraq • Ramo Works</span><span id="dCount"></span></div>
+</div>
+
+<!-- PRESENTER -->
+<div id="presentView">
+  <div class="card" id="joinCard">
+    <h2>Join your screen</h2>
+    <p style="margin-bottom:12px">Type the room code showing on the screen.</p>
+    <div class="row">
+      <input class="codein" id="codeIn" maxlength="4" placeholder="CODE" autocomplete="off">
+      <button class="btn" id="btnConnect">Connect</button>
+    </div>
+    <p class="status" id="joinStatus" style="margin-top:10px"><span class="dot"></span>Not connected yet</p>
+  </div>
+
+  <div class="card">
+    <button class="btn micbtn" id="btnMic" disabled>Start Talking</button>
+    <p class="status" id="micStatus" style="margin-top:10px">Connect to your screen first.</p>
+    <div class="heard" style="margin-top:8px"><span class="lbl">IT HEARD</span><span id="heardText">—</span></div>
+  </div>
+
+  <div class="card">
+    <p class="now">On screen now: <b id="nowTitle">—</b></p>
+    <div class="navrow" style="margin-top:12px">
+      <button class="btn ghost" id="btnPrev">← Back</button>
+      <button class="btn" id="btnNext">Next →</button>
+    </div>
+    <div class="toggle" style="margin-top:14px">
+      <span style="font-weight:700">Follow my voice automatically</span>
+      <button class="pill on" id="autoPill">ON</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Slides — tap to jump</h2>
+    <p style="margin-bottom:12px">Each slide lists its tags. Talk about those words and the slide pulls itself up.</p>
+    <div class="slidelist" id="slideList"></div>
+  </div>
+  <footer>DeckTraq demo • Built by Ramo Works</footer>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const SLIDES = [
+  {kicker:"DeckTraq", title:"Present with your voice", body:"No PowerPoint. No clicker. No laptop fight. One link holds the whole talk — you speak, the screen follows.", points:["One link for every document","Your phone is the mic","The screen keeps up with you"], tags:["welcome","start","begin","decktraq","voice"]},
+  {kicker:"The Problem", title:"Meetings start with a setup fight", body:"Cables, dongles, the wrong file, the mic that isn't there. Ten minutes gone before anyone says anything real.", points:["Every room is different","Every file lives somewhere else","The tech eats the meeting"], tags:["problem","setup","powerpoint","cables","frustration"]},
+  {kicker:"How It Works", title:"One link. Talk. It follows.", body:"Open the link on the room screen. Open it on your phone. Your voice — or a Bluetooth headset — moves the presentation.", points:["Phone = mic + remote","Tags connect words to slides","Buttons always work as backup"], tags:["how it works","link","phone","mic","bluetooth","headset"]},
+  {kicker:"Ramo Works", title:"RaCaL — booking that asks first", body:"Our booking product. Visitors request a time, the host approves with one tap, and it lands on both calendars.", points:["Free to start","The host's brand only","WhatsApp alerts"], tags:["racal","booking","calendar","schedule","appointment"]},
+  {kicker:"Ramo Works", title:"GameTraq & Bar Trivia", body:"Games and trivia nights that live inside DC Stories — one profile, one set of points, one leaderboard for every venue.", points:["Bars run league nights","Every game feeds one leaderboard","Sponsors get real placement"], tags:["gametraq","games","trivia","bar","leaderboard"]},
+  {kicker:"Ramo Works", title:"EventTraq — run the whole event", body:"Create the event, invite people, budget it, and put a QR code on the door. Events made easy, end to end.", points:["Create + invite in minutes","QR codes that just work","Built on the family TRAQ-IT legacy"], tags:["eventtraq","events","qr","tickets","invite"]},
+  {kicker:"Ramo Works", title:"The Works — one portal for your business", body:"Booking, social accounts, payments, and your website — managed by talking to it, in one place, under your own brand.", points:["One sign-in, everything connected","Money goes straight to your account","Your customers see your brand, not ours"], tags:["portal","works","business","payments","website","social"]},
+  {kicker:"Pricing", title:"Simple, like everything we build", body:"DeckTraq rides inside the portal platform. One monthly price, no per-meeting fees, cancel any time.", points:["Demo is free","One price, whole platform","We set it up with you"], tags:["pricing","price","cost","money","subscription"]},
+  {kicker:"Next Step", title:"Book a call with Omar", body:"Tell us the idea, the event, the business. We'll show you — in a working product, not a promise — what Ramo Works can do with it.", points:["ramoworks.com","Book a call: 8 AM – 10 PM ET","Built by Ramo Works, Washington DC"], tags:["book","call","contact","next step","omar"]}
+];
+const PREFIX = "rwpt-";
+const $ = id => document.getElementById(id);
+let cur = 0;
+
+/* ---------- DISPLAY ---------- */
+let dPeer=null, dConn=null;
+function renderSlide(){
+  const s = SLIDES[cur];
+  $("dKicker").textContent = s.kicker;
+  $("dTitle").textContent = s.title;
+  $("dBody").textContent = s.body;
+  $("dPoints").innerHTML = s.points.map(p=>"<li>"+p+"</li>").join("");
+  $("dCount").textContent = (cur+1) + " / " + SLIDES.length;
+}
+function makeCode(){
+  const abc="ABCDEFGHJKMNPQRSTUVWXYZ"; let c="";
+  for(let i=0;i<4;i++) c+=abc[Math.floor(Math.random()*abc.length)];
+  return c;
+}
+function startDisplay(){
+  $("homeView").style.display="none";
+  $("presentView").classList.remove("on");
+  $("displayView").classList.add("on");
+  renderSlide();
+  const code = makeCode();
+  $("roomCode").textContent = code;
+  dPeer = new Peer(PREFIX + code.toLowerCase());
+  dPeer.on("connection", conn => {
+    dConn = conn;
+    conn.on("open", ()=> $("waitBox").classList.add("hide"));
+    conn.on("data", msg => {
+      if(!msg || typeof msg!=="object") return;
+      if(msg.type==="slide" && typeof msg.n==="number"){ cur = Math.max(0, Math.min(SLIDES.length-1, msg.n)); renderSlide(); }
+      if(msg.type==="caption" && msg.text){ $("dCaption").textContent = msg.text; }
+    });
+    conn.on("close", ()=> $("waitBox").classList.remove("hide"));
+  });
+  dPeer.on("error", ()=>{ $("roomCode").textContent="····"; });
+}
+
+/* ---------- PRESENTER ---------- */
+let pPeer=null, pConn=null, auto=true, recog=null, listening=false, lastJump=0;
+function buildSlideList(){
+  $("slideList").innerHTML = SLIDES.map((s,i)=>
+    '<button data-i="'+i+'" class="'+(i===cur?'cur':'')+'">'+(i+1)+'. '+s.title+
+    '<small>Tags: '+s.tags.join(", ")+'</small></button>').join("");
+  document.querySelectorAll("#slideList button").forEach(b=>{
+    b.onclick = ()=> goTo(parseInt(b.dataset.i,10));
+  });
+  $("nowTitle").textContent = SLIDES[cur].title;
+}
+function send(obj){ if(pConn && pConn.open) pConn.send(obj); }
+function goTo(n){
+  cur = Math.max(0, Math.min(SLIDES.length-1, n));
+  send({type:"slide", n:cur});
+  buildSlideList();
+}
+function connectScreen(){
+  const code = $("codeIn").value.trim().toLowerCase();
+  if(code.length!==4){ $("joinStatus").innerHTML='<span class="dot"></span>Type the 4-letter code first'; return; }
+  if(pPeer) { try{pPeer.destroy();}catch(e){} }
+  pPeer = new Peer();
+  pPeer.on("open", ()=>{
+    pConn = pPeer.connect(PREFIX + code, {reliable:true});
+    pConn.on("open", ()=>{
+      $("joinStatus").innerHTML='<span class="dot"></span>Connected to your screen';
+      $("joinStatus").classList.add("ok");
+      $("btnMic").disabled = false;
+      $("micStatus").textContent = "Ready. Tap Start Talking and just present.";
+      goTo(cur);
+    });
+    pConn.on("error", ()=>{ $("joinStatus").innerHTML='<span class="dot"></span>Could not reach that screen — check the code'; });
+  });
+  pPeer.on("error", ()=>{ $("joinStatus").innerHTML='<span class="dot"></span>Connection trouble — check the code and try again'; });
+}
+function matchSlide(text){
+  const t = " " + text.toLowerCase().replace(/[^a-z0-9 ]/g," ") + " ";
+  if(/\b(next slide|next one)\b/.test(t)) return {cmd:"next"};
+  if(/\b(go back|previous slide|back one)\b/.test(t)) return {cmd:"prev"};
+  let best=-1, bestScore=0;
+  SLIDES.forEach((s,i)=>{
+    let score=0;
+    s.tags.forEach(tag=>{ if(t.includes(" "+tag+" ") || t.includes(tag)) score += tag.includes(" ")?2:1; });
+    if(t.includes(s.title.toLowerCase().split("—")[0].trim())) score+=2;
+    if(score>bestScore){ bestScore=score; best=i; }
+  });
+  if(best>=0 && bestScore>=1 && best!==cur) return {cmd:"jump", n:best};
+  return null;
+}
+function startMic(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ $("micStatus").textContent = "This browser can't hear speech — use the buttons and slide list, they do the same job."; return; }
+  if(listening){ recog && recog.stop(); return; }
+  recog = new SR();
+  recog.continuous = true; recog.interimResults = true; recog.lang = "en-US";
+  recog.onresult = ev => {
+    let interim="", finalText="";
+    for(let i=ev.resultIndex;i<ev.results.length;i++){
+      const r = ev.results[i];
+      if(r.isFinal) finalText += r[0].transcript + " ";
+      else interim += r[0].transcript;
+    }
+    const heard = (finalText + interim).trim();
+    if(heard){ $("heardText").textContent = heard; send({type:"caption", text:heard}); }
+    if(finalText && auto){
+      const now = Date.now();
+      if(now - lastJump > 1200){
+        const m = matchSlide(finalText);
+        if(m){ lastJump = now;
+          if(m.cmd==="next") goTo(cur+1);
+          else if(m.cmd==="prev") goTo(cur-1);
+          else if(m.cmd==="jump") goTo(m.n);
+        }
+      }
+    }
+  };
+  recog.onend = ()=>{ if(listening){ try{recog.start();}catch(e){} } };
+  recog.onerror = e => { if(e.error==="not-allowed"){ listening=false; syncMicBtn(); $("micStatus").textContent="Mic permission was blocked — allow the microphone for this page, then tap Start Talking again."; } };
+  recog.start();
+  listening = true; syncMicBtn();
+  $("micStatus").textContent = "Listening. Talk about a topic and watch the screen follow.";
+}
+function syncMicBtn(){
+  $("btnMic").textContent = listening ? "Stop Talking" : "Start Talking";
+  $("btnMic").classList.toggle("live", listening);
+}
+
+/* ---------- WIRING ---------- */
+$("btnDisplay").onclick = startDisplay;
+$("btnPresent").onclick = ()=>{ $("homeView").style.display="none"; $("presentView").classList.add("on"); buildSlideList(); };
+$("btnConnect").onclick = connectScreen;
+$("btnMic").onclick = ()=>{ if(listening){ listening=false; recog && recog.stop(); syncMicBtn(); $("micStatus").textContent="Stopped."; } else startMic(); };
+$("btnNext").onclick = ()=> goTo(cur+1);
+$("btnPrev").onclick = ()=> goTo(cur-1);
+$("autoPill").onclick = ()=>{ auto=!auto; $("autoPill").textContent = auto?"ON":"OFF"; $("autoPill").classList.toggle("on", auto); };
+</script>
+</body>
+</html>

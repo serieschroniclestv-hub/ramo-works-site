@@ -9,6 +9,7 @@ services:
     name: rw-analytics
     runtime: node
     plan: starter
+    rootDir: services/rw-analytics
     buildCommand: npm install
     startCommand: npm start
     envVars:

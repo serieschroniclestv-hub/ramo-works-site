@@ -5,7 +5,8 @@
  * same calls can later point at a real server (Google Calendar free/busy,
  * WhatsApp Business alerts, the owner's own Stripe/Square) without a redesign.
  *
- * DEMO: availability is fixture data, requests live in this browser
+ * DEMO: busy times are fixture data, Jamal's own hours/days/blocks are saved
+ * in this browser's demo store (the same store the visitor page reads), requests live in this browser
  * (localStorage), and the WhatsApp alert is simulated. Nothing is sent.
  */
 (function () {
@@ -36,6 +37,8 @@
       startHour: 9,                // DEMO hours: Jamal has not set his own yet
       endHour: 17,
       slotMinutes: 60,
+      earliestHour: 6,             // limits for the editor's hour pickers
+      latestHour: 22,
       mode: "request"              // request-to-book: owner accepts or declines
     },
     bookingTypes: [{ id: "meeting", label: "Meeting", minutes: 60, price: null }],
@@ -84,15 +87,13 @@
     for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
+  // Each hour is busy or free on its own, so changing his hours never
+  // reshuffles the meetings already on his (demo) calendar.
   function fixtureBusy(dateIso) {
-    var hours = [];
-    for (var h = PROFILE.rules.startHour; h < PROFILE.rules.endHour; h++) hours.push(h);
-    var seed = hash("racal:" + dateIso);
-    var busyCount = [3, 6, 2, 4, 1, 5, 3][seed % 7];
     var busy = {};
-    for (var i = 0; i < busyCount; i++) {
-      seed = Math.imul(seed ^ (seed >>> 13), 1103515245) >>> 0;
-      busy[hours[seed % hours.length]] = true;
+    var rate = [30, 55, 20, 40, 10, 45, 30][hash("racal:" + dateIso) % 7];
+    for (var h = PROFILE.rules.earliestHour; h < PROFILE.rules.latestHour; h++) {
+      if (hash("racal:" + dateIso + ":" + h) % 100 < rate) busy[h] = true;
     }
     return busy;
   }
@@ -108,10 +109,14 @@
   var memory = null;
   function state() {
     if (!memory) memory = load();
-    if (!memory) { memory = { requests: [], settings: { mode: PROFILE.rules.mode } }; seed(memory); save(); }
+    if (!memory) { memory = { requests: [], settings: { mode: PROFILE.rules.mode }, avail: defaultAvail() }; seed(memory); save(); }
     if (!memory.settings) { memory.settings = { mode: PROFILE.rules.mode }; save(); }
+    if (!memory.avail) { memory.avail = defaultAvail(); save(); }
     return memory;
   }
+  // Another tab (the host page or the visitor page) changed the data: re-read on next use.
+  window.addEventListener("storage", function (e) { if (e.key === STORE_KEY) memory = null; });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) memory = null; });
 
   // ---- booking mode: the owner chooses ----------------------------------
   // "request" = owner approves each request. "auto" = picking an open time
@@ -130,9 +135,66 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(memory)); } catch (e) { /* ignore */ }
   }
 
-  // ---- availability -----------------------------------------------------
+  // ---- availability: Jamal's own rules (edited on his host page) -------
+  // avail.week[dow] = { on, start, end }        dow 0 = Sun ... 6 = Sat
+  // avail.blocks    = [{ id, from, to }]         whole days off, inclusive
+  //                 | [{ id, from, to, start, end }]  hours off on one date
+  function defaultAvail() {
+    var r = PROFILE.rules, week = [];
+    for (var d = 0; d < 7; d++) week.push({ on: r.days.indexOf(d) !== -1, start: r.startHour, end: r.endHour });
+    return { week: week, blocks: [] };
+  }
+  function avail() { return state().avail; }
+  function dayBlocked(dateIso) {   // a whole-day block covers this date
+    return avail().blocks.some(function (b) { return b.start == null && dateIso >= b.from && dateIso <= b.to; });
+  }
+  function hourBlocked(dateIso, h) {
+    return avail().blocks.some(function (b) { return b.start != null && b.from === dateIso && h >= b.start && h < b.end; });
+  }
   function isRuleDay(dateIso) {
-    return PROFILE.rules.days.indexOf(fromIso(dateIso).getDay()) !== -1;
+    return avail().week[fromIso(dateIso).getDay()].on && !dayBlocked(dateIso);
+  }
+  function getAvailability() {
+    var a = avail();
+    return {
+      week: a.week.map(function (d, i) { return { dow: i, name: DOW_LONG[i], short: DOW[i], on: d.on, start: d.start, end: d.end }; }),
+      blocks: a.blocks.slice().sort(function (x, y) { return x.from < y.from ? -1 : x.from > y.from ? 1 : (x.start || 0) - (y.start || 0); }),
+      earliestHour: PROFILE.rules.earliestHour,
+      latestHour: PROFILE.rules.latestHour
+    };
+  }
+  function setDay(dow, patch) {
+    var d = avail().week[dow];
+    if (!d) return { ok: false, error: "Unknown day." };
+    var next = { on: "on" in patch ? !!patch.on : d.on, start: "start" in patch ? +patch.start : d.start, end: "end" in patch ? +patch.end : d.end };
+    if (next.start < PROFILE.rules.earliestHour || next.end > PROFILE.rules.latestHour) return { ok: false, error: "Hours must be between " + hourLabel(PROFILE.rules.earliestHour) + " and " + hourLabel(PROFILE.rules.latestHour) + "." };
+    if (next.end <= next.start) return { ok: false, error: "End time has to be after start time." };
+    avail().week[dow] = next;
+    save();
+    return { ok: true };
+  }
+  // addBlock(from, to)                -> whole days off
+  // addBlock(from, from, start, end)  -> just those hours off on that date
+  function addBlock(from, to, start, end) {
+    if (!from) return { ok: false, error: "Pick a date first." };
+    to = to || from;
+    if (to < from) { var t = from; from = to; to = t; }
+    var b = { id: "b" + Date.now(), from: from, to: to };
+    if (start != null && start !== "") {
+      if (to !== from) return { ok: false, error: "Hours off work on one date at a time. Leave the To date empty." };
+      start = +start; end = +end;
+      if (!(end > start)) return { ok: false, error: "End time has to be after start time." };
+      b.start = start; b.end = end;
+    }
+    avail().blocks.push(b);
+    save();
+    return { ok: true, block: b };
+  }
+  function removeBlock(id) {
+    var a = avail();
+    a.blocks = a.blocks.filter(function (b) { return b.id !== id; });
+    save();
+    return { ok: true };
   }
   function heldHours(dateIso, requests) {
     var held = {};
@@ -149,9 +211,10 @@
     if (dateIso < today) return [];
     var busy = fixtureBusy(dateIso);
     var held = heldHours(dateIso, requests || state().requests);
+    var day = avail().week[fromIso(dateIso).getDay()];
     var out = [];
-    for (var h = PROFILE.rules.startHour; h < PROFILE.rules.endHour; h++) {
-      if (busy[h] || held[h]) continue;
+    for (var h = day.start; h < day.end; h++) {
+      if (busy[h] || held[h] || hourBlocked(dateIso, h)) continue;
       if (dateIso === today && h <= now.getHours()) continue;
       out.push(h);
     }
@@ -275,7 +338,7 @@
 
   function resetDemo() {
     var keepMode = getMode();
-    memory = { requests: [], settings: { mode: keepMode } };
+    memory = { requests: [], settings: { mode: keepMode }, avail: defaultAvail() };
     seed(memory);
     save();
   }
@@ -289,6 +352,10 @@
       requestSlot: requestSlot,
       getMode: getMode,
       setMode: setMode,
+      getAvailability: getAvailability,
+      setDay: setDay,
+      addBlock: addBlock,
+      removeBlock: removeBlock,
       decide: decide,
       listRequests: listRequests,
       whatsappAlert: whatsappAlert,

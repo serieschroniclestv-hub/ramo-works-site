@@ -176,6 +176,25 @@
     .sample { font-size: 11px; color: var(--ink-3); font-weight: 600; margin-left: 6px; }
     .empty { color: var(--ink-3); font-size: 15px; margin-top: 10px; }
 
+    /* ---- availability editor (host only) ---- */
+    .av-day { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+    .av-day:first-of-type { border-top: 0; }
+    .av-toggle { border: 1px solid var(--line); background: var(--bg-2); border-radius: 12px; padding: 12px 0; min-height: 48px; font-weight: 800; font-size: 16px; color: var(--ink-3); }
+    .av-toggle[aria-pressed="true"] { background: rgba(60,207,142,.16); border-color: rgba(60,207,142,.6); color: var(--green); }
+    .av-hours { display: flex; align-items: center; gap: 8px; }
+    .av-hours select, .av-block select { flex: 1; min-width: 0; width: 100%; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; font-size: 16px; color: var(--ink); -webkit-appearance: none; appearance: none; }
+    .av-hours span { color: var(--ink-3); font-size: 14px; }
+    .av-closed { color: var(--ink-3); font-size: 15px; }
+    .av-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+    .av-block > div { min-width: 0; }
+    .av-block label { margin-top: 0; }
+    .av-block input[type=date] { width: 100%; min-width: 0; max-width: 100%; display: block; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 10px; font-size: 16px; color: var(--ink); color-scheme: dark; }
+    .av-note { font-size: 13px; color: var(--ink-3); margin: 12px 0 6px; }
+    .btn-block { width: 100%; margin-top: 12px; border: 1px solid var(--orange); background: rgba(255,138,42,.12); color: var(--orange-2); border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 800; }
+    .blk { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 15px; }
+    .blk button { background: none; border: 0; color: #ffb3b3; font-weight: 700; font-size: 15px; padding: 8px 4px; }
+    .saved { color: var(--green); font-size: 14px; font-weight: 600; margin-top: 8px; min-height: 1.2em; }
+
     footer { text-align: center; color: var(--ink-3); font-size: 14px; padding: 24px 0 8px; }
     footer b { color: var(--ink-2); }
     .reset { background: none; border: 0; color: var(--ink-3); font-size: 12px; text-decoration: underline; margin-top: 6px; }
@@ -233,6 +252,31 @@
         <label class="mode-row"><input type="radio" name="bmode" id="modeAuto" value="auto" /><span><b>Book automatically</b><br /><span class="sub">When someone picks an open time, it's booked on both calendars right away — no extra tap.</span></span></label>
         <p class="sub" id="modeSaved" style="margin-top:8px"></p>
       </div>
+      <!-- Availability editor: what Jamal sets here is exactly what the visitor page shows. -->
+      <div class="card" id="availCard">
+        <span class="tag-sim">Demo</span>
+        <h2 style="margin-top:8px">When you're available</h2>
+        <p class="sub">Tap a day to open or close it. Set the hours for each open day. Visitors only see times inside these.</p>
+        <div id="avDays" style="margin-top:6px"></div>
+        <div class="saved" id="avSaved" role="status"></div>
+
+        <h2 style="margin-top:14px">Block time off</h2>
+        <p class="sub">Vacation or a one-off conflict. Pick a date (and a last date for a trip), or pick one date and the hours you're busy.</p>
+        <div class="av-block" style="margin-top:12px">
+          <div><label for="blkFrom">From</label><input type="date" id="blkFrom" /></div>
+          <div><label for="blkTo">To (optional)</label><input type="date" id="blkTo" /></div>
+        </div>
+        <p class="av-note">Only some hours that day? (optional — leave on "Whole day")</p>
+        <div class="av-block">
+          <div><label for="blkStart" class="hidden">Busy from</label><select id="blkStart" aria-label="Busy from"></select></div>
+          <div><label for="blkEnd" class="hidden">Busy until</label><select id="blkEnd" aria-label="Busy until"></select></div>
+        </div>
+        <button class="btn-block" id="blkAdd" type="button">Block this time</button>
+        <div class="err" id="blkErr" role="alert"></div>
+        <div id="blkList"></div>
+        <p class="fine" style="text-align:left">Demo — changes are saved in this browser's demo data until accounts + Google Calendar connect.</p>
+      </div>
+
       <div class="card">
         <h2>Requests</h2>
         <p class="sub">Who wants your time and why. Accept puts it on your calendar. Decline frees the slot and sends a polite no.</p>
@@ -393,8 +437,83 @@
       else { var r = document.createRange(); r.selectNodeContents($("shareLink")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); } catch (e) {} done(); }
     });
 
+    // ---- availability editor ----
+    var ORDER = [1, 2, 3, 4, 5, 6, 0];   // Monday first
+    function hourOptions(from, to, sel) {
+      var o = "";
+      for (var h = from; h <= to; h++) o += '<option value="' + h + '"' + (h === sel ? " selected" : "") + ">" + F.hourLabel(h) + "</option>";
+      return o;
+    }
+    var savedTimer;
+    function saved(msg, bad) {
+      $("avSaved").textContent = msg;
+      $("avSaved").style.color = bad ? "var(--red)" : "";
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(function () { $("avSaved").textContent = ""; }, 3000);
+    }
+    function renderAvail() {
+      var av = A.getAvailability();
+      $("avDays").innerHTML = ORDER.map(function (dow) {
+        var d = av.week[dow];
+        return '<div class="av-day">' +
+          '<button class="av-toggle" type="button" data-dow="' + dow + '" aria-pressed="' + d.on + '" aria-label="' + d.name + (d.on ? ", open. Tap to close" : ", closed. Tap to open") + '">' + d.short + "</button>" +
+          (d.on
+            ? '<div class="av-hours"><select data-dow="' + dow + '" data-k="start" aria-label="' + d.name + ' start">' + hourOptions(av.earliestHour, av.latestHour - 1, d.start) + "</select>" +
+              "<span>to</span>" +
+              '<select data-dow="' + dow + '" data-k="end" aria-label="' + d.name + ' end">' + hourOptions(av.earliestHour + 1, av.latestHour, d.end) + "</select></div>"
+            : '<div class="av-closed">Off — visitors see no times</div>') +
+          "</div>";
+      }).join("");
+      $("avDays").querySelectorAll(".av-toggle").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var dow = +b.dataset.dow, on = b.getAttribute("aria-pressed") !== "true";
+          A.setDay(dow, { on: on });
+          renderAvail();
+          saved("Saved ✓ " + av.week[dow].name + (on ? " is open." : " is off."));
+        });
+      });
+      $("avDays").querySelectorAll("select").forEach(function (sel) {
+        sel.addEventListener("change", function () {
+          var patch = {}; patch[sel.dataset.k] = +sel.value;
+          var res = A.setDay(+sel.dataset.dow, patch);
+          renderAvail();
+          saved(res.ok ? "Saved ✓ Visitors see the new hours now." : res.error, !res.ok);
+        });
+      });
+      $("blkList").innerHTML = av.blocks.map(function (b) {
+        var txt = b.from === b.to ? F.dayLong(b.from) : F.dayShort(b.from) + " – " + F.dayShort(b.to);
+        if (b.start != null) txt += ", " + F.hourLabel(b.start) + " – " + F.hourLabel(b.end);
+        return '<div class="blk"><span>Off: ' + esc(txt) + '</span><button type="button" data-blk="' + b.id + '">Remove</button></div>';
+      }).join("");
+      $("blkList").querySelectorAll("[data-blk]").forEach(function (b) {
+        b.addEventListener("click", function () { A.removeBlock(b.dataset.blk); renderAvail(); saved("Saved ✓ Block removed."); });
+      });
+    }
+    (function initBlockForm() {
+      var av = A.getAvailability(), today = F.iso(new Date());
+      $("blkFrom").min = today; $("blkTo").min = today;
+      $("blkStart").innerHTML = '<option value="">Whole day</option>' + hourOptions(av.earliestHour, av.latestHour - 1, -1);
+      $("blkEnd").innerHTML = '<option value="">—</option>' + hourOptions(av.earliestHour + 1, av.latestHour, -1);
+      $("blkStart").addEventListener("change", function () {
+        var s = $("blkStart").value;
+        if (s === "") $("blkEnd").value = "";
+        else if ($("blkEnd").value === "" || +$("blkEnd").value <= +s) $("blkEnd").value = String(+s + 1);
+      });
+      $("blkAdd").addEventListener("click", function () {
+        var s = $("blkStart").value;
+        var res = A.addBlock($("blkFrom").value, $("blkTo").value, s === "" ? null : s, s === "" ? null : $("blkEnd").value);
+        if (!res.ok) { $("blkErr").textContent = res.error; return; }
+        $("blkErr").textContent = "";
+        $("blkFrom").value = ""; $("blkTo").value = ""; $("blkStart").value = ""; $("blkEnd").value = "";
+        renderAvail();
+        saved("Saved ✓ That time is blocked for visitors.");
+      });
+    })();
+    $("resetDemo").addEventListener("click", function () { renderAvail(); });
+
     updateBadge();
     renderHost();
+    renderAvail();
   })();
   </script>
 </body>

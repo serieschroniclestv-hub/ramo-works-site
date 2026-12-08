@@ -7,8 +7,9 @@
    form text or fingerprints. The session id is random and lives only for this tab session.
    Per-link tag: ?ref=jamal (or ?to=jamal) stamps every event in that session with "jamal".
 
-   Omar's rule for demos (issue #13, 2026-12-05 22:40Z): automatic, no consent banner,
-   one short footer line says what is counted. This script adds that line itself.
+   Omar's rule for demos (issue #13, 2026-12-05 22:40Z): automatic, no consent banner.
+   Updated 2026-12-07 (Omar): the disclosure does NOT print on the page — this script
+   adds one small footer LINK ("Demo analytics") to /demo/analytics.html instead.
 
    ENDPOINT: the collector URL (see services/rw-analytics). Empty = nothing leaves the
    browser; events are kept in RWA.log for testing. Swap this constant, never the snippet. */
@@ -61,11 +62,13 @@
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") { timeTick(); flush(); } });
   window.addEventListener("pagehide", function () { timeTick(); flush(); });
 
-  // The one footer line instead of a banner.
+  // One small footer link to the disclosure page instead of a banner or a printed line.
   function notice() {
     if (document.getElementById("rwa-notice")) return;
     var p = document.createElement("p"); p.id = "rwa-notice";
-    p.textContent = "This demo counts visits and taps to improve it. No names, no personal info.";
+    var a = document.createElement("a"); a.href = "/demo/analytics.html"; a.textContent = "Demo analytics";
+    a.style.cssText = "color:inherit;text-decoration:underline";
+    p.appendChild(a);
     p.style.cssText = "font:12px/1.4 Inter,system-ui,sans-serif;opacity:.6;text-align:center;margin:10px 12px 16px";
     // Full-screen pages with no footer (the games) skip it: they are entered from a page that shows it.
     var f = document.querySelectorAll("footer"); if (!f.length) return;

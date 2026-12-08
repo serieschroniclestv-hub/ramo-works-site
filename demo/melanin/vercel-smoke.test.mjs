@@ -31,8 +31,29 @@ test('sends the user question with site facts, one bounded unstored request', as
   assert.equal(calls, 1); assert.equal(r.status, 200); assert.match(r.body.reply, /gallery/);
 });
 
-test('provider failure is reported with status and code, no retry', async () => {
+test('provider failure reports only status and known identifiers, with no retry', async (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
   let calls = 0;
-  const r = await runChat(req, env, async () => { calls++; return {ok: false, status: 404, json: async () => ({error: {code: 'model_not_found', type: 'invalid_request_error', message: 'The model does not exist'}})}; });
-  assert.equal(calls, 1); assert.equal(r.status, 502); assert.match(r.body.error, /OpenAI HTTP 404 model_not_found/);
+  const r = await runChat(req, env, async () => {
+    calls++;
+    return new Response(JSON.stringify({error: {
+      code: 'model_not_found', type: 'invalid_request_error', message: `Sensitive details: ${env.OPENAI_API_KEY}`
+    }}), {status: 404});
+  });
+  assert.equal(calls, 1);
+  assert.deepEqual(r, {status: 502, body: {error: 'OpenAI HTTP 404 model_not_found (invalid_request_error)'}});
+  assert.deepEqual(warn.mock.calls.map(call => call.arguments), [
+    ['des_guide_openai_error', JSON.stringify({status: 404, code: 'model_not_found', type: 'invalid_request_error'})]
+  ]);
+});
+
+test('provider-supplied strings outside the identifier allowlists stay private', async (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
+  const r = await runChat(req, env, async () => new Response(JSON.stringify({error: {
+    code: env.OPENAI_API_KEY, type: question
+  }}), {status: 401}));
+  assert.deepEqual(r, {status: 502, body: {error: 'OpenAI HTTP 401 unrecognized (unrecognized)'}});
+  assert.deepEqual(warn.mock.calls.map(call => call.arguments), [
+    ['des_guide_openai_error', JSON.stringify({status: 401, code: 'unrecognized', type: 'unrecognized'})]
+  ]);
 });

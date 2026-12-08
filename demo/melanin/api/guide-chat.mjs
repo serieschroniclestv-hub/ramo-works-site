@@ -14,6 +14,17 @@ const INSTRUCTIONS = [
 ].join('\n');
 
 const fail = (status, error) => ({status, body: {error}});
+// Only forward known identifiers. Provider-controlled strings can contain credentials or prompt text.
+const PROVIDER_CODES = new Set([
+  'account_deactivated', 'billing_hard_limit_reached', 'context_length_exceeded', 'insufficient_permissions',
+  'insufficient_quota', 'invalid_api_key', 'invalid_json', 'invalid_type', 'invalid_value',
+  'missing_required_parameter', 'model_not_found', 'organization_deactivated', 'project_archived',
+  'rate_limit_exceeded', 'server_error', 'unsupported_parameter', 'unsupported_value'
+]);
+const PROVIDER_TYPES = new Set([
+  'access_terminated', 'authentication_error', 'insufficient_quota', 'invalid_request_error',
+  'permission_error', 'rate_limit_error', 'requests', 'server_error', 'tokens'
+]);
 let served = 0;
 
 export async function runChat({method, contentType, fetchSite, body}, env = process.env, request = fetch) {
@@ -41,9 +52,11 @@ export async function runChat({method, contentType, fetchSite, body}, env = proc
   let result;
   try { result = await response.json(); } catch { result = null; }
   if (!response.ok) {
-    // Provider status and error code only; never the key or the request.
     const e = result?.error || {};
-    return fail(502, `OpenAI HTTP ${response.status}${e.code ? ' ' + e.code : ''}${e.type ? ' (' + e.type + ')' : ''}${e.message ? ': ' + String(e.message).slice(0, 200) : ''}`);
+    const code = PROVIDER_CODES.has(e.code) ? e.code : e.code == null ? null : 'unrecognized';
+    const type = PROVIDER_TYPES.has(e.type) ? e.type : e.type == null ? null : 'unrecognized';
+    console.warn('des_guide_openai_error', JSON.stringify({status: response.status, code, type}));
+    return fail(502, `OpenAI HTTP ${response.status}${code ? ' ' + code : ''}${type ? ' (' + type + ')' : ''}`);
   }
   const reply = (result?.output || []).filter(x => x.type === 'message' && x.role === 'assistant')
     .flatMap(x => x.content || []).filter(x => x.type === 'output_text').map(x => x.text).join('\n').trim();

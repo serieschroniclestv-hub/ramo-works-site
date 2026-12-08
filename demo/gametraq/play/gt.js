@@ -8,6 +8,15 @@
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
+  // Shared Ramo Works tracker (demo/assets/rw-analytics.js), loaded once for every game page.
+  if (!document.querySelector('script[src*="rw-analytics.js"]')) { const t = document.createElement('script'); t.src = '/demo/assets/rw-analytics.js'; t.dataset.product = 'gametraq'; document.head.appendChild(t); }
+  const rwa = (e, l) => { if (window.RWA) window.RWA.track(e, l); else (window.__rwaq = window.__rwaq || []).push([e, l]); };
+  // Back to the arcade: return to the exact spot in the game list (the home restores it), never a cold start at the top.
+  function goHome() {
+    try { sessionStorage.setItem('gt_back', '1'); } catch (e) {}
+    let fromHome = false; try { const r = new URL(document.referrer); fromHome = r.origin === location.origin && /^\/demo\/gametraq\/?$/.test(r.pathname); } catch (e) {}
+    if (fromHome && history.length > 1) history.back(); else location.href = '/demo/gametraq/#games';
+  }
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: play on without saving */ } },
@@ -338,6 +347,7 @@
     if (padEl) padEl.hidden = false;
     layout();
     G.start(diff, opts, saved ? saved.state : null);
+    rwa('game_played', G.id);
     Audio.layers(G.layers0 || 4); if (!G.noMusic) Audio.start();
     const p = profile(); p.played[G.id] = (p.played[G.id] || 0) + (saved ? 0 : 1);
     p.recent = [G.id, ...p.recent.filter(x => x !== G.id)].slice(0, 8); store.set('gt_profile', p);
@@ -438,6 +448,7 @@
     },
     boot(game) {
       G = game;
+      rwa('game_opened', G.id);
       const ci = CATALOG.findIndex(c => c.id === G.id);
       Audio.seed(ci >= 0 ? ci : [...G.id].reduce((h, ch) => h + ch.charCodeAt(0), 0)); // this game's song in the rotation
       document.title = (G.title.replace(/<[^>]+>/g, ' ') + ' — GameTraq');
@@ -456,7 +467,7 @@
       hud = el('div', 'hud'); root.appendChild(hud);
       music = el('button', 'mbtn' + (Audio.on ? '' : ' off'), '♪'); music.type = 'button'; music.setAttribute('aria-label', 'Music on or off'); root.appendChild(music);
       const back = el('button', 'bbtn', '←'); back.type = 'button'; back.setAttribute('aria-label', 'Back to GameTraq home'); root.appendChild(back);
-      back.addEventListener('click', e => { e.stopPropagation(); persist(); location.href = '/demo/gametraq'; });
+      back.addEventListener('click', e => { e.stopPropagation(); persist(); goHome(); });
       toastEl = el('div', 'toast'); toastEl.hidden = true; root.appendChild(toastEl);
       achEl = el('div', 'achp'); achEl.hidden = true; achEl.setAttribute('role', 'status'); root.appendChild(achEl);
       if (G.pad === 'steer' || G.pad === 'jump') {
@@ -479,7 +490,7 @@
       if (G.hudChip) { root.classList.add('has-hudchip'); startHudChip(); }
 
       ovStart.addEventListener('click', onStartClick);
-      ovPause.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'leave') { persist(); location.href = '/demo/gametraq'; } else unpause(); });
+      ovPause.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'leave') { persist(); goHome(); } else unpause(); });
       ovOver.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'again') begin(null); else { ovOver.hidden = true; buildStart(); } });
       // ♪ opens the sound panel: now playing (song name only, Various Artists) + music and effects volume
       const snd = el('div', 'sndp'); snd.hidden = true; root.appendChild(snd);

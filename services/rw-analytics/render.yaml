@@ -1,0 +1,25 @@
+# Render Blueprint for the rw-analytics collector (ramo-works-site issue #13).
+# Deploy from the repo serieschroniclestv-hub/ramo-works-site, root directory
+# services/rw-analytics — or from a repo containing these same files at its root.
+# The persistent disk is REQUIRED: without it every restart wipes the event store.
+# Disks need a paid instance (Starter is enough). RW_REPORT_KEY is sync:false —
+# Render prompts for the value at blueprint creation; it is never committed.
+services:
+  - type: web
+    name: rw-analytics
+    runtime: node
+    plan: starter
+    rootDir: services/rw-analytics
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATA_DIR
+        value: /data
+      - key: ALLOWED_ORIGINS
+        value: https://ramoworks.com
+      - key: RW_REPORT_KEY
+        sync: false
+    disk:
+      name: rw-analytics-data
+      mountPath: /data
+      sizeGB: 1

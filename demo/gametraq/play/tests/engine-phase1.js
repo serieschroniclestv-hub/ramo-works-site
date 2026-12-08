@@ -70,10 +70,10 @@ const wait = (p, ms) => p.waitForTimeout(ms);
     a = await au(); ok(g, 'music slider 0 + effects 0 = fully silent', !a.playing && !a.beat && a.music === 0 && a.sfx === 0);
     await page.$eval('#gtVm', e => { e.value = 25; e.dispatchEvent(new Event('input')); }); await page.$eval('#gtVs', e => { e.value = 80; e.dispatchEvent(new Event('input')); });
     await page.click('#gtSndX'); await wait(page, 300);
-    // leave mid-game, come back through the library's Recently Played
+    // leave mid-game, come back through Jump back in on the GameTraq home (the separate library page was folded into the home, #13)
     s = await st(); const kept = s.score; await page.evaluate(() => GT.pause()); await wait(page, 100);
-    await page.goto(base + 'index.html'); await wait(page, 500); await shot('0-library-recently-played');
-    const rp = await page.$('#recent a[href^="street-racer"]'); ok('library', 'Recently Played shows Street Racer with RESUME', !!rp && /RESUME/.test(await rp.innerText()));
+    await page.goto(base + '../'); await page.waitForSelector('#recent', { timeout: 8000 }).catch(() => {}); await wait(page, 300); await shot('0-library-recently-played');
+    const rp = await page.$('#recent a[href*="street-racer"]'); ok('library', 'Recently Played shows Street Racer with RESUME', !!rp && /RESUME/.test(await rp.innerText()));
     await rp.click(); await wait(page, 700); s = await st();
     await shot('1-street-racer-5-resumed-from-library');
     ok(g, 'Recently Played tap lands on the saved spot (paused, same score)', s.paused && s.score === kept, `score ${kept} → ${s.score}`);
@@ -145,7 +145,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   }
 
   { // rotation rule: a game opens on the song at its place in GT.CATALOG, wrapping around the 7-song playlist
-    await page.goto(base + 'index.html');
+    await page.goto(base + 'snake.html'); // any game page loads the engine (the old library page now hops to the home, #13)
     const want = await page.evaluate(() => { const on = GT.audio.TRACKS.filter(t => t.on), r = {}; ['street-racer', 'breakout', 'monument-skies'].forEach(id => r[id] = on[GT.CATALOG.findIndex(c => c.id === id) % on.length].title); return r; });
     ok('music', 'each game opens on its own song from the rotation (its place in the library)', Object.keys(want).every(k => want[k] === tracks[k]) && new Set(Object.values(tracks)).size === 3, JSON.stringify(tracks)); }
 

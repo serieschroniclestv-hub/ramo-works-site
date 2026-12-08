@@ -68,6 +68,23 @@
     box-shadow:0 30px 80px rgba(0,0,0,.65),0 4px 18px rgba(0,0,0,.5)}
   .slidenum{position:absolute;right:18px;bottom:12px;z-index:2;font-size:14.5px;
     font-weight:600;color:var(--muted);letter-spacing:.04em}
+  /* Audience controls (follow-along phones only, never the big screen) */
+  #audPanel{display:none;padding:14px 6vw 6px;background:rgba(6,14,28,.65);border-top:1px solid var(--line)}
+  #displayView.audmode #audPanel{display:block}
+  .audrow{display:flex;gap:10px;margin-bottom:10px}
+  .audrow input{flex:1;min-width:0;background:var(--navy);border:1px solid var(--line);color:#fff;
+    border-radius:12px;padding:12px;font-size:16px}
+  #btnHand.on{background:var(--orange);color:#1a1005;border-color:var(--orange)}
+  /* Presenter question queue */
+  .qbadge{display:none;background:var(--orange);color:#1a1005;border-radius:999px;
+    padding:1px 10px;font-size:14px;font-weight:800;margin-left:6px;vertical-align:2px}
+  .qhand{display:block;width:100%;text-align:left;background:#1d3a68;border:1px solid var(--orange);
+    color:#fff;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:700;margin:8px 0}
+  .qlist{list-style:none;margin:6px 0 0;padding:0}
+  .qlist li{display:flex;gap:10px;align-items:flex-start;background:var(--navy2);
+    border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+  .qlist .qtxt{flex:1;font-size:15.5px;line-height:1.45;color:var(--ink)}
+  .qlist .qtxt b{color:#fff}
   .kicker{color:var(--orange2);font-weight:800;letter-spacing:.16em;font-size:clamp(13px,2vw,18px);
     font-size:clamp(11px,1.9cqw,22px);
     text-transform:uppercase;margin:0 0 14px;margin-bottom:2.2cqh}
@@ -286,6 +303,17 @@
     <span class="slidenum" id="dCount"></span>
   </div>
   <div class="caption"><span class="who">LIVE</span><span id="dCaption">Waiting for the presenter to talk…</span></div>
+  <div id="audPanel">
+    <div class="audrow">
+      <input id="audName" placeholder="Your name (optional)" autocomplete="off">
+      <button class="btn ghost" id="btnHand">✋ Raise hand</button>
+    </div>
+    <div class="audrow">
+      <input id="audQ" placeholder="Ask a question…" autocomplete="off">
+      <button class="btn" id="btnAskQ">Send</button>
+    </div>
+    <p class="status" id="audQStatus"></p>
+  </div>
   <div class="dbar"><span>DeckTraq • Ramo Works · build HL4</span><span></span></div>
 </div>
 
@@ -300,6 +328,13 @@
       <button class="btn" id="btnConnect">Connect</button>
     </div>
     <p class="status" id="joinStatus" style="margin-top:10px"><span class="dot"></span>Not connected yet</p>
+  </div>
+
+  <div class="card" id="qCard">
+    <h2>Questions<span class="qbadge" id="qBadge">0</span></h2>
+    <div id="qHands"></div>
+    <ul class="qlist" id="qList"></ul>
+    <p class="status" id="qEmpty">No hands or questions yet. Your audience can raise a hand or send a question from their phones.</p>
   </div>
 
   <div class="card">
@@ -468,6 +503,7 @@ function handleHlMsg(msg){
 function onPresenterMsg(msg){
   if(msg.type==="hello" && viewMode==="display"){ $("waitBox").classList.add("hide"); dClient.publish(dTopic, JSON.stringify({from:"display", type:"ack"})); }
   if(msg.type==="welcome" && viewMode==="audience"){ $("waitBox").classList.add("hide"); }
+  if(msg.type==="handdown" && viewMode==="audience" && msg.id===audId && handUp){ handUp = false; syncHandBtn(); $("audQStatus").textContent = "The presenter lowered your hand."; }
   if(msg.type==="deck"){
     if(msg.mine){
       if(deckId !== msg.id){ deckId = msg.id; docs = {}; SLIDES = msg.titles.map(t=>({title:t, pending:true})); }
@@ -500,6 +536,7 @@ function openStage(mode){
   $("displayView").classList.add("on");
   $("waitBox").classList.remove("hide");
   $("waitBox").classList.toggle("aud", mode==="audience");
+  $("displayView").classList.toggle("audmode", mode==="audience");
   SLIDES = DEMO_SLIDES; deckId = null; docs = {}; cur = 0; hideDoc();
   window.scrollTo(0,0);
   renderSlide();
@@ -534,6 +571,11 @@ function startAudience(){
   $("dCaption").textContent = "Join with the room code to follow along.";
   setTimeout(()=> $("audCodeIn").focus(), 50);
 }
+const audId = "aud-" + Math.random().toString(36).slice(2,9);
+let handUp = false, audQSeq = 0;
+function audName(){ const v = $("audName").value.trim(); return v || "Guest"; }
+function audSend(obj){ if(dClient && viewMode==="audience" && dTopic){ obj.from = "audience"; try{ dClient.publish(dTopic, JSON.stringify(obj)); }catch(e){} } }
+function syncHandBtn(){ $("btnHand").textContent = handUp ? "✋ Hand up — tap to lower" : "✋ Raise hand"; $("btnHand").classList.toggle("on", handUp); }
 function joinAudience(codeArg){
   const code = (typeof codeArg==="string" ? codeArg : $("audCodeIn").value).trim();
   if(code.length!==4){ $("dStatus").textContent = "Type the 4-letter code first."; return; }
@@ -636,12 +678,38 @@ function goTo(n){
   send({type:"slide", n:cur});
   buildSlideList();
 }
+let qHands = new Map(), qItems = [];
+function renderQueue(){
+  const total = qHands.size + qItems.length, badge = $("qBadge");
+  badge.style.display = total ? "inline-block" : "none";
+  badge.textContent = total;
+  $("qEmpty").style.display = total ? "none" : "";
+  const hw = $("qHands"); hw.innerHTML = "";
+  qHands.forEach((h, id)=>{
+    const b = document.createElement("button");
+    b.className = "qhand"; b.dataset.hid = id;
+    b.textContent = "✋ " + h.name + " — hand up · tap to lower";
+    hw.appendChild(b);
+  });
+  const ul = $("qList"); ul.innerHTML = "";
+  qItems.forEach(q=>{
+    const li = document.createElement("li");
+    const span = document.createElement("span"); span.className = "qtxt";
+    const b = document.createElement("b"); b.textContent = q.name + ": ";
+    span.appendChild(b); span.appendChild(document.createTextNode(q.text));
+    const done = document.createElement("button");
+    done.className = "btn ghost"; done.dataset.qid = q.qid; done.textContent = "Done";
+    done.style.padding = "8px 14px"; done.style.fontSize = "14px";
+    li.appendChild(span); li.appendChild(done); ul.appendChild(li);
+  });
+}
 function connectScreen(){
   const code = $("codeIn").value.trim().toLowerCase();
   if(code.length!==4){ $("joinStatus").innerHTML='<span class="dot"></span>Type the 4-letter code first'; return; }
   if(typeof mqtt==="undefined"){ $("joinStatus").innerHTML='<span class="dot"></span>Connection service did not load — check your internet and reload this page'; return; }
   if(pClient) { try{pClient.end(true);}catch(e){} pClient=null; }
   pLinked = false;
+  qHands.clear(); qItems = []; renderQueue();
   $("btnConnect").disabled = true;
   $("joinStatus").classList.remove("ok");
   $("joinStatus").innerHTML='<span class="dot"></span>Connecting to your screen…';
@@ -669,6 +737,8 @@ function connectScreen(){
     let msg; try{ msg = JSON.parse(payload.toString()); }catch(e){ return; }
     if(!msg) return;
     if(msg.from==="audience" && msg.type==="hello" && pLinked){ send({type:"welcome"}); sendDeck(); return; }
+    if(msg.from==="audience" && msg.type==="hand"){ if(msg.id){ if(msg.up) qHands.set(msg.id, {name: msg.name || "Guest"}); else qHands.delete(msg.id); renderQueue(); } return; }
+    if(msg.from==="audience" && msg.type==="question"){ if(msg.text){ qItems.push({qid: msg.qid || ("q" + Date.now()), name: msg.name || "Guest", text: String(msg.text).slice(0, 300)}); renderQueue(); } return; }
     if(msg.from!=="display") return;
     if(msg.type==="ack" || msg.type==="ready") linked();
   });
@@ -806,6 +876,25 @@ $("btnAudJoinGo").onclick = ()=>{
   joinAudience(code);
 };
 $("btnAudJoin").onclick = joinAudience;
+$("btnHand").onclick = ()=>{
+  handUp = !handUp;
+  audSend({type:"hand", id:audId, name:audName(), up:handUp});
+  syncHandBtn();
+  $("audQStatus").textContent = handUp ? "Hand raised — the presenter can see it." : "Hand lowered.";
+};
+$("btnAskQ").onclick = ()=>{
+  const t = $("audQ").value.trim();
+  if(!t){ $("audQStatus").textContent = "Type a question first."; return; }
+  audSend({type:"question", qid:audId + "-" + (++audQSeq), name:audName(), text:t});
+  $("audQ").value = "";
+  $("audQStatus").textContent = "Question sent to the presenter.";
+};
+$("qCard").addEventListener("click", e=>{
+  const hb = e.target.closest("[data-hid]");
+  if(hb){ const id = hb.dataset.hid; qHands.delete(id); send({type:"handdown", id}); renderQueue(); return; }
+  const db = e.target.closest("[data-qid]");
+  if(db){ qItems = qItems.filter(q=>q.qid !== db.dataset.qid); renderQueue(); }
+});
 $("audCodeIn").addEventListener("input", e=>{ e.target.value = e.target.value.toUpperCase(); });
 $("btnDocClose").onclick = hideDoc;
 $("btnMyDeck").onclick = ()=>{ $("homeView").style.display="none"; $("myDeckView").classList.add("on"); window.scrollTo(0,0); window.MyDeck && window.MyDeck.open(); };
@@ -815,6 +904,7 @@ $("deckDemo").onclick = ()=> chooseDeck(false);
 $("deckMine").onclick = ()=> chooseDeck(true);
 $("btnDoc").onclick = ()=>{ if(docShown===cur) closeHandout(); else showHandout(cur); };
 function goHome(){
+  qHands.clear(); qItems = []; renderQueue();
   if(dClient){ try{dClient.end(true);}catch(e){} dClient=null; }
   if(pClient){ try{pClient.end(true);}catch(e){} pClient=null; pLinked=false; }
   if(listening){ listening=false; try{recog && recog.stop();}catch(e){} syncMicBtn(); }

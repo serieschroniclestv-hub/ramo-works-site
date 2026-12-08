@@ -88,6 +88,9 @@
   /* Presenter (phone) view */
   #presentView{display:none;max-width:640px;margin:0 auto;padding:20px 16px 40px}
   #presentView.on{display:block}
+  #audienceView{display:none;max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  #audienceView.on{display:block}
+  .mode .modebtn{display:inline-block;margin-top:14px;background:var(--orange);color:#1a1005;font-weight:800;border-radius:10px;padding:11px 18px;font-size:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
   .card h2{margin:0 0 8px;font-size:19px}
   .card p{color:var(--muted);margin:0;font-size:15px;line-height:1.5}
@@ -209,7 +212,8 @@
     <button class="mode" id="btnAudience">
       <span class="icon">👥</span>
       <p class="t">I'm in the audience</p>
-      <p class="d">Type the room code to follow along on your own phone — slides and handouts show up as the presenter talks.</p>
+      <p class="d">Tap Join with the room code and type the code showing on the big screen — slides and handouts follow along on your own phone as the presenter talks.</p>
+      <span class="modebtn">Join with the room code</span>
     </button>
   </div>
   <div class="how">
@@ -226,6 +230,20 @@
     DeckTraq demo by Ramo Works. This demo tracks anonymous usage (pages opened, buttons tapped) so we can make it better — never who you are.<br>
     Built by Ramo Works • Washington, DC
   </footer>
+</div>
+
+<!-- AUDIENCE JOIN -->
+<div id="audienceView">
+  <button class="btn ghost" id="btnBackAudience" style="margin:10px 14px 0">← Back</button>
+  <div class="card" style="margin-top:14px">
+    <h2>Join with the room code</h2>
+    <p style="margin-bottom:12px">Type the 4-letter code showing on the big screen. You follow along on this phone — joining never creates a new room.</p>
+    <div class="row">
+      <input class="codein" id="audJoinCode" maxlength="4" placeholder="CODE" autocomplete="off">
+      <button class="btn" id="btnAudJoinGo">Join</button>
+    </div>
+    <p class="status" id="audJoinStatus" style="margin-top:10px"></p>
+  </div>
 </div>
 
 <!-- DISPLAY -->
@@ -466,6 +484,7 @@ function openStage(mode){
   $("homeView").style.display="none";
   $("presentView").classList.remove("on");
   $("myDeckView").classList.remove("on");
+  $("audienceView").classList.remove("on");
   $("displayView").classList.add("on");
   $("waitBox").classList.remove("hide");
   $("waitBox").classList.toggle("aud", mode==="audience");
@@ -503,8 +522,8 @@ function startAudience(){
   $("dCaption").textContent = "Join with the room code to follow along.";
   setTimeout(()=> $("audCodeIn").focus(), 50);
 }
-function joinAudience(){
-  const code = $("audCodeIn").value.trim();
+function joinAudience(codeArg){
+  const code = (typeof codeArg==="string" ? codeArg : $("audCodeIn").value).trim();
   if(code.length!==4){ $("dStatus").textContent = "Type the 4-letter code first."; return; }
   $("dStatus").textContent = "Joining…";
   listen(code, ()=>{
@@ -756,7 +775,24 @@ function openPresenter(mine){
   chooseDeck(!!mine);
 }
 $("btnPresent").onclick = ()=> openPresenter(false);
-$("btnAudience").onclick = startAudience;
+$("btnAudience").onclick = ()=>{
+  $("homeView").style.display="none";
+  $("displayView").classList.remove("on");
+  $("presentView").classList.remove("on");
+  $("myDeckView").classList.remove("on");
+  $("audienceView").classList.add("on");
+  window.scrollTo(0,0);
+  setTimeout(()=> $("audJoinCode").focus(), 50);
+};
+$("btnBackAudience").onclick = goHome;
+$("audJoinCode").addEventListener("input", e=>{ e.target.value = e.target.value.toUpperCase(); });
+$("btnAudJoinGo").onclick = ()=>{
+  const code = $("audJoinCode").value.trim();
+  if(code.length!==4){ $("audJoinStatus").textContent = "Type the 4-letter code first."; return; }
+  startAudience();
+  $("audCodeIn").value = code;
+  joinAudience(code);
+};
 $("btnAudJoin").onclick = joinAudience;
 $("audCodeIn").addEventListener("input", e=>{ e.target.value = e.target.value.toUpperCase(); });
 $("btnDocClose").onclick = hideDoc;
@@ -773,6 +809,7 @@ function goHome(){
   $("displayView").classList.remove("on");
   $("presentView").classList.remove("on");
   $("myDeckView").classList.remove("on");
+  $("audienceView").classList.remove("on");
   $("homeView").style.display="";
   window.scrollTo(0,0);
 }

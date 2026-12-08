@@ -5,8 +5,11 @@
  * same calls can later point at a real server (Google Calendar free/busy,
  * WhatsApp Business alerts, the owner's own Stripe/Square) without a redesign.
  *
- * DEMO: availability is fixture data, requests live in this browser
- * (localStorage), and the WhatsApp alert is simulated. Nothing is sent.
+ * DEMO: availability is fixture data and requests also live in this browser
+ * (localStorage). EMAIL ALERTS ARE REAL: on submit, the request details are
+ * POSTed to FormSubmit, which emails them to iannick@gmail.com. FormSubmit
+ * requires a one-time activation click by the recipient from his own inbox
+ * before alerts flow. The WhatsApp alert is still simulated.
  */
 (function () {
   "use strict";
@@ -237,6 +240,7 @@
     if (auto) req.decidedAt = req.createdAt;
     st.requests.push(req);
     save();
+    emailAlert(req);
     return { ok: true, request: req, alert: whatsappAlert(req) };
   }
 
@@ -257,6 +261,27 @@
       if (order[a.status] !== order[b.status]) return order[a.status] - order[b.status];
       return b.createdAt < a.createdAt ? -1 : 1;
     });
+  }
+
+  // ---- email alert (REAL — via FormSubmit to the owner's inbox) ---------
+  // Fire-and-forget: a failed send must never break the booking flow.
+  // FormSubmit requires a one-time activation click by the recipient from
+  // his own inbox before alerts flow.
+  function emailAlert(r) {
+    try {
+      fetch("https://formsubmit.co/ajax/iannick@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: r.name,
+          _subject: "New RaCaL booking request \u2014 Iannick Torrez",
+          date: dayLong(r.date),
+          time: hourLabel(r.hour) + " " + PROFILE.rules.tzLabel,
+          about: r.about,
+          status: r.status
+        })
+      }).catch(function () { /* never break the booking flow */ });
+    } catch (e) { /* never break the booking flow */ }
   }
 
   // The WhatsApp message Jamal WOULD get (simulated — not sent).

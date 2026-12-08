@@ -54,16 +54,27 @@
   .how .callnote b{color:var(--orange)}
   footer{color:var(--muted);font-size:13px;text-align:center;padding:18px;line-height:1.6}
   /* Display (screen) view */
-  #displayView{display:none;min-height:100vh;flex-direction:column}
+  #displayView{display:none;min-height:100vh;min-height:100dvh;flex-direction:column;background:#07080a}
   #displayView.on{display:flex}
-  .stage{flex:1;display:flex;flex-direction:column;justify-content:center;
-    padding:5vh 6vw;position:relative}
+  /* The slide: a 16:9 frame centered on the dark backdrop, like a projector slide */
+  .stage{align-self:center;margin-top:auto;margin-bottom:auto;position:relative;
+    width:min(100%,calc((100vh - 200px)*16/9));width:min(100%,calc((100dvh - 200px)*16/9));
+    aspect-ratio:16/9;max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);
+    display:flex;flex-direction:column;justify-content:flex-start;
+    padding:7% 6.5% 6%;padding:7cqh 6.5cqw 6cqh;container-type:size;
+    background:linear-gradient(155deg,var(--navy2) 0%,var(--navy) 70%);
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.22);border-radius:6px;
+    box-shadow:0 30px 80px rgba(0,0,0,.65),0 4px 18px rgba(0,0,0,.5)}
+  .slidenum{position:absolute;right:18px;bottom:12px;z-index:2;font-size:14.5px;
+    font-weight:600;color:var(--muted);letter-spacing:.04em}
   .kicker{color:var(--orange2);font-weight:800;letter-spacing:.16em;font-size:clamp(13px,2vw,18px);
-    text-transform:uppercase;margin:0 0 14px}
-  .slide-title{font-size:clamp(38px,7.5vw,84px);line-height:1.04;font-weight:800;margin:0 0 20px}
-  .slide-body{font-size:clamp(19px,3vw,30px);line-height:1.5;color:#dbe5f5;max-width:900px;margin:0}
+    font-size:clamp(11px,1.9cqw,22px);
+    text-transform:uppercase;margin:0 0 14px;margin-bottom:2.2cqh}
+  .slide-title{font-size:clamp(38px,7.5vw,84px);font-size:clamp(26px,6.6cqw,110px);line-height:1.04;font-weight:800;margin:0 0 20px;margin-bottom:3cqh}
+  .slide-body{font-size:clamp(19px,3vw,30px);font-size:clamp(15px,2.9cqw,46px);line-height:1.5;color:#dbe5f5;max-width:92%;margin:0}
   .slide-points{margin:22px 0 0;padding:0;list-style:none}
-  .slide-points li{font-size:clamp(17px,2.4vw,24px);color:var(--muted);margin:8px 0;padding-left:26px;position:relative}
+  .slide-points li{font-size:clamp(17px,2.4vw,24px);font-size:clamp(13px,2.3cqw,36px);color:var(--muted);margin:8px 0;margin:1.4cqh 0;padding-left:26px;position:relative}
   .slide-points li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;
     border-radius:3px;background:var(--orange)}
   .slide-points.hl li{color:#0b1c33;font-weight:800;background:#ffd166;border-radius:8px;padding:6px 10px 6px 38px;box-shadow:0 0 22px rgba(255,209,102,.55)}
@@ -82,8 +93,8 @@
     padding:12px 6vw;color:var(--muted);font-size:14px}
   .waitbox{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;
     align-items:center;justify-content:center;background:rgba(6,14,28,.88);text-align:center;padding:20px}
-  .waitbox .code{font-size:64px;font-weight:800;letter-spacing:.18em;color:#fff}
-  .waitbox p{color:var(--muted);font-size:18px;margin:0;line-height:1.5}
+  .waitbox .code{font-size:64px;font-size:clamp(40px,8cqw,96px);font-weight:800;letter-spacing:.18em;color:#fff}
+  .waitbox p{color:var(--muted);font-size:18px;font-size:clamp(14px,2.2cqw,26px);margin:0;line-height:1.5}
   .waitbox.hide{display:none}
   /* Presenter (phone) view */
   #presentView{display:none;max-width:640px;margin:0 auto;padding:20px 16px 40px}
@@ -124,7 +135,7 @@
   .status .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#888;margin-right:6px;vertical-align:middle}
   .status.ok .dot{background:var(--good)}
   /* Image slides + handout overlay (screen + audience) */
-  .slide-img{display:none;position:absolute;inset:2vh 3vw;width:94vw;height:calc(100% - 4vh);object-fit:contain;border-radius:8px}
+  .slide-img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:6px}
   .stage.img .slide-img{display:block}
   .stage.img .kicker,.stage.img .slide-title,.stage.img .slide-body,.stage.img .slide-points{display:none}
   .slide-img.hl{box-shadow:0 0 0 6px #ffd166,0 0 40px #ffd166}
@@ -272,9 +283,10 @@
       </div>
       <p id="dStatus" style="font-size:15px">Connecting this screen…</p>
     </div>
+    <span class="slidenum" id="dCount"></span>
   </div>
   <div class="caption"><span class="who">LIVE</span><span id="dCaption">Waiting for the presenter to talk…</span></div>
-  <div class="dbar"><span>DeckTraq • Ramo Works · build HL4</span><span id="dCount"></span></div>
+  <div class="dbar"><span>DeckTraq • Ramo Works · build HL4</span><span></span></div>
 </div>
 
 <!-- PRESENTER -->

@@ -385,6 +385,7 @@ footer li{margin-bottom:6px}
           <form id="leadForm">
             <div class="field"><label for="lead-name">Your name</label><input id="lead-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jordan Smith" required /></div>
             <div class="field"><label for="lead-contact">Phone or email</label><input id="lead-contact" name="contact" type="text" autocomplete="tel" placeholder="Phone number or email" required /></div>
+            <div class="field"><label for="lead-note">A quick note for Shelia <span style="font-weight:400">(optional)</span></label><textarea id="lead-note" name="note" rows="3" placeholder="Anything you want her to know before she reaches out"></textarea></div>
             <button class="btn btn-primary" type="submit" style="width:100%">Sign me up</button>
             <p class="status" id="leadStatus" role="status" aria-live="polite"></p>
           </form>
@@ -517,8 +518,9 @@ footer li{margin-bottom:6px}
   document.getElementById('leadForm').addEventListener('submit', function(e){
     e.preventDefault();
     var name = document.getElementById('lead-name').value.trim();
+    var note = document.getElementById('lead-note').value.trim();
     var st = document.getElementById('leadStatus'); st.style.color='#b91c1c';
-    st.textContent = 'You\u2019re in, '+name.split(' ')[0]+'. Shelia\u2019s office will reach out. (Demo: nothing was sent.)';
+    st.textContent = 'You\u2019re in, '+name.split(' ')[0]+'. Shelia\u2019s office will reach out.'+(note?' Your note is saved with your signup.':'')+' (Demo: nothing was sent.)';
     e.target.reset();
   });
 

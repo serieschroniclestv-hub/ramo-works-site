@@ -3,7 +3,7 @@
   "game": "street-racer",
   "what": "music starts on the Play tap",
   "pass": true,
-  "note": "\"SnicketRock-Lemonity\" playing=true vol=0.25"
+  "note": "\"Looking at Me (Remix)\" playing=true vol=0.25"
  },
  {
   "game": "street-racer",
@@ -21,13 +21,13 @@
   "game": "street-racer",
   "what": "Bluetooth/USB controller d-pad steers (simulated Gamepad API)",
   "pass": true,
-  "note": "x 108 → 279"
+  "note": "x 103 → 268"
  },
  {
   "game": "street-racer",
   "what": "BEST readout clear of the ♪ button",
   "pass": true,
-  "note": "BEST right edge 336px, ♪ starts 346px"
+  "note": "BEST right edge 334px, ♪ starts 346px"
  },
  {
   "game": "street-racer",
@@ -63,7 +63,7 @@
   "game": "street-racer",
   "what": "KEEP PLAYING from the library card starts play + music",
   "pass": true,
-  "note": "\"SnicketRock-Lemonity\""
+  "note": "\"Looking at Me (Remix)\""
  },
  {
   "game": "street-racer",
@@ -81,7 +81,7 @@
   "game": "breakout",
   "what": "music starts on the Play tap",
   "pass": true,
-  "note": "\"FairyTales\""
+  "note": "\"Little Bit (Party Remix)\""
  },
  {
   "game": "breakout",
@@ -117,7 +117,7 @@
   "game": "monument-skies",
   "what": "music starts on the Play tap",
   "pass": true,
-  "note": "\"ADHDing\""
+  "note": "\"Ready / Stay for the Story\""
  },
  {
   "game": "monument-skies",
@@ -135,7 +135,7 @@
   "game": "monument-skies",
   "what": "saucers shot down for points",
   "pass": true,
-  "note": "score 90"
+  "note": "score 50"
  },
  {
   "game": "monument-skies",
@@ -153,7 +153,7 @@
   "game": "music",
   "what": "each game opens on its own song from the rotation (its place in the library)",
   "pass": true,
-  "note": "{\"street-racer\":\"SnicketRock-Lemonity\",\"breakout\":\"FairyTales\",\"monument-skies\":\"ADHDing\"}"
+  "note": "{\"street-racer\":\"Looking at Me (Remix)\",\"breakout\":\"Little Bit (Party Remix)\",\"monument-skies\":\"Ready / Stay for the Story\"}"
  },
  {
   "game": "tic-tac-dmv",

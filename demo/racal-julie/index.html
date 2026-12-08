@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b1730" />
+  <link rel="icon" type="image/webp" href="https://ramoworks.com/demo/racal-product/racal-logo.webp" />
+  <title>Julie Chan · Book Me — RaCaL by Ramo Works</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ramoworks.com/demo/racal/" />
+  <meta property="og:title" content="Julie Chan · Book Me — RaCaL by Ramo Works" />
+  <meta property="og:description" content="Pick a time that works. Julie confirms every request. Free to book — powered by RaCaL." />
+  <meta property="og:image" content="https://ramoworks.com/demo/racal/racal-card.png" />
+  <meta property="og:image" content="https://ramoworks.com/demo/racal-product/racal-logo.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Julie Chan · Book Me — RaCaL by Ramo Works" />
+  <meta name="twitter:description" content="Pick a time that works. Julie confirms every request. Free to book — powered by RaCaL." />
+  <meta name="twitter:image" content="https://ramoworks.com/demo/racal/racal-card.png" />
+
+  <style>
+    :root {
+      --bg: #0b1730;
+      --bg-2: #0f1e3d;
+      --card: #142749;
+      --card-2: #1a3058;
+      --line: #25406e;
+      --ink: #eef3ff;
+      --ink-2: #a9b8d6;
+      --ink-3: #7487ad;
+      --orange: #ff8a2a;
+      --orange-2: #ffa55a;
+      --green: #3ccf8e;
+      --red: #ff6b6b;
+      --wa: #25d366;
+      --r: 18px;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body { font-size: 17px; line-height: 1.45; min-height: 100vh; background: radial-gradient(120% 60% at 50% -10%, #1b3466 0%, var(--bg) 60%); }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    a { color: var(--orange-2); }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px 40px; }
+    .hidden { display: none !important; }
+
+    /* ---- slim collapsible Support strip ---- */
+    .support { position: sticky; top: 0; z-index: 20; background: rgba(8, 18, 38, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .support-bar { max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 8px; padding: 4px 16px; min-height: 34px; }
+    .support-toggle { display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 4px 0; font-size: 13px; color: var(--ink-2); letter-spacing: .02em; }
+    .support-toggle .chev { transition: transform .2s; font-size: 10px; }
+    .support[data-open="true"] .chev { transform: rotate(180deg); }
+    .mini-faces { display: flex; }
+    .mini-faces .face-ic { width: 18px; height: 18px; margin-right: -4px; border: 1.5px solid var(--bg); }
+    .support-agents { display: none; gap: 8px; margin-left: auto; }
+    .support[data-open="true"] .support-agents { display: flex; }
+    .agent-btn { display: flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 13px; }
+    .face-ic { width: 22px; height: 22px; border-radius: 50%; display: inline-block; flex: none; }
+    .face-ra { background: #4c7dff; }
+    .face-mo { background: #ff8a2a; }
+    .face-ic svg, .pop-face svg { width: 100%; height: 100%; display: block; }
+    .pop { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); width: min(360px, calc(100vw - 32px)); z-index: 30; background: var(--card-2); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: flex; gap: 12px; align-items: flex-start; box-shadow: 0 18px 40px rgba(0,0,0,.45); animation: popin .18s ease-out; }
+    @keyframes popin { from { opacity: 0; transform: translate(-50%, -6px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+    .pop-face { width: 52px; height: 52px; border-radius: 50%; flex: none; }
+    .pop-name { font-weight: 700; }
+    .pop-msg { color: var(--ink-2); font-size: 15px; margin-top: 2px; }
+    .pop-close { margin-left: auto; background: none; border: 0; color: var(--ink-3); font-size: 22px; line-height: 1; padding: 0 2px; }
+
+    .demo-label { text-align: center; font-size: 12px; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; padding: 14px 0 4px; }
+
+    /* ---- header (once) ---- */
+    .hero { text-align: center; padding: 10px 6px 4px; }
+    .brand-logo { display: block; width: 190px; max-width: 72%; margin: 2px auto 12px; border-radius: 14px; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .share-link { font-size: 15px; word-break: break-all; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0 10px; }
+    .avatar { width: 92px; height: 92px; border-radius: 50%; margin: 6px auto 12px; background: linear-gradient(145deg, #2b4f8f, #1a3058); border: 2px solid rgba(255,255,255,.12); display: grid; place-items: center; font-size: 32px; font-weight: 700; color: #dfe8ff; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; opacity: .92; }
+    .hero h1 { font-size: 28px; margin: 0; letter-spacing: -.01em; }
+    .headline { color: var(--ink-2); font-size: 15px; margin: 6px auto 0; max-width: 380px; }
+    .li-link { display: inline-block; margin-top: 8px; font-size: 15px; text-decoration: none; }
+    .li-link:hover { text-decoration: underline; }
+    .quote { margin: 14px auto 0; max-width: 380px; color: var(--ink); font-style: italic; font-size: 16px; opacity: .9; }
+    .socials { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+    .socials a { font-size: 13px; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; color: var(--ink-2); }
+    .owner-note { margin: 14px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15px; color: var(--ink-2); text-align: left; }
+
+    /* ---- view switch ---- */
+    .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 20px 0 16px; }
+    .seg button { border: 0; background: none; border-radius: 999px; padding: 10px 8px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+    .seg button[aria-selected="true"] { background: var(--card-2); color: var(--ink); box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+    .badge { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--orange); color: #1b0f02; font-size: 12px; font-weight: 800; line-height: 20px; margin-left: 4px; vertical-align: 1px; }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; margin-bottom: 14px; }
+    .card h2 { font-size: 19px; margin: 0 0 2px; }
+    .sub { color: var(--ink-2); font-size: 14px; margin: 0; }
+
+    /* ---- week ---- */
+    .week-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .wk-nav { display: flex; gap: 6px; }
+    .wk-nav button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-2); font-size: 18px; line-height: 1; }
+    .wk-nav button:disabled { opacity: .35; cursor: default; }
+    .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .day { border: 1px solid var(--line); background: var(--bg-2); border-radius: 14px; padding: 8px 2px 8px; text-align: center; min-height: 92px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .day .dw { font-size: 12px; color: var(--ink-2); font-weight: 600; }
+    .day .dn { font-size: 20px; font-weight: 700; }
+    .day .left { font-size: 11px; line-height: 1.2; color: var(--green); font-weight: 700; margin-top: auto; }
+    .day.is-open, .day.is-low { cursor: pointer; }
+    .day.is-open:hover, .day.is-low:hover { border-color: #3c5f9a; }
+    .day.is-low { border-color: rgba(255,138,42,.55); background: rgba(255,138,42,.08); }
+    .day.is-low .left { color: var(--orange-2); }
+    .day.is-off, .day.is-past, .day.is-full { opacity: .42; cursor: default; }
+    .day.is-off .left, .day.is-past .left, .day.is-full .left { color: var(--ink-3); font-weight: 600; }
+    .day.is-off { background: repeating-linear-gradient(135deg, var(--bg-2) 0 6px, #0d1a35 6px 12px); }
+    .day.sel { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(255,138,42,.35); opacity: 1; }
+    .day .today { font-size: 9px; color: var(--orange-2); font-weight: 800; letter-spacing: .05em; }
+    .open-cal { width: 100%; margin-top: 14px; border: 1px solid var(--line); background: var(--card-2); border-radius: 14px; padding: 13px; font-weight: 600; font-size: 16px; }
+
+    /* ---- times ---- */
+    .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .time { border: 1px solid var(--line); background: var(--bg-2); border-radius: 12px; padding: 12px 4px; font-size: 15px; font-weight: 600; }
+    .time[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #1b0f02; }
+
+    /* ---- form ---- */
+    label { display: block; font-size: 14px; font-weight: 600; color: var(--ink-2); margin: 14px 0 6px; }
+    input[type=text], textarea { width: 100%; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 17px; outline: none; }
+    input[type=text]:focus, textarea:focus { border-color: var(--orange); }
+    textarea { min-height: 96px; resize: vertical; }
+    ::placeholder { color: var(--ink-3); }
+    .picked { background: var(--bg-2); border-radius: 12px; padding: 10px 12px; font-size: 15px; margin-top: 4px; }
+    .picked b { color: var(--orange-2); }
+    .btn-orange { width: 100%; margin-top: 16px; border: 0; border-radius: 16px; padding: 17px; background: var(--orange); color: #1b0f02; font-size: 19px; font-weight: 800; letter-spacing: .01em; box-shadow: 0 10px 24px rgba(255,138,42,.28); }
+    .btn-orange:active { transform: translateY(1px); }
+    .err { color: var(--red); font-size: 14px; margin-top: 10px; min-height: 1em; }
+    .fine { font-size: 13px; color: var(--ink-3); margin-top: 10px; text-align: center; }
+
+    .done { text-align: center; }
+    .done .tick { width: 56px; height: 56px; border-radius: 50%; background: rgba(60,207,142,.15); color: var(--green); display: grid; place-items: center; margin: 4px auto 10px; font-size: 28px; }
+    .linkbtn { background: none; border: 0; color: var(--orange-2); font-weight: 600; font-size: 16px; padding: 8px; }
+
+    /* ---- host view ---- */
+    .tag-sim { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1b0f02; background: #ffd166; border-radius: 6px; padding: 2px 7px; }
+    .phone { margin: 14px auto 0; width: 260px; border-radius: 32px; background: #05080f; border: 2px solid #2a3654; padding: 10px; box-shadow: 0 20px 40px rgba(0,0,0,.45); }
+    .phone-screen { border-radius: 24px; background: linear-gradient(180deg, #121b2e, #0a1020); min-height: 230px; padding: 14px 10px; position: relative; }
+    .phone-time { text-align: center; font-size: 40px; font-weight: 300; color: #e8eefc; margin-top: 6px; }
+    .phone-date { text-align: center; font-size: 12px; color: #9aa8c7; margin-bottom: 14px; }
+    .wa { background: rgba(255,255,255,.1); border-radius: 16px; padding: 10px 11px; font-size: 13px; color: #eef3ff; }
+    .wa-head { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #c4cee6; margin-bottom: 5px; text-transform: uppercase; letter-spacing: .04em; }
+    .wa-ic { width: 18px; height: 18px; border-radius: 5px; background: var(--wa); display: grid; place-items: center; color: #fff; font-size: 11px; font-weight: 900; }
+    .wa p { margin: 0 0 3px; }
+    .wa p:first-child { font-weight: 700; }
+    .wa-empty { text-align: center; color: #9aa8c7; font-size: 13px; padding: 20px 6px; }
+
+    .connect { display: flex; gap: 12px; align-items: center; }
+    .gcal { width: 44px; height: 44px; border-radius: 12px; background: #fff; display: grid; place-items: center; flex: none; color: #1a73e8; font-weight: 800; font-size: 13px; }
+    .btn-ghost { margin-left: auto; border: 1px solid var(--line); background: var(--bg-2); border-radius: 12px; padding: 9px 12px; font-size: 14px; font-weight: 600; color: var(--ink-2); flex: none; }
+
+    .req { border: 1px solid var(--line); background: var(--bg-2); border-radius: 16px; padding: 14px; margin-top: 10px; }
+    .req-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .req-name { font-weight: 700; font-size: 17px; }
+    .req-when { font-size: 14px; color: var(--orange-2); font-weight: 600; white-space: nowrap; }
+    .req-about { margin: 6px 0 0; color: var(--ink); font-size: 15px; }
+    .req-about::before { content: "About: "; color: var(--ink-3); }
+    .req-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn-accept, .btn-decline { border-radius: 12px; padding: 12px; font-weight: 800; font-size: 16px; }
+    .btn-accept { background: var(--green); border: 0; color: #032014; }
+    .btn-decline { background: transparent; border: 1px solid #5a3a4a; color: #ffb3b3; }
+    .req-status { margin-top: 10px; font-size: 14px; font-weight: 700; }
+    .req-status.ok { color: var(--green); }
+    .req-status.no { color: var(--ink-3); }
+    .req.is-declined { opacity: .6; }
+    .sample { font-size: 11px; color: var(--ink-3); font-weight: 600; margin-left: 6px; }
+    .empty { color: var(--ink-3); font-size: 15px; margin-top: 10px; }
+
+    footer { text-align: center; color: var(--ink-3); font-size: 14px; padding: 24px 0 8px; }
+    footer b { color: var(--ink-2); }
+    .reset { background: none; border: 0; color: var(--ink-3); font-size: 12px; text-decoration: underline; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <!-- Slim collapsible Support strip -->
+  <div class="support" id="support" data-open="false">
+    <div class="support-bar">
+      <button class="support-toggle" id="supportToggle" aria-expanded="false" aria-controls="supportAgents">
+        <span class="mini-faces" aria-hidden="true"><span class="face-ic face-ra" data-face="ra"></span><span class="face-ic face-mo" data-face="mo"></span></span>
+        <span style="margin-left:6px">Support</span><span class="chev" aria-hidden="true">▼</span>
+      </button>
+      <div class="support-agents" id="supportAgents">
+        <button class="agent-btn" data-agent="ra"><span class="face-ic face-ra" data-face="ra"></span>RaSupport</button>
+        <button class="agent-btn" data-agent="mo"><span class="face-ic face-mo" data-face="mo"></span>MoSales</button>
+      </div>
+    </div>
+  </div>
+  <div class="pop hidden" id="pop" role="dialog" aria-live="polite">
+    <div class="pop-face" id="popFace"></div>
+    <div><div class="pop-name" id="popName"></div><div class="pop-msg" id="popMsg"></div></div>
+    <button class="pop-close" id="popClose" aria-label="Close">×</button>
+  </div>
+
+  <div class="wrap">
+    <div class="demo-label" id="demoLabel"></div>
+
+    <!-- Julie's header, once -->
+    <header class="hero">
+      <img class="brand-logo" src="/demo/racal-product/racal-logo.webp" alt="RaCaL by Ramo Works" />
+      <div class="avatar" id="avatar"></div>
+      <h1 id="ownerName"></h1>
+      <p class="headline" id="headline"></p>
+      <a class="li-link" id="liLink" target="_blank" rel="noopener">View LinkedIn profile →</a>
+      <p class="quote" id="quote"></p>
+      <div class="socials" id="socials"></div>
+      <div class="owner-note hidden" id="ownerNote"></div>
+    </header>
+
+
+    <!-- ================= VISITOR ================= -->
+    <section id="visitor">
+      <div class="card">
+        <div class="week-head">
+          <div><h2 id="weekTitle">This week</h2><p class="sub" id="weekSub"></p></div>
+          <div class="wk-nav">
+            <button id="prevWeek" aria-label="Previous week">‹</button>
+            <button id="nextWeek" aria-label="Next week">›</button>
+          </div>
+        </div>
+        <div class="days" id="days"></div>
+        <button class="open-cal" id="openCal">Open my calendar</button>
+      </div>
+
+      <div class="card hidden" id="timesCard">
+        <h2 id="timesTitle"></h2>
+        <p class="sub" id="timesSub"></p>
+        <div class="times" id="times"></div>
+      </div>
+
+      <div class="card hidden" id="formCard">
+        <h2>Introduce yourself</h2>
+        <div class="picked" id="picked"></div>
+        <form id="reqForm" novalidate>
+          <label for="vName">Your name</label>
+          <input type="text" id="vName" autocomplete="name" placeholder="First and last name" />
+          <label for="vAbout">What the meeting is about</label>
+          <textarea id="vAbout" placeholder="Briefly describe…"></textarea>
+          <button class="btn-orange" type="submit">Request this time</button>
+          <div class="err" id="formErr" role="alert"></div>
+          <p class="fine">Julie accepts or declines. Nothing is booked until she says yes.</p>
+        </form>
+      </div>
+
+      <div class="card done hidden" id="doneCard">
+        <div class="tick">✓</div>
+        <h2 id="doneTitle">Request sent</h2>
+        <p class="sub" id="doneSub"></p>
+        <button class="linkbtn" id="seeHost">See what Julie gets →</button><br />
+        <button class="linkbtn" id="bookAnother" style="color:var(--ink-2)">Request another time</button>
+      </div>
+    </section>
+
+    <footer>
+      <div><b>RaCaL</b> — Built by Ramo Works.</div>
+      <button class="reset" id="resetDemo">Reset demo data</button>
+    </footer>
+  </div>
+
+  <script src="racal-api.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var P = RaCaL.profile, A = RaCaL.api, F = RaCaL.fmt;
+    var $ = function (id) { return document.getElementById(id); };
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+
+    // ---- faces (tiny, drawn) ----
+    var FACE = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="17" r="2.6" fill="#0b1730"/><circle cx="26" cy="17" r="2.6" fill="#0b1730"/><path d="M12.5 25 Q20 31.5 27.5 25" stroke="#0b1730" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+    document.querySelectorAll("[data-face]").forEach(function (el) { el.innerHTML = FACE; });
+
+    // ---- Support strip ----
+    var support = $("support");
+    $("supportToggle").addEventListener("click", function () {
+      var open = support.dataset.open !== "true";
+      support.dataset.open = String(open);
+      this.setAttribute("aria-expanded", String(open));
+      if (!open) $("pop").classList.add("hidden");
+    });
+    var AGENTS = {
+      ra: { name: "RaSupport", cls: "face-ra", msg: "Hi! I'm RaSupport. Need help picking a time with " + P.owner.firstName + "? Tap a day, pick a time, and say what it's about." },
+      mo: { name: "MoSales", cls: "face-mo", msg: "Hey, I'm MoSales. Want a booking page like this for your own business? Ramo Works builds it with your name, your hours and your calendar." }
+    };
+    document.querySelectorAll("[data-agent]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var a = AGENTS[b.dataset.agent];
+        $("popFace").className = "pop-face " + a.cls;
+        $("popFace").innerHTML = FACE;
+        $("popName").textContent = a.name;
+        $("popMsg").textContent = a.msg;
+        $("pop").classList.remove("hidden");
+      });
+    });
+    $("popClose").addEventListener("click", function () { $("pop").classList.add("hidden"); });
+
+    // ---- Header from the profile block ----
+    $("demoLabel").textContent = P.demoLabel;
+    document.title = P.brand.name + " · Book with " + P.owner.name + " · Demo";
+    var av = $("avatar");
+    if (P.owner.photo) { av.innerHTML = '<img src="' + esc(P.owner.photo) + '" alt="' + esc(P.owner.name) + '" />'; } else { av.textContent = P.owner.name.split(' ').map(function (w) { return w.charAt(0); }).join(''); av.style.fontWeight = '700'; }
+    else av.textContent = P.owner.name.split(" ").map(function (w) { return w[0]; }).join("");
+    $("ownerName").textContent = P.owner.name;
+    $("headline").textContent = P.owner.headline;
+    $("liLink").href = P.owner.linkedin;
+    if (P.owner.quote) { $("quote").textContent = "“" + P.owner.quote + "”"; } else { $("quote").style.display = "none"; }
+    var SOC = { x: "X", instagram: "Instagram", facebook: "Facebook", youtube: "YouTube", tiktok: "TikTok" };
+    $("socials").innerHTML = Object.keys(SOC).filter(function (k) { return P.socials[k]; }).map(function (k) {
+      return '<a href="' + esc(P.socials[k]) + '" target="_blank" rel="noopener">' + SOC[k] + "</a>";
+    }).join("");
+    if (P.owner.visitorNote) { $("ownerNote").textContent = P.owner.visitorNote; $("ownerNote").classList.remove("hidden"); }
+
+    // ---- visitor: week ----
+    var baseWeek = A.firstOpenWeekStart();
+    var weekOffset = 0, selDate = null, selHour = null, lastAlert = null;
+
+    function weekStart() { return F.iso(F.addDays(F.fromIso(baseWeek), 7 * weekOffset)); }
+
+    function renderWeek() {
+      var days = A.getWeek(weekStart());
+      var first = days[0], last = days[6];
+      $("weekTitle").textContent = weekOffset === 0 ? "Pick a day" : "Week of " + first.month + " " + first.dayNum;
+      $("weekSub").textContent = first.month + " " + first.dayNum + " – " + last.month + " " + last.dayNum + " · times in " + P.rules.tzLabel;
+      $("prevWeek").disabled = weekOffset <= 0;
+      $("nextWeek").disabled = weekOffset >= 3;
+      $("days").innerHTML = days.map(function (d) {
+        var n = d.slots.length, txt;
+        if (d.status === "off") txt = "Off";
+        else if (d.status === "past") txt = "Past";
+        else if (d.status === "full") txt = "Full";
+        else if (d.status === "low") txt = "Only " + n + " " + (n === 1 ? "slot" : "slots") + " left";
+        else txt = n + " left";
+        var can = d.status === "open" || d.status === "low";
+        return '<div class="day is-' + d.status + (d.date === selDate ? " sel" : "") + '"' +
+          (can ? ' role="button" tabindex="0" data-date="' + d.date + '" aria-label="' + F.dayLong(d.date) + ", " + txt + '"' : ' aria-disabled="true" aria-label="' + F.dayLong(d.date) + ", " + txt + '"') + ">" +
+          '<span class="dw">' + d.dow + "</span>" +
+          '<span class="dn">' + d.dayNum + "</span>" +
+          (d.isToday ? '<span class="today">TODAY</span>' : "") +
+          '<span class="left">' + txt + "</span></div>";
+      }).join("");
+      $("days").querySelectorAll("[data-date]").forEach(function (el) {
+        el.addEventListener("click", function () { pickDay(el.dataset.date); });
+        el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickDay(el.dataset.date); } });
+      });
+    }
+    $("prevWeek").addEventListener("click", function () { if (weekOffset > 0) { weekOffset--; renderWeek(); } });
+    $("nextWeek").addEventListener("click", function () { if (weekOffset < 3) { weekOffset++; renderWeek(); } });
+
+    $("openCal").addEventListener("click", function () {
+      for (var w = weekOffset; w <= 3; w++) {
+        var days = A.getWeek(F.iso(F.addDays(F.fromIso(baseWeek), 7 * w)));
+        var d = days.filter(function (x) { return x.slots.length; })[0];
+        if (d) { weekOffset = w; pickDay(d.date); return; }
+      }
+    });
+
+    function pickDay(date) {
+      selDate = date; selHour = null;
+      renderWeek();
+      var slots = A.openHours(date);
+      $("timesTitle").textContent = F.dayLong(date);
+      $("timesSub").textContent = slots.length + (slots.length === 1 ? " time" : " times") + " available · " + P.rules.tzLabel;
+      $("times").innerHTML = slots.map(function (h) {
+        return '<button class="time" aria-pressed="false" data-hour="' + h + '">' + F.hourLabel(h) + "</button>";
+      }).join("");
+      $("times").querySelectorAll("[data-hour]").forEach(function (b) {
+        b.addEventListener("click", function () { pickTime(+b.dataset.hour); });
+      });
+      $("timesCard").classList.remove("hidden");
+      $("formCard").classList.add("hidden");
+      $("doneCard").classList.add("hidden");
+      $("timesCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function pickTime(h) {
+      selHour = h;
+      $("times").querySelectorAll("[data-hour]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.hour === h)); });
+      $("picked").innerHTML = "You're asking for <b>" + esc(F.dayLong(selDate)) + " at " + F.hourLabel(h) + " " + P.rules.tzLabel + "</b> with " + esc(P.owner.firstName) + ".";
+      $("formErr").textContent = "";
+      $("formCard").classList.remove("hidden");
+      $("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    $("reqForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var res = A.requestSlot({ date: selDate, hour: selHour, name: $("vName").value, about: $("vAbout").value });
+      if (!res.ok) { $("formErr").textContent = res.error; return; }
+      lastAlert = res.request.id;
+      if (A.getMode && A.getMode() === "auto") {
+        $("doneTitle").textContent = "You're booked";
+        $("doneSub").textContent = F.dayLong(selDate) + " at " + F.hourLabel(selHour) + " " + P.rules.tzLabel + " is on " + P.owner.firstName + "'s calendar and yours (simulated in this demo).";
+      } else {
+        $("doneTitle").textContent = "Request sent";
+        $("doneSub").textContent = P.owner.firstName + " will accept or decline " + F.dayLong(selDate) + " at " + F.hourLabel(selHour) + " " + P.rules.tzLabel + ". You'll hear back either way.";
+      }
+      $("vName").value = ""; $("vAbout").value = "";
+      $("timesCard").classList.add("hidden");
+      $("formCard").classList.add("hidden");
+      $("doneCard").classList.remove("hidden");
+      selDate = null; selHour = null;
+      renderWeek(); updateBadge();
+      $("doneCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    $("seeHost").addEventListener("click", function () { window.location.href = "host/"; });
+    $("bookAnother").addEventListener("click", function () { $("doneCard").classList.add("hidden"); });
+
+    // ---- host ----
+    function updateBadge() {
+      var b = $("pendingBadge"); if (!b) return;
+      var n = A.listRequests().filter(function (r) { return r.status === "pending"; }).length;
+      b.textContent = n;
+      b.classList.toggle("hidden", n === 0);
+    }
+
+    function renderHost() {
+      var now = new Date();
+      $("phoneTime").textContent = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: P.rules.timezone }).replace(/\s?[AP]M$/i, "");
+      $("phoneDate").textContent = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: P.rules.timezone });
+      var reqs = A.listRequests();
+      var pending = reqs.filter(function (r) { return r.status === "pending"; });
+      var focus = pending.filter(function (r) { return r.id === lastAlert; })[0] ||
+        pending.slice().sort(function (a, b) { return a.createdAt < b.createdAt ? 1 : -1; })[0];
+      if (focus) {
+        var al = A.whatsappAlert(focus);
+        $("waSlot").innerHTML = '<div class="wa"><div class="wa-head"><span class="wa-ic">✆</span>WhatsApp · now</div>' +
+          al.lines.map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + "</div>";
+      } else {
+        $("waSlot").innerHTML = '<div class="wa-empty">No new requests.</div>';
+      }
+
+      $("reqList").innerHTML = reqs.length ? reqs.map(function (r) {
+        var when = F.dayShort(r.date) + " · " + F.hourLabel(r.hour);
+        var foot;
+        if (r.status === "pending") foot = '<div class="req-actions"><button class="btn-accept" data-act="accepted" data-id="' + r.id + '">Accept</button><button class="btn-decline" data-act="declined" data-id="' + r.id + '">Decline</button></div>';
+        else if (r.status === "accepted") foot = '<div class="req-status ok">✓ Confirmed — on your calendar. Confirmation sent to both of you (simulated in demo).</div>';
+        else foot = '<div class="req-status no">Declined — slot freed. A polite no was sent (simulated in demo).</div>';
+        return '<div class="req is-' + r.status + '"><div class="req-top"><span class="req-name">' + esc(r.name) +
+          (r.sample ? '<span class="sample">sample</span>' : "") + '</span><span class="req-when">' + esc(when) + "</span></div>" +
+          '<p class="req-about">' + esc(r.about) + "</p>" + foot + "</div>";
+      }).join("") : '<p class="empty">No requests yet.</p>';
+
+      $("reqList").querySelectorAll("[data-act]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          A.decide(b.dataset.id, b.dataset.act);
+          if (lastAlert === b.dataset.id) lastAlert = null;
+          renderHost(); updateBadge();
+        });
+      });
+    }
+
+    $("resetDemo").addEventListener("click", function () {
+      A.resetDemo(); lastAlert = null; selDate = null; selHour = null; weekOffset = 0;
+      baseWeek = A.firstOpenWeekStart();
+      ["timesCard", "formCard", "doneCard"].forEach(function (id) { $(id).classList.add("hidden"); });
+      updateBadge();
+      renderWeek();
+    });
+
+    updateBadge();
+    renderWeek();
+  })();
+  </script>
+</body>
+</html>

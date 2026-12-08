@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Who opened what — Ramo Works report</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14171d;--card:#1d222b;--line:#2c3440;--red:#d21f3c;--gold:#c98a00;--green:#1f7a4a;--txt:#f3f4f6;--dim:#a7afbb}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--txt);font:17px/1.45 Inter,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top) + 18px) 16px 40px}
+h1{font:900 34px/1.05 Archivo,sans-serif;margin:4px 0 6px}h2{font:900 22px Archivo,sans-serif;margin:26px 0 10px}h3{margin:0 0 6px;font-size:19px}
+.k{font:800 12px Inter;letter-spacing:.18em;color:var(--gold)}.dim{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font:900 30px Archivo,sans-serif}.stat span{color:var(--dim);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:16px}td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;font-weight:800}
+.tag{display:inline-block;font:800 12px Inter;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:#333;margin-left:6px}
+.tag.test{background:var(--gold);color:#1a1200}.tag.none{background:#3a3f48}
+label{display:block;font-weight:800;margin:10px 0 4px}input{width:100%;font:17px Inter;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1217;color:var(--txt)}
+button{font:800 17px Inter;padding:13px 18px;border-radius:12px;border:0;background:var(--red);color:#fff;margin-top:12px;width:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{width:auto;margin:0;background:#2a303a}.tabs button[aria-pressed=true]{background:var(--red)}
+.err{color:#ffb3b3}.bar{height:8px;border-radius:4px;background:var(--red);margin-top:4px}
+</style></head><body><main>
+<div class="k">RAMO WORKS · PRIVATE REPORT</div>
+<h1>Who opened what</h1>
+<p class="dim">Opens, taps, games and time, per link tag (the <b>?ref=</b> on the link you sent). Behavior only. No names are collected.</p>
+<form class="card" id="cfg"><label for="u">Collector address</label><input id="u" placeholder="https://… (the analytics collector)" autocomplete="off">
+<label for="k">Report key</label><input id="k" type="password" autocomplete="off" placeholder="Saved on this phone only"><button>Show my report</button><p class="err" id="err" role="alert"></p></form>
+<div id="out"></div>
+</main><script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, LS={get:function(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var qp=new URLSearchParams(location.search); $('u').value=qp.get('collector')||LS.get('rwr_u'); $('k').value=LS.get('rwr_k');
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var isTest=function(t){return /^(claude-test|test|qa|demo)/.test(t)};
+  var mins=function(s){return s<60?s+' sec':Math.round(s/60)+' min'};
+  var when=function(t){var d=new Date(t);return d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'};
+  var NAMES={gametraq:'GameTraq',racal:'RaCaL'}, data=null, cur=null;
+  function tagChip(t){return t==='(no tag)'?'<span class="tag none">NO TAG</span>':'<b>'+esc(t)+'</b>'+(isTest(t)?'<span class="tag test">TEST DATA</span>':'')}
+  function rows(list,fmt){return '<table>'+list.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+(fmt?fmt(r[1]):r[1])+'</td></tr>'}).join('')+'</table>'}
+  function render(){
+    var P=data.products, keys=Object.keys(P); if(!keys.length){$('out').innerHTML='<div class="card"><h3>No visits yet.</h3><p class="dim">Nobody has opened a tracked page since the collector started.</p></div>';return}
+    if(!cur||!P[cur])cur=keys[0]; var s=P[cur];
+    var h='<div class="tabs">'+keys.map(function(k){return '<button type="button" data-p="'+k+'" aria-pressed="'+(k===cur)+'">'+(NAMES[k]||esc(k))+'</button>'}).join('')+'</div>';
+    var anyTest=Object.keys(s.refs).some(isTest);
+    if(anyTest)h+='<p class="card"><span class="tag test">TEST DATA</span> Rows marked TEST DATA are our own test visits, not real people.</p>';
+    h+='<div class="stats" style="margin-top:12px"><div class="stat"><b>'+s.sessions+'</b><span>visits</span></div><div class="stat"><b>'+s.pageviews+'</b><span>pages opened</span></div><div class="stat"><b>'+s.clicks+'</b><span>taps</span></div><div class="stat"><b>'+mins(s.seconds)+'</b><span>time spent</span></div></div>';
+    h+='<h2>Who got on it</h2>';
+    Object.entries(s.refs).sort(function(a,b){return b[1].last<a[1].last?-1:1}).forEach(function(e){var t=e[0],r=e[1];
+      h+='<div class="card"><h3>'+tagChip(t)+'</h3><p class="dim">'+r.sessions+' visit'+(r.sessions===1?'':'s')+' · first '+when(r.first)+' · last '+when(r.last)+'</p><p>'+r.pageviews+' page'+(r.pageviews===1?'':'s')+' · '+r.clicks+' tap'+(r.clicks===1?'':'s')+' · '+mins(r.seconds)+'</p>';
+      var g=Object.entries(r.games); if(g.length)h+='<p><b>Games:</b> '+g.map(function(x){return esc(x[0])+' (opened '+x[1].opened+', played '+x[1].played+')'}).join(', ')+'</p>';
+      if(r.clicksOn.length)h+='<p class="dim"><b>Tapped most:</b> '+r.clicksOn.map(function(x){return esc(x[0])+' ×'+x[1]}).join(' · ')+'</p>';
+      h+='</div>'});
+    var gm=Object.entries(s.games).sort(function(a,b){return b[1].opened-a[1].opened});
+    if(gm.length)h+='<h2>Games opened vs played</h2><div class="card">'+rows(gm.map(function(x){return[x[0],x[1].opened+' opened · '+x[1].played+' played']}))+'</div>';
+    var f=s.funnel; if(cur==='racal'||f.day_picked||f.request_submitted)h+='<h2>Booking steps</h2><div class="card">'+rows([['Booking page opened',f.pageviews],['Day picked',f.day_picked],['Time picked',f.time_picked],['Request sent',f.request_submitted],['Host accepted',f.request_accepted],['Host declined',f.request_declined]])+'</div>';
+    if(s.topClicks.length){var mx=s.topClicks[0][1];h+='<h2>What got tapped most</h2><div class="card"><table>'+s.topClicks.map(function(x){return '<tr><td>'+esc(x[0])+'<div class="bar" style="width:'+Math.max(4,x[1]/mx*100)+'%"></div></td><td>'+x[1]+'</td></tr>'}).join('')+'</table></div>'}
+    h+='<h2>Visits by day</h2><div class="card">'+rows(Object.entries(s.byDay).sort().reverse())+'</div>';
+    h+='<h2>Pages</h2><div class="card">'+rows(s.byPage)+'</div><p class="dim">Updated '+when(data.generated)+' · '+data.events+' events stored.</p>';
+    $('out').innerHTML=h; [].forEach.call(document.querySelectorAll('[data-p]'),function(b){b.onclick=function(){cur=b.dataset.p;render()}});
+  }
+  function load(){var u=$('u').value.trim().replace(/\/$/,''),k=$('k').value; $('err').textContent=''; if(!u||!k){$('err').textContent='Add the collector address and your report key.';return}
+    LS.set('rwr_u',u);LS.set('rwr_k',k);
+    fetch(u+'/report.json',{headers:{'x-report-key':k}}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('Error '+r.status));return j})})
+      .then(function(j){data=j;render()}).catch(function(e){$('err').textContent='Could not load the report: '+e.message})}
+  $('cfg').addEventListener('submit',function(e){e.preventDefault();load()});
+  if($('u').value&&$('k').value)load();
+})();
+</script></body></html>

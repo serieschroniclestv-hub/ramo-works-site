@@ -17,7 +17,7 @@
   // ---- The ONE profile block (white-label by swapping this) -------------
   var PROFILE = {
     slug: "iannick",
-    demoLabel: "Ramo Works Customer Demo — Iannick Torrez",
+    demoLabel: "RaCaL by Ramo Works",
     brand: { name: "RaCaL", say: "Ray Cal", builtBy: "Ramo Works" },
     owner: {
       name: "Iannick Torrez",

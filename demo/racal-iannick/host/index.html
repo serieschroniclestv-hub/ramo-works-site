@@ -7,16 +7,15 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0b1730" />
   <link rel="icon" type="image/webp" href="https://ramoworks.com/demo/racal-product/racal-logo.webp" />
-  <title>RaCaL · Iannick's view · Demo</title>
+  <title>RaCaL · Iannick's Host Page</title>
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ramoworks.com/demo/racal-iannick/" />
-  <meta property="og:title" content="Book time with Iannick Torrez — RaCaL by Ramo Works" />
-  <meta property="og:description" content="Pick a time that works. Iannick confirms every request. Free to book — powered by RaCaL." />
+  <meta property="og:url" content="https://ramoworks.com/demo/racal-iannick/host/" />
+  <meta property="og:title" content="Iannick Torrez — My RaCaL Host Page" />
+  <meta property="og:description" content="See your booking requests, set your availability, and share your booking link. RaCaL by Ramo Works." />
   <meta property="og:image" content="https://ramoworks.com/demo/racal/racal-card.png" />
-  <meta property="og:image" content="https://ramoworks.com/demo/racal-product/racal-logo.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Book time with Iannick Torrez — RaCaL by Ramo Works" />
-  <meta name="twitter:description" content="Pick a time that works. Iannick confirms every request. Free to book — powered by RaCaL." />
+  <meta name="twitter:title" content="Iannick Torrez — My RaCaL Host Page" />
+  <meta name="twitter:description" content="See your booking requests, set your availability, and share your booking link. RaCaL by Ramo Works." />
   <meta name="twitter:image" content="https://ramoworks.com/demo/racal/racal-card.png" />
 
   <style>
@@ -241,9 +240,9 @@
         <div id="reqList"></div>
       </div>
       <div class="card">
-        <span class="tag-sim">Demo simulation</span>
+        <span class="tag-sim">Simulation</span>
         <h2 style="margin-top:8px">Iannick's phone — WhatsApp alert</h2>
-        <p class="sub">This is the alert Iannick <b>would</b> get. The real WhatsApp send is not wired yet — it waits on WhatsApp Business verification. Nothing is sent from this demo.</p>
+        <p class="sub">This is the alert Iannick <b>would</b> get. The real WhatsApp send is not wired yet — it waits on WhatsApp Business verification. Nothing is sent from this page.</p>
         <div class="phone" aria-label="Simulated phone lock screen">
           <div class="phone-screen">
             <div class="phone-time" id="phoneTime"></div>
@@ -258,7 +257,7 @@
           <div class="gcal" aria-hidden="true">31</div>
           <div>
             <h2 style="font-size:17px">Google Calendar</h2>
-            <p class="sub">Not connected. Iannick connects his own calendar himself. Until then, open times come from demo data.</p>
+            <p class="sub">Not connected. Iannick connects his own calendar himself. Until then, open times come from the availability set on this page.</p>
           </div>
         </div>
         <button class="btn-ghost" style="width:100%;margin-top:12px" disabled title="Iannick connects this himself later">Connect Google Calendar — coming next</button>
@@ -268,7 +267,7 @@
 
     <footer>
       <div><b>RaCaL</b> — Built by Ramo Works.</div>
-      <button class="reset" id="resetDemo">Reset demo data</button>
+      <button class="reset" id="resetDemo">Reset data</button>
     </footer>
   </div>
 
@@ -310,7 +309,7 @@
 
     // ---- Header from the profile block ----
     $("demoLabel").textContent = P.demoLabel;
-    document.title = P.brand.name + " · Book with " + P.owner.name + " · Demo";
+    document.title = P.brand.name + " · " + P.owner.firstName + "'s Host Page";
     var av = $("avatar");
     if (P.owner.photo) av.innerHTML = '<img src="' + esc(P.owner.photo) + '" alt="' + esc(P.owner.name) + '" />';
     else av.textContent = P.owner.name.split(" ").map(function (w) { return w[0]; }).join("");
@@ -353,8 +352,8 @@
         var when = F.dayShort(r.date) + " · " + F.hourLabel(r.hour);
         var foot;
         if (r.status === "pending") foot = '<div class="req-actions"><button class="btn-accept" data-act="accepted" data-id="' + r.id + '">Accept</button><button class="btn-decline" data-act="declined" data-id="' + r.id + '">Decline</button></div>';
-        else if (r.status === "accepted") foot = '<div class="req-status ok">✓ Confirmed — on your calendar. Confirmation sent to both of you (simulated in demo).</div>';
-        else foot = '<div class="req-status no">Declined — slot freed. A polite no was sent (simulated in demo).</div>';
+        else if (r.status === "accepted") foot = '<div class="req-status ok">✓ Confirmed — on your calendar. Confirmation sent to both of you (simulated).</div>';
+        else foot = '<div class="req-status no">Declined — slot freed. A polite no was sent (simulated).</div>';
         return '<div class="req is-' + r.status + '"><div class="req-top"><span class="req-name">' + esc(r.name) +
           (r.sample ? '<span class="sample">sample</span>' : "") + '</span><span class="req-when">' + esc(when) + "</span></div>" +
           '<p class="req-about">' + esc(r.about) + "</p>" +

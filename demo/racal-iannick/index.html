@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0b1730" />
   <link rel="icon" type="image/webp" href="https://ramoworks.com/demo/racal-product/racal-logo.webp" />
-  <title>RaCaL · Book with Jamal Ahmed · Demo</title>
+  <title>Book time with Iannick Torrez — RaCaL by Ramo Works</title>
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ramoworks.com/demo/racal-iannick/" />
   <meta property="og:title" content="Book time with Iannick Torrez — RaCaL by Ramo Works" />
@@ -307,7 +307,7 @@
 
     // ---- Header from the profile block ----
     $("demoLabel").textContent = P.demoLabel;
-    document.title = P.brand.name + " · Book with " + P.owner.name + " · Demo";
+    document.title = P.brand.name + " · Book with " + P.owner.name;
     var av = $("avatar");
     if (P.owner.photo) av.innerHTML = '<img src="' + esc(P.owner.photo) + '" alt="' + esc(P.owner.name) + '" />';
     else av.textContent = P.owner.name.split(" ").map(function (w) { return w[0]; }).join("");

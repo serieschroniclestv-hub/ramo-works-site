@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kristen's Vintage — Plus-Size Vintage Jewelry &amp; Clothing</title>
+<meta name="description" content="Kristen's Vintage: hand-picked plus-size vintage jewelry and clothing, sold from Kristen Jackson's home garage shop. One of a kind pieces in sizes 1X–3X and 18–26.">
+<meta property="og:title" content="Kristen's Vintage — Plus-Size Vintage Jewelry & Clothing">
+<meta property="og:description" content="Hand-picked plus-size vintage jewelry and clothing from Kristen Jackson's garage shop. Every piece is one of a kind — when it's gone, it's gone.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&h=630&fit=crop&q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --lilac:#7c5cbf; --lilac-dark:#5b3fa8; --lilac-soft:#efe9fb; --lilac-pale:#f7f3fd;
+  --blue:#5b8dd9; --blue-soft:#e8f0fc; --blue-dark:#3a66a8;
+  --ink:#2e2440; --muted:#6f6486; --line:#e3dcf2;
+  --bg:#fffdf9; --card:#ffffff; --gold:#c1922a;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+a{color:var(--lilac-dark)}
+.demo-bar{background:linear-gradient(90deg,var(--lilac-dark),var(--blue-dark));color:#f3efff;text-align:center;font-size:14.5px;padding:9px 14px;letter-spacing:.02em}
+/* support strip */
+.support-strip{background:#fff;border-bottom:1px solid var(--line)}
+.support-in{max-width:1120px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.support-label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.face-btn{display:inline-flex;align-items:center;gap:9px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:15.5px;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
+.face-btn .face{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.face.ray{background:var(--lilac)} .face.mo{background:var(--blue)}
+.support-panel{display:none;max-width:1120px;margin:0 auto;padding:0 18px 14px}
+.support-panel.open{display:block}
+.support-card{display:flex;gap:14px;background:var(--lilac-pale);border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:relative}
+.support-face{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+.support-face.ray{background:var(--lilac)} .support-face.mo{background:var(--blue)}
+.support-card h3{margin:0 0 4px;font-size:18px}
+.support-card p{margin:0 0 10px;color:var(--muted)}
+.support-ask{display:flex;gap:8px;flex-wrap:wrap}
+.support-ask button{background:#fff;border:1.5px solid var(--lilac);color:var(--lilac-dark);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:40px}
+.support-answer{display:none;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.support-close{position:absolute;top:10px;right:10px;background:transparent;border:0;font-size:18px;cursor:pointer;color:var(--muted);width:36px;height:36px}
+/* header */
+.site-head{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.head-in{display:flex;align-items:center;gap:14px;padding:12px 18px}
+.brand b{display:block;font-size:22px;color:var(--lilac-dark);letter-spacing:.01em}
+.brand span{display:block;font-size:13.5px;color:var(--muted)}
+.spacer{flex:1}
+.head-icons{display:flex;gap:6px;align-items:center}
+.icon-btn{background:transparent;border:0;font-size:21px;cursor:pointer;width:44px;height:44px;border-radius:50%}
+.icon-btn:hover{background:var(--lilac-soft)}
+/* search + chips */
+.shop-tools{background:linear-gradient(180deg,var(--lilac-pale),#fff);border-bottom:1px solid var(--line);padding:22px 0 16px}
+.shop-tools h1{font-size:30px;margin:0 0 6px;color:var(--ink)}
+.shop-tools h1 em{color:var(--lilac);font-style:normal}
+.shop-tools .lede{color:var(--muted);margin:0 0 16px;max-width:640px}
+.search-row{display:flex;gap:10px;max-width:640px}
+.search-row input{flex:1;font-size:17px;padding:13px 16px;border:2px solid var(--lilac);border-radius:999px;background:#fff;color:var(--ink)}
+.search-row button{background:var(--lilac);color:#fff;border:0;border-radius:999px;padding:0 24px;font-size:16px;font-weight:700;cursor:pointer;min-height:50px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;font-size:15.5px;font-weight:600;cursor:pointer;min-height:44px}
+.chip.active{background:var(--lilac);border-color:var(--lilac);color:#fff}
+.chip:hover{border-color:var(--lilac)}
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding:26px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 8px 24px rgba(124,92,191,.14)}
+.card .photo{position:relative;aspect-ratio:1/1;background:var(--blue-soft)}
+.card .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:10px;bottom:10px;background:rgba(46,36,64,.88);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tag.new{background:var(--blue)}
+.heart{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:19px;cursor:pointer;display:grid;place-items:center;color:#b9aed6;box-shadow:0 2px 8px rgba(46,36,64,.15)}
+.heart.faved{color:#d64570}
+.card .body{padding:13px 15px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{margin:0;font-size:16.5px;font-weight:600}
+.card .meta{font-size:14px;color:var(--muted)}
+.card .price{font-size:18px;font-weight:800;margin-top:auto;padding-top:6px}
+.card .ship{font-size:13px;color:var(--blue-dark);font-weight:600}
+/* story */
+.story{background:var(--lilac-soft);border-radius:var(--radius);padding:28px;margin:30px 0}
+.story h2{margin:0 0 8px;font-size:24px;color:var(--lilac-dark)}
+.story p{margin:0 0 10px;max-width:720px}
+.story .sig{font-weight:700;color:var(--lilac-dark)}
+/* reviews */
+.reviews h2{font-size:24px;margin:26px 0 14px}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.review .stars{color:var(--gold);font-size:17px;letter-spacing:2px}
+.review p{margin:8px 0}
+.review .who{font-size:14px;color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 30px;color:var(--muted);font-size:14.5px}
+.foot-in{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+@media (max-width:640px){
+  .demo-bar{font-size:13px;padding:7px 10px;line-height:1.35}
+  .shop-tools h1{font-size:25px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .brand b{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">Ramo Works Customer Demo — Kristen Jackson</div>
+
+<!-- Ray Support / Mo Sales strip -->
+<div class="support-strip">
+  <div class="support-in">
+    <span class="support-label">Support</span>
+    <button class="face-btn" type="button" id="rayBtn" aria-expanded="false" aria-controls="rayPanel"><span class="face ray">R</span>Ray Support</button>
+    <button class="face-btn" type="button" id="moBtn" aria-expanded="false" aria-controls="moPanel"><span class="face mo">M</span>Mo Sales</button>
+  </div>
+  <div class="support-panel" id="rayPanel" role="region" aria-label="Ray Support — Ray">
+    <div class="support-card">
+      <span class="support-face ray" aria-hidden="true">R</span>
+      <div>
+        <h3>Hi, I'm Ray — Ray Support</h3>
+        <p>Trouble with something in Kristen's shop? Ask me about sizes, shipping, or how buying a one-of-a-kind piece works.</p>
+        <div class="support-ask">
+          <button type="button" data-ask="sizes">What sizes do you carry?</button>
+          <button type="button" data-ask="shipping">How does shipping work?</button>
+          <button type="button" data-ask="oneofone">What does “only 1 available” mean?</button>
+        </div>
+        <div class="support-answer" id="rayAnswer" role="status"></div>
+      </div>
+      <button class="support-close" type="button" data-close aria-label="Close Ray Support panel">✕</button>
+    </div>
+  </div>
+  <div class="support-panel" id="moPanel" role="region" aria-label="Mo Sales — Mo">
+    <div class="support-card">
+      <span class="support-face mo" aria-hidden="true">M</span>
+      <div>
+        <h3>Hi, I'm Mo — Mo Sales</h3>
+        <p>Want a page like this for your own shop? One tap — register, sign in, and Ramo Works builds the rest. I can also walk you through the features on this page.</p>
+        <div class="support-ask">
+          <button type="button" data-ask="features">What features can I add?</button>
+          <button type="button" data-ask="own">I want a page like this</button>
+        </div>
+        <div class="support-answer" id="moAnswer" role="status"></div>
+      </div>
+      <button class="support-close" type="button" data-close aria-label="Close Mo Sales panel">✕</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <div class="brand"><b>Kristen's Vintage</b><span>Plus-size vintage jewelry &amp; clothing · sold from home with love</span></div>
+    <div class="spacer"></div>
+    <div class="head-icons">
+      <button class="icon-btn" type="button" aria-label="Favorites">♡</button>
+      <button class="icon-btn" type="button" aria-label="Cart">🛒</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="shop-tools">
+    <div class="wrap">
+      <h1>Vintage that <em>actually fits</em> — and sparkles</h1>
+      <p class="lede">Every piece is hand-picked, measured, and photographed by Kristen herself. Plus-size vintage in sizes 1X–3X and 18–26, plus the jewelry to finish the look. Each item is one of a kind — when it's gone, it's gone.</p>
+      <form class="search-row" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="Search vintage dresses, brooches, coats…" aria-label="Search the shop">
+        <button type="submit">Search</button>
+      </form>
+      <div class="chips" id="chips" role="group" aria-label="Shop by category">
+        <button class="chip active" type="button" data-cat="all">All</button>
+        <button class="chip" type="button" data-cat="jewelry">Jewelry</button>
+        <button class="chip" type="button" data-cat="dresses">Dresses</button>
+        <button class="chip" type="button" data-cat="tops">Tops</button>
+        <button class="chip" type="button" data-cat="coats">Coats</button>
+        <button class="chip" type="button" data-cat="accessories">Accessories</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <p id="noResults" style="display:none;color:var(--muted);padding:10px 0 20px">Nothing matches that search yet — try a category above. New pieces come out of the garage every week.</p>
+
+    <section class="story">
+      <h2>From my garage to your closet</h2>
+      <p>Hi, I'm Kristen. This shop started in my garage — racks of beautiful vintage that deserved to be worn again, not stored away. I hunt estate sales and thrift shops for the pieces the big vintage stores pass over: the gorgeous dresses, coats, and blouses made for real, curvy bodies, and the necklaces, brooches, and earrings that finish them off.</p>
+      <p>I'm a one-woman shop. I pick every piece myself, measure it flat and honest, photograph it in real light, and pack it with care. If a listing says size 2X, it's a true 2X — because I know how rare that is to find in vintage.</p>
+      <p class="sig">— Kristen Jackson, owner &amp; only employee</p>
+    </section>
+
+    <section class="reviews">
+      <h2>What shoppers say ★★★★★</h2>
+      <div class="review-grid">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>“The floral dress fit exactly like the measurements said — that never happens with vintage! You can tell Kristen measures everything herself.”</p>
+          <div class="who">— Denise · bought a 1970s maxi dress, size 2X</div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>“The brooch arrived wrapped like a gift, with a little handwritten note. Even prettier in person. This is my third order.”</p>
+          <div class="who">— Marsha · bought a rhinestone brooch</div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Finally, a vintage shop that stocks my size. The wool coat is stunning and Kristen answered my sizing question the same day.”</p>
+          <div class="who">— Tanya · bought a vintage wool coat, size 22</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b>Kristen's Vintage</b> · Kristen Jackson</span>
+    <span>One-of-a-kind plus-size vintage, shipped from home.</span>
+    <span class="spacer"></span>
+    <span>Built by Ramo Works.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PRODUCTS = [
+    {t:"1970s Lilac Chiffon Maxi Dress", cat:"dresses", price:68, size:"Size 2X (fits 20–22)", img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&q=80", tag:"Only 1 available"},
+    {t:"Gold-Tone Statement Necklace, 1980s", cat:"jewelry", price:42, size:"18 in chain", img:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&q=80", tag:"Only 1 available"},
+    {t:"Floral Wrap Dress, True Vintage", cat:"dresses", price:54, size:"Size 1X (fits 18)", img:"https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=80", tag:""},
+    {t:"Rhinestone Flower Brooch", cat:"jewelry", price:24, size:"2 in across", img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&q=80", tag:"Only 1 available"},
+    {t:"Sapphire-Blue Velvet Blouse", cat:"tops", price:36, size:"Size 3X (fits 24–26)", img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800&q=80", tag:""},
+    {t:"Pearl Drop Earrings, 1960s Clip-On", cat:"jewelry", price:18, size:"Clip-on", img:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=800&q=80", tag:"Only 1 available"},
+    {t:"Camel Wool Swing Coat", cat:"coats", price:118, size:"Size 22", img:"https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=800&q=80", tag:"Only 1 available"},
+    {t:"Polka-Dot Tea Dress with Belt", cat:"dresses", price:58, size:"Size 2X (fits 20)", img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800&q=80", tag:""},
+    {t:"Silver Charm Bracelet, Loaded Charms", cat:"accessories", price:32, size:"7.5 in", img:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=800&q=80", tag:""},
+    {t:"Emerald Satin Evening Top", cat:"tops", price:34, size:"Size 1X (fits 18–20)", img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80", tag:"Just in", newtag:true},
+    {t:"Denim-Blue Trench Coat, 1990s", cat:"coats", price:86, size:"Size 24", img:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800&q=80", tag:"Only 1 available"},
+    {t:"Crystal Pendant Necklace on Ribbon", cat:"jewelry", price:27, size:"16 in + extender", img:"https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=800&q=80", tag:""}
+  ];
+  var grid = document.getElementById('grid');
+  var noResults = document.getElementById('noResults');
+  function render(list){
+    grid.innerHTML = list.map(function(p){
+      return '<article class="card" data-cat="'+p.cat+'">'
+        + '<div class="photo"><img src="'+p.img+'" alt="'+p.t+'" loading="lazy">'
+        + '<button class="heart" type="button" aria-label="Favorite '+p.t+'">♥</button>'
+        + (p.tag ? '<span class="tag'+(p.newtag?' new':'')+'">'+p.tag+'</span>' : '')
+        + '</div><div class="body"><h3>'+p.t+'</h3>'
+        + '<div class="meta">'+p.size+' · vintage, one of a kind</div>'
+        + '<div class="price">$'+p.price.toFixed(2)+'</div>'
+        + '<div class="ship">Ships from Kristen\u2019s home shop</div>'
+        + '</div></article>';
+    }).join('');
+    noResults.style.display = list.length ? 'none' : 'block';
+    grid.querySelectorAll('.heart').forEach(function(h){
+      h.addEventListener('click', function(){ h.classList.toggle('faved'); });
+    });
+  }
+  render(PRODUCTS);
+  var activeCat = 'all';
+  document.getElementById('chips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+    b.classList.add('active'); activeCat = b.getAttribute('data-cat'); applyFilter();
+  });
+  function applyFilter(){
+    var q = document.getElementById('searchInput').value.trim().toLowerCase();
+    render(PRODUCTS.filter(function(p){
+      return (activeCat==='all' || p.cat===activeCat) && (!q || p.t.toLowerCase().indexOf(q)>-1);
+    }));
+  }
+  document.getElementById('searchForm').addEventListener('submit', function(e){ e.preventDefault(); applyFilter(); });
+  document.getElementById('searchInput').addEventListener('input', applyFilter);
+
+  // ---- support strip ----
+  var panels = { ray: document.getElementById('rayPanel'), mo: document.getElementById('moPanel') };
+  var btns = { ray: document.getElementById('rayBtn'), mo: document.getElementById('moBtn') };
+  function toggle(which){
+    var open = panels[which].classList.contains('open');
+    Object.keys(panels).forEach(function(k){ panels[k].classList.remove('open'); btns[k].setAttribute('aria-expanded','false'); });
+    if(!open){ panels[which].classList.add('open'); btns[which].setAttribute('aria-expanded','true'); }
+  }
+  btns.ray.addEventListener('click', function(){ toggle('ray'); });
+  btns.mo.addEventListener('click', function(){ toggle('mo'); });
+  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){
+    Object.keys(panels).forEach(function(k){ panels[k].classList.remove('open'); btns[k].setAttribute('aria-expanded','false'); });
+  });});
+  var rayAnswers = {
+    'sizes': 'Kristen specializes in plus-size vintage — most clothing is 1X, 2X, and 3X (about sizes 18–26). Every listing shows flat measurements too, so you can check the fit against a piece you already love.',
+    'shipping': 'Kristen packs and ships every order herself from her home shop. Orders go out within 2 business days, tracked, and returns are easy within 14 days if the fit is not right.',
+    'oneofone': 'Vintage means there is usually just one. “Only 1 available” means exactly that — once it sells, Kristen cannot get another. If you love it, the heart button saves it to your favorites while you decide.'
+  };
+  var moAnswers = {
+    'features': 'Her own seller dashboard with sales numbers, a customer list, social connections, a photo gallery, files, and this shop — all built into her Ramo Works page.',
+    'own': 'Love it. This page was built by Ramo Works — they host it and keep it updated. Ask Kristen how this demo was built, or reach out to Ramo Works to get a shop like this of your own.'
+  };
+  document.querySelectorAll('#rayPanel [data-ask]').forEach(function(b){ b.addEventListener('click', function(){
+    var el = document.getElementById('rayAnswer'); el.style.display='block'; el.textContent = rayAnswers[b.getAttribute('data-ask')]||'';
+  });});
+  document.querySelectorAll('#moPanel [data-ask]').forEach(function(b){ b.addEventListener('click', function(){
+    var el = document.getElementById('moAnswer'); el.style.display='block'; el.textContent = moAnswers[b.getAttribute('data-ask')]||'';
+  });});
+})();
+</script>
+<script src="/demo/assets/rw-analytics.js" data-product="kristen" async></script>
+</body>
+</html>

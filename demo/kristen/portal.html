@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kristen's Portal — Kristen's Vintage · Ramo Works</title>
+<meta name="description" content="Kristen Jackson's simple owner portal for Kristen's Vintage: shop visits, favorites, sales, customers, and social accounts — all in one place." />
+<meta property="og:title" content="Kristen's Portal — Kristen's Vintage · Ramo Works">
+<meta property="og:description" content="Kristen Jackson's seller dashboard for her plus-size vintage shop: numbers, customers, and socials in one place.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&h=630&fit=crop&q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --rail:#2c1e52; --rail-2:#443080; --rail-ink:#f2edff; --rail-muted:#bdb0e4;
+  --ink:#2e2440; --ink-2:#5d5178; --bg:#f6f3fc; --card:#fff;
+  --teal:#7c5cbf; --teal-dark:#5b3fa8; --gold:#5b8dd9; --gold-soft:#e8f0fc;
+  --line:#e3dcf2; --radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17.5px;line-height:1.5}
+button{font-family:inherit}
+.layout{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:22px 16px 18px;z-index:30}
+.brand{padding:0 8px 16px;border-bottom:1px solid rgba(255,255,255,.10);margin-bottom:14px}
+.brand b{font-size:19px;display:block}
+.brand span{display:block;font-size:12.5px;color:var(--rail-muted);margin-top:2px}
+.rail nav{display:flex;flex-direction:column;gap:4px}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;color:var(--rail-ink);padding:12px;border-radius:12px;font-size:16px;font-weight:500;min-height:48px;cursor:pointer}
+.nav-item:hover{background:var(--rail-2)}
+.nav-item.active{background:#fff;color:#2c1e52}
+.nav-item .badge{margin-left:auto;background:var(--gold);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
+.ic{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.rail-foot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)}
+.rail-user{display:flex;gap:10px;align-items:center;padding:4px 8px 10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:800}
+.rail-user b{display:block;font-size:14.5px}
+.rail-user span{display:block;font-size:12px;color:var(--rail-muted)}
+.powered,.built{font-size:12px;color:var(--rail-muted);padding:0 8px}
+.main{padding:26px 26px 60px;max-width:920px;width:100%;margin:0 auto}
+.demo-tag{display:inline-block;background:var(--gold-soft);color:#2c4a7c;font-weight:700;font-size:13.5px;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+h1{font-size:clamp(28px,4.5vw,38px);margin:0 0 6px}
+h2{font-size:23px;margin:0 0 12px}
+.sub{color:var(--ink-2);font-size:17.5px;margin:0 0 20px}
+.ask-row{display:flex;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 6px 18px rgba(46,36,64,.06);margin-bottom:22px}
+.ask-row input{flex:1;border:0;font-size:17.5px;font-family:inherit;min-width:0}
+.ask-row input:focus{outline:none}
+.ask-btn{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:16.5px;font-weight:700;cursor:pointer;min-height:48px}
+.panel{display:none}
+.panel.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:left;width:100%}
+.stat .big{font-size:30px;font-weight:800;color:var(--teal-dark);display:block}
+.stat b{font-size:16.5px}
+.stat span{display:block;color:var(--ink-2);font-size:14.5px;margin-top:2px}
+button.stat{cursor:pointer}
+.sample-tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#2c4a7c;background:var(--gold-soft);border-radius:6px;padding:2px 7px;vertical-align:middle;margin-left:6px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:18px}
+.click-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.click-row:last-child{border-bottom:0}
+.click-row b{color:var(--teal-dark)}
+.thread{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.msg{border-radius:16px;padding:14px 16px;font-size:16.5px;max-width:88%}
+.msg.guide{background:#fff;border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--teal);color:#fff;align-self:flex-end}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.quick button{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15.5px;font-weight:600;cursor:pointer;min-height:44px}
+.social-card{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px}
+.social-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;flex:0 0 auto}
+.social-card h3{margin:0 0 4px;font-size:19px}
+.social-card p{margin:0;color:var(--ink-2);font-size:15.5px}
+.social-card .followers{font-size:22px;font-weight:800;color:var(--teal-dark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 24px;font-size:16.5px;font-weight:700;cursor:pointer;min-height:50px;text-decoration:none}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+textarea,input[type="text"],input[type="time"],select{width:100%;font-size:17px;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;font-family:inherit;background:#fff}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:15.5px;margin-bottom:6px}
+.file-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.file-row:last-child{border-bottom:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.gallery img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.note{font-size:14.5px;color:var(--ink-2)}
+.status{font-size:16px;min-height:24px}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .rail{position:static;height:auto}
+  .rail nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .main{padding:20px 16px 50px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="rail" aria-label="Portal navigation">
+    <div class="brand"><b>Kristen's Vintage</b><span>Kristen's Portal · by Ramo Works</span></div>
+    <nav id="mainNav">
+      <button class="nav-item active" data-view="home"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+      <button class="nav-item" data-view="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Chat</button>
+      <button class="nav-item" data-view="shop"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M9 21v-6h6v6"/></svg>My Shop</button>
+      <button class="nav-item" data-view="numbers"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>My Numbers</button>
+      <button class="nav-item" data-view="customers"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M17.8 15.4c2 .6 3.3 2 3.7 4.6"/></svg>Customers</button>
+      <button class="nav-item" data-view="social"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>Social Media</button>
+      <button class="nav-item" data-view="gallery"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>Photo Gallery</button>
+      <button class="nav-item" data-view="files"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>Files &amp; Documents</button>
+      <button class="nav-item" data-view="settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+    </nav>
+    <div class="rail-foot">
+      <div class="rail-user"><span class="avatar">KJ</span><div><b>Kristen Jackson</b><span>Owner · Kristen's Vintage</span></div></div>
+      <div class="powered">Powered by OpenAI</div>
+      <div class="built">Built by Ramo Works</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <!-- DASHBOARD -->
+    <section class="panel active" id="panel-home">
+      <span class="demo-tag">Ramo Works Customer Demo — Kristen Jackson Portal</span>
+      <h1>Good morning, Kristen.</h1>
+      <p class="sub">Here's your whole shop at a glance — your listings, your numbers, and your customers. Ask me anything about your shop, or tap a card.</p>
+      <form class="ask-row" id="askFormHome">
+        <input id="askInputHome" type="text" placeholder="Ask about your shop, sales, or customers…" autocomplete="off" aria-label="Ask your portal guide" />
+        <button class="ask-btn" type="submit">Ask</button>
+      </form>
+      <div class="cards">
+        <button class="stat" data-goto="numbers"><span class="big">342</span><b>Shop visits</b><span>Last 30 days<span class="sample-tag">SAMPLE</span></span></button>
+        <button class="stat" data-goto="numbers"><span class="big">96</span><b>Favorites</b><span>Hearts on your pieces<span class="sample-tag">SAMPLE</span></span></button>
+        <button class="stat" data-goto="numbers"><span class="big">$486</span><b>Sales this month</b><span>11 pieces sold<span class="sample-tag">SAMPLE</span></span></button>
+        <button class="stat" data-goto="customers"><span class="big">23</span><b>Customers</b><span>Following your shop<span class="sample-tag">SAMPLE</span></span></button>
+      </div>
+      <div class="box">
+        <h2>Most-viewed pieces<span class="sample-tag">SAMPLE</span></h2>
+        <div class="click-row"><span>Camel Wool Swing Coat — size 22</span><b>58 views</b></div>
+        <div class="click-row"><span>1970s Lilac Chiffon Maxi Dress — 2X</span><b>47 views</b></div>
+        <div class="click-row"><span>Gold-Tone Statement Necklace, 1980s</span><b>39 views</b></div>
+        <div class="click-row"><span>Rhinestone Flower Brooch</span><b>31 views</b></div>
+        <p class="note" style="margin-top:12px">Sample numbers so you can see how this works. When your shop goes live, these become your real visits, favorites, and sales.</p>
+      </div>
+      <div class="box">
+        <h2>Today</h2>
+        <div class="click-row"><span>New pieces to photograph</span><b>Garage rack B</b></div>
+        <div class="click-row"><span>Suggested post: “New in: lilac maxi dress, size 2X”</span><b>Ready in Social</b></div>
+        <div class="click-row"><span>Orders to pack</span><b>2<span class="sample-tag">SAMPLE</span></b></div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="panel" id="panel-chat">
+      <h1>Ask your portal</h1>
+      <p class="sub">I only know <b>your</b> shop, Kristen — your listings, your numbers, and your customers. Ask me to show you something or update a listing.</p>
+      <div class="quick">
+        <button type="button" data-q="What sold this month?">What sold this month?</button>
+        <button type="button" data-q="Which piece is most viewed?">Which piece is most viewed?</button>
+        <button type="button" data-q="Who are my newest customers?">Who are my newest customers?</button>
+        <button type="button" data-q="How do I add a new piece?">How do I add a new piece?</button>
+      </div>
+      <div class="thread" id="thread" aria-live="polite"></div>
+      <form class="ask-row" id="askForm">
+        <input id="askInput" type="text" placeholder="Ask about your shop…" autocomplete="off" aria-label="Ask your portal guide" />
+        <button class="ask-btn" type="submit">Ask</button>
+      </form>
+    </section>
+
+    <!-- MY SHOP -->
+    <section class="panel" id="panel-shop">
+      <h1>My Shop</h1>
+      <p class="sub">Your live listings on Kristen's Vintage. Every piece is one of a kind — when it sells, it comes off the shop automatically.</p>
+      <div class="box">
+        <div class="file-row"><span>1970s Lilac Chiffon Maxi Dress — 2X</span><b>$68 · Live</b></div>
+        <div class="file-row"><span>Gold-Tone Statement Necklace, 1980s</span><b>$42 · Live</b></div>
+        <div class="file-row"><span>Camel Wool Swing Coat — size 22</span><b>$118 · Live</b></div>
+        <div class="file-row"><span>Rhinestone Flower Brooch</span><b>$24 · Live</b></div>
+        <div class="file-row"><span>Denim-Blue Trench Coat, 1990s — size 24</span><b>$86 · Live</b></div>
+        <p class="note" style="margin-top:12px">Demo listings — the same pieces shoppers see in your shop right now.</p>
+      </div>
+      <div class="box">
+        <h2>Add a piece</h2>
+        <p class="note">Snap a photo, add the size and measurements, set your price — done. Your portal guide in Chat can walk you through it, or draft the listing from your photo.</p>
+        <button class="btn btn-primary" type="button" data-demo-btn>+ Add a new piece</button>
+        <p class="status" data-status></p>
+      </div>
+    </section>
+
+    <!-- MY NUMBERS -->
+    <section class="panel" id="panel-numbers">
+      <h1>My Numbers</h1>
+      <p class="sub">How your shop is doing — visits, favorites, and sales, all in one place.</p>
+      <div class="cards">
+        <div class="stat"><span class="big">342</span><b>Shop visits</b><span>Last 30 days<span class="sample-tag">SAMPLE</span></span></div>
+        <div class="stat"><span class="big">96</span><b>Favorites</b><span>Hearts on your pieces<span class="sample-tag">SAMPLE</span></span></div>
+        <div class="stat"><span class="big">$486</span><b>Sales this month</b><span>11 pieces sold<span class="sample-tag">SAMPLE</span></span></div>
+        <div class="stat"><span class="big">$44</span><b>Average sale</b><span>Per piece<span class="sample-tag">SAMPLE</span></span></div>
+      </div>
+      <div class="box">
+        <h2>Top-viewed items<span class="sample-tag">SAMPLE</span></h2>
+        <div class="click-row"><span>Camel Wool Swing Coat — size 22</span><b>58 views · 14 favorites</b></div>
+        <div class="click-row"><span>1970s Lilac Chiffon Maxi Dress — 2X</span><b>47 views · 19 favorites</b></div>
+        <div class="click-row"><span>Gold-Tone Statement Necklace, 1980s</span><b>39 views · 11 favorites</b></div>
+        <div class="click-row"><span>Polka-Dot Tea Dress with Belt — 2X</span><b>33 views · 9 favorites</b></div>
+        <p class="note" style="margin-top:12px">Sample numbers for the demo. Live numbers replace them the day your shop opens — counted from real visits and taps on your pages.</p>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section class="panel" id="panel-customers">
+      <h1>Customers</h1>
+      <p class="sub">The people who buy from you and follow your shop — your list, yours to keep.</p>
+      <div class="box">
+        <h2>Recent customers &amp; followers<span class="sample-tag">SAMPLE</span></h2>
+        <div class="file-row"><span><b>Denise</b> — bought the 1970s Floral Maxi Dress (2X)</span><b>Repeat buyer</b></div>
+        <div class="file-row"><span><b>Marsha</b> — bought the Rhinestone Flower Brooch</span><b>3 orders</b></div>
+        <div class="file-row"><span><b>Tanya</b> — bought the Camel Wool Swing Coat (22)</span><b>New</b></div>
+        <div class="file-row"><span><b>Renee</b> — favorited the Lilac Chiffon Maxi Dress</span><b>Following</b></div>
+        <div class="file-row"><span><b>Patrice</b> — favorited the Gold-Tone Statement Necklace</span><b>Following</b></div>
+        <div class="file-row"><span><b>Angela</b> — favorited 4 dresses, watching for her size</span><b>Following</b></div>
+        <p class="note" style="margin-top:12px">Sample customers for the demo. When your shop is live, this is where your real buyers and followers collect — names only from people who bought or chose to follow.</p>
+      </div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section class="panel" id="panel-social">
+      <h1>Social Media</h1>
+      <p class="sub">Connect each account once, right here, then post to all of them from your portal. If a connection ever drops, this page offers the connect card again instead of failing.</p>
+      <div class="social-card"><span class="social-ic" style="background:#c13584">IG</span><div style="flex:1"><h3>Instagram</h3><p>Your main shop window — new pieces, try-on photos, garage-sale previews.</p><span class="followers">— followers</span><p>Not connected</p></div><button class="btn btn-primary connect-btn" type="button">Connect</button></div>
+      <div class="social-card"><span class="social-ic" style="background:#1877f2">f</span><div style="flex:1"><h3>Facebook</h3><p>Your shop page and Marketplace — where a lot of vintage buyers already are.</p><span class="followers">— followers</span><p>Not connected</p></div><button class="btn btn-primary connect-btn" type="button">Connect</button></div>
+      <div class="social-card"><span class="social-ic" style="background:#111">♪</span><div style="flex:1"><h3>TikTok</h3><p>Quick videos of new finds — vintage hauls do big numbers here.</p><span class="followers">— followers</span><p>Not connected</p></div><button class="btn btn-primary connect-btn" type="button">Connect</button></div>
+      <div class="social-card"><span class="social-ic" style="background:#ff0000">▶</span><div style="flex:1"><h3>YouTube</h3><p>Longer looks — estate-sale trips and closet tours.</p><span class="followers">— followers</span><p>Not connected</p></div><button class="btn btn-primary connect-btn" type="button">Connect</button></div>
+      <p class="note">Demo: the Connect buttons show how it works — nothing is actually connected yet, so no follower counts are shown.</p>
+      <div class="box">
+        <h2>Post everywhere</h2>
+        <div class="field"><label for="postText">Your post</label><textarea id="postText" rows="3" placeholder="New in the shop this week: a lilac 1970s maxi in a true 2X…"></textarea></div>
+        <button class="btn btn-gold" type="button" data-demo-btn>Post to all connected accounts</button>
+        <p class="status" data-status></p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="panel" id="panel-gallery">
+      <h1>Photo Gallery</h1>
+      <p class="sub">Photos from your listings — the same pictures shoppers see.</p>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80" alt="Lilac chiffon maxi dress">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80" alt="Gold-tone statement necklace">
+        <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600&q=80" alt="Camel wool swing coat">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&q=80" alt="Rack of vintage dresses">
+      </div>
+    </section>
+
+    <!-- FILES -->
+    <section class="panel" id="panel-files">
+      <h1>Files &amp; Documents</h1>
+      <p class="sub">Your shop paperwork, kept with your shop.</p>
+      <div class="box">
+        <div class="file-row"><span>Size &amp; measurement guide (what shoppers see)</span><b>PDF</b></div>
+        <div class="file-row"><span>Shipping &amp; returns policy</span><b>Doc</b></div>
+        <div class="file-row"><span>Inventory list — garage racks A–C</span><b>Sheet<span class="sample-tag">SAMPLE</span></b></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="panel" id="panel-settings">
+      <h1>Settings</h1>
+      <p class="sub">Your shop details. Changes here update your shop page right away.</p>
+      <div class="box">
+        <div class="field"><label for="setShopName">Shop name</label><input type="text" id="setShopName" value="Kristen's Vintage"></div>
+        <div class="field"><label for="setOwner">Owner</label><input type="text" id="setOwner" value="Kristen Jackson"></div>
+        <div class="field"><label for="setTagline">Shop tagline</label><input type="text" id="setTagline" value="Plus-size vintage jewelry & clothing — from my garage to your closet"></div>
+        <button class="btn btn-primary" type="button" data-demo-btn>Save settings</button>
+        <p class="status" data-status></p>
+      </div>
+      <p class="note">Built by Ramo Works · Powered by Ramo Works</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var navBtns = document.querySelectorAll('#mainNav .nav-item');
+  function show(view){
+    navBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-view')===view); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('active', p.id==='panel-'+view); });
+    window.scrollTo(0,0);
+  }
+  navBtns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('data-view')); }); });
+  document.querySelectorAll('[data-goto]').forEach(function(el){ el.addEventListener('click', function(){ show(el.getAttribute('data-goto')); }); });
+
+  var thread = document.getElementById('thread');
+  function addMsg(text, who){
+    var d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = text; thread.appendChild(d);
+  }
+  function answer(q){
+    var s = q.toLowerCase();
+    if(s.indexOf('sold')>-1 || s.indexOf('sales')>-1) return 'Sample numbers: 11 pieces sold this month for $486 — your average piece goes for about $44. The Camel Wool Swing Coat was your biggest sale at $118.';
+    if(s.indexOf('viewed')>-1 || s.indexOf('popular')>-1) return 'Your most-viewed piece is the Camel Wool Swing Coat (size 22) with 58 views and 14 favorites — coats are pulling the most eyes right now. (Sample numbers.)';
+    if(s.indexOf('customer')>-1 || s.indexOf('newest')>-1) return 'Your newest customer is Tanya, who bought the Camel Wool Swing Coat. Denise and Marsha are repeat buyers. You have 23 followers in total. (Sample list — see Customers.)';
+    if(s.indexOf('add')>-1 || s.indexOf('new piece')>-1 || s.indexOf('listing')>-1) return 'Easy: go to My Shop and tap “Add a new piece.” Snap a photo, add the size and flat measurements, set your price — and it is live in your shop. I can draft the words from your photo if you like.';
+    return 'I know your shop, your listings, your numbers, and your customers. Try asking what sold this month, which piece is most viewed, or how to add a new piece.';
+  }
+  addMsg('Good morning, Kristen. I know your shop inside and out — ask me about your sales, your most-viewed pieces, or your customers.', 'guide');
+  function ask(q){
+    if(!q) return;
+    show('chat'); addMsg(q, 'me'); addMsg(answer(q), 'guide');
+  }
+  document.getElementById('askForm').addEventListener('submit', function(e){
+    e.preventDefault(); var v = document.getElementById('askInput').value.trim(); document.getElementById('askInput').value=''; ask(v);
+  });
+  document.getElementById('askFormHome').addEventListener('submit', function(e){
+    e.preventDefault(); var v = document.getElementById('askInputHome').value.trim(); document.getElementById('askInputHome').value=''; ask(v);
+  });
+  document.querySelectorAll('[data-q]').forEach(function(b){ b.addEventListener('click', function(){ ask(b.getAttribute('data-q')); }); });
+
+  document.querySelectorAll('.connect-btn').forEach(function(b){ b.addEventListener('click', function(){
+    b.textContent = 'Connect card sent — sign in once to finish';
+  });});
+  document.querySelectorAll('[data-demo-btn]').forEach(function(b){ b.addEventListener('click', function(){
+    var st = b.parentElement.querySelector('[data-status]');
+    if(st) st.textContent = 'Demo: this shows how it will work — nothing was changed or posted.';
+  });});
+})();
+</script>
+<script src="/demo/assets/rw-analytics.js" data-product="kristen" async></script>
+</body>
+</html>

@@ -15,7 +15,7 @@
    browser; events are kept in RWA.log for testing. Swap this constant, never the snippet. */
 (function () {
   "use strict";
-  var ENDPOINT = "";
+  var ENDPOINT = "https://rw-analytics.onrender.com/collect";
   if (window.RWA && window.RWA.v) return;
   var me = document.currentScript || {};
   var ds = me.dataset || {};

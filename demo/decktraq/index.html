@@ -76,6 +76,7 @@
     border-radius:12px;padding:12px;font-size:16px}
   #btnHand.on{background:var(--orange);color:#1a1005;border-color:var(--orange)}
   /* Presenter question queue */
+  .qstates{display:flex;gap:8px;margin:10px 0 4px}
   .qbadge{display:none;background:var(--orange);color:#1a1005;border-radius:999px;
     padding:1px 10px;font-size:14px;font-weight:800;margin-left:6px;vertical-align:2px}
   .qhand{display:block;width:100%;text-align:left;background:#1d3a68;border:1px solid var(--orange);
@@ -312,6 +313,7 @@
       <input id="audQ" placeholder="Ask a question…" autocomplete="off">
       <button class="btn" id="btnAskQ">Send</button>
     </div>
+    <p class="status" id="audQNote" style="display:none"></p>
     <p class="status" id="audQStatus"></p>
   </div>
   <div class="dbar"><span>DeckTraq • Ramo Works · build HL4</span><span></span></div>
@@ -332,6 +334,12 @@
 
   <div class="card" id="qCard">
     <h2>Questions<span class="qbadge" id="qBadge">0</span></h2>
+    <div class="qstates">
+      <button class="pill on" data-qs="open">Open</button>
+      <button class="pill" data-qs="paused">Paused</button>
+      <button class="pill" data-qs="closed">Closed</button>
+    </div>
+    <p class="status" id="qSummary">0 hands · 0 questions</p>
     <div id="qHands"></div>
     <ul class="qlist" id="qList"></ul>
     <p class="status" id="qEmpty">No hands or questions yet. Your audience can raise a hand or send a question from their phones.</p>
@@ -504,6 +512,7 @@ function onPresenterMsg(msg){
   if(msg.type==="hello" && viewMode==="display"){ $("waitBox").classList.add("hide"); dClient.publish(dTopic, JSON.stringify({from:"display", type:"ack"})); }
   if(msg.type==="welcome" && viewMode==="audience"){ $("waitBox").classList.add("hide"); }
   if(msg.type==="handdown" && viewMode==="audience" && msg.id===audId && handUp){ handUp = false; syncHandBtn(); $("audQStatus").textContent = "The presenter lowered your hand."; }
+  if(msg.type==="qstate" && viewMode==="audience"){ qState = msg.state || "open"; applyQState(); }
   if(msg.type==="deck"){
     if(msg.mine){
       if(deckId !== msg.id){ deckId = msg.id; docs = {}; SLIDES = msg.titles.map(t=>({title:t, pending:true})); }
@@ -572,7 +581,21 @@ function startAudience(){
   setTimeout(()=> $("audCodeIn").focus(), 50);
 }
 const audId = "aud-" + Math.random().toString(36).slice(2,9);
-let handUp = false, audQSeq = 0;
+let handUp = false, audQSeq = 0, qState = "open", pendingQid = null;
+function applyQState(){
+  const open = qState === "open";
+  $("btnAskQ").disabled = !open;
+  $("audQ").disabled = !open;
+  $("btnHand").disabled = !open && !handUp;
+  const note = $("audQNote");
+  if(open){ note.style.display = "none"; note.textContent = ""; }
+  else {
+    note.style.display = "";
+    note.textContent = qState === "paused"
+      ? "Questions are paused — the presenter will take questions at the break."
+      : "Questions are closed for now.";
+  }
+}
 function audName(){ const v = $("audName").value.trim(); return v || "Guest"; }
 function audSend(obj){ if(dClient && viewMode==="audience" && dTopic){ obj.from = "audience"; try{ dClient.publish(dTopic, JSON.stringify(obj)); }catch(e){} } }
 function syncHandBtn(){ $("btnHand").textContent = handUp ? "✋ Hand up — tap to lower" : "✋ Raise hand"; $("btnHand").classList.toggle("on", handUp); }
@@ -691,6 +714,7 @@ function renderQueue(){
     b.textContent = "✋ " + h.name + " — hand up · tap to lower";
     hw.appendChild(b);
   });
+  $("qSummary").textContent = qHands.size + (qHands.size === 1 ? " hand" : " hands") + " · " + qItems.length + (qItems.length === 1 ? " question" : " questions");
   const ul = $("qList"); ul.innerHTML = "";
   qItems.forEach(q=>{
     const li = document.createElement("li");
@@ -702,6 +726,15 @@ function renderQueue(){
     done.style.padding = "8px 14px"; done.style.fontSize = "14px";
     li.appendChild(span); li.appendChild(done); ul.appendChild(li);
   });
+}
+let qStateP = "open";
+function broadcastQState(){
+  if(pClient && pTopic){ try{ pClient.publish(pTopic, JSON.stringify({from:"presenter", type:"qstate", state:qStateP}), {retain:true}); }catch(e){} }
+}
+function setQState(st){
+  qStateP = st;
+  document.querySelectorAll("#qCard [data-qs]").forEach(b=> b.classList.toggle("on", b.dataset.qs === st));
+  broadcastQState();
 }
 function connectScreen(){
   const code = $("codeIn").value.trim().toLowerCase();
@@ -725,7 +758,7 @@ function connectScreen(){
     $("joinStatus").classList.add("ok");
     $("btnMic").disabled = false;
     $("micStatus").textContent = "Ready. Tap Start Talking — then say next, back, show a topic, or highlight.";
-    sendDeck(); buildSlideList();
+    sendDeck(); buildSlideList(); broadcastQState();
     if(hlOn) sendHl({type:"highlight"}); else if(hlLine>=0) sendHl({type:"highlightLine", n:hlLine});
   };
   pClient.on("connect", ()=>{
@@ -736,9 +769,14 @@ function connectScreen(){
   pClient.on("message", (t, payload)=>{
     let msg; try{ msg = JSON.parse(payload.toString()); }catch(e){ return; }
     if(!msg) return;
-    if(msg.from==="audience" && msg.type==="hello" && pLinked){ send({type:"welcome"}); sendDeck(); return; }
+    if(msg.from==="audience" && msg.type==="hello" && pLinked){ send({type:"welcome"}); sendDeck(); broadcastQState(); return; }
     if(msg.from==="audience" && msg.type==="hand"){ if(msg.id){ if(msg.up) qHands.set(msg.id, {name: msg.name || "Guest"}); else qHands.delete(msg.id); renderQueue(); } return; }
-    if(msg.from==="audience" && msg.type==="question"){ if(msg.text){ qItems.push({qid: msg.qid || ("q" + Date.now()), name: msg.name || "Guest", text: String(msg.text).slice(0, 300)}); renderQueue(); } return; }
+    if(msg.from==="audience" && msg.type==="question"){ if(msg.text){
+      const qtext = String(msg.text).slice(0, 300), qname = msg.name || "Guest";
+      const ex = msg.qid ? qItems.find(q=>q.qid === msg.qid) : null;
+      if(ex){ ex.text = qtext; ex.name = qname; }
+      else { if(msg.aid) qItems = qItems.filter(q=>q.aid !== msg.aid); qItems.push({qid: msg.qid || ("q" + Date.now()), aid: msg.aid || null, name: qname, text: qtext}); }
+      renderQueue(); } return; }
     if(msg.from!=="display") return;
     if(msg.type==="ack" || msg.type==="ready") linked();
   });
@@ -877,19 +915,26 @@ $("btnAudJoinGo").onclick = ()=>{
 };
 $("btnAudJoin").onclick = joinAudience;
 $("btnHand").onclick = ()=>{
+  if(qState !== "open" && !handUp){ applyQState(); return; }
   handUp = !handUp;
+  applyQState();
   audSend({type:"hand", id:audId, name:audName(), up:handUp});
   syncHandBtn();
   $("audQStatus").textContent = handUp ? "Hand raised — the presenter can see it." : "Hand lowered.";
 };
 $("btnAskQ").onclick = ()=>{
+  if(qState !== "open"){ applyQState(); return; }
   const t = $("audQ").value.trim();
   if(!t){ $("audQStatus").textContent = "Type a question first."; return; }
-  audSend({type:"question", qid:audId + "-" + (++audQSeq), name:audName(), text:t});
+  const updating = !!pendingQid;
+  if(!updating) pendingQid = audId + "-" + (++audQSeq);
+  audSend({type:"question", qid:pendingQid, aid:audId, name:audName(), text:t});
   $("audQ").value = "";
-  $("audQStatus").textContent = "Question sent to the presenter.";
+  $("audQStatus").textContent = updating ? "Question updated — the presenter sees your newest one." : "Question sent to the presenter.";
 };
 $("qCard").addEventListener("click", e=>{
+  const sb = e.target.closest("[data-qs]");
+  if(sb){ setQState(sb.dataset.qs); return; }
   const hb = e.target.closest("[data-hid]");
   if(hb){ const id = hb.dataset.hid; qHands.delete(id); send({type:"handdown", id}); renderQueue(); return; }
   const db = e.target.closest("[data-qid]");

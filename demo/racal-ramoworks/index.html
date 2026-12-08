@@ -241,11 +241,15 @@
         <form id="reqForm" novalidate>
           <label for="vName">Your name</label>
           <input type="text" id="vName" autocomplete="name" placeholder="First and last name" />
+          <label for="vEmail">Your email</label>
+          <input type="email" id="vEmail" autocomplete="email" placeholder="you@example.com" />
+          <label for="vPhone">Your cell phone</label>
+          <input type="tel" id="vPhone" autocomplete="tel" placeholder="(555) 123-4567" />
           <label for="vAbout">What the meeting is about</label>
           <textarea id="vAbout" placeholder="Briefly describe…"></textarea>
           <button class="btn-orange" type="submit">Request this time</button>
           <div class="err" id="formErr" role="alert"></div>
-          <p class="fine">Julie accepts or declines. Nothing is booked until she says yes.</p>
+          <p class="fine">Omar accepts or declines. Nothing is booked until he says yes.</p>
         </form>
       </div>
 
@@ -253,7 +257,7 @@
         <div class="tick">✓</div>
         <h2 id="doneTitle">Request sent</h2>
         <p class="sub" id="doneSub"></p>
-        <button class="linkbtn" id="seeHost">See what Julie gets →</button><br />
+        <button class="linkbtn" id="seeHost">See what Omar gets →</button><br />
         <button class="linkbtn" id="bookAnother" style="color:var(--ink-2)">Request another time</button>
       </div>
     </section>
@@ -388,7 +392,7 @@
 
     $("reqForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var res = A.requestSlot({ date: selDate, hour: selHour, name: $("vName").value, about: $("vAbout").value });
+      var res = A.requestSlot({ date: selDate, hour: selHour, name: $("vName").value, email: $("vEmail").value, phone: $("vPhone").value, about: $("vAbout").value });
       if (!res.ok) { $("formErr").textContent = res.error; return; }
       lastAlert = res.request.id;
       if (A.getMode && A.getMode() === "auto") {
@@ -398,7 +402,7 @@
         $("doneTitle").textContent = "Request sent";
         $("doneSub").textContent = P.owner.firstName + " will accept or decline " + F.dayLong(selDate) + " at " + F.hourLabel(selHour) + " " + P.rules.tzLabel + ". You'll hear back either way.";
       }
-      $("vName").value = ""; $("vAbout").value = "";
+      $("vName").value = ""; $("vEmail").value = ""; $("vPhone").value = ""; $("vAbout").value = "";
       $("timesCard").classList.add("hidden");
       $("formCard").classList.add("hidden");
       $("doneCard").classList.remove("hidden");

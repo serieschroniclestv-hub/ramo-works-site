@@ -1,4 +1,4 @@
-:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;color:#edf1ef;background:#101513;--line:#36413c;--mint:#c4ebd3}*{box-sizing:border-box}body{margin:0}header{display:flex;gap:12px;align-items:center;padding:18px max(5vw,18px);border-bottom:1px solid var(--line);color:#c8d2cc;font-size:.83rem}.mark{font-size:1.25rem;font-weight:750;letter-spacing:-.12em;color:var(--mint);border-right:1px solid var(--line);padding-right:14px}main{max-width:680px;margin:auto;padding:clamp(28px,7vh,70px) 20px max(24px,env(safe-area-inset-bottom))}h1{font-size:clamp(2rem,8vw,3rem);line-height:1.08;letter-spacing:-.055em;margin:0 0 12px}p,small{color:#bbc7bf}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:24px 0}button,input,textarea{font:inherit;color:inherit}button{background:#202b25;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 14px;cursor:pointer;text-align:left}nav button{display:flex;align-items:center;justify-content:space-between;font-weight:600}nav span{color:var(--mint)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:2px}#chat{margin-top:20px;border:1px solid var(--line);background:#18201b;border-radius:18px;padding:15px}label{display:block;font-size:.9rem;margin-bottom:8px}.composer{display:flex;gap:8px;margin-bottom:8px}.composer input{flex:1;min-width:0}.composer button{background:var(--mint);color:#13251a;font-weight:700}input,textarea{border-radius:10px;border:1px solid var(--line);background:#101513;padding:10px;width:100%}textarea{min-height:120px}#voice{margin-left:8px}#back{margin-bottom:28px}#detail button,#thread button{margin:6px 6px 6px 0}.message,.card{overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding:14px 0}.message p,.card p{margin:5px 0 8px;white-space:pre-wrap}.message b{font-size:.83rem;color:var(--mint)}h2{font-size:1.1rem}#thread:empty{display:none}[hidden]{display:none!important}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;color:#edf1ef;background:#101513;--line:#36413c;--mint:#c4ebd3}*{box-sizing:border-box}body{margin:0}header{display:flex;gap:12px;align-items:center;padding:18px max(5vw,18px);border-bottom:1px solid var(--line);color:#c8d2cc;font-size:.83rem}.mark{font-size:1.25rem;font-weight:750;letter-spacing:-.12em;color:var(--mint);border-right:1px solid var(--line);padding-right:14px}main{max-width:680px;margin:auto;padding:clamp(28px,7vh,70px) 20px max(24px,env(safe-area-inset-bottom))}h1{font-size:clamp(2rem,8vw,3rem);line-height:1.08;letter-spacing:-.055em;margin:0 0 12px}p,small{color:#bbc7bf}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:24px 0}button,input,textarea{font:inherit;color:inherit}button{background:#202b25;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:10px 14px;cursor:pointer;text-align:left}nav button{display:flex;align-items:center;justify-content:space-between;font-weight:600}nav span{color:var(--mint)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:2px}#chat{margin-top:20px;border:1px solid var(--line);background:#18201b;border-radius:18px;padding:15px}label{display:block;font-size:.9rem;margin-bottom:8px}.composer{display:flex;gap:8px;margin-bottom:8px}.composer input{flex:1;min-width:0}.composer button{background:var(--mint);color:#13251a;font-weight:700}input,textarea{border-radius:10px;border:1px solid var(--line);background:#101513;padding:10px;width:100%}textarea{min-height:120px}#voice{margin-left:8px}#detail button,#thread button{margin:6px 6px 6px 0}.message,.card{overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding:14px 0}.message p,.card p{margin:5px 0 8px;white-space:pre-wrap}.message b{font-size:.83rem;color:var(--mint)}h2{font-size:1.1rem}#thread:empty{display:none}[hidden]{display:none!important}
 
 /* Chat-first workspace. Keep the existing tool routes inside the drawer. */
 body{min-height:100dvh;display:flex;flex-direction:column}
@@ -20,3 +20,72 @@ main{flex:1;width:100%;max-width:860px;display:flex;flex-direction:column;paddin
 #chat label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #chat input{font-size:16px}
 #panel{flex:1}
+
+#support-strip {
+  margin-bottom: 18px;
+  background: #18201b;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#support-strip summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 13px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  font-size: .85rem;
+}
+#support-strip summary::-webkit-details-marker { display: none; }
+#support-strip summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  margin-right: 3px;
+  border: solid var(--mint);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#support-strip[open] summary::after { transform: rotate(225deg); }
+#support-strip :is(summary, a):focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 2px;
+}
+.support-faces { display: flex; flex-shrink: 0; }
+.support-faces img {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  object-fit: cover;
+}
+.support-faces img + img { margin-left: -4px; }
+.support-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+}
+.support-options h2, .support-options p { margin: 0 0 4px; }
+.support-options a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mint);
+}
+.composer #attach{flex:none;width:44px;min-height:46px;padding:0;background:#202b25;color:var(--mint);text-align:center;font-size:1.5rem}
+.pending-attachment{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+#attachment-preview{min-width:0;overflow-wrap:anywhere}
+.chat-media{display:block;max-width:100%;max-height:240px;margin:6px 0;border-radius:8px}
+.pending-attachment .chat-media{max-height:76px}
+#label{min-width:0;line-height:1.2;overflow-wrap:anywhere}
+#back{flex:none;margin:0 0 0 auto;min-height:46px;padding-inline:12px;background:var(--mint);color:#13251a;font-weight:700}
+@media(max-width:420px){
+  header:has(#back:not([hidden])) .mark{display:none}
+  header:has(#back:not([hidden])) .drawer{max-height:calc(100dvh - 90px)}
+}

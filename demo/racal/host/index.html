@@ -199,6 +199,7 @@
     footer b { color: var(--ink-2); }
     .reset { background: none; border: 0; color: var(--ink-3); font-size: 12px; text-decoration: underline; margin-top: 6px; }
   </style>
+  <script src="/demo/assets/rw-analytics.js" data-product="racal"></script>
 </head>
 <body>
   <!-- Slim collapsible Support strip -->
@@ -404,6 +405,7 @@
       $("reqList").querySelectorAll("[data-act]").forEach(function (b) {
         b.addEventListener("click", function () {
           A.decide(b.dataset.id, b.dataset.act);
+          window.RWA && RWA.track("request_" + b.dataset.act, b.dataset.act);
           if (lastAlert === b.dataset.id) lastAlert = null;
           renderHost(); updateBadge();
         });

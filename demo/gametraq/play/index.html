@@ -15,56 +15,8 @@
 <meta name="twitter:title" content="GameTraq — play free DC games">
 <meta name="twitter:description" content="Free DC games on your phone: trivia, poker, arcade, pool, racing and word games. Music from Home Rule. Presented by Ramo Works.">
 <meta name="twitter:image" content="https://ramoworks.com/gametraq/share.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#14171d;--red:#d21f3c;--gold:#ffd23f;--green:#1f7a4a}
-*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif}
-header{padding:calc(env(safe-area-inset-top) + 22px) 16px 10px;max-width:980px;margin:auto}
-.k{font:800 11px Inter;letter-spacing:.22em;color:var(--gold)}h1{font:900 clamp(30px,8vw,46px)/1 Archivo,sans-serif;margin:6px 0 6px;text-transform:uppercase}
-p{margin:0;opacity:.85;font-size:14px;max-width:640px}
-.pts{margin-top:10px;font:900 13px Orbitron,monospace;color:var(--gold)}
-main{max-width:980px;margin:auto;padding:10px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-h2{grid-column:1/-1;font:800 11px Inter;letter-spacing:.2em;opacity:.8;margin:14px 0 0}
-a.g{display:block;position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:#222 center/cover;box-shadow:0 6px 18px rgba(0,0,0,.4)}
-a.g::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.9))}
-a.g span{position:absolute;z-index:1;left:10px;right:10px;bottom:10px}
-a.g b{display:block;font:900 17px/1.05 Archivo,sans-serif;text-transform:uppercase}
-a.g small{display:block;font-size:11px;opacity:.85;margin-top:3px}
-a.g i{position:absolute;z-index:1;top:8px;right:8px;font:900 10px Orbitron;font-style:normal;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:6px;color:var(--gold)}
-footer{max-width:980px;margin:auto;padding:0 16px 30px;font-size:11px;opacity:.6}
-.rec{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
-.rec a.g{flex:0 0 46%;max-width:220px;scroll-snap-align:start}
-a.g em{position:absolute;z-index:1;top:8px;left:8px;font:900 10px Orbitron;font-style:normal;background:#26c25a;color:#06210f;padding:3px 7px;border-radius:6px}
-.rec a.g.res i{top:34px}
-.pts small{display:block;font:700 11px Inter;color:#fff;opacity:.7;margin-top:3px;letter-spacing:0}
-</style></head><body>
-<header><a href="/demo/gametraq" style="display:inline-block;margin-bottom:12px;background:var(--red);color:#fff;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.04em;padding:9px 14px;border-radius:999px;text-decoration:none">← GameTraq Home</a><img src="../assets/hrmf-logo.svg" alt="Home Rule Music &amp; Film" style="width:56px;height:56px;border-radius:12px;display:block;margin-bottom:10px"><div class="k">GameTraq · Home Rule · demo build</div><h1>Pick a game</h1>
-<p>Every game in one arcade. Your spot, your score and your points save on this phone — tap a game in Recently Played to pick up exactly where you left off. Demo only — nothing here is live.</p>
-<div class="pts" id="pts"></div></header>
-<main id="m"></main>
-<footer>Street and stage photos: see assets/CREDITS.json. U Street Hold'em (poker) and Jet Fighter are not in this build.</footer>
-<script src="gt.js"></script>
-<script>
-// The shelf comes from the engine's one game list (GT.CATALOG in gt.js), so a new game shows up here by itself.
-const P = GT.profile(), m = document.getElementById('m');
-const n = Object.keys(P.ach || {}).length;
-document.getElementById('pts').innerHTML = `Your GameTraq points: ${P.points.toLocaleString()}<small>${n} achievement${n === 1 ? '' : 's'} · one profile across every game · saved on this phone</small>`;
-function card(c, resume) {
-  const a = document.createElement('a'); a.className = 'g'; a.href = c.id + '.html' + (resume ? '?resume=1' : ''); a.style.backgroundImage = `url(assets/${c.img}.jpg)`;
-  const sp = document.createElement('span'), b = document.createElement('b'), s = document.createElement('small'); b.textContent = c.name; s.textContent = c.sub; sp.append(b, s); a.appendChild(sp);
-  if (P.best[c.id]) { const i = document.createElement('i'); i.textContent = 'BEST ' + Number(P.best[c.id]).toLocaleString(); a.appendChild(i); }
-  if (resume) { a.classList.add('res'); const e = document.createElement('em'); e.textContent = '▶ RESUME · ' + Number(resume.score || 0).toLocaleString(); a.appendChild(e); }
-  return a;
-}
-const saveOf = id => { const v = GT.store.get('gt_save_' + id, null); return v && v.state ? v : null; };
-const recent = (P.recent || []).map(id => GT.CATALOG.find(c => c.id === id)).filter(Boolean);
-if (recent.length) {
-  const h = document.createElement('h2'); h.textContent = 'RECENTLY PLAYED'; m.appendChild(h);
-  const row = document.createElement('div'); row.className = 'rec'; row.id = 'recent';
-  recent.forEach(c => row.appendChild(card(c, saveOf(c.id)))); m.appendChild(row);
-}
-[...new Set(GT.CATALOG.map(c => c.shelf))].forEach(sec => {
-  const h = document.createElement('h2'); h.textContent = sec.toUpperCase(); m.appendChild(h);
-  GT.CATALOG.filter(c => c.shelf === sec).forEach(c => m.appendChild(card(c, null)));
-});
-</script></body></html>
+<!-- One connected home (issue #13): this link opens the games on the GameTraq home, no separate "Pick a game" page.
+     The ?ref= / ?to= tag rides along so the shared tracker counts the visit under it. -->
+<script>location.replace('/demo/gametraq/' + location.search + '#games');</script>
+<style>body{margin:0;background:#14171d;color:#fff;font:16px Inter,system-ui,sans-serif;padding:40px 20px;text-align:center}a{color:#ffd23f}</style>
+</head><body><p>Opening the games… <a href="/demo/gametraq/#games">Tap here if nothing happens.</a></p></body></html>

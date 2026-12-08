@@ -162,6 +162,8 @@
     .req { border: 1px solid var(--line); background: var(--bg-2); border-radius: 16px; padding: 14px; margin-top: 10px; }
     .req-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
     .req-name { font-weight: 700; font-size: 17px; }
+    .req-contact { font-size: 15px; margin: 2px 0 0; }
+    .req-contact a { color: #ffb25e; }
     .req-when { font-size: 14px; color: var(--orange-2); font-weight: 600; white-space: nowrap; }
     .req-about { margin: 6px 0 0; color: var(--ink); font-size: 15px; }
     .req-about::before { content: "About: "; color: var(--ink-3); }
@@ -355,7 +357,8 @@
         else foot = '<div class="req-status no">Declined — slot freed. A polite no was sent (simulated in demo).</div>';
         return '<div class="req is-' + r.status + '"><div class="req-top"><span class="req-name">' + esc(r.name) +
           (r.sample ? '<span class="sample">sample</span>' : "") + '</span><span class="req-when">' + esc(when) + "</span></div>" +
-          '<p class="req-about">' + esc(r.about) + "</p>" + foot + "</div>";
+          '<p class="req-about">' + esc(r.about) + "</p>" +
+          (r.email || r.phone ? '<p class="req-contact">' + (r.email ? '<a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>' : "") + (r.email && r.phone ? " \u00b7 " : "") + (r.phone ? '<a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a>' : "") + "</p>" : "") + foot + "</div>";
       }).join("") : '<p class="empty">No requests yet.</p>';
 
       $("reqList").querySelectorAll("[data-act]").forEach(function (b) {

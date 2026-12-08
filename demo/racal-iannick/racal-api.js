@@ -225,8 +225,12 @@
   // ---- requests ---------------------------------------------------------
   function requestSlot(input) {
     var name = (input.name || "").trim();
+    var email = (input.email || "").trim();
+    var phone = (input.phone || "").trim();
     var about = (input.about || "").trim();
     if (!name) return { ok: false, error: "Please add your name." };
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "Please add your email so " + PROFILE.owner.firstName + " can reach you." };
+    if (phone.replace(/\D/g, "").length < 7) return { ok: false, error: "Please add your cell number so " + PROFILE.owner.firstName + " can reach you." };
     if (!about) return { ok: false, error: "Please tell " + PROFILE.owner.firstName + " what the meeting is about." };
     var st = state();
     if (openHours(input.date, st.requests).indexOf(input.hour) === -1) {
@@ -234,7 +238,7 @@
     }
     var auto = getMode() === "auto";
     var req = {
-      id: "r" + Date.now(), date: input.date, hour: input.hour, name: name, about: about,
+      id: "r" + Date.now(), date: input.date, hour: input.hour, name: name, email: email, phone: phone, about: about,
       status: auto ? "accepted" : "pending", sample: false, createdAt: new Date().toISOString()
     };
     if (auto) req.decidedAt = req.createdAt;
@@ -274,6 +278,9 @@
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           name: r.name,
+          email: r.email,
+          phone: r.phone,
+          _replyto: r.email,
           _subject: "New RaCaL booking request \u2014 Iannick Torrez",
           date: dayLong(r.date),
           time: hourLabel(r.hour) + " " + PROFILE.rules.tzLabel,

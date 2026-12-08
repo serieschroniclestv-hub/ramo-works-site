@@ -7,9 +7,9 @@
 <meta name="description" content="Shelia Outlaw-Young's simple owner portal for SMOY Credit Repair: website visitors, clicks, bookings, social accounts, and her booking profile — all in one place." />
 <style>
 :root{
-  --rail:#123332; --rail-2:#1a4542; --rail-ink:#eef6f4; --rail-muted:#9fc0bb;
+  --rail:#330d0d; --rail-2:#4a1414; --rail-ink:#f9eeee; --rail-muted:#c9a3a3;
   --ink:#14232b; --ink-2:#3d4f59; --bg:#f6f2ea; --card:#fff;
-  --teal:#0d5c56; --teal-dark:#083f3b; --gold:#c1922a; --gold-soft:#f3e5c3;
+  --teal:#b91c1c; --teal-dark:#7f1d1d; --gold:#c1922a; --gold-soft:#f3e5c3;
   --line:#e7dfd2; --radius:18px;
 }
 *{box-sizing:border-box}
@@ -23,7 +23,7 @@ button{font-family:inherit}
 .rail nav{display:flex;flex-direction:column;gap:4px}
 .nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;color:var(--rail-ink);padding:12px;border-radius:12px;font-size:16px;font-weight:500;min-height:48px;cursor:pointer}
 .nav-item:hover{background:var(--rail-2)}
-.nav-item.active{background:#fff;color:#123332}
+.nav-item.active{background:#fff;color:#330d0d}
 .nav-item .badge{margin-left:auto;background:var(--gold);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
 .ic{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 .rail-foot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)}
@@ -172,7 +172,7 @@ textarea,input[type="text"],input[type="time"],select{width:100%;font-size:17px;
     <section class="panel" id="panel-connections">
       <h1>Account Connections</h1>
       <p class="sub">Connect each account once, right here. If a connection ever drops, this page offers the connect card again instead of failing.</p>
-      <div class="social-card"><span class="social-ic" style="background:#0d5c56">◷</span><div style="flex:1"><h3>Google Calendar</h3><p>Powers your booking page — connect once and your free/busy times stay in sync.</p></div><button class="btn btn-primary connect-btn" type="button">Connect</button></div>
+      <div class="social-card"><span class="social-ic" style="background:#b91c1c">◷</span><div style="flex:1"><h3>Google Calendar</h3><p>Powers your booking page — connect once and your free/busy times stay in sync.</p></div><button class="btn btn-primary connect-btn" type="button">Connect</button></div>
       <div class="social-card"><span class="social-ic" style="background:#c1922a">$</span><div style="flex:1"><h3>Payments (Square or Stripe)</h3><p>Clients pay you directly — money goes straight to your account. Ramo Works never holds it.</p></div><button class="btn btn-primary connect-btn" type="button">Connect</button></div>
       <div class="social-card"><span class="social-ic" style="background:#14232b">✉</span><div style="flex:1"><h3>Email</h3><p>Booking confirmations and your customer list, sent from your own address.</p></div><button class="btn btn-primary connect-btn" type="button">Connect</button></div>
       <p class="note">Demo: the Connect buttons show how it works — nothing is actually connected yet.</p>
@@ -361,7 +361,7 @@ textarea,input[type="text"],input[type="time"],select{width:100%;font-size:17px;
     b.style.opacity = on ? '.45' : '1';
   });});
   document.getElementById('postBtn').addEventListener('click', function(){
-    var st = document.getElementById('postStatus'); st.style.color='#0d5c56';
+    var st = document.getElementById('postStatus'); st.style.color='#b91c1c';
     var on = Array.prototype.filter.call(document.querySelectorAll('.chan'), function(b){ return b.getAttribute('aria-pressed')==='true'; })
       .map(function(b){ return b.textContent; });
     st.textContent = on.length ? 'Ready to post to '+on.join(', ')+'. (Demo — connect your accounts first and this sends for real.)' : 'Pick at least one place to post.';
@@ -419,7 +419,7 @@ textarea,input[type="text"],input[type="time"],select{width:100%;font-size:17px;
     profile.slots = pfSlots.value.split(',').map(function(s){return s.trim();}).filter(Boolean);
     document.querySelectorAll('#pf-days .day-t').forEach(function(b){ profile.days[b.getAttribute('data-day')] = b.getAttribute('aria-pressed')==='true'; });
     try{ localStorage.setItem('smoy_profile', JSON.stringify(profile)); }catch(e){}
-    var st = document.getElementById('pfStatus'); st.style.color='#0d5c56';
+    var st = document.getElementById('pfStatus'); st.style.color='#b91c1c';
     st.textContent = 'Saved. Your booking page now shows: ' + profile.name + ' · open ' +
       Object.keys(profile.days).filter(function(d){return profile.days[d];}).join(', ') + ' · ' + profile.slots.join(', ') + '.';
   });

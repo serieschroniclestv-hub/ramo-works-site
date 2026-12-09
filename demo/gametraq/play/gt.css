@@ -123,3 +123,4 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
 .npcard small{display:block;font:800 8.5px Inter,sans-serif;letter-spacing:.18em;color:var(--gold-hi)}
 .npcard b{display:block;font:900 14px Archivo,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .npcard span{font-size:10.5px;opacity:.75}
+.np-link{color:var(--gold-hi);font-weight:800;text-decoration:underline;display:inline-block;padding:10px 0;min-height:24px}

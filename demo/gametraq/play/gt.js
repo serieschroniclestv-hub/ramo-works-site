@@ -58,8 +58,12 @@
   // Two buses with their own volume: music (tracks, or the stand-in beat while a track file is missing)
   // and effects (built in code, no files). Effects play over the music; big hits dip the music for a second.
   // The player shows the SONG NAME ONLY, credited "Various Artists" (Omar's rule) — never an artist name.
+  // Exception (Omar, 2026-12-08, issue 13): the MJLYST tracks show artist MJLYST + a link to the Velvet Curfew album.
   // Track files live in demo/gametraq/play/assets/music/ (see demo/gametraq/assets/music/README.md); on: false skips a song. LoveOnMe is excluded by Omar.
+  const MJLYST = { artist: 'MJLYST', link: 'https://music.apple.com/us/album/velvet-curfew/6807357832', linkText: 'Velvet Curfew on Apple Music' };
   const TRACKS = [
+    { title: 'Bah, Humbug', src: 'assets/music/bah-humbug.mp3', on: true, ...MJLYST },
+    { title: 'December Different', src: 'assets/music/december-different.mp3', on: true, ...MJLYST },
     { title: 'Looking at Me (Remix)', src: 'assets/music/looking-at-me-remix.mp3', on: true },
     { title: 'FairyTales', src: 'assets/music/fairytales.mp3', on: true },
     { title: 'Supposed To', src: 'assets/music/supposed-to.mp3', on: true },
@@ -166,6 +170,7 @@
       get on() { return vm > 0 || vs > 0; },
       get musicVol() { return vm; }, get sfxVol() { return vs; },
       get nowPlaying() { return nowTitle; },
+      get nowTrack() { return nowTitle && ti >= 0 ? TRACKS[ti] : null; },
       set onTrack(f) { onTrack = f; },
       get track() { return ti; },
       get probe() { return { title: nowTitle, playing: !!(el && !el.paused), t: el ? el.currentTime : 0, ctx: ac ? ac.state : 'none', music: vm, sfx: vs, beat: !!timer }; },
@@ -320,7 +325,7 @@
       <button type="button" data-v="hard" aria-pressed="${diff === 'hard'}"><strong>HARD</strong><span>${G.hard || 'Faster and tougher'}</span></button></div>`;
     if (saved && saved.state) h += `<button class="big" type="button" data-act="resume">▶ RESUME · ${Number(saved.score || 0).toLocaleString()}</button>`;
     h += `<button class="big${saved && saved.state ? ' alt' : ''}" type="button" data-act="play">▶ ${saved && saved.state ? 'NEW GAME' : 'PLAY'}</button>`;
-    h += `<div class="note">Music: songs from Home Rule, Various Artists. Tap ♪ to set music and effects volume.</div>`;
+    h += `<div class="note">Music: songs from Home Rule (Various Artists) and MJLYST. Tap ♪ to set music and effects volume.</div>`;
     ovStart.innerHTML = h;
     if (G.bg) ovStart.style.backgroundImage = `linear-gradient(180deg,rgba(10,8,18,.55),rgba(10,8,18,.3) 30%,rgba(10,8,18,.95) 62%),url("${G.bg}")`;
     ovStart.style.backgroundSize = 'cover'; ovStart.style.backgroundPosition = 'center';
@@ -495,19 +500,21 @@
       ovOver.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.act === 'again') begin(null); else { ovOver.hidden = true; buildStart(); } });
       // ♪ opens the sound panel: now playing (song name only, Various Artists) + music and effects volume
       const snd = el('div', 'sndp'); snd.hidden = true; root.appendChild(snd);
-      snd.innerHTML = `<div class="np"><small>NOW PLAYING</small><b id="gtNp">—</b><span>Various Artists</span></div>
+      snd.innerHTML = `<div class="np"><small>NOW PLAYING</small><b id="gtNp">—</b><span id="gtNpBy">Various Artists</span></div>
         <label>Music <input type="range" min="0" max="100" step="5" id="gtVm"></label>
         <label>Effects <input type="range" min="0" max="100" step="5" id="gtVs"></label>
         <button type="button" id="gtSndX">Done</button>`;
-      const np = $('#gtNp', snd), vmIn = $('#gtVm', snd), vsIn = $('#gtVs', snd);
+      const np = $('#gtNp', snd), npBy = $('#gtNpBy', snd), vmIn = $('#gtVm', snd), vsIn = $('#gtVs', snd);
       const syncBtn = () => music.classList.toggle('off', !Audio.on);
-      const showNp = () => { np.textContent = Audio.musicVol <= 0 ? 'Music off' : (Audio.nowPlaying || 'Go-go beat'); };
+      // credit line (♪ panel holds the tappable album link): "Various Artists" for Omar's songs; the artist + album link only where a track carries one (MJLYST)
+      const credit = (withLink = true) => { const t = Audio.musicVol > 0 && Audio.nowTrack; return t && t.artist ? `${esc(t.artist)}${t.link && withLink ? ` · <a class="np-link" href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.linkText || 'Listen')} ↗</a>` : ''}` : 'Various Artists'; };
+      const showNp = () => { np.textContent = Audio.musicVol <= 0 ? 'Music off' : (Audio.nowPlaying || 'Go-go beat'); npBy.innerHTML = credit(); };
       // on-screen "Now Playing" card: each time a song starts it shows the title for a few seconds, then fades
       const npCard = el('div', 'npcard'); npCard.setAttribute('role', 'status'); npCard.setAttribute('aria-live', 'polite'); root.appendChild(npCard);
       let npT = 0;
       Audio.onTrack = () => {
         showNp(); if (!Audio.nowPlaying || Audio.musicVol <= 0) return;
-        npCard.innerHTML = `<small>♪ NOW PLAYING</small><b>${esc(Audio.nowPlaying)}</b><span>Various Artists</span>`;
+        npCard.innerHTML = `<small>♪ NOW PLAYING</small><b>${esc(Audio.nowPlaying)}</b><span>${credit(false)}</span>`; // no link here: the card floats over play, so a tap must not leave the game
         npCard.classList.add('on'); clearTimeout(npT); npT = setTimeout(() => npCard.classList.remove('on'), 5000);
       };
       ['pointerdown', 'click', 'keydown'].forEach(t => snd.addEventListener(t, e => e.stopPropagation()));

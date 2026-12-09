@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<meta name="description" content="SisterLink — one private spot where three sisters see what each other did today: sports, games, social and life. A closed family circle for Kenny Pal III's daughters A, M and C. No app. Just a link." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="SisterLink — One spot for the three sisters" />
+<meta property="og:description" content="A private sibling circle: A (12, performer), M (10, club soccer) and C (8, gymnastics) share their day in one spot — sports, games, social and life. Ramo Works Customer Demo — Kenny Pal III." />
+<meta property="og:url" content="https://ramoworks.com/demo/kenny/" />
+<meta property="og:image" content="https://ramoworks.com/demo/kenny/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<title>SisterLink — One spot for the three sisters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f1a; --bg2:#12142a; --card:#181b33; --card2:#1e2142; --line:#2b2f55;
+  --ink:#f4f4fb; --muted:#b9bce0; --faint:#8f93bd;
+  --s1:#ff7aa2; --s1bg:#3a1e2e;
+  --s2:#4cc9f0; --s2bg:#17303e;
+  --s3:#ffd166; --s3bg:#3a3117;
+  --green:#5ee08a; --violet:#9b7bff; --radius:18px;
+  --bottom-padding:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:18px;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.disp{font-family:"Outfit",system-ui,sans-serif;margin:0;line-height:1.15}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--s2)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+
+/* Demo bar */
+.demo-bar{background:#000;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center}
+.demo-bar .brand{font-family:"Outfit";font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.pill.sample{background:#ffd166;color:#191200;border-color:#ffd166}
+.pill.lock{background:#123324;color:#8ff0b3;border-color:#1f5c3a}
+
+/* Support strip */
+.support{max-width:720px;margin:14px auto 0;padding:0 16px}
+.support details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.support summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-weight:800;font-size:16px}
+.support summary::-webkit-details-marker{display:none}
+.face{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:"Outfit";font-weight:900;font-size:14px;color:#0d0f1a;flex:none}
+.face.ray{background:var(--s2)} .face.mo{background:var(--s3)}
+.support .chev{margin-left:auto;color:var(--faint);font-size:20px}
+.support .body{padding:4px 14px 16px;display:grid;gap:10px}
+.support .row{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.support .row p{margin:2px 0 0;font-size:16px;color:var(--muted)}
+.support .row b{font-size:17px}
+
+/* Hero */
+.hero{padding:26px 0 8px}
+.hero h1{font-size:44px;font-weight:900;letter-spacing:-.01em}
+.hero h1 .link-word{color:var(--s1)}
+.hero .tag{font-size:20px;color:var(--muted);margin-top:10px;max-width:34ch}
+.hero .tag b{color:var(--ink)}
+.lockline{margin-top:16px;background:#101f18;border:1px solid #1f5c3a;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.lockline .ic{font-size:22px;line-height:1.2}
+.lockline p{margin:0;font-size:17px;color:#c9f5d8}
+.lockline p b{color:#fff}
+.noapp{margin-top:14px;font-family:"Outfit";font-weight:800;font-size:19px}
+.noapp span{color:var(--s3)}
+
+/* Tabs */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(13,15,26,.94);backdrop-filter:blur(8px);padding:12px 0 10px;margin-top:18px}
+.tabs .row{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:10px 16px;font-size:17px;font-weight:800;min-height:44px}
+.tab[aria-selected="true"]{background:#fff;color:#0d0f1a;border-color:#fff}
+.tab.dad[aria-selected="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+
+section.panel{display:none;padding-top:20px}
+section.panel.active{display:block}
+.sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:28px;font-weight:800}
+.sec-sub{color:var(--muted);font-size:17px;margin:0 0 16px}
+
+/* Sister cards */
+.sisters{display:grid;gap:16px}
+@media(min-width:640px){.sisters{grid-template-columns:1fr 1fr 1fr}}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:left;width:100%;padding:0;color:var(--ink)}
+.scard .top{padding:16px;display:flex;gap:12px;align-items:center}
+.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:"Outfit";font-weight:900;font-size:20px;color:#14101c;flex:none}
+.a1{background:var(--s1)} .a2{background:var(--s2)} .a3{background:var(--s3);color:#241a00}
+.scard .name{font-family:"Outfit";font-weight:800;font-size:21px}
+.scard .role{font-size:15px;color:var(--muted);font-weight:700}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:4px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.status.on{background:#123324;color:#8ff0b3}
+.status.off{background:#262a4a;color:var(--muted)}
+.status.off .dot{background:var(--faint)}
+.scard .stats{display:flex;gap:8px;padding:0 16px 14px;flex-wrap:wrap}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px;font-weight:800;color:var(--muted)}
+.stat b{color:var(--ink);font-size:16px}
+.scard .viewline{padding:12px 16px;border-top:1px solid var(--line);font-weight:800;font-size:16px;color:var(--s2)}
+.s1b{border-top:4px solid var(--s1)} .s2b{border-top:4px solid var(--s2)} .s3b{border-top:4px solid var(--s3)}
+
+/* Timeline */
+.timeline{display:grid;gap:12px}
+.titem{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.titem .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.titem .who{font-weight:800;font-size:16px}
+.titem .time{margin-left:auto;color:var(--faint);font-size:15px;font-weight:700}
+.cat{font-size:13px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.cat.sports{background:#2c1a3e;color:#d3b3ff}
+.cat.games{background:#12303e;color:#8fdcff}
+.cat.social{background:#3a1e2e;color:#ffb3c8}
+.cat.life{background:#3a3117;color:#ffe29a}
+.titem h3{font-size:20px;font-weight:700;margin:10px 0 4px;font-family:"Outfit"}
+.titem p{margin:0;color:var(--muted);font-size:17px}
+.titem .score{font-family:"Outfit";font-weight:900;font-size:26px;margin-top:8px}
+.titem .score .win{color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:16px;font-weight:800;min-height:44px}
+.btn:active{transform:scale(.97)}
+.btn.cheered{background:#123324;border-color:#1f5c3a;color:#8ff0b3}
+.btn.primary{background:#fff;color:#0d0f1a;border-color:#fff}
+.btn.violet{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn.ghost{background:transparent}
+.count{font-variant-numeric:tabular-nums}
+
+/* Profile */
+.prof-head{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prof-head .avatar{width:72px;height:72px;font-size:26px}
+.prof-head h3{font-size:26px;font-weight:800}
+.prof-head p{margin:2px 0 0;color:var(--muted);font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:800;font-size:16px;min-height:44px}
+.chip[aria-pressed="true"]{background:#fff;color:#0d0f1a;border-color:#fff}
+.grid2{display:grid;gap:12px;margin-top:14px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mini h4{margin:0 0 8px;font-family:"Outfit";font-size:18px}
+.mini ul{margin:0;padding-left:20px;color:var(--muted);font-size:17px}
+.mini ul li{margin:4px 0}
+.mini ul li b{color:var(--ink)}
+.streak{font-family:"Outfit";font-weight:900;font-size:34px}
+.streak small{font-size:16px;color:var(--muted);font-weight:700}
+
+/* Shout board */
+.board{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.msg{display:flex;gap:10px;margin-bottom:14px}
+.msg .avatar{width:40px;height:40px;font-size:14px}
+.bubble{background:var(--card2);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:10px 14px;flex:1}
+.bubble .n{font-weight:800;font-size:15px}
+.bubble .n span{color:var(--faint);font-weight:700;margin-left:6px;font-size:13px}
+.bubble p{margin:2px 0 0;font-size:17px}
+.board form{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.board select,.board input[type="text"]{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:17px;font-family:inherit}
+.board input[type="text"]{flex:1;min-width:180px}
+
+/* Connect cards */
+.connect{display:grid;gap:12px}
+@media(min-width:640px){.connect{grid-template-columns:1fr 1fr}}
+.ccard{background:var(--card);border:1px dashed #3d4270;border-radius:var(--radius);padding:16px}
+.ccard h4{margin:0;font-family:"Outfit";font-size:19px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ccard p{margin:6px 0 12px;color:var(--muted);font-size:16px}
+.demo-tag{font-size:12px;font-weight:900;letter-spacing:.07em;background:#ffd166;color:#191200;padding:3px 8px;border-radius:999px;text-transform:uppercase}
+.note{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted);font-size:16px;margin-top:14px}
+.note b{color:var(--ink)}
+
+/* Dad view */
+.dadgrid{display:grid;gap:12px}
+.dadrow{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:14px;align-items:flex-start}
+.dadrow .avatar{width:52px;height:52px;font-size:17px}
+.dadrow h4{margin:0;font-family:"Outfit";font-size:19px}
+.dadrow p{margin:3px 0 0;color:var(--muted);font-size:16px}
+.dadrow .hl{color:var(--ink);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.kpi .n{font-family:"Outfit";font-weight:900;font-size:30px}
+.kpi .l{font-size:14px;color:var(--muted);font-weight:700}
+
+/* Owner portal */
+.owner{margin-top:36px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px}
+.owner h2{font-size:26px;font-weight:800}
+.owner p{color:var(--muted);font-size:17px}
+.owner form{display:grid;gap:10px;max-width:420px}
+.owner label{font-weight:800;font-size:16px;display:grid;gap:6px}
+.owner input{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font-size:17px;font-family:inherit;width:100%}
+.portal{display:none}
+.portal.open{display:block}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ptab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:800;font-size:16px;min-height:44px}
+.ptab[aria-selected="true"]{background:#fff;color:#0d0f1a;border-color:#fff}
+.ppanel{display:none}.ppanel.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--faint);font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.report-out{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.report-out.show{display:block}
+.report-out ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.report-out li b{color:var(--ink)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font-size:15px}
+footer b{color:var(--muted)}
+.sample-banner{background:#2a2408;border:1px solid #6b5a10;border-radius:12px;padding:12px 14px;color:#ffe9a3;font-size:16px;margin-top:14px}
+.sample-banner b{color:#fff}
+:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
+@media(max-width:420px){.hero h1{font-size:38px}.kpis{grid-template-columns:1fr 1fr 1fr}.kpi .n{font-size:24px}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span class="brand">Ramo Works Customer Demo — Kenny Pal III</span>
+  <span class="pill">Built for Kenny Pal III</span>
+  <span class="pill sample">Sample data — example only</span>
+</div>
+
+<div class="support">
+  <details id="supportStrip">
+    <summary>
+      <span class="face ray">R</span><span class="face mo">M</span>
+      <span>Ray Support &nbsp;·&nbsp; Mo Sales</span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </summary>
+    <div class="body">
+      <div class="row"><span class="face ray">R</span><div><b>Ray — RaSupport</b><p>Stuck on anything in this demo? Ray walks you through it, step by step.</p></div></div>
+      <div class="row"><span class="face mo">M</span><div><b>Mo — MoSales</b><p>Want SisterLink set up for your family with A, M, and C's accounts connected? Mo gets it started.</p></div></div>
+    </div>
+  </details>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <h1>Sister<span class="link-word">Link</span></h1>
+    <p class="tag">One spot where each of the three sisters sees <b>what her sisters did today</b> — sports, games, social, and life, all in one daily snapshot.</p>
+    <div class="lockline">
+      <span class="ic" aria-hidden="true">🔒</span>
+      <p><b>Closed family circle.</b> Only the three sisters and their parents can see inside SisterLink. Nothing is public, and each sister chooses what gets shared in.</p>
+    </div>
+    <p class="noapp">No app. <span>Just a link.</span> Each sister taps one link — nothing to download.</p>
+    <div class="sample-banner"><b>Heads up:</b> A, M, and C — their initials, ages, and interests — are <b>real, from Kenny</b>. The day-to-day activity below (scores, times, posts) is <b>SAMPLE / EXAMPLE</b> data so Kenny can see how it works.</div>
+  </header>
+
+  <nav class="tabs" aria-label="SisterLink sections">
+    <div class="row" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="today">Today</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="sports">Sports</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="games">Games</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="social">Social</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="life">Life</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="profiles">Sister Profiles</button>
+      <button class="tab dad" role="tab" aria-selected="false" data-tab="dad">Dad View</button>
+    </div>
+  </nav>
+
+  <!-- TODAY -->
+  <section class="panel active" id="panel-today" role="tabpanel">
+    <div class="sec-head"><h2>Today — Wednesday</h2><span class="pill">Sample day</span></div>
+    <p class="sec-sub">Tap a sister to open her full day. Cheer anything — your sisters see it instantly.</p>
+
+    <div class="sisters">
+      <button class="scard s1b" data-goto-profile="1">
+        <span class="top"><span class="avatar a1">A</span><span><span class="name">A</span><br><span class="role">Age 12 · Performer — acting, singing, dancing</span><br><span class="status on"><span class="dot"></span>Online now — sample</span></span></span>
+        <span class="stats"><span class="stat"><b>4</b> updates today</span><span class="stat"><b>6</b>-day streak</span><span class="stat"><b>23</b> cheers</span></span>
+        <span class="viewline">See A's day →</span>
+      </button>
+      <button class="scard s2b" data-goto-profile="2">
+        <span class="top"><span class="avatar a2">M</span><span><span class="name">M</span><br><span class="role">Age 10 · Club soccer</span><br><span class="status on"><span class="dot"></span>Active now — sample</span></span></span>
+        <span class="stats"><span class="stat"><b>4</b> updates today</span><span class="stat"><b>11</b>-day streak</span><span class="stat"><b>31</b> cheers</span></span>
+        <span class="viewline">See M's day →</span>
+      </button>
+      <button class="scard s3b" data-goto-profile="3">
+        <span class="top"><span class="avatar a3">C</span><span><span class="name">C</span><br><span class="role">Age 8 · Gymnastics</span><br><span class="status off"><span class="dot"></span>Last active 2h ago — sample</span></span></span>
+        <span class="stats"><span class="stat"><b>4</b> updates today</span><span class="stat"><b>3</b>-day streak</span><span class="stat"><b>18</b> cheers</span></span>
+        <span class="viewline">See C's day →</span>
+      </button>
+    </div>
+
+    <h3 class="disp" style="font-size:22px;margin:26px 0 12px">Everything today, newest first</h3>
+    <div class="timeline" id="todayFeed"></div>
+
+    <h3 class="disp" style="font-size:22px;margin:30px 0 6px">Sisters shout-out board</h3>
+    <p class="sec-sub">A little chat just for the three of you. Sample messages below — post your own.</p>
+    <div class="board">
+      <div id="boardMsgs">
+        <div class="msg"><span class="avatar a2">M</span><div class="bubble"><span class="n">M <span>4:12 PM · sample</span></span><p>Big club match tonight — cheer me on!! ⚽</p></div></div>
+        <div class="msg"><span class="avatar a1">A</span><div class="bubble"><span class="n">A <span>4:20 PM · sample</span></span><p>Show night for me too 🎭 break a leg to us both!</p></div></div>
+        <div class="msg"><span class="avatar a3">C</span><div class="bubble"><span class="n">C <span>5:02 PM · sample</span></span><p>I learned a new skill at gymnastics today — go look in Sports! 🤸</p></div></div>
+      </div>
+      <form id="boardForm">
+        <select id="boardWho" aria-label="Post as">
+          <option value="1">Post as A</option>
+          <option value="2">Post as M</option>
+          <option value="3">Post as C</option>
+        </select>
+        <input type="text" id="boardText" placeholder="Shout something to your sisters…" maxlength="140" aria-label="Shout-out message" />
+        <button class="btn primary" type="submit">Post</button>
+      </form>
+    </div>
+
+    <h3 class="disp" style="font-size:22px;margin:30px 0 6px">Connect accounts</h3>
+    <p class="sec-sub">This is how real updates flow in — each sister signs in once and picks what SisterLink can see.</p>
+    <div class="connect" id="connectCards"></div>
+    <div class="note"><b>No scraping, ever.</b> SisterLink never pulls anything from social media on its own. In the live version, each sister signs in through one secure plug-in layer and chooses exactly what to share into the circle. The cards above are <b>demo placeholders</b>.</div>
+  </section>
+
+  <!-- SPORTS -->
+  <section class="panel" id="panel-sports" role="tabpanel">
+    <div class="sec-head"><h2>Sports</h2><span class="pill sample">Sample</span></div>
+    <p class="sec-sub">Games, practices, and scores — with a cheer button on every result.</p>
+    <div class="timeline" data-feed="sports"></div>
+  </section>
+
+  <!-- GAMES -->
+  <section class="panel" id="panel-games" role="tabpanel">
+    <div class="sec-head"><h2>Games</h2><span class="pill sample">Sample</span></div>
+    <p class="sec-sub">What your sisters are playing, their newest achievements, and who's playing right now.</p>
+    <div class="timeline" data-feed="games"></div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="panel" id="panel-social" role="tabpanel">
+    <div class="sec-head"><h2>Social</h2><span class="pill sample">Sample</span></div>
+    <p class="sec-sub">Only the posts each sister <b>chooses</b> to share into the circle — nothing is pulled in automatically.</p>
+    <div class="timeline" data-feed="social"></div>
+  </section>
+
+  <!-- LIFE -->
+  <section class="panel" id="panel-life" role="tabpanel">
+    <div class="sec-head"><h2>Life</h2><span class="pill sample">Sample</span></div>
+    <p class="sec-sub">School, events, milestones, and the photo of the day.</p>
+    <div class="timeline" data-feed="life"></div>
+  </section>
+
+  <!-- PROFILES -->
+  <section class="panel" id="panel-profiles" role="tabpanel">
+    <div class="sec-head"><h2>Sister profiles</h2><span class="pill sample">Sample</span></div>
+    <p class="sec-sub">Pick a sister to see her day, her streaks, and her highlights.</p>
+    <div class="chips" role="group" aria-label="Choose a sister">
+      <button class="chip" data-profile="1" aria-pressed="true">A — Performer</button>
+      <button class="chip" data-profile="2" aria-pressed="false">M — Soccer</button>
+      <button class="chip" data-profile="3" aria-pressed="false">C — Gymnastics</button>
+    </div>
+    <div id="profileBody"></div>
+  </section>
+
+  <!-- DAD VIEW -->
+  <section class="panel" id="panel-dad" role="tabpanel">
+    <div class="sec-head"><h2>Dad View — Kenny's dashboard</h2><span class="pill sample">Sample</span></div>
+    <p class="sec-sub">All three daughters, one screen. Kenny sees the same Today feed the sisters see — nothing extra, nothing hidden from them.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="n">12</div><div class="l">Updates today</div></div>
+      <div class="kpi"><div class="n">72</div><div class="l">Cheers this week</div></div>
+      <div class="kpi"><div class="n">3 / 3</div><div class="l">Sisters active today</div></div>
+    </div>
+    <div class="dadgrid">
+      <div class="dadrow"><span class="avatar a1">A</span><div><h4>A, 12 · Performer — sample day</h4><p><span class="hl">Highlight:</span> sang a solo in tonight's sample performance.</p><p>Also: new dance-game high score, shared her show-day post, 6-day check-in streak.</p></div></div>
+      <div class="dadrow"><span class="avatar a2">M</span><div><h4>M, 10 · Club soccer — sample day</h4><p><span class="hl">Highlight:</span> scored in tonight's sample club match — a 2–1 win.</p><p>Also: personal-best drill time at practice, 11-day check-in streak — the longest in the family.</p></div></div>
+      <div class="dadrow"><span class="avatar a3">C</span><div><h4>C, 8 · Gymnastics — sample day</h4><p><span class="hl">Highlight:</span> landed a new skill at gymnastics practice (sample).</p><p>Also: photo of the day in Life, and a gymnastics meet coming up Saturday (sample).</p></div></div>
+    </div>
+    <div class="note"><b>Parents see the circle, not private accounts.</b> Dad View shows only what each sister shared into SisterLink — her own social accounts stay hers.</div>
+  </section>
+
+  <!-- OWNER PORTAL -->
+  <div class="owner" id="owner">
+    <h2>Owner sign-in</h2>
+    <p>Kenny — this is your back door to SisterLink: the dashboard, all three profiles' activity, and reports. <b>Demo sign-in:</b> any email and password opens the sample portal.</p>
+    <form id="signinForm">
+      <label>Email<input type="email" id="siEmail" placeholder="kenny@example.com" required autocomplete="email"></label>
+      <label>Password<input type="password" id="siPass" placeholder="••••••••" required autocomplete="current-password"></label>
+      <button class="btn violet" type="submit" style="justify-self:start;padding:10px 22px">Sign in to owner portal</button>
+    </form>
+
+    <div class="portal" id="portal">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <h3 class="disp" style="font-size:22px">Owner portal</h3>
+        <span class="pill lock">● Signed in — demo</span>
+        <button class="btn ghost" id="signOut" type="button" style="margin-left:auto">Sign out</button>
+      </div>
+      <div class="ptabs" role="tablist" aria-label="Owner portal tabs">
+        <button class="ptab" role="tab" aria-selected="true" data-ptab="dash">Dashboard</button>
+        <button class="ptab" role="tab" aria-selected="false" data-ptab="activity">Profiles &amp; activity</button>
+        <button class="ptab" role="tab" aria-selected="false" data-ptab="analytics">Analytics</button>
+      </div>
+
+      <div class="ppanel active" id="pp-dash">
+        <div class="kpis">
+          <div class="kpi"><div class="n">12</div><div class="l">Updates today</div></div>
+          <div class="kpi"><div class="n">72</div><div class="l">Cheers this week</div></div>
+          <div class="kpi"><div class="n">20</div><div class="l">Day streaks total</div></div>
+        </div>
+        <p style="margin:0">Sample dashboard. In the live portal this shows today's activity across all three profiles, pending connect requests, and circle settings — who is in the family circle and what each sister shares.</p>
+      </div>
+
+      <div class="ppanel" id="pp-activity">
+        <table>
+          <thead><tr><th>Profile</th><th>Today</th><th>Streak</th><th>Last update</th></tr></thead>
+          <tbody>
+            <tr><td><b>A</b> · 12 · Performer</td><td>4 updates · 1 performance</td><td>6 days</td><td>7:42 PM — sample</td></tr>
+            <tr><td><b>M</b> · 10 · Club soccer</td><td>4 updates · 1 match result</td><td>11 days</td><td>8:05 PM — sample</td></tr>
+            <tr><td><b>C</b> · 8 · Gymnastics</td><td>4 updates · 1 new skill</td><td>3 days</td><td>6:30 PM — sample</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ppanel" id="pp-analytics">
+        <p style="margin-top:0">Sample analytics for the family circle — check-ins, cheers, and which sections the sisters open most.</p>
+        <button class="btn primary" id="runReport" type="button">Run report</button>
+        <div class="report-out" id="reportOut" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>SisterLink</b> — a Ramo Works customer demo built for <b>Kenny Pal III</b>. One link for the whole family: <b>No app. Just a link.</b></p>
+    <p>A, M, and C's initials, ages, and interests are real, given by Kenny. All scores, posts, times, and numbers on this page are sample / example data for demonstration. The live version is a closed, private family circle — only the three sisters and their parents.</p>
+  </footer>
+</div>
+
+<script>
+var SISTERS = {
+  1:{name:"A", letter:"A", cls:"a1"},
+  2:{name:"M", letter:"M", cls:"a2"},
+  3:{name:"C", letter:"C", cls:"a3"}
+};
+var FEED = [
+  {s:2, cat:"sports", time:"8:05 PM", title:"Match result — club soccer (sample)", body:"M scored in tonight's club match. Sample score:", score:'<span class="win">W 2–1</span>', cheers:14, label:"Cheer this win"},
+  {s:1, cat:"life", time:"7:42 PM", title:"Performance night — sample school musical", body:"A sang a solo in tonight's performance. Her sisters can cheer the moment the curtain falls.", cheers:18, label:"Bravo!"},
+  {s:3, cat:"sports", time:"6:30 PM", title:"New skill at gymnastics practice", body:"C landed a new skill today — sample: her first back handspring at practice.", cheers:16, label:"Cheer"},
+  {s:1, cat:"games", time:"5:40 PM", title:"New high score — sample dance rhythm game", body:"A beat her own record and is playing now. Her sisters can tap to join her in the live version.", cheers:6, label:"Cheer"},
+  {s:2, cat:"sports", time:"4:30 PM", title:"Club practice done", body:"M logged a full club soccer practice and a personal-best drill time. Sample practice log.", cheers:7, label:"Cheer"},
+  {s:1, cat:"social", time:"3:48 PM", title:"Shared a post into the circle", body:"“Show day. Let's gooo 🎭” — a sample post A chose to share in from her social account.", cheers:11, label:"React"},
+  {s:3, cat:"life", time:"2:20 PM", title:"Photo of the day — practice day", body:"C shared her photo of the day into the circle. (Sample photo moment — real photos appear here in the live version.)", cheers:13, label:"Love it"},
+  {s:2, cat:"social", time:"1:15 PM", title:"Shared a photo set into the circle", body:"Sample post: team lunch photos M picked to share with her sisters only.", cheers:8, label:"React"},
+  {s:3, cat:"games", time:"12:40 PM", title:"Joined game night lobby", body:"C is in the family lobby — sample status. In the live version her sisters see “playing now” the moment she hops on.", cheers:4, label:"Cheer"},
+  {s:2, cat:"games", time:"11:30 AM", title:"High score — sample soccer video game", body:"M topped the family leaderboard in her soccer video game. Sample score chase.", cheers:9, label:"Cheer"},
+  {s:1, cat:"life", time:"9:05 AM", title:"Morning check-in + vocal warm-up", body:"A started the day with her singing warm-up — 6-day check-in streak and counting. Sample check-in.", cheers:5, label:"Cheer"},
+  {s:3, cat:"sports", time:"8:10 AM", title:"Gymnastics practice on the calendar", body:"C has practice today and a meet coming up Saturday (sample). Her sisters can cheer her on before it starts.", cheers:6, label:"Cheer her on"}
+];
+var CONNECTS = [
+  {name:"Social accounts", desc:"Posts a sister chooses to share in appear under Social — she picks each one, nothing is automatic.", btn:"Connect social"},
+  {name:"Game accounts", desc:"Playing-now status, achievements, and high scores flow into Games once a sister signs in.", btn:"Connect games"},
+  {name:"Sports & activity", desc:"Team schedules, practice logs, and results land in Sports — from the league or tracker she connects.", btn:"Connect sports"},
+  {name:"Photos", desc:"A sister can drop her photo of the day straight into Life from her camera roll.", btn:"Connect photos"}
+];
+var PROFILES = {
+  1:{role:"Age 12 · Performer — acting, singing & dancing", status:"Online now — sample", streak:"6", streakLabel:"day check-in streak",
+     highlights:["Sang a solo in tonight's sample school-musical performance","New high score on her sample dance rhythm game","Shared her show-day post into the circle"],
+     day:["7:42 PM — Performance posted to Life","5:40 PM — Dance game high score in Games","3:48 PM — Shared a post into Social","9:05 AM — Morning check-in + vocal warm-up, streak day 6"]},
+  2:{role:"Age 10 · Club soccer player", status:"Active now — sample", streak:"11", streakLabel:"day check-in streak — family best",
+     highlights:["Scored in tonight's sample club match — a 2–1 win","11-day check-in streak — the longest in the family","Personal-best drill time at club practice"],
+     day:["8:05 PM — Match result posted to Sports","4:30 PM — Club practice logged in Sports","1:15 PM — Shared team lunch photos into Social","11:30 AM — Soccer video game high score in Games"]},
+  3:{role:"Age 8 · Gymnastics", status:"Last active 2h ago — sample", streak:"3", streakLabel:"day check-in streak",
+     highlights:["Landed a new skill at gymnastics practice (sample: first back handspring)","Photo of the day in Life — cheered by both her sisters","Gymnastics meet coming up this Saturday (sample)"],
+     day:["6:30 PM — New skill posted to Sports","2:20 PM — Photo of the day in Life","12:40 PM — Joined the family game lobby","8:10 AM — Gymnastics practice on the calendar"]}
+};
+
+function itemHTML(it, idx){
+  var s = SISTERS[it.s];
+  return '<article class="titem">'
+    + '<div class="meta"><span class="avatar '+s.cls+'" style="width:38px;height:38px;font-size:13px">'+s.letter+'</span>'
+    + '<span class="who">'+s.name+'</span><span class="cat '+it.cat+'">'+it.cat+'</span>'
+    + '<span class="time">'+it.time+' · sample</span></div>'
+    + '<h3>'+it.title+'</h3><p>'+it.body+'</p>'
+    + (it.score ? '<div class="score">'+it.score+'</div>' : '')
+    + '<div class="actions"><button class="btn cheer-btn" data-idx="'+idx+'" type="button">🎉 '+it.label+' · <span class="count">'+it.cheers+'</span></button>'
+    + '<button class="btn react-btn" type="button">❤️ React</button></div></article>';
+}
+function renderFeed(el, list){
+  el.innerHTML = list.map(function(it){ return itemHTML(it, FEED.indexOf(it)); }).join("");
+}
+renderFeed(document.getElementById("todayFeed"), FEED);
+document.querySelectorAll("[data-feed]").forEach(function(el){
+  renderFeed(el, FEED.filter(function(it){ return it.cat === el.getAttribute("data-feed"); }));
+});
+document.getElementById("connectCards").innerHTML = CONNECTS.map(function(c,i){
+  return '<div class="ccard"><h4>'+c.name+' <span class="demo-tag">Demo</span></h4><p>'+c.desc+'</p>'
+    + '<button class="btn connect-btn" data-i="'+i+'" type="button">'+c.btn+'</button></div>';
+}).join("");
+
+// Cheer / react (in-memory, this visit only)
+document.addEventListener("click", function(e){
+  var cb = e.target.closest(".cheer-btn");
+  if(cb){
+    var idx = cb.getAttribute("data-idx");
+    document.querySelectorAll('.cheer-btn[data-idx="'+idx+'"]').forEach(function(b){
+      var c = b.querySelector(".count");
+      if(b.classList.contains("cheered")){ c.textContent = parseInt(c.textContent,10)-1; b.classList.remove("cheered"); }
+      else { c.textContent = parseInt(c.textContent,10)+1; b.classList.add("cheered"); }
+    });
+    return;
+  }
+  var rb = e.target.closest(".react-btn");
+  if(rb){ rb.classList.toggle("cheered"); rb.textContent = rb.classList.contains("cheered") ? "❤️ Reacted" : "❤️ React"; return; }
+  var cn = e.target.closest(".connect-btn");
+  if(cn){ cn.textContent = "Demo placeholder — sign-in happens in the live version"; cn.classList.add("cheered"); cn.disabled = true; }
+});
+
+// Tabs
+var tabs = document.querySelectorAll(".tab");
+function showTab(name){
+  tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-tab")===name ? "true":"false"); });
+  document.querySelectorAll("section.panel").forEach(function(p){ p.classList.toggle("active", p.id === "panel-"+name); });
+  window.scrollTo({top: document.querySelector(".tabs").offsetTop - 4, behavior:"smooth"});
+}
+tabs.forEach(function(t){ t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); }); });
+
+// Profiles
+function renderProfile(n){
+  var p = PROFILES[n], s = SISTERS[n];
+  document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-profile")==String(n) ? "true":"false"); });
+  document.getElementById("profileBody").innerHTML =
+    '<div class="prof-head"><span class="avatar '+s.cls+'">'+s.letter+'</span><div><h3>'+s.name+'</h3><p>'+p.role+' · '+p.status+'</p></div></div>'
+    + '<div class="grid2">'
+    + '<div class="mini"><h4>Streak</h4><div class="streak">'+p.streak+' <small>'+p.streakLabel+'</small></div></div>'
+    + '<div class="mini"><h4>Highlights</h4><ul>'+p.highlights.map(function(h){return "<li>"+h+"</li>";}).join("")+'</ul></div>'
+    + '</div>'
+    + '<div class="mini" style="margin-top:12px"><h4>Her day today (sample)</h4><ul>'+p.day.map(function(d){return "<li>"+d+"</li>";}).join("")+'</ul></div>';
+}
+renderProfile(1);
+document.querySelectorAll(".chip").forEach(function(c){ c.addEventListener("click", function(){ renderProfile(parseInt(c.getAttribute("data-profile"),10)); }); });
+document.querySelectorAll("[data-goto-profile]").forEach(function(b){
+  b.addEventListener("click", function(){ showTab("profiles"); renderProfile(parseInt(b.getAttribute("data-goto-profile"),10)); });
+});
+
+// Shout board
+document.getElementById("boardForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var who = document.getElementById("boardWho").value;
+  var text = document.getElementById("boardText").value.trim();
+  if(!text) return;
+  var s = SISTERS[who];
+  var div = document.createElement("div");
+  div.className = "msg";
+  div.innerHTML = '<span class="avatar '+s.cls+'">'+s.letter+'</span><div class="bubble"><span class="n">'+s.name+' <span>just now</span></span><p></p></div>';
+  div.querySelector("p").textContent = text;
+  document.getElementById("boardMsgs").appendChild(div);
+  document.getElementById("boardText").value = "";
+  div.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+
+// Owner portal
+document.getElementById("signinForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("portal").classList.add("open");
+  document.getElementById("signinForm").style.display = "none";
+  document.getElementById("portal").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("signOut").addEventListener("click", function(){
+  document.getElementById("portal").classList.remove("open");
+  document.getElementById("signinForm").style.display = "grid";
+  document.getElementById("reportOut").classList.remove("show");
+});
+document.querySelectorAll(".ptab").forEach(function(t){
+  t.addEventListener("click", function(){
+    document.querySelectorAll(".ptab").forEach(function(x){ x.setAttribute("aria-selected","false"); });
+    t.setAttribute("aria-selected","true");
+    document.querySelectorAll(".ppanel").forEach(function(p){ p.classList.toggle("active", p.id === "pp-"+t.getAttribute("data-ptab")); });
+  });
+});
+document.getElementById("runReport").addEventListener("click", function(){
+  var out = document.getElementById("reportOut");
+  out.innerHTML = "<b>Sample weekly report — family circle</b><ul>"
+    + "<li><b>58</b> total updates shared this week (sample)</li>"
+    + "<li><b>72</b> cheers and reactions between sisters (sample)</li>"
+    + "<li>Most-opened section: <b>Sports</b>, then Games (sample)</li>"
+    + "<li>All <b>3 sisters</b> checked in today (sample)</li></ul>"
+    + "<p style='color:var(--muted);margin:10px 0 0'>Demo report — the live portal builds this from real circle activity.</p>";
+  out.classList.add("show");
+});
+</script>
+<script src="/demo/assets/rw-analytics.js" data-product="kenny" async></script>
+</body>
+</html>

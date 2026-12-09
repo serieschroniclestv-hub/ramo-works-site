@@ -8,13 +8,13 @@
 <title>Bugody — Official Music, Videos &amp; More</title>
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Bugody — Official Music, Videos &amp; More" />
-<meta property="og:description" content="Stream Bugody, watch the videos, follow @bugody everywhere. Ramo Works Customer Demo — Bugody." />
+<meta property="og:description" content="Stream Bugody, watch the videos, follow @bugody everywhere. Ramo Works Customer Demo — Bugatti." />
 <meta property="og:url" content="https://ramoworks.com/demo/bugody/" />
 <meta property="og:image" content="https://ramoworks.com/demo/bugody/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="description" content="Stream Bugody, watch the videos, follow @bugody everywhere. Ramo Works Customer Demo — Bugody." />
+<meta name="description" content="Stream Bugody, watch the videos, follow @bugody everywhere. Ramo Works Customer Demo — Bugatti." />
 <script src="/demo/assets/rw-analytics.js" data-product="bugody" defer></script>
 <style>
   :root{
@@ -91,7 +91,7 @@
 </style>
 </head>
 <body>
-<div class="demobar">Ramo Works Customer Demo — Bugody</div>
+<div class="demobar">Ramo Works Customer Demo — Bugatti</div>
 
 <header class="site">
   <div class="nav">
@@ -155,8 +155,8 @@
       <div class="card">
         <span class="tag slot">Slot</span>
         <h3>Spotify &amp; Apple Music</h3>
-        <p>Direct Spotify and Apple Music artist links drop in here the moment they're connected in the portal.</p>
-        <a class="btn" href="#portal">Owner: connect in portal</a>
+        <p>Bugody is on Spotify and Apple Music under the same name — BUGODY. These buttons open his music on each platform; direct artist links swap in from the portal when he sends them.</p>
+        <a class="btn primary" href="https://open.spotify.com/search/BUGODY" target="_blank" rel="noopener">Listen on Spotify</a> <a class="btn" href="https://music.apple.com/us/search?term=BUGODY" target="_blank" rel="noopener">Listen on Apple Music</a>
       </div>
     </div>
   </section>
@@ -205,6 +205,8 @@
         <h3>First drop — sticker pack / art piece</h3>
         <p>Product not decided yet. Nothing is for sale in this slot today — this is where the first Bugody memorabilia piece will live.</p>
         <span class="btn" aria-disabled="true">Coming soon</span>
+        <form id="notify-form" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><input id="notify-email" type="email" placeholder="you@email.com" aria-label="Email for First Drop notification" style="flex:1 1 200px;background:#070a1d;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px" /><button class="btn primary" type="submit">Notify me</button></form>
+        <div class="msg" id="notify-msg">You're on the First Drop list. (Demo — saved on this page only.)</div>
       </div>
     </div>
   </section>
@@ -215,7 +217,7 @@
     <div class="social-row">
       <a class="social-chip" href="https://www.instagram.com/bugody/" target="_blank" rel="noopener">Instagram · @bugody ✓ verified</a>
       <a class="social-chip" href="https://www.tiktok.com/@bugody" target="_blank" rel="noopener">TikTok · @bugody ✓ verified</a>
-      <span class="social-chip dim">Facebook · @bugody — connect in the portal</span>
+      <a class="social-chip" href="https://www.facebook.com/bugody" target="_blank" rel="noopener">Facebook · @bugody</a>
     </div>
   </section>
 </main>
@@ -265,6 +267,7 @@
         <button class="tab active" data-tab="dash" type="button">Dashboard</button>
         <button class="tab" data-tab="analytics" type="button">Analytics</button>
         <button class="tab" data-tab="connect" type="button">Connect Socials</button>
+        <button class="tab" data-tab="manage" type="button">Links &amp; First Drop</button>
         <button class="btn" id="signout" type="button" style="margin-left:auto;min-height:48px">Sign out</button>
       </div>
 
@@ -273,9 +276,9 @@
           <div class="stat"><div class="num">4,328</div><div class="lbl">Instagram followers (@bugody)</div></div>
           <div class="stat"><div class="num">147</div><div class="lbl">TikTok followers (@bugody)</div></div>
           <div class="stat"><div class="num" id="stat-clicks">0</div><div class="lbl">Link taps this session (demo)</div></div>
-          <div class="stat"><div class="num" id="stat-connected">0 / 4</div><div class="lbl">Socials connected</div></div>
+          <div class="stat"><div class="num" id="stat-connected">0 / 6</div><div class="lbl">Socials connected</div></div>
         </div>
-        <p style="color:var(--muted);font-size:15px;margin-top:14px">Next step: connect TikTok, Instagram, YouTube, and Facebook in the Connect Socials tab — then you post to all of them from right here.</p>
+        <p style="color:var(--muted);font-size:15px;margin-top:14px">Next step: connect TikTok, Instagram, YouTube, Facebook, Spotify, and Apple Music in the Connect Socials tab — then you post to all of them from right here.</p>
       </div>
 
       <div id="tab-analytics" class="hidden">
@@ -283,14 +286,36 @@
         <div id="report-out" style="margin-top:16px;color:var(--muted)">No report yet — tap Run report.</div>
       </div>
 
+
+      <div id="tab-manage" class="hidden">
+        <h3 style="margin-top:0">Music &amp; video links</h3>
+        <p style="color:var(--muted)">The links the public page points to. Edit and save — the page updates with them (demo).</p>
+        <div class="field"><label for="lk-tiktok">TikTok</label><input id="lk-tiktok" value="https://www.tiktok.com/@bugody" /></div>
+        <div class="field"><label for="lk-insta">Instagram</label><input id="lk-insta" value="https://www.instagram.com/bugody" /></div>
+        <div class="field"><label for="lk-fb">Facebook</label><input id="lk-fb" value="https://www.facebook.com/bugody" /></div>
+        <div class="field"><label for="lk-video">Featured video</label><input id="lk-video" value="https://youtu.be/UP-vYE6sRKY" /></div>
+        <div class="field"><label for="lk-spotify">Spotify (artist search — swap in the direct artist link when ready)</label><input id="lk-spotify" value="https://open.spotify.com/search/BUGODY" /></div>
+        <div class="field"><label for="lk-apple">Apple Music (artist search — swap in the direct artist link when ready)</label><input id="lk-apple" value="https://music.apple.com/us/search?term=BUGODY" /></div>
+        <button class="btn primary" type="button" id="save-links">Save links</button>
+        <div class="msg" id="links-msg">Links saved (demo).</div>
+        <h3 style="margin-top:26px">First Drop product slot</h3>
+        <p style="color:var(--muted)">One slot, ready when you are. Pick the product, set the price, flip it live — payments run through your own account, straight to you.</p>
+        <div class="field"><label for="drop-name">Product</label><select id="drop-name"><option>Not decided yet</option><option>Bugody sticker pack</option><option>Memorabilia artwork print</option><option>Something else — I'll name it</option></select></div>
+        <div class="field"><label for="drop-price">Price (USD)</label><input id="drop-price" placeholder="e.g. 10" /></div>
+        <button class="btn primary" type="button" id="save-drop">Save First Drop</button>
+        <div class="msg" id="drop-msg">Saved (demo).</div>
+        <p style="margin-top:10px"><strong>Current status:</strong> <span id="drop-status">Coming soon — product not decided yet.</span></p>
+      </div>
       <div id="tab-connect" class="hidden">
         <div class="grid" id="connect-grid">
           <div class="connect-card"><div class="grow"><h3>TikTok</h3><p>@bugody — verified profile. Connect to post from the portal.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
           <div class="connect-card"><div class="grow"><h3>Instagram</h3><p>@bugody — verified profile. Connect to post from the portal.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
           <div class="connect-card"><div class="grow"><h3>YouTube</h3><p>Your videos live here. Connect to manage and post from the portal.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
           <div class="connect-card"><div class="grow"><h3>Facebook</h3><p>@bugody — connect your Page here; posting turns on once connected.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
+          <div class="connect-card"><div class="grow"><h3>Spotify</h3><p>BUGODY — connect your artist account; streaming numbers and posts pull into this portal.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
+          <div class="connect-card"><div class="grow"><h3>Apple Music</h3><p>BUGODY — connect your artist account; streaming numbers and posts pull into this portal.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
         </div>
-        <p style="color:var(--muted);font-size:15px;margin-top:14px">Nothing posts anywhere until an account is connected here. If a connection ever drops, this card offers Connect again instead of failing.</p>
+        <p style="color:var(--muted);font-size:15px;margin-top:14px">Connect each account once, from inside this portal — your posts and videos pull into one place, and you post to every platform from right here. Nothing posts anywhere until an account is connected here. If a connection ever drops, this card offers Connect again instead of failing.</p>
       </div>
     </div>
   </div>
@@ -298,7 +323,7 @@
 
 <footer>
   <p><strong>BUGODY</strong> · @bugody on everything · No app. Just a link.</p>
-  <p>Ramo Works Customer Demo — Bugody · Built by Ramo Works</p>
+  <p>Ramo Works Customer Demo — Bugatti · Built by Ramo Works</p>
   <p><a href="/demo/analytics.html">Demo analytics</a></p>
 </footer>
 
@@ -336,7 +361,7 @@
     t.addEventListener('click', function(){
       tabs.forEach(function(x){ x.classList.remove('active'); });
       t.classList.add('active');
-      ['dash','analytics','connect'].forEach(function(name){
+      ['dash','analytics','connect','manage'].forEach(function(name){
         document.getElementById('tab-' + name).classList.toggle('hidden', name !== t.dataset.tab);
       });
     });
@@ -354,7 +379,7 @@
         btn.dataset.on = '1'; btn.textContent = 'Connected ✓';
         st.textContent = 'Connected (demo)'; st.className = 'status on'; connected++;
       }
-      document.getElementById('stat-connected').textContent = connected + ' / 4';
+      document.getElementById('stat-connected').textContent = connected + ' / 6';
     });
   });
 
@@ -365,10 +390,17 @@
       'Instagram: @bugody · 4,328 followers (verified)<br>' +
       'TikTok: @bugody · 147 followers · 32 videos (verified)<br>' +
       'Facebook: @bugody · not yet verified — connect card waiting<br>' +
-      'Socials connected in portal: ' + connected + ' / 4<br>' +
+      'Socials connected in portal: ' + connected + ' / 6<br>' +
       'Link taps this session: ' + clicks + '<br>' +
       '<em>Sample demo report — live numbers replace these once accounts are connected.</em>';
   });
+
+  var nf = document.getElementById('notify-form');
+  if(nf){ nf.addEventListener('submit', function(e){ e.preventDefault(); var em=document.getElementById('notify-email').value.trim(); var m=document.getElementById('notify-msg'); if(!em || em.indexOf('@')<0){ m.textContent='Type your email first — then tap Notify me.'; } else { m.textContent='You are on the First Drop list. (Demo — saved on this page only.)'; nf.reset(); } m.classList.add('show'); }); }
+  var sl = document.getElementById('save-links');
+  if(sl){ sl.addEventListener('click', function(){ document.getElementById('links-msg').classList.add('show'); }); }
+  var sd = document.getElementById('save-drop');
+  if(sd){ sd.addEventListener('click', function(){ var n=document.getElementById('drop-name').value; var pr=document.getElementById('drop-price').value.trim(); document.getElementById('drop-status').textContent = (n==='Not decided yet') ? 'Coming soon — product not decided yet.' : n + (pr ? ' — $'+pr : ' — price to be set') + '. Ready to flip live.'; document.getElementById('drop-msg').classList.add('show'); }); }
 })();
 </script>
 </body>

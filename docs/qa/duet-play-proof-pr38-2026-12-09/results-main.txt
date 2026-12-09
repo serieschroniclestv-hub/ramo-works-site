@@ -1,0 +1,27 @@
+FAIL tic-tac-dmv: Play opens on Bah, Humbug :: "December Different" playing=true
+PASS tic-tac-dmv: Velvet Curfew link opens a new tab (game page stays loaded) :: target=_blank href=https://music.apple.com/us/album/velvet-curfew/6807357832
+FAIL tic-tac-dmv: trip 1, KEEP PLAYING brings back the same song, audible :: engine while back=interrupted · before "December Different" 3.3s · after "December Different" 3.8s engine=interrupted level=0.000
+FAIL tic-tac-dmv: trip 2, KEEP PLAYING brings back the same song, audible :: engine while back=interrupted · before "December Different" 3.8s · after "December Different" 3.8s engine=interrupted level=0.000
+FAIL tic-tac-dmv: December Different plays second, audible :: now "December Different" playing=true level=0.0000
+PASS tic-tac-dmv: no page errors, nothing off screen ::  width=390
+FAIL monument-skies: Play opens on Bah, Humbug :: "December Different" playing=true
+PASS monument-skies: Velvet Curfew link opens a new tab (game page stays loaded) :: target=_blank href=https://music.apple.com/us/album/velvet-curfew/6807357832
+FAIL monument-skies: trip 1, KEEP PLAYING brings back the same song, audible :: engine while back=interrupted · before "December Different" 3.3s · after "December Different" 3.9s engine=interrupted level=0.000
+FAIL monument-skies: trip 2, KEEP PLAYING brings back the same song, audible :: engine while back=interrupted · before "December Different" 3.9s · after "December Different" 3.9s engine=interrupted level=0.000
+FAIL monument-skies: December Different plays second, audible :: now "December Different" playing=true level=0.0000
+PASS monument-skies: no page errors, nothing off screen ::  width=390
+PASS memory-match: Play opens on Bah, Humbug :: "Bah, Humbug" playing=true
+PASS memory-match: Velvet Curfew link opens a new tab (game page stays loaded) :: target=_blank href=https://music.apple.com/us/album/velvet-curfew/6807357832
+FAIL memory-match: trip 1, KEEP PLAYING brings back the same song, audible :: engine while back=interrupted · before "Bah, Humbug" 3.3s · after "Bah, Humbug" 3.9s engine=interrupted level=0.000
+FAIL memory-match: trip 2, KEEP PLAYING brings back the same song, audible :: engine while back=interrupted · before "Bah, Humbug" 3.9s · after "Bah, Humbug" 3.9s engine=interrupted level=0.000
+FAIL memory-match: December Different plays second, audible :: now "Bah, Humbug" playing=true level=0.0000
+PASS memory-match: no page errors, nothing off screen ::  width=390
+PASS langley-launch: Play opens on Bah, Humbug :: "Bah, Humbug" playing=true
+PASS langley-launch: Velvet Curfew link opens a new tab (game page stays loaded) :: target=_blank href=https://music.apple.com/us/album/velvet-curfew/6807357832
+FAIL langley-launch: trip 1, KEEP PLAYING brings back the same song, audible :: engine while back=interrupted · before "Bah, Humbug" 3.3s · after "Bah, Humbug" 3.9s engine=interrupted level=0.000
+FAIL langley-launch: trip 2, KEEP PLAYING brings back the same song, audible :: engine while back=interrupted · before "Bah, Humbug" 3.9s · after "Bah, Humbug" 3.9s engine=interrupted level=0.000
+FAIL langley-launch: December Different plays second, audible :: now "Bah, Humbug" playing=true level=0.0000
+PASS langley-launch: no page errors, nothing off screen ::  width=390
+BASELINE (no trips) 1.2s peak 0.012 | 2.2s peak 0.013 | 3.1s peak 0.029 | 4.0s peak 0.027 | 4.9s peak 0.025 | 5.8s peak 0.022 | 6.8s peak 0.020 | 7.7s peak 0.010 | 8.6s peak 0.008 | 9.5s peak 0.024
+
+10 pass, 14 fail

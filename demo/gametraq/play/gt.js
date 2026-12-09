@@ -80,8 +80,18 @@
     let vm = store.get('gt_vol_music', 0.25), vs = store.get('gt_vol_sfx', 0.8);
     if (store.get('gt_music', true) === false) vm = 0; // old ♪-off setting carries over as music off
     let el = null, elSrc = null, ti = -1, seed = 0, playing = false, missing = {}, nowTitle = '', onTrack = null;
+    // Where the song was, so it survives a trip out of the game (Apple Music link, phone call, app switch).
+    // Kept in sessionStorage per tab: if the phone drops the page and reloads it, Play picks the same song back up.
+    let pos = 0, seekTo = 0; const SS = 'gt_audio_pos';
+    function savePos() {
+      if (el && ti >= 0 && el.currentTime > 0) pos = el.currentTime;
+      if (ti >= 0) try { sessionStorage.setItem(SS, JSON.stringify({ seed, ti, t: pos })); } catch (e) { }
+    }
     const bpm = 98, s16 = 60 / bpm / 4;
     function ctx() {
+      // a closed engine can't come back: build a new one, and a new song player with it (the old one is wired
+      // into the dead engine). ti + pos are kept, so Play reloads the same song at the same spot.
+      if (ac && ac.state === 'closed') { if (el) { savePos(); el.pause(); } ac = null; el = null; elSrc = null; beatOff(); }
       if (!ac) {
         const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
         ac = new C(); master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination);
@@ -89,7 +99,10 @@
         musicBus = ac.createGain(); musicBus.gain.value = vm; musicBus.connect(duckBus);
         sfxBus = ac.createGain(); sfxBus.gain.value = vs; sfxBus.connect(master);
       }
-      if (ac.state === 'suspended') ac.resume();
+      // iPhone: when another app takes the sound (Apple Music, a call), Safari leaves this engine 'interrupted',
+      // not 'suspended'. Only waking it on 'suspended' is what made the song die after the Apple Music link.
+      // Wake it on anything but 'running'; this runs inside the player's tap, which iOS requires.
+      if (ac.state !== 'running') { const r = ac.resume(); if (r && r.catch) r.catch(() => { }); }
       return ac;
     }
     function env(g, t, a, d, peak) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
@@ -132,14 +145,24 @@
     function nextTrack() {
       const left = TRACKS.map((t, i) => i).filter(i => TRACKS[i].on && !missing[i]);
       if (!left.length) { beatOn(); return; }
-      const i = ti < 0 ? left[seed % left.length] : (left.find(x => x > ti) ?? left[0]);
-      ti = i; el.src = TRACKS[i].src; nowTitle = TRACKS[i].title; onTrack && onTrack();
-      const p = el.play(); if (p && p.catch) p.catch(() => { });
+      let i = ti < 0 ? left[seed % left.length] : (left.find(x => x > ti) ?? left[0]);
+      // Omar, 2026-12-09 (issue 13): December Different starts quiet, so no game opens on it. Lead with
+      // Bah, Humbug instead; the normal roll then plays December Different second.
+      if (ti < 0 && TRACKS[i].title === 'December Different') { const bh = TRACKS.findIndex(t => t.title === 'Bah, Humbug'); if (left.includes(bh)) i = bh; }
+      ti = i; pos = 0; el.src = TRACKS[i].src; nowTitle = TRACKS[i].title; onTrack && onTrack(); savePos();
+      playEl();
+    }
+    // play the song player; if the phone refuses because the engine is still waking, retry once it is awake
+    function playEl() {
+      if (seekTo > 0) { const s = seekTo; seekTo = 0; const go = () => { try { el.currentTime = s; } catch (e) { } }; el.readyState >= 1 ? go() : el.addEventListener('loadedmetadata', go, { once: true }); }
+      const p = el.play();
+      if (p && p.catch) p.catch(() => { if (!ac || !playing) return; const r = ac.resume(); if (r && r.then) r.then(() => { if (playing && el && el.paused) el.play().catch(() => { }); }, () => { }); });
     }
     function trackEl() {
       if (el) return;
       el = new window.Audio(); el.preload = 'auto'; el.crossOrigin = 'anonymous';
       el.addEventListener('ended', () => { if (playing) nextTrack(); });
+      el.addEventListener('pause', savePos);
       el.addEventListener('error', () => { if (ti >= 0) missing[ti] = true; if (playing) nextTrack(); });
       try { elSrc = ac.createMediaElementSource(el); elSrc.connect(musicBus); } catch (e) { el.volume = vm; }
     }
@@ -174,14 +197,23 @@
       set onTrack(f) { onTrack = f; },
       get track() { return ti; },
       get probe() { return { title: nowTitle, playing: !!(el && !el.paused), t: el ? el.currentTime : 0, ctx: ac ? ac.state : 'none', music: vm, sfx: vs, beat: !!timer }; },
-      seed(n) { seed = Math.max(0, n | 0); },
+      seed(n) {
+        seed = Math.max(0, n | 0);
+        // same tab, same game, page reloaded (e.g. the phone dropped it while Apple Music was open): pick the song back up
+        try { const s = JSON.parse(sessionStorage.getItem(SS) || 'null'); if (s && s.seed === seed && TRACKS[s.ti] && TRACKS[s.ti].on) { ti = s.ti; pos = +s.t || 0; nowTitle = TRACKS[ti].title; } } catch (e) { }
+      },
       unlock() { ctx(); },
       start() {
         if (!ctx() || playing) return; playing = true; if (vm <= 0) return;
         trackEl();
-        if (el.src && ti >= 0 && !missing[ti]) { const p = el.play(); if (p && p.catch) p.catch(() => { }); } else nextTrack();
+        if (ti >= 0 && !missing[ti]) {
+          // back from another app: if the phone emptied the song player, reload the SAME song and seek to where it was
+          if (!el.src || el.error || el.networkState === 3) { el.src = TRACKS[ti].src; seekTo = pos; nowTitle = TRACKS[ti].title; onTrack && onTrack(); }
+          playEl();
+        } else nextTrack();
       },
-      stop() { playing = false; beatOff(); if (el) el.pause(); },
+      stop() { playing = false; beatOff(); if (el) { el.pause(); savePos(); } },
+      save: savePos,
       setMusic(v) { vm = Math.max(0, Math.min(1, v)); store.set('gt_vol_music', vm); store.set('gt_music', vm > 0);
         if (!ac) return; musicBus.gain.setTargetAtTime(vm, ac.currentTime, 0.03); if (el && !elSrc) el.volume = vm;
         if (playing) { if (vm <= 0) { beatOff(); if (el) el.pause(); } else if (!timer && (!el || el.paused)) { playing = false; this.start(); } } },
@@ -540,7 +572,7 @@
       });
       window.addEventListener('keyup', e => { if (GT.running && G.key) G.key(e.key, false, e); });
       document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-      window.addEventListener('pagehide', persist);
+      window.addEventListener('pagehide', () => { persist(); Audio.save(); });
       window.addEventListener('resize', () => { layout(); if (hud) fitHud(); });
       window.addEventListener('gamepadconnected', () => GT.fact('Controller connected. D-pad or stick to move, A to act, Start to pause.', 3, '🎮 CONTROLLER'));
       layout(); buildStart(); requestAnimationFrame(frame);

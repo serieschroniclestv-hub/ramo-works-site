@@ -1,0 +1,28 @@
+BEFORE: current main (8f86cae), same script
+FAIL memory-match [A: engine interrupted]: same song plays again after coming back :: before "Bah, Humbug" 4.8s · after "Bah, Humbug" 5.5s playing=true engine=interrupted level=0.0029
+FAIL memory-match [B: engine interrupted + song player emptied]: same song plays again after coming back :: before "Bah, Humbug" 4.8s · after "December Different" 0.0s playing=true engine=interrupted level=0.0035
+FAIL memory-match [C: page dropped and reloaded]: same song plays again after coming back :: before "Bah, Humbug" 4.8s · after "Bah, Humbug" 1.8s playing=true engine=running level=0.0059
+FAIL tic-tac-dmv [A: engine interrupted]: same song plays again after coming back :: before "December Different" 4.8s · after "December Different" 5.4s playing=true engine=interrupted level=0.0072
+FAIL tic-tac-dmv [B: engine interrupted + song player emptied]: same song plays again after coming back :: before "December Different" 4.8s · after "Looking at Me (Remix)" 0.0s playing=true engine=interrupted level=0.0066
+FAIL tic-tac-dmv [C: page dropped and reloaded]: same song plays again after coming back :: before "December Different" 4.8s · after "December Different" 1.8s playing=true engine=running level=0.0296
+6 pass, 6 fail
+
+AFTER: fix branch
+PASS memory-match [A: engine interrupted]: same song plays again after coming back :: before "Bah, Humbug" 4.8s · after "Bah, Humbug" 7.3s playing=true engine=running level=0.0862
+PASS memory-match [A]: no page errors
+PASS memory-match [B: engine interrupted + song player emptied]: same song plays again after coming back :: before "Bah, Humbug" 4.8s · after "Bah, Humbug" 7.3s playing=true engine=running level=0.0832
+PASS memory-match [B]: no page errors
+PASS memory-match [C: page dropped and reloaded]: same song plays again after coming back :: before "Bah, Humbug" 4.8s · after "Bah, Humbug" 7.2s playing=true engine=running level=0.0836
+PASS memory-match [C]: no page errors
+PASS tic-tac-dmv [A: engine interrupted]: same song plays again after coming back :: before "Bah, Humbug" 4.9s · after "Bah, Humbug" 7.3s playing=true engine=running level=0.0842
+PASS tic-tac-dmv [A]: no page errors
+PASS tic-tac-dmv [B: engine interrupted + song player emptied]: same song plays again after coming back :: before "Bah, Humbug" 4.8s · after "Bah, Humbug" 7.2s playing=true engine=running level=0.0838
+PASS tic-tac-dmv [B]: no page errors
+PASS tic-tac-dmv [C: page dropped and reloaded]: same song plays again after coming back :: before "Bah, Humbug" 4.8s · after "Bah, Humbug" 7.2s playing=true engine=running level=0.0831
+PASS tic-tac-dmv [C]: no page errors
+
+12 pass, 0 fail
+
+FIRST SONG -> SECOND SONG, every game
+main: OPENERS {"bar-trivia":"FairyTales -> Supposed To","breakout":"Choose Me -> Little Bit","build-the-block":"Ready / Stay for the Story -> SnicketRock-Lemonity","checkers":"SnicketRock-Lemonity -> ADHDing","corner-pocket":"FairyTales -> Supposed To","cross-mass":"Little Bit (Party Remix) -> Bah, Humbug","dc-rat-race":"Supposed To -> Ready / Stay for the Story","dc-stories-maze":"Ready / Stay for the Story -> SnicketRock-Lemonity","in-the-pocket":" -> ","langley-launch":"Bah, Humbug -> December Different","memory-match":"Bah, Humbug -> December Different","monument-skies":"December Different -> Looking at Me (Remix)","rat-leap":"Little Bit -> Little Bit (Party Remix)","record-archer":"Looking at Me (Remix) -> FairyTales","record-shooter":"Little Bit -> Little Bit (Party Remix)","sign-match":"Supposed To -> Ready / Stay for the Story","snake":"Choose Me -> Little Bit","street-racer":"ADHDing -> Choose Me","tic-tac-dmv":"December Different -> Looking at Me (Remix)","wheelie-city":"SnicketRock-Lemonity -> ADHDing","word-hunt":"Looking at Me (Remix) -> FairyTales"}
+fix:  OPENERS {"bar-trivia":"FairyTales -> Supposed To","breakout":"Choose Me -> Little Bit","build-the-block":"Ready / Stay for the Story -> SnicketRock-Lemonity","checkers":"SnicketRock-Lemonity -> ADHDing","corner-pocket":"FairyTales -> Supposed To","cross-mass":"Little Bit (Party Remix) -> Bah, Humbug","dc-rat-race":"Supposed To -> Ready / Stay for the Story","dc-stories-maze":"Ready / Stay for the Story -> SnicketRock-Lemonity","in-the-pocket":" -> ","langley-launch":"Bah, Humbug -> December Different","memory-match":"Bah, Humbug -> December Different","monument-skies":"Bah, Humbug -> December Different","rat-leap":"Little Bit -> Little Bit (Party Remix)","record-archer":"Looking at Me (Remix) -> FairyTales","record-shooter":"Little Bit -> Little Bit (Party Remix)","sign-match":"Supposed To -> Ready / Stay for the Story","snake":"Choose Me -> Little Bit","street-racer":"ADHDing -> Choose Me","tic-tac-dmv":"Bah, Humbug -> December Different","wheelie-city":"SnicketRock-Lemonity -> ADHDing","word-hunt":"Looking at Me (Remix) -> FairyTales"}

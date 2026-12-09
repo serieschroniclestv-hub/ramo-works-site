@@ -8,6 +8,9 @@
 (function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
+  // Shared Ramo Works tracker (demo/assets/rw-analytics.js), loaded once for every game page (issue #13, 2026-12-09).
+  if (!document.querySelector('script[src*="rw-analytics.js"]')) { const t = document.createElement('script'); t.src = '/demo/assets/rw-analytics.js'; t.dataset.product = 'gametraq'; t.async = true; document.head.appendChild(t); }
+  const rwa = (e, l) => { if (window.RWA) window.RWA.track(e, l); else (window.__rwaq = window.__rwaq || []).push([e, l]); };
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: play on without saving */ } },
@@ -316,6 +319,7 @@
     else { score = 0; lives = G.lives || 0; store.del(saveKey()); }
     layout();
     G.start(diff, opts, saved ? saved.state : null);
+    rwa('game_played', G.id);
     if (padEl) padEl.hidden = false;
     Audio.layers(G.layers0 || 4); if (!G.noMusic) Audio.start();
     const p = profile(); p.played[G.id] = (p.played[G.id] || 0) + (saved ? 0 : 1); store.set('gt_profile', p);
@@ -390,6 +394,7 @@
     },
     boot(game) {
       G = game;
+      rwa('game_opened', G.id);
       const ci = CATALOG.findIndex(c => c.id === G.id);
       Audio.seed(ci >= 0 ? ci : [...G.id].reduce((h, ch) => h + ch.charCodeAt(0), 0)); // this game's song in the rotation
       document.title = (G.title.replace(/<[^>]+>/g, ' ') + ' — GameTraq');

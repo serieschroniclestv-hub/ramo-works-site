@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:," />
+<title>Customers — Ramo Works</title>
+<meta property="og:title" content="Customers — Ramo Works" />
+<meta property="og:description" content="Every customer, what we built for them, and their numbers — in one place." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff;--bg-2:#f4f1ec;--ink:#141311;--ink-2:#3d3a36;--muted:#6f6a63;--line:#e6e0d6;--accent:#e94e1b;--accent-soft:#fff0e9;--green:#0f6b4f;--green-soft:#e6f2ec;--gold:#b7791f;--gold-soft:#fdf3d7;--card:#fff}
+  @media (prefers-color-scheme: dark){:root{--bg:#121110;--bg-2:#1c1a18;--ink:#f5f2ed;--ink-2:#d8d2c9;--muted:#a8a099;--line:#2e2a26;--accent:#ff6b35;--accent-soft:#2b1a12;--green-soft:#122a22;--gold-soft:#2b2310;--card:#1a1816}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  .brand{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.02em;font-size:22px;text-decoration:none;line-height:1}
+  .brand span{color:var(--accent)}
+  .back{font-weight:700;font-size:14px;text-decoration:none;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  main{padding-top:32px;padding-bottom:56px}
+  h1{font-family:"Archivo",sans-serif;font-size:38px;line-height:1.05;letter-spacing:-.03em;margin:0 0 10px}
+  .lede{color:var(--ink-2);font-size:17px;margin:0 0 8px}
+  .asof{color:var(--muted);font-size:13px;margin:0 0 26px}
+  h2{font-family:"Archivo",sans-serif;font-size:24px;letter-spacing:-.02em;margin:34px 0 12px}
+  .cust{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:18px;margin-bottom:14px}
+  .cust h3{font-size:20px;margin:0 0 4px;font-family:"Archivo",sans-serif;letter-spacing:-.01em}
+  .what{color:var(--ink-2);font-size:15px;margin:0 0 8px}
+  .status{font-size:14px;margin:0 0 8px}
+  .nums{display:inline-block;background:var(--bg-2);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600;margin:0 0 10px}
+  .nums.none{color:var(--muted);font-weight:500}
+  .links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;margin:0 8px 6px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;vertical-align:middle;margin-left:8px}
+  .tag.live{background:var(--green-soft);color:var(--green)}
+  .tag.build{background:var(--gold-soft);color:var(--gold)}
+  .tag.demo{background:var(--accent-soft);color:var(--accent)}
+  .tag.paused{background:var(--bg-2);color:var(--muted)}
+  .tag.idea{background:var(--bg-2);color:var(--muted)}
+  .reg{border-top:1px solid var(--line);padding:12px 0}
+  .reg b{font-size:16px}
+  .reg p{margin:2px 0 0;color:var(--ink-2);font-size:14px}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 0 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">Ramo<span>Works</span></a><a class="back" href="/signin/">← Sign in</a></div></header>
+<main class="wrap">
+  <h1>Customers</h1>
+  <p class="lede">Every customer in one place — what we built for them, where it lives, and their numbers.</p>
+  <p class="asof">Analytics from the verified collector snapshot, Dec 7 evening – Dec 8 night, 2026. Where there's no number, the page doesn't have the tracker tag yet — we show "no data yet" instead of guessing.</p>
+
+  <h2>Customers</h2>
+
+  <section class="cust">
+    <h3>Iannick Torrez</h3>
+    <p class="what">RaCaL booking page — his own sendable booking link, Mon–Fri 8–5 CT.</p>
+    <p class="status">Status: Live demo, taking test requests; waiting on Iannick to click his activation email.</p>
+    <span class="nums">21 views · part of RaCaL's 35 clicks</span>
+    <div class="links"><a href="/demo/racal-iannick/">His booking page →</a><a href="/demo/racal-iannick/host/">His host view →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>Jamal Ahmed</h3>
+    <p class="what">RaCaL booking — the first RaCaL host. Requests he accepts or declines, Mon/Tue/Thu/Fri.</p>
+    <p class="status">Status: Live demo.</p>
+    <span class="nums">5 views · part of RaCaL's 35 clicks</span>
+    <div class="links"><a href="/demo/racal/">His booking page →</a><a href="/demo/racal/host/">His host view →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>BBB Pickleball — Ken &amp; Ditmar</h3>
+    <p class="what">Club website + portal demo, GameTraq set as sponsor. Proposal sent Dec 8.</p>
+    <p class="status">Status: Demo live; waiting on Ken &amp; Ditmar's reply to the proposal.</p>
+    <span class="nums">10 views · 57 clicks — Ken's link alone: 7 visits, 18 clicks</span>
+    <div class="links"><a href="/demo/bbb/?ref=share">BBB demo →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>SMOY Credit Repair — Shelia Outlaw-Young</h3>
+    <p class="what">Site rebuild + portal at $49/mo on the table. Contract and fees up front, in plain words.</p>
+    <p class="status">Status: Demo live; nothing goes to Shelia without Omar's word.</p>
+    <span class="nums">18 views · 25 clicks — contract &amp; fees section read 4 times</span>
+    <div class="links"><a href="/demo/smoy/">SMOY demo →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>Joe Dubo — Dubo DC</h3>
+    <p class="what">Website and store (jdubodc.com). His Chuck Brown page went live Dec 1.</p>
+    <p class="status">Status: Live site. Next: Instagram connected to the site so posts feed the store.</p>
+    <span class="nums none">No data yet — his site isn't on our collector</span>
+    <div class="links"><a href="https://jdubodc.com">jdubodc.com →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>Des Brown — Melanin Pickleball</h3>
+    <p class="what">His portal — one place for his site, socials, and numbers, on the shared portal shell.</p>
+    <p class="status">Status: NOT sendable yet. The portal's AI runs on a bad OpenAI key (401) and the newest build is missing its chat function; Codex is rebuilding it.</p>
+    <span class="nums none">No data yet</span>
+  </section>
+
+  <section class="cust">
+    <h3>Muhammad — Uncolonized African Sea Moss DC</h3>
+    <p class="what">Store move off Shopify onto Ramo Works. Audit done: 4 products, 22 variants.</p>
+    <p class="status">Status: Rebuild pending — three blockers open (domain registrar unknown, delivery minimums contradict themselves, payment answer needed).</p>
+    <span class="nums none">No data yet</span>
+  </section>
+
+  <section class="cust">
+    <h3>Julie Chan</h3>
+    <p class="what">The Payer Table demo, plus her AI Business Command Center: UnitTraq (her SF rentals) and The Wok Shop (her mother Tane Chan's store).</p>
+    <p class="status">Status: Build-only (partnership cancelled Dec 8). Private demo, sample data only; nothing goes to Julie without Omar's word.</p>
+    <span class="nums none">No data yet</span>
+  </section>
+
+  <section class="cust">
+    <h3>Kristen Jackson</h3>
+    <p class="what">Demo site + portal for her plus-size vintage shop.</p>
+    <p class="status">Status: Demo ready — Omar sends her the link himself.</p>
+    <span class="nums none">No data yet</span>
+    <div class="links"><a href="/demo/kristen/?ref=kristen">Kristen's demo →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>Jon Raj</h3>
+    <p class="what">DinkMatch — swipe, match, and find pickleball partners. His idea, built as a demo.</p>
+    <p class="status">Status: Demo live and sendable.</p>
+    <span class="nums none">No data yet</span>
+    <div class="links"><a href="/demo/jonraj/?ref=jonraj">DinkMatch →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>Brandon</h3>
+    <p class="what">Fixer Cove — lakefront fixer-uppers with AI renovation visions, cost ranges, and who lives on the lake. Built and sent the same day he asked, Dec 9.</p>
+    <p class="status">Status: Demo live; Brandon is a prospective customer.</p>
+    <span class="nums none">No data yet — just sent</span>
+    <div class="links"><a href="/demo/fixer-cove/?ref=brandon">Fixer Cove →</a></div>
+  </section>
+
+  <h2>Ramo Works' own products</h2>
+
+  <section class="cust">
+    <h3>RaCaL — Omar's booking</h3>
+    <p class="what">Your own booking page, 24/7, request mode. Linked from the homepage hero.</p>
+    <p class="status">Status: Live page. Real backend is built on Cloudflare; the live pages switch onto it on your call.</p>
+    <span class="nums">0 recorded visits in the snapshot window — tag check queued</span>
+    <div class="links"><a href="/demo/racal-ramoworks/">Your booking page →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>GameTraq</h3>
+    <p class="what">Games, trivia, and music in one link for bars and venues. Real 11-track rotation went live Dec 9 (PR #39).</p>
+    <p class="status">Status: Live.</p>
+    <span class="nums">1 view · 0 clicks — tracker tag fix queued, so these numbers are NOT real yet</span>
+    <div class="links"><a href="/gametraq/">GameTraq →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>DeckTraq</h3>
+    <p class="what">The phone is the mic, the talk drives the slides. Presenter + audience on their phones.</p>
+    <p class="status">Status: Demo ready — six fixes from the Dec 8 live test are queued; voice is not proven until the reload-both test passes.</p>
+    <div class="links"><a href="/demo/decktraq/">DeckTraq demo →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>DC Stories</h3>
+    <p class="what">Your front door to DC culture — Home Rule's home, with GameTraq and Bar Trivia inside the same world.</p>
+    <p class="status">Status: Live and building.</p>
+    <div class="links"><a href="/dcstories/">DC Stories →</a></div>
+  </section>
+
+  <section class="cust">
+    <h3>Bar Trivia</h3>
+    <p class="what">Trivia for bars, sold as The Works portal at $49/mo — trivia, menu, ordering, and payouts in one link.</p>
+    <p class="status">Status: Building — host portal first, inside the one shell.</p>
+  </section>
+
+  <h2>Everything we're working on</h2>
+  <p class="lede" style="font-size:15px">The full register — every product and project, with an honest label.</p>
+
+  <div class="reg"><b>DC Stories</b><span class="tag build">Building</span><p>Front door to DC culture; live site, still growing its world.</p></div>
+  <div class="reg"><b>EventTraq</b><span class="tag build">Building</span><p>Event management rebuilt from the family's TRAQ-IT — create, invite, budget, run the whole event.</p></div>
+  <div class="reg"><b>SeatTraq</b><span class="tag build">Building</span><p>Bar seat prepay and reservations, born from Fyllan.</p></div>
+  <div class="reg"><b>GameTraq</b><span class="tag live">Live</span><p>Games and music live on ramoworks.com; analytics tag fix queued.</p></div>
+  <div class="reg"><b>Bar Trivia</b><span class="tag build">Building</span><p>Host portal and league engine, inside DC Stories' one world.</p></div>
+  <div class="reg"><b>DeckTraq</b><span class="tag demo">Demo ready</span><p>Simpler version built; six live-test fixes queued; voice unproven.</p></div>
+  <div class="reg"><b>RaCaL</b><span class="tag live">Live</span><p>Booking pages live for Omar, Jamal, and Iannick; Cloudflare backend built, switch-over is Omar's call.</p></div>
+  <div class="reg"><b>UnitTraq</b><span class="tag build">Building</span><p>Julie Chan's rental-property command center — private demo, sample data.</p></div>
+  <div class="reg"><b>The Wok Shop</b><span class="tag build">Building</span><p>Julie managing her mother Tane's store remotely — dashboards and e-commerce, in the same command center.</p></div>
+  <div class="reg"><b>Home Rule site</b><span class="tag live">Live</span><p>homerule / DC Stories front door, rebuilt map-first Dec 1–2.</p></div>
+  <div class="reg"><b>Gigi's Family Companion</b><span class="tag build">Building</span><p>For Gigi and the family — a familiar face and voice, daily recovery check-ins. Non-negotiable, family first.</p></div>
+  <div class="reg"><b>Ava's Dollhouse</b><span class="tag live">Live</span><p>Ava's doll shop site is live; orders go to Rasheedah.</p></div>
+  <div class="reg"><b>Bridger HQ / Family Radio</b><span class="tag build">Building</span><p>Push-to-talk voice-note radio for Bridger's closed circle; phone-to-phone delivery still to build.</p></div>
+  <div class="reg"><b>DinkMatch</b><span class="tag demo">Demo ready</span><p>Jon Raj's partner-matching demo, live at demo/jonraj/.</p></div>
+  <div class="reg"><b>Dodge the Bangers</b><span class="tag paused">Paused</span><p>BBB pickleball game — picture mock only, paused by Omar as confusing. A picture is not a playable game.</p></div>
+  <div class="reg"><b>Fire TV Remote</b><span class="tag demo">Demo ready</span><p>Button-for-button replica that drives an on-page preview. It does not control a real TV — that needs a home-network bridge, not built.</p></div>
+  <div class="reg"><b>50 Link-Control Products</b><span class="tag idea">Idea — nice to have</span><p>The list is written and delivered as a PDF (50 scan-a-link products, top 5 named). The products themselves are not built.</p></div>
+  <div class="reg"><b>Holiday gift offers</b><span class="tag build">Building</span><p>Four digital offers defined Dec 8 (game bundle, gift certificate, Santa letter, one-screen game); concepts page delivered, first offers not launched yet.</p></div>
+  <div class="reg"><b>Sea Moss rebuild</b><span class="tag build">Building</span><p>Muhammad's store move off Shopify — audit done, rebuild waiting on three blockers.</p></div>
+  <div class="reg"><b>OpenWorks application</b><span class="tag build">Building</span><p>Paid AI work pipeline — Draft F sent to Howard's SBDC; the other drafts are still unsent.</p></div>
+  <div class="reg"><b>ElevenLabs jingle</b><span class="tag idea">Idea — nice to have</span><p>A jingle project on the list; no finished jingle on file.</p></div>
+  <div class="reg"><b>Video demos for the site</b><span class="tag idea">Idea — nice to have</span><p>~30-second walkthrough videos for DeckTraq, RaCaL, Bar Trivia and ordering — asked for Dec 9, plan started, no videos made yet.</p></div>
+
+  <footer>Ramo Works · ramoworks.com · Washington, DC</footer>
+</main>
+<script src="/demo/assets/rw-support.js" data-product="ramoworks" defer></script>
+<div id="rw-support"></div>
+</body>
+</html>

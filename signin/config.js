@@ -7,5 +7,5 @@
  * A Client ID is public by design; it is not a secret.
  */
 window.RW_AUTH = {
-  googleClientId: ""
+  googleClientId: "308973990572-t8g702i6cg7ujv1fi1ejg5g8kj14dci5.apps.googleusercontent.com"
 };

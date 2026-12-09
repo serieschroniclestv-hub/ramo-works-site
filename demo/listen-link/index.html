@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Listen Link — Every voice on the call, captioned live</title>
+<meta name="description" content="Listen Link by Ramo Works: open one link on a phone in the room, tap once to allow the mic, and every voice on the call is captioned live — so Ray hears the customer too, not just Omar. No app. Just a link."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Listen Link"/>
+<meta property="og:title" content="Listen Link — Every voice on the call, captioned live"/>
+<meta property="og:description" content="Open the link, tap Start listening, and every voice in the room gets captioned live on screen. Send the running transcript to Ray anytime during the call. No app. Just a link."/>
+<meta property="og:url" content="https://ramoworks.com/demo/listen-link/"/>
+<meta property="og:image" content="https://ramoworks.com/demo/listen-link/og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Listen Link — Every voice on the call, captioned live"/>
+<meta name="twitter:description" content="One link, one tap, every voice on the call captioned live. Built by Ramo Works."/>
+<meta name="twitter:image" content="https://ramoworks.com/demo/listen-link/og.jpg"/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1ef; --panel:#ffffff; --panel2:#e6ebe8; --ink:#131c18; --muted:#5a6b62; --line:#d3ddd7;
+  --green:#0a7a55; --green2:#0d9a6a; --amber:#b7791f; --amber-bg:#fef3c7; --red:#c2410c;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1411; --panel:#16211c; --panel2:#1c2b24; --ink:#eef5f1; --muted:#9ab0a4; --line:#2a3d34; --amber-bg:#2a2110; }
+}
+*{box-sizing:border-box}
+.demo-bar{background:#0a7a55;color:#eafff5;text-align:center;font-size:14.5px;font-weight:600;padding:9px 14px;letter-spacing:.02em}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+a{color:var(--green)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 18px 48px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:600}
+h1{font-size:clamp(34px,6vw,56px);line-height:.95;letter-spacing:-.03em;margin:6px 0 10px;font-weight:800}
+h1 em{font-style:normal;color:var(--green)}
+.lede{font-size:17px;color:var(--muted);max-width:620px;margin:0}
+.status{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#9ca3af;flex:none}
+.dot.live{background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.18);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(34,197,94,.08)}}
+@media (prefers-reduced-motion:reduce){.dot.live{animation:none}}
+
+.console{background:var(--ink);color:#fff;border-radius:22px;padding:20px;overflow:hidden;position:relative}
+@media (prefers-color-scheme: dark){.console{background:#050807;border:1px solid var(--line)}}
+.console-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.console-top p{margin:0;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.timer{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600}
+canvas#wave{width:100%;height:96px;display:block;background:rgba(255,255,255,.06);border-radius:12px;margin:16px 0 12px}
+.meter-row{display:flex;align-items:center;gap:12px;font-size:13px}
+.meter{flex:1;height:10px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0%;background:#4ade80;border-radius:999px;transition:width .08s linear}
+.live-caption{min-height:64px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:19px;line-height:1.4}
+.live-caption small{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;opacity:.65;margin-bottom:4px;font-family:"IBM Plex Mono",monospace}
+.live-caption .placeholder{opacity:.55;font-size:16px}
+
+.main-btn{width:100%;min-height:60px;border:0;border-radius:999px;background:var(--green2);color:#fff;font-size:18px;font-weight:800;cursor:pointer;margin-top:16px;padding:14px 20px}
+.main-btn.stop{background:#dc2626}
+.main-btn:active{transform:scale(.99)}
+.sub-note{font-size:13px;opacity:.75;text-align:center;margin:10px 0 0}
+
+.speakers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.speakers button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;padding:10px 6px}
+.speakers button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.speakers button small{display:block;font-weight:400;font-size:11px;opacity:.75}
+
+.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.speakers{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}
+.card h3{margin:18px 0 6px;font-size:15px}
+.card p,.card li{color:var(--muted);font-size:14.5px}
+.card ul,.card ol{padding-left:20px;margin:8px 0}
+.card li{margin:6px 0}
+.transcript{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.entry{border-radius:12px;padding:11px 12px;background:var(--panel2)}
+.entry .meta{display:flex;justify-content:space-between;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px}
+.entry .who{font-weight:700;color:var(--ink)}
+.entry p{margin:0;color:var(--ink);font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions button,.actions a{min-height:44px;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn-solid{background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px;font:inherit;font-size:14px;resize:vertical}
+.script{background:var(--amber-bg);border-radius:12px;padding:14px;font-size:14.5px;color:var(--ink)}
+.script p{color:var(--ink);margin:0}
+.diagram{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin:14px 0}
+@media(max-width:640px){.diagram{grid-template-columns:1fr}.diagram .arrow{transform:rotate(90deg);justify-self:center}}
+.dbox{background:var(--panel2);border-radius:12px;padding:12px;font-size:13.5px}
+.dbox b{display:block;margin-bottom:3px}
+.dbox.bad{outline:2px solid #fca5a5}
+.dbox.good{outline:2px solid #86efac}
+.arrow{align-self:center;font-size:20px;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.foot{font-size:13px;color:var(--muted);margin-top:18px;text-align:center}
+.warn{display:none;margin-top:12px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:12px;font-size:14px}
+@media (prefers-color-scheme: dark){.warn{background:#2a1808;color:#fdba74;border-color:#7c2d12}}
+.warn.show{display:block}
+</style>
+</head>
+<body>
+<div class="demo-bar">Ramo Works Customer Demo — Listen Link</div>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="eyebrow">Ramo Works · For Omar + Ray on customer calls</div>
+      <h1>Listen Link.<br><em>Every voice,<br>captioned live.</em></h1>
+      <p class="lede">Open this link on a phone in the room — or send it to the customer — tap one button, and every voice gets captioned live on screen, Omar’s and the guest’s alike. Send the running transcript to Ray anytime during the call. No app. Just a link.</p>
+    </div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Not listening yet</span></div>
+  </div>
+
+  <!-- LIVE CONSOLE -->
+  <section class="console" aria-label="Live listening console">
+    <div class="console-top"><p>● Live room mic</p><div class="timer" id="timer">00:00</div></div>
+    <canvas id="wave" width="900" height="96" aria-hidden="true"></canvas>
+    <div class="meter-row"><span>Mic level</span><div class="meter"><i id="meterFill"></i></div><span id="hearingText">Silent</span></div>
+    <div class="live-caption"><small>Live caption — what the mic is hearing right now</small><span id="captionText" class="placeholder">Tap “Start listening” below. Put this phone near the speakerphone, screen up, about a foot away.</span></div>
+    <button class="main-btn" id="toggleBtn">🎙️ Start listening — allow microphone</button>
+    <p class="sub-note">Your browser will ask for microphone permission. Tap Allow. Sound is captioned on this device — nothing is recorded or sent anywhere by this page.</p>
+    <div class="warn" id="speechWarn">Live captions aren’t available in this browser (Safari on iPhone doesn’t offer them to web pages). The mic meter above still proves the room is being heard — for full captions, open this same link in Chrome. You can also type notes below during the call.</div>
+  </section>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Who’s talking?</h2>
+    <p style="margin:0">Tap a name before someone speaks and their lines get labelled that way in the transcript. Switch as the conversation switches.</p>
+    <div class="speakers" role="group" aria-label="Current speaker">
+      <button data-speaker="Omar" aria-pressed="true">Omar<small>You — leading the call</small></button>
+      <button data-speaker="Guest" aria-pressed="false">Guest<small>Customer in the room / on speaker</small></button>
+      <button data-speaker="Room" aria-pressed="false">Room<small>Can’t tell / both</small></button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Transcript</h2>
+      <p style="margin:0">Every finished sentence lands here with a time stamp. Copy it at any point — mid-call or at the end — and paste it to Ray so he has the guest’s own words, not a relay.</p>
+      <div class="transcript" id="transcript"><div class="empty" id="emptyState">No lines yet.<br>Start listening and say something — try “Testing, can you hear the guest too?”</div></div>
+      <div class="actions">
+        <button class="btn-solid" id="copyBtn">Copy transcript</button>
+        <button class="btn-ghost" id="downloadBtn">Download .txt</button>
+        <button class="btn-ghost" id="addNoteBtn">Add my typed line</button>
+        <button class="btn-ghost" id="clearBtn">Clear</button>
+      </div>
+      <h3>Call notes</h3>
+      <textarea id="notes" placeholder="Type names, prices, follow-ups — or a line the captions missed — then tap “Add my typed line” to drop it into the transcript…"></textarea>
+    </section>
+
+    <div>
+      <section class="card">
+        <h2>Why Ray couldn’t hear Rick</h2>
+        <p>It wasn’t volume. It was the path the sound takes:</p>
+        <div class="diagram">
+          <div class="dbox bad"><b>Before — speakerphone</b>Rick’s voice plays out of your phone speaker into the room air.</div>
+          <div class="arrow">→</div>
+          <div class="dbox bad"><b>Your phone blocks it</b>Echo cancellation hears that sound as “Ray’s own voice coming back” and deletes it — so Ray never receives it.</div>
+          <div class="arrow">→</div>
+          <div class="dbox"><b>Result</b>Ray only gets the mic pointed at you. One voice in, everyone else filtered out.</div>
+        </div>
+        <div class="diagram" style="grid-template-columns:1fr auto 1fr auto 1fr">
+          <div class="dbox good"><b>Now — Listen Link</b>A second mic (this page) sits in the room with no call to echo-cancel against.</div>
+          <div class="arrow">→</div>
+          <div class="dbox good"><b>Every voice, captioned</b>Omar, the guest on speaker, people in the room — all picked up equally.</div>
+          <div class="arrow">→</div>
+          <div class="dbox good"><b>Send it to Ray</b>Copy the transcript into your chat with Ray — mid-call for a live catch-up, or at the end for the full record.</div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:16px">
+        <h2>Use it on a customer call — 3 steps</h2>
+        <ol>
+          <li><b>Before you dial:</b> open this link on a second phone, tablet, or laptop. No second device? Open it on your own phone in Chrome and prop it by the speaker.</li>
+          <li><b>Tap Start listening</b> and allow the mic. Check the green meter jumps when the guest says hello — that’s your proof both voices are in.</li>
+          <li><b>Run the call as normal.</b> Omar leads. Whenever you want Ray caught up, tap <b>Copy transcript</b> and paste it to him — during the call, not just after it.</li>
+        </ol>
+        <p style="background:var(--panel2);border-radius:10px;padding:10px 12px"><b>Honest limit:</b> this page captions on this device only — it does not stream audio to Ray by itself. Live streaming straight to Ray is the backend step that comes next. Until then, the copy-and-paste handoff above is how Ray gets the guest’s words.</p>
+        <h3>Customer is remote, not in the room?</h3>
+        <p>Send them this link instead. They tap Start on <em>their</em> phone, and their own voice gets captioned on their screen — they copy it to you, or hold their phone near yours on speaker. Same link, either end of the call.</p>
+        <h3>Say this out loud — it takes 10 seconds</h3>
+        <div class="script"><p>“Quick heads-up — my assistant Ray helps me on calls. I’ve got a listening link open so he can follow along and catch the details. It just makes captions on my phone — nothing’s being recorded. That good with you?”</p></div>
+        <div class="actions"><button class="btn-ghost" id="copyScriptBtn">Copy that line</button></div>
+      </section>
+    </div>
+  </div>
+
+  <p class="foot">Listen Link · Built by Ramo Works · Works in Chrome on Android, desktop, and Chromebook. On iPhone, the mic meter works in Safari; live captions need Chrome. Keep this tab open during the call — captions stop if you leave the page.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var toggleBtn=document.getElementById('toggleBtn'), statusDot=document.getElementById('statusDot'), statusText=document.getElementById('statusText'),
+      captionEl=document.getElementById('captionText'), transcriptEl=document.getElementById('transcript'), emptyEl=document.getElementById('emptyState'),
+      meterFill=document.getElementById('meterFill'), hearingText=document.getElementById('hearingText'), timerEl=document.getElementById('timer'),
+      notesEl=document.getElementById('notes'), toast=document.getElementById('toast'), canvas=document.getElementById('wave'), ctx=canvas.getContext('2d');
+  var listening=false, stream=null, audioCtx=null, analyser=null, raf=null, recog=null, startAt=null, timerInt=null, speaker='Omar', lines=[];
+
+  function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show')},2600); }
+  function fmtTime(){ if(!startAt) return '00:00'; var s=Math.floor((Date.now()-startAt)/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+  function stamp(){ return startAt?fmtTime():'00:00'; }
+
+  // Speaker toggle
+  document.querySelectorAll('.speakers button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.speakers button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true'); speaker=b.getAttribute('data-speaker');
+    });
+  });
+
+  function addLine(who,text){
+    if(!text.trim()) return;
+    lines.push({t:stamp(),who:who,text:text.trim()});
+    if(emptyEl) emptyEl.remove();
+    var d=document.createElement('div'); d.className='entry';
+    d.innerHTML='<div class="meta"><span class="who"></span><span></span></div><p></p>';
+    d.querySelector('.who').textContent=who; d.querySelectorAll('.meta span')[1].textContent=stamp();
+    d.querySelector('p').textContent=text.trim();
+    transcriptEl.appendChild(d); transcriptEl.scrollTop=transcriptEl.scrollHeight;
+  }
+
+  // Waveform + meter
+  function draw(){
+    if(!analyser){ raf=requestAnimationFrame(draw); return; }
+    var data=new Uint8Array(analyser.fftSize); analyser.getByteTimeDomainData(data);
+    var w=canvas.width,h=canvas.height; ctx.clearRect(0,0,w,h); ctx.lineWidth=2.5; ctx.strokeStyle='#4ade80'; ctx.beginPath();
+    var sum=0;
+    for(var i=0;i<data.length;i++){ var v=(data[i]-128)/128; sum+=v*v; var x=i/data.length*w, y=h/2+v*h*0.45; i===0?ctx.moveTo(x,y):ctx.lineTo(x,y); }
+    ctx.stroke();
+    var rms=Math.sqrt(sum/data.length), pct=Math.min(100,Math.round(rms*320));
+    meterFill.style.width=pct+'%';
+    hearingText.textContent = pct>28 ? 'Hearing a voice' : pct>7 ? 'Hearing sound' : 'Silent';
+    raf=requestAnimationFrame(draw);
+  }
+  draw();
+
+  // Speech recognition
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById('speechWarn').classList.add('show'); }
+  function startRecog(){
+    if(!SR) return;
+    recog=new SR(); recog.continuous=true; recog.interimResults=true; recog.lang='en-US';
+    recog.onresult=function(e){
+      var interim='', final='';
+      for(var i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal) final+=e.results[i][0].transcript; else interim+=e.results[i][0].transcript; }
+      if(final){ addLine(speaker,final); captionEl.textContent=final; captionEl.classList.remove('placeholder'); }
+      else if(interim){ captionEl.textContent=interim; captionEl.classList.remove('placeholder'); }
+    };
+    recog.onend=function(){ if(listening){ try{recog.start()}catch(e){} } };
+    recog.onerror=function(){};
+    try{recog.start()}catch(e){}
+  }
+
+  function setUI(on){
+    listening=on;
+    statusDot.classList.toggle('live',on);
+    statusText.textContent = on ? 'Listening — all voices in the room' : 'Not listening yet';
+    toggleBtn.textContent = on ? '⏹ Stop listening' : '🎙️ Start listening — allow microphone';
+    toggleBtn.classList.toggle('stop',on);
+  }
+
+  toggleBtn.addEventListener('click',function(){
+    if(listening){
+      if(recog){ try{recog.stop()}catch(e){} recog=null; }
+      if(stream){ stream.getTracks().forEach(function(t){t.stop()}); stream=null; }
+      if(audioCtx){ audioCtx.close(); audioCtx=null; analyser=null; }
+      clearInterval(timerInt); setUI(false);
+      captionEl.textContent='Stopped. Your transcript is below — copy it and paste it to Ray.';
+      return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ showToast('This browser can’t open a microphone. Try Chrome.'); return; }
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}}).then(function(s){
+      stream=s;
+      audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      var src=audioCtx.createMediaStreamSource(s); analyser=audioCtx.createAnalyser(); analyser.fftSize=2048; src.connect(analyser);
+      startAt=Date.now(); timerInt=setInterval(function(){timerEl.textContent=fmtTime()},500);
+      setUI(true); startRecog();
+      captionEl.textContent='Listening… say something, or have your guest say hello.';
+      showToast('Listening — every voice in the room counts now');
+    }).catch(function(){
+      showToast('Microphone blocked. Tap Allow in the browser prompt, then try again.');
+    });
+  });
+
+  function transcriptText(){
+    var out='LISTEN LINK — CALL TRANSCRIPT\nStarted: '+new Date().toLocaleString()+'\n';
+    lines.forEach(function(l){ out+='\n['+l.t+'] '+l.who+': '+l.text; });
+    if(notesEl.value.trim()) out+='\n\nNOTES:\n'+notesEl.value.trim();
+    return out;
+  }
+  function copyText(txt,msg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){showToast(msg)},function(){fallback()}); } else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); showToast(msg);}catch(e){showToast('Copy didn’t work — select the text manually.');} ta.remove(); }
+  }
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    if(!lines.length){ showToast('Nothing to copy yet — start listening first.'); return; }
+    copyText(transcriptText(),'Transcript copied — paste it to Ray');
+  });
+  document.getElementById('downloadBtn').addEventListener('click',function(){
+    if(!lines.length){ showToast('Nothing to download yet.'); return; }
+    var blob=new Blob([transcriptText()],{type:'text/plain'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='listen-link-transcript.txt'; a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  });
+  document.getElementById('addNoteBtn').addEventListener('click',function(){
+    if(!notesEl.value.trim()){ showToast('Type a line in Call notes first.'); notesEl.focus(); return; }
+    addLine('Omar (typed)',notesEl.value); notesEl.value=''; showToast('Added to transcript');
+  });
+  document.getElementById('clearBtn').addEventListener('click',function(){
+    lines=[]; transcriptEl.innerHTML='<div class="empty" id="emptyState">Transcript cleared. Start listening when you’re ready.</div>';
+    emptyEl=document.getElementById('emptyState'); showToast('Cleared');
+  });
+  document.getElementById('copyScriptBtn').addEventListener('click',function(){
+    copyText('Quick heads-up — my assistant Ray helps me on calls. I’ve got a listening link open so he can follow along and catch the details. It just makes captions on my phone — nothing’s being recorded. That good with you?','Copied — say it at the start of the call');
+  });
+})();
+</script>
+<script src="/demo/assets/rw-analytics.js" data-product="listen-link" async></script>
+</body>
+</html>

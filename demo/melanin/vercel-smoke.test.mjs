@@ -37,23 +37,44 @@ test('provider failure reports only status and known identifiers, with no retry'
   const r = await runChat(req, env, async () => {
     calls++;
     return new Response(JSON.stringify({error: {
-      code: 'model_not_found', type: 'invalid_request_error', message: `Sensitive details: ${env.OPENAI_API_KEY}`
+      code: 'model_not_found', type: 'invalid_request_error', param: 'model', message: `Sensitive details: ${env.OPENAI_API_KEY}`
     }}), {status: 404});
   });
   assert.equal(calls, 1);
   assert.deepEqual(r, {status: 502, body: {error: 'OpenAI HTTP 404 model_not_found (invalid_request_error)'}});
   assert.deepEqual(warn.mock.calls.map(call => call.arguments), [
-    ['des_guide_openai_error', JSON.stringify({status: 404, code: 'model_not_found', type: 'invalid_request_error'})]
+    ['des_guide_openai_error', JSON.stringify({failure: 'provider_error', status: 404, code: 'model_not_found', type: 'invalid_request_error', param: 'model'})]
   ]);
 });
 
 test('provider-supplied strings outside the identifier allowlists stay private', async (t) => {
   const warn = t.mock.method(console, 'warn', () => {});
   const r = await runChat(req, env, async () => new Response(JSON.stringify({error: {
-    code: env.OPENAI_API_KEY, type: question
+    code: env.OPENAI_API_KEY, type: question, param: question
   }}), {status: 401}));
   assert.deepEqual(r, {status: 502, body: {error: 'OpenAI HTTP 401 unrecognized (unrecognized)'}});
   assert.deepEqual(warn.mock.calls.map(call => call.arguments), [
-    ['des_guide_openai_error', JSON.stringify({status: 401, code: 'unrecognized', type: 'unrecognized'})]
+    ['des_guide_openai_error', JSON.stringify({failure: 'provider_error', status: 401, code: 'unrecognized', type: 'unrecognized', param: 'unrecognized'})]
   ]);
+});
+
+test('distinguishes other 502 paths without recording upstream text', async (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
+  const secret = env.OPENAI_API_KEY;
+  const scenarios = [
+    [async () => { throw new DOMException(secret, 'TimeoutError'); }, {failure: 'timeout', status: null}],
+    [async () => { throw Object.assign(new Error(secret), {name: secret}); }, {failure: 'connection', status: null}],
+    [async () => new Response(secret, {status: 503}), {
+      failure: 'unexpected_error_body', status: 503, code: null, type: null, param: null
+    }],
+    [async () => Response.json({status: secret, output: {text: secret}}), {
+      failure: 'no_reply', status: 200, state: 'unrecognized', code: null, type: null, param: null
+    }]
+  ];
+  for (const [request, diagnostic] of scenarios) {
+    const result = await runChat(req, env, request);
+    assert.equal(result.status, 502);
+    assert.ok(!JSON.stringify(result.body).includes(secret));
+    assert.deepEqual(warn.mock.calls.at(-1).arguments, ['des_guide_openai_error', JSON.stringify(diagnostic)]);
+  }
 });

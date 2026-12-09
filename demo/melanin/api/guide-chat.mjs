@@ -14,7 +14,7 @@ const INSTRUCTIONS = [
 ].join('\n');
 
 const fail = (status, error) => ({status, body: {error}});
-// Only forward known identifiers. Provider-controlled strings can contain credentials or prompt text.
+// Only record known identifiers. Provider-controlled text can include secrets or user content.
 const PROVIDER_CODES = new Set([
   'account_deactivated', 'billing_hard_limit_reached', 'context_length_exceeded', 'insufficient_permissions',
   'insufficient_quota', 'invalid_api_key', 'invalid_json', 'invalid_type', 'invalid_value',
@@ -25,7 +25,22 @@ const PROVIDER_TYPES = new Set([
   'access_terminated', 'authentication_error', 'insufficient_quota', 'invalid_request_error',
   'permission_error', 'rate_limit_error', 'requests', 'server_error', 'tokens'
 ]);
+const PROVIDER_PARAMS = new Set(['input', 'instructions', 'max_output_tokens', 'model', 'store']);
+const PROVIDER_STATES = new Set(['cancelled', 'completed', 'failed', 'in_progress', 'incomplete', 'queued']);
 let served = 0;
+
+function safeIdentifier(value, allowed) {
+  return allowed.has(value) ? value : value == null ? null : 'unrecognized';
+}
+
+function openAIError(result) {
+  const error = result?.error;
+  return {
+    code: safeIdentifier(error?.code, PROVIDER_CODES),
+    type: safeIdentifier(error?.type, PROVIDER_TYPES),
+    param: safeIdentifier(error?.param, PROVIDER_PARAMS)
+  };
+}
 
 export async function runChat({method, contentType, fetchSite, body}, env = process.env, request = fetch) {
   if (method !== 'POST') return fail(405, 'Method not allowed');
@@ -47,20 +62,30 @@ export async function runChat({method, contentType, fetchSite, body}, env = proc
       signal: AbortSignal.timeout(25000)
     });
   } catch (err) {
-    return fail(502, 'Model unreachable: ' + (err?.name || 'error'));
+    const failure = err?.name === 'TimeoutError' ? 'timeout' : 'connection';
+    console.warn('des_guide_openai_error', JSON.stringify({failure, status: null}));
+    return fail(502, 'Model unreachable');
   }
   let result;
   try { result = await response.json(); } catch { result = null; }
   if (!response.ok) {
-    const e = result?.error || {};
-    const code = PROVIDER_CODES.has(e.code) ? e.code : e.code == null ? null : 'unrecognized';
-    const type = PROVIDER_TYPES.has(e.type) ? e.type : e.type == null ? null : 'unrecognized';
-    console.warn('des_guide_openai_error', JSON.stringify({status: response.status, code, type}));
+    const {code, type, param} = openAIError(result);
+    const failure = result?.error ? 'provider_error' : 'unexpected_error_body';
+    console.warn('des_guide_openai_error', JSON.stringify({failure, status: response.status, code, type, param}));
     return fail(502, `OpenAI HTTP ${response.status}${code ? ' ' + code : ''}${type ? ' (' + type + ')' : ''}`);
   }
-  const reply = (result?.output || []).filter(x => x.type === 'message' && x.role === 'assistant')
-    .flatMap(x => x.content || []).filter(x => x.type === 'output_text').map(x => x.text).join('\n').trim();
-  if (!reply) return fail(502, 'Model returned no text (status ' + (result?.status || 'unknown') + ')');
+  const output = Array.isArray(result?.output) ? result.output : [];
+  const reply = output.filter(x => x?.type === 'message' && x.role === 'assistant')
+    .flatMap(x => Array.isArray(x.content) ? x.content : [])
+    .filter(x => x?.type === 'output_text' && typeof x.text === 'string')
+    .map(x => x.text).join('\n').trim();
+  if (!reply) {
+    const state = safeIdentifier(result?.status, PROVIDER_STATES);
+    console.warn('des_guide_openai_error', JSON.stringify({
+      failure: 'no_reply', status: response.status, state, ...openAIError(result)
+    }));
+    return fail(502, 'Model returned no text');
+  }
   return {status: 200, body: {reply, model: result.model}};
 }
 

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Bugody — Official Music, Videos &amp; More</title>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Bugody — Official Music, Videos &amp; More" />
+<meta property="og:description" content="Stream Bugody, watch the videos, follow @bugody everywhere. Ramo Works Customer Demo — Bugody." />
+<meta property="og:url" content="https://ramoworks.com/demo/bugody/" />
+<meta property="og:image" content="https://ramoworks.com/demo/bugody/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="description" content="Stream Bugody, watch the videos, follow @bugody everywhere. Ramo Works Customer Demo — Bugody." />
+<script src="/demo/assets/rw-analytics.js" data-product="bugody" defer></script>
+<style>
+  :root{
+    --bg:#05060f; --bg2:#0a0d24; --card:#10142e; --card2:#161b3d;
+    --ink:#f4f6ff; --muted:#a7add6; --line:#262c5c;
+    --neon:#22e6ff; --pink:#ff3df0; --lime:#a6ff4d;
+    --radius:20px; --shadow:0 12px 34px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(255,61,240,.16),transparent 60%),radial-gradient(1000px 700px at -10% 20%,rgba(34,230,255,.14),transparent 55%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.45}
+  a{color:var(--neon)}
+  .demobar{background:linear-gradient(90deg,#101736,#1b1040);color:#cfd6ff;text-align:center;font-size:14px;letter-spacing:.04em;padding:8px 12px;border-bottom:1px solid var(--line)}
+  header.site{position:sticky;top:0;z-index:30;background:rgba(5,6,15,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 18px}
+  .logo{font-weight:900;font-size:24px;letter-spacing:.22em;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--neon);text-shadow:0 0 14px rgba(34,230,255,.8)}
+  .nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .nav nav a{color:var(--muted);text-decoration:none;font-size:16px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+  .nav nav a:hover{color:var(--ink);background:var(--card)}
+  main{max-width:1060px;margin:0 auto;padding:0 18px 70px}
+  section{scroll-margin-top:90px;padding-top:34px}
+  h2{font-size:30px;letter-spacing:.06em;margin:0 0 6px;text-transform:uppercase}
+  h2 .accent{color:var(--pink)}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:17px}
+  .hero{padding:64px 0 10px;text-align:left}
+  .hero .kicker{color:var(--neon);letter-spacing:.34em;font-size:15px;text-transform:uppercase;margin:0 0 10px}
+  .hero h1{font-size:clamp(64px,17vw,150px);line-height:.92;margin:0;font-weight:900;letter-spacing:.04em;background:linear-gradient(92deg,#fff 20%,var(--neon) 55%,var(--pink) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lede{font-size:21px;color:var(--muted);max-width:620px;margin:18px 0 26px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 24px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:700;text-decoration:none;cursor:pointer}
+  .btn.primary{background:linear-gradient(90deg,var(--neon),#4d7cff);color:#031018;border:none;box-shadow:0 0 22px rgba(34,230,255,.35)}
+  .btn.pink{background:linear-gradient(90deg,var(--pink),#8a3dff);color:#fff;border:none;box-shadow:0 0 22px rgba(255,61,240,.3)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 6px;font-size:21px}
+  .card p{margin:0 0 14px;color:var(--muted);font-size:16px}
+  .tag{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);border:1px solid #33511c;background:rgba(166,255,77,.08);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .tag.soon{color:var(--pink);border-color:#5c2157;background:rgba(255,61,240,.08)}
+  .tag.slot{color:var(--neon);border-color:#1d4b5c;background:rgba(34,230,255,.07)}
+  .photo-slot{aspect-ratio:4/5;border-radius:var(--radius);border:1px dashed #3a438a;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--muted);font-size:17px;background:repeating-linear-gradient(135deg,rgba(34,230,255,.05) 0 14px,transparent 14px 28px),var(--card)}
+  .social-row{display:flex;gap:12px;flex-wrap:wrap}
+  .social-chip{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 20px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
+  .social-chip.dim{color:var(--muted);font-weight:600}
+  .support{max-width:1060px;margin:26px auto 0;padding:0 18px}
+  .support details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+  .support summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none}
+  .support .faces{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:8px 0 14px}
+  .support .face{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .support .face h3{margin:0 0 6px;font-size:19px}
+  .support .face p{margin:0;color:var(--muted);font-size:15px}
+  .portal-wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
+  .field input{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#0a0e26;color:var(--ink);font-size:18px;padding:12px 14px}
+  .msg{display:none;background:rgba(255,61,240,.12);border:1px solid #5c2157;color:#ffd7fb;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:16px}
+  .msg.show{display:block}
+  .hidden{display:none !important}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;min-height:48px;padding:11px 20px;font-size:17px;font-weight:700;cursor:pointer}
+  .tab.active{color:#031018;background:var(--neon);border-color:var(--neon)}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat .num{font-size:32px;font-weight:900;color:var(--neon)}
+  .stat .lbl{color:var(--muted);font-size:15px}
+  .connect-card{display:flex;align-items:center;gap:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .connect-card .grow{flex:1}
+  .connect-card h3{margin:0;font-size:19px}
+  .connect-card p{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .status{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .status.off{color:#ff9db3}
+  .status.on{color:var(--lime)}
+  footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 18px;text-align:center;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="demobar">Ramo Works Customer Demo — Bugody</div>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="#top">BUG<span>O</span>DY</a>
+    <nav>
+      <a href="#listen">Listen</a>
+      <a href="#videos">Videos</a>
+      <a href="#photos">Photos</a>
+      <a href="#merch">Merch</a>
+      <a href="#portal">Owner Sign In</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <p class="kicker">Official site</p>
+    <h1>BUGODY</h1>
+    <p class="lede">The music is the pitch. Stream it, run the videos up, follow <strong>@bugody</strong> on everything — all from one link.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#listen">▶ Listen now</a>
+      <a class="btn pink" href="#videos">Watch the videos</a>
+      <a class="btn" href="https://www.tiktok.com/@bugody" target="_blank" rel="noopener">Follow on TikTok</a>
+    </div>
+  </div>
+
+  <section id="listen">
+    <h2>Listen <span class="accent">// Stream it up</span></h2>
+    <p class="sub">Verified tracks — tap one and let it play all the way through. Every full stream counts.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Verified · YouTube</span>
+        <h3>Hello Kitty</h3>
+        <p>The single everybody's talking about — out now on YouTube &amp; streaming on all platforms.</p>
+        <a class="btn primary" href="https://youtu.be/UP-vYE6sRKY" target="_blank" rel="noopener">Watch / Listen</a>
+      </div>
+      <div class="card">
+        <span class="tag">Verified · Shazam</span>
+        <h3>Real Spill (feat. PACKSOSA)</h3>
+        <p>Bugody · released Dec 4, 2023 · VI11AINS.</p>
+        <a class="btn" href="https://www.shazam.com/song/1719349515/real-spill-feat-packsosa" target="_blank" rel="noopener">Stream on Shazam</a>
+      </div>
+      <div class="card">
+        <span class="tag">Verified · Shazam</span>
+        <h3>Vegas</h3>
+        <p>From the album <em>Hi Af</em> · released Mar 19, 2023.</p>
+        <a class="btn" href="https://www.shazam.com/song/1677010546/vegas" target="_blank" rel="noopener">Stream on Shazam</a>
+      </div>
+      <div class="card">
+        <span class="tag">Verified · Shazam</span>
+        <h3>Za Morant</h3>
+        <p>From the album <em>Hi Af</em> · released Mar 19, 2023.</p>
+        <a class="btn" href="https://www.shazam.com/song/1677010153/za-morant" target="_blank" rel="noopener">Stream on Shazam</a>
+      </div>
+      <div class="card">
+        <span class="tag">Verified · UnitedMasters</span>
+        <h3>Chase</h3>
+        <p>Bugody on UnitedMasters — get the latest drops first.</p>
+        <a class="btn" href="https://unitedmasters.com/m/chase-94" target="_blank" rel="noopener">Open UnitedMasters</a>
+      </div>
+      <div class="card">
+        <span class="tag slot">Slot</span>
+        <h3>Spotify &amp; Apple Music</h3>
+        <p>Direct Spotify and Apple Music artist links drop in here the moment they're connected in the portal.</p>
+        <a class="btn" href="#portal">Owner: connect in portal</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <h2>Videos <span class="accent">// Run them up</span></h2>
+    <p class="sub">Watch, comment your favorite part, share — that's how the numbers move.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Verified · YouTube</span>
+        <h3>Hello Kitty [Official Music Video]</h3>
+        <p>Directed by @PackVisuals. The official visuals for Bugody's first self-produced single.</p>
+        <a class="btn pink" href="https://youtu.be/UP-vYE6sRKY" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+      </div>
+      <div class="card">
+        <span class="tag">Verified · Instagram</span>
+        <h3>No Luck — video teaser</h3>
+        <p>From @bugody on Instagram — the "No Luck" video announcement, visuals by @packvisuals.</p>
+        <a class="btn" href="https://www.instagram.com/reel/DT8uS52Eni_/" target="_blank" rel="noopener">Watch the reel</a>
+      </div>
+      <div class="card">
+        <span class="tag slot">Coming next</span>
+        <h3>Next video — drops here</h3>
+        <p>This slot is wired and waiting. The next music video lands here the day it drops.</p>
+        <span class="btn" aria-disabled="true">Not out yet</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <h2>Photos <span class="accent">// The look</span></h2>
+    <p class="sub">Photo slots are ready — Bugody's own photos drop straight in.</p>
+    <div class="grid">
+      <div class="photo-slot">Photo drops here</div>
+      <div class="photo-slot">Photo drops here</div>
+      <div class="photo-slot">Photo drops here</div>
+    </div>
+  </section>
+
+  <section id="merch">
+    <h2>Merch <span class="accent">// First drop</span></h2>
+    <p class="sub">No merch yet — the first drop is being decided. When it lands, it sells right here.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag soon">Coming soon</span>
+        <h3>First drop — sticker pack / art piece</h3>
+        <p>Product not decided yet. Nothing is for sale in this slot today — this is where the first Bugody memorabilia piece will live.</p>
+        <span class="btn" aria-disabled="true">Coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="follow">
+    <h2>Follow <span class="accent">// @bugody everywhere</span></h2>
+    <p class="sub">One handle on every platform. Follow all of them — that's the engagement that gets the music pushed.</p>
+    <div class="social-row">
+      <a class="social-chip" href="https://www.instagram.com/bugody/" target="_blank" rel="noopener">Instagram · @bugody ✓ verified</a>
+      <a class="social-chip" href="https://www.tiktok.com/@bugody" target="_blank" rel="noopener">TikTok · @bugody ✓ verified</a>
+      <span class="social-chip dim">Facebook · @bugody — connect in the portal</span>
+    </div>
+  </section>
+</main>
+
+<div class="support">
+  <details>
+    <summary>Support — Ray Support &amp; Mo Sales</summary>
+    <div class="faces">
+      <div class="face">
+        <h3>Ray Support</h3>
+        <p>Ray Support: in the live version, this opens a chat with Ray right inside your link. In this demo, everything runs on sample portal data so you can see every screen first.</p>
+      </div>
+      <div class="face">
+        <h3>Mo Sales</h3>
+        <p>Mo Sales: want a page like this for your own music? This is a Ramo Works customer demo — one link, your music, your videos, your portal behind it.</p>
+      </div>
+    </div>
+  </details>
+</div>
+
+<section id="portal" class="portal-wrap" style="padding-top:34px">
+  <h2>Owner Portal <span style="color:var(--pink)">// Bugody only</span></h2>
+  <p class="sub">Sign in to run the page: check the numbers, connect the socials, post from one place.</p>
+
+  <div class="card" id="signin-card">
+    <h3>Owner Sign In</h3>
+    <p>Demo sign-in is pre-filled — just tap Sign in. (Demo accepts any email and password.)</p>
+    <div class="msg" id="signin-msg">Type any email and password — this demo accepts anything.</div>
+    <form id="signin-form" novalidate>
+      <div class="field">
+        <label for="si-email">Email</label>
+        <input id="si-email" type="email" value="bugody@demo.ramoworks.com" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="si-pass">Password</label>
+        <input id="si-pass" type="password" value="demo-password" autocomplete="off" />
+      </div>
+      <button class="btn primary" type="submit" style="width:100%">Sign in</button>
+    </form>
+  </div>
+
+  <div id="portal-main" class="hidden">
+    <div class="card">
+      <h3>Welcome back, Bugody</h3>
+      <p>Sample data below — your real numbers flow in once the accounts are connected.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="dash" type="button">Dashboard</button>
+        <button class="tab" data-tab="analytics" type="button">Analytics</button>
+        <button class="tab" data-tab="connect" type="button">Connect Socials</button>
+        <button class="btn" id="signout" type="button" style="margin-left:auto;min-height:48px">Sign out</button>
+      </div>
+
+      <div id="tab-dash">
+        <div class="stat-grid">
+          <div class="stat"><div class="num">4,328</div><div class="lbl">Instagram followers (@bugody)</div></div>
+          <div class="stat"><div class="num">147</div><div class="lbl">TikTok followers (@bugody)</div></div>
+          <div class="stat"><div class="num" id="stat-clicks">0</div><div class="lbl">Link taps this session (demo)</div></div>
+          <div class="stat"><div class="num" id="stat-connected">0 / 4</div><div class="lbl">Socials connected</div></div>
+        </div>
+        <p style="color:var(--muted);font-size:15px;margin-top:14px">Next step: connect TikTok, Instagram, YouTube, and Facebook in the Connect Socials tab — then you post to all of them from right here.</p>
+      </div>
+
+      <div id="tab-analytics" class="hidden">
+        <button class="btn primary" id="run-report" type="button">Run report</button>
+        <div id="report-out" style="margin-top:16px;color:var(--muted)">No report yet — tap Run report.</div>
+      </div>
+
+      <div id="tab-connect" class="hidden">
+        <div class="grid" id="connect-grid">
+          <div class="connect-card"><div class="grow"><h3>TikTok</h3><p>@bugody — verified profile. Connect to post from the portal.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
+          <div class="connect-card"><div class="grow"><h3>Instagram</h3><p>@bugody — verified profile. Connect to post from the portal.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
+          <div class="connect-card"><div class="grow"><h3>YouTube</h3><p>Your videos live here. Connect to manage and post from the portal.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
+          <div class="connect-card"><div class="grow"><h3>Facebook</h3><p>@bugody — connect your Page here; posting turns on once connected.</p></div><span class="status off" data-status>Not connected</span><button class="btn" type="button" data-connect>Connect</button></div>
+        </div>
+        <p style="color:var(--muted);font-size:15px;margin-top:14px">Nothing posts anywhere until an account is connected here. If a connection ever drops, this card offers Connect again instead of failing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>BUGODY</strong> · @bugody on everything · No app. Just a link.</p>
+  <p>Ramo Works Customer Demo — Bugody · Built by Ramo Works</p>
+  <p><a href="/demo/analytics.html">Demo analytics</a></p>
+</footer>
+
+<script>
+(function(){
+  var clicks = 0;
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a');
+    if(a){ clicks++; var el = document.getElementById('stat-clicks'); if(el) el.textContent = clicks; }
+  });
+
+  var form = document.getElementById('signin-form');
+  var msg = document.getElementById('signin-msg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var em = document.getElementById('si-email').value.trim();
+    var pw = document.getElementById('si-pass').value.trim();
+    if(!em || !pw){ msg.classList.add('show'); return; }
+    msg.classList.remove('show');
+    document.getElementById('signin-card').classList.add('hidden');
+    document.getElementById('portal-main').classList.remove('hidden');
+    document.getElementById('portal-main').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('signout').addEventListener('click', function(){
+    document.getElementById('portal-main').classList.add('hidden');
+    var card = document.getElementById('signin-card');
+    card.classList.remove('hidden');
+    document.getElementById('si-email').value = 'bugody@demo.ramoworks.com';
+    document.getElementById('si-pass').value = 'demo-password';
+    card.scrollIntoView({behavior:'smooth'});
+  });
+
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      ['dash','analytics','connect'].forEach(function(name){
+        document.getElementById('tab-' + name).classList.toggle('hidden', name !== t.dataset.tab);
+      });
+    });
+  });
+
+  var connected = 0;
+  document.querySelectorAll('[data-connect]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.connect-card');
+      var st = card.querySelector('[data-status]');
+      if(btn.dataset.on === '1'){
+        btn.dataset.on = ''; btn.textContent = 'Connect';
+        st.textContent = 'Not connected'; st.className = 'status off'; connected--;
+      } else {
+        btn.dataset.on = '1'; btn.textContent = 'Connected ✓';
+        st.textContent = 'Connected (demo)'; st.className = 'status on'; connected++;
+      }
+      document.getElementById('stat-connected').textContent = connected + ' / 4';
+    });
+  });
+
+  document.getElementById('run-report').addEventListener('click', function(){
+    var out = document.getElementById('report-out');
+    var now = new Date();
+    out.innerHTML = '<strong style="color:var(--ink)">Bugody portal report</strong> — run ' + now.toLocaleString() + '<br>' +
+      'Instagram: @bugody · 4,328 followers (verified)<br>' +
+      'TikTok: @bugody · 147 followers · 32 videos (verified)<br>' +
+      'Facebook: @bugody · not yet verified — connect card waiting<br>' +
+      'Socials connected in portal: ' + connected + ' / 4<br>' +
+      'Link taps this session: ' + clicks + '<br>' +
+      '<em>Sample demo report — live numbers replace these once accounts are connected.</em>';
+  });
+})();
+</script>
+</body>
+</html>

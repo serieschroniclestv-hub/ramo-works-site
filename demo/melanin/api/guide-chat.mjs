@@ -27,7 +27,6 @@ const PROVIDER_TYPES = new Set([
 ]);
 const PROVIDER_PARAMS = new Set(['input', 'instructions', 'max_output_tokens', 'model', 'store']);
 const PROVIDER_STATES = new Set(['cancelled', 'completed', 'failed', 'in_progress', 'incomplete', 'queued']);
-let served = 0;
 
 function safeIdentifier(value, allowed) {
   return allowed.has(value) ? value : value == null ? null : 'unrecognized';
@@ -41,6 +40,8 @@ function openAIError(result) {
     param: safeIdentifier(error?.param, PROVIDER_PARAMS)
   };
 }
+
+let served = 0;
 
 export async function runChat({method, contentType, fetchSite, body}, env = process.env, request = fetch) {
   if (method !== 'POST') return fail(405, 'Method not allowed');

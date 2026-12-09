@@ -290,10 +290,11 @@
     <div id="signinBox">
       <form onsubmit="return signIn(event)">
         <label for="ownerEmail">Email</label>
-        <div class="field"><input id="ownerEmail" type="email" required placeholder="dad@example.com" autocomplete="username" /></div>
+        <div class="field"><input id="ownerEmail" type="email" value="kenny@demo.ramoworks.com" placeholder="dad@example.com" autocomplete="username" /></div>
         <label for="ownerPass">Password</label>
-        <div class="field"><input id="ownerPass" type="password" required placeholder="••••••••" autocomplete="current-password" /></div>
+        <div class="field"><input id="ownerPass" type="password" value="demo1234" placeholder="••••••••" autocomplete="current-password" /></div>
         <button class="post-btn" type="submit">Sign in to the portal →</button>
+        <p class="note" id="signinMsg" role="alert" style="display:none;font-weight:700">Type any email and password — this demo accepts anything.</p>
         <p class="note">Demo sign-in — any email and password opens the owner view for this visit.</p>
       </form>
     </div>
@@ -476,6 +477,9 @@ function focusSignIn(){
 }
 function signIn(e){
   if(e) e.preventDefault();
+  var em = el('ownerEmail').value.trim(), pw = el('ownerPass').value.trim();
+  if(!em || !pw){ el('signinMsg').style.display='block'; return false; }
+  el('signinMsg').style.display='none';
   el('signinBox').style.display='none';
   el('portalCta').style.display='none';
   el('dash').classList.add('open');
@@ -485,6 +489,9 @@ function signIn(e){
 }
 function signOut(){
   el('dash').classList.remove('open');
+  el('ownerEmail').value='kenny@demo.ramoworks.com';
+  el('ownerPass').value='demo1234';
+  el('signinMsg').style.display='none';
   el('signinBox').style.display='';
   el('portalCta').style.display='';
   el('portal').scrollIntoView({behavior:'smooth'});

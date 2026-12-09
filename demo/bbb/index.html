@@ -679,6 +679,62 @@
   .ez-mail .mh{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
   .ez-mail h5{margin:0 0 6px;font-size:1.05rem}
   .ez-mail .note{margin-top:10px;color:var(--muted);font-size:.85rem}
+
+  /* Live website analytics card (issue #13) */
+  .live-ana{margin:0 0 22px}
+  .live-ana .la-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+  .live-ana h4{font-size:1.5rem}
+  .la-badge{display:inline-block;vertical-align:middle;margin-left:6px;font:700 .72rem/1 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:#eee7da;color:#5b5348}
+  .la-badge.live{background:#1f7a4a;color:#fff}.la-badge.snap{background:#ffd23f;color:#211d18}.la-badge.err{background:#c0392b;color:#fff}
+  .la-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .la-range{display:inline-flex;border:1px solid #e7e0d4;border-radius:999px;overflow:hidden}
+  .la-range button{border:0;background:transparent;font:inherit;font-weight:700;font-size:.85rem;padding:0 12px;min-height:44px;color:inherit;cursor:pointer}
+  .la-range button[aria-pressed="true"]{background:#211d18;color:#fff}
+  .live-ana .btn-sm{min-height:44px}
+  .la-head{font-family:"Newsreader",Georgia,serif;font-size:1.35rem;line-height:1.3;margin:14px 0 12px}
+  .la-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:700px){.la-stats{grid-template-columns:repeat(4,1fr)}}
+  .la-stats div{border:1px solid #e7e0d4;border-radius:14px;padding:12px}
+  .la-stats b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:2rem;line-height:1}
+  .la-stats span,.la-label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#7d766c}
+  .la-label{margin:16px 0 8px;font-weight:700}
+  .la-chart{display:flex;align-items:flex-end;gap:4px;height:130px;border-bottom:1px solid #e7e0d4}
+  .la-chart i{flex:1;min-width:6px;background:#a8c81e;border-radius:6px 6px 0 0;position:relative}
+  .la-chart i.zero{background:#eee7da;min-height:3px}
+  .la-chart i b{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font:700 .72rem Inter,system-ui,sans-serif;font-style:normal}
+  .la-days{display:flex;gap:4px;font-size:.7rem;color:#7d766c;margin-top:4px}.la-days span{flex:1;text-align:center;overflow:hidden;white-space:nowrap}
+  .la-why{margin-top:14px;padding:12px 14px;border-left:4px solid #a8c81e;background:#faf8f4;border-radius:0 12px 12px 0;font-size:.95rem}
+  .la-why p{margin:4px 0}
+  .la-two{display:grid;gap:4px}@media(min-width:760px){.la-two{grid-template-columns:1fr 1fr;gap:24px}}
+  .la-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:9px 0;border-bottom:1px solid #eee7da;font-size:.92rem}
+  .la-row b{overflow-wrap:anywhere;min-width:0}.la-row span{color:#7d766c}
+  .la-empty{color:#7d766c;font-size:.92rem}
+  .la-key{margin-top:16px}.la-key label{font-weight:700;display:block}.la-key label span{font-weight:400;color:#7d766c}
+  .la-key-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.la-key-row input{flex:1;min-width:200px;min-height:44px;border:1px solid #e7e0d4;border-radius:12px;padding:0 12px;font:inherit}
+  .la-note{margin:10px 0 0;font-size:.9rem}.la-note.err{color:#c0392b}
+  .la-foot{margin:14px 0 0;font-size:.8rem;color:#7d766c}
+  .la-link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+  @media (prefers-color-scheme: dark){
+    .la-range,.la-stats div,.la-chart{border-color:#353029}.la-range button[aria-pressed="true"]{background:#f2ede6;color:#211d18}
+    .la-why{background:#141210}.la-row{border-color:#353029}.la-chart i.zero{background:#353029}.la-badge{background:#353029;color:#f2ede6}
+    .la-key-row input{background:#141210;color:#f2ede6;border-color:#353029}}
+  @media print{
+    html:has(body.la-printing),body.la-printing{background:#fff!important}
+    body.la-printing > *:not(#laPrintBox){display:none!important}
+    #laPrintBox{display:block!important;color:#000;background:#fff;font-family:Inter,system-ui,sans-serif}
+    #laPrintBox .live-ana{border:0;box-shadow:none;background:#fff!important;padding:0}
+    #laPrintBox .la-actions,#laPrintBox .la-key,#laPrintBox .la-link,#laPrintBox .la-note{display:none!important}
+    #laPrintBox *{color:#000!important}
+    #laPrintBox .la-stats div,#laPrintBox .la-row,#laPrintBox .la-chart{border-color:#bbb!important}
+    #laPrintBox .la-why{background:#f4f4f0!important;border-left-color:#6b8a00!important}
+    #laPrintBox .la-chart i:not(.zero){background:#6b8a00!important}
+    #laPrintBox .la-chart i.zero{background:#ddd!important}
+    #laPrintBox *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #laPrintBox .la-stats{grid-template-columns:repeat(4,1fr)!important}
+    #laPrintBox .la-two{grid-template-columns:1fr 1fr!important;gap:24px!important}
+  }
+  #laPrintBox{display:none}
+
 </style>
 <style>.demo-bar{background:#0c0f08;color:#f2f4e9;text-align:center;font-size:14.5px;padding:9px 14px;letter-spacing:.02em;font-family:"Barlow",system-ui,sans-serif}.demo-bar b{color:#a8c81e}</style>
 </head>
@@ -1120,6 +1176,48 @@
 
           <!-- ANALYTICS -->
           <div class="portal-panel" data-panel="dashboard">
+            <!-- LIVE WEBSITE ANALYTICS (issue #13, 2026-12-09): pulled fresh from the Ramo Works collector each time this tab opens. BBB's own numbers only. -->
+            <section class="ana-card live-ana" id="liveAna" aria-labelledby="laTitle">
+              <div class="la-top">
+                <div>
+                  <h4 id="laTitle">Your website, right now <span class="la-badge" id="laBadge">Loading…</span></h4>
+                  <p class="sub" id="laStamp">Pulling BBB’s live numbers…</p>
+                </div>
+                <div class="la-actions">
+                  <div class="la-range" role="group" aria-label="Time range">
+                    <button type="button" data-la-range="7">7 days</button>
+                    <button type="button" data-la-range="30" aria-pressed="true">30 days</button>
+                    <button type="button" data-la-range="all">All</button>
+                  </div>
+                  <button class="btn btn-volt btn-sm" type="button" id="laRun">Run report</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="laPrint">Print</button>
+                </div>
+              </div>
+              <p class="la-head" id="laHead"></p>
+              <div class="la-stats">
+                <div><b id="laViews">–</b><span>Page views</span></div>
+                <div><b id="laClicks">–</b><span>Taps</span></div>
+                <div><b id="laVisits">–</b><span>Visits</span></div>
+                <div><b id="laTime">–</b><span>Avg time per visit</span></div>
+              </div>
+              <div class="la-chart-wrap">
+                <p class="la-label">Visits per day</p>
+                <div class="la-chart" id="laChart" role="img" aria-label="Visits per day"></div>
+                <div class="la-days" id="laDays" aria-hidden="true"></div>
+              </div>
+              <div class="la-why" id="laWhy"></div>
+              <div class="la-two">
+                <div><p class="la-label">What people tap most</p><div id="laTop"></div></div>
+                <div><p class="la-label">By link (each shared link’s own numbers)</p><div id="laRefs"></div></div>
+              </div>
+              <form class="la-key" id="laKeyForm" hidden>
+                <label for="laKey">Your analytics key <span>(from Ramo Works, saved on this phone only)</span></label>
+                <div class="la-key-row"><input id="laKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the key Omar sent you"><button class="btn btn-volt btn-sm" type="submit">Show my numbers</button></div>
+              </form>
+              <p class="la-note" id="laNote" role="status"></p>
+              <p class="la-foot">Counts visits, page views, taps and time on page only. No names, emails or IP addresses. <button type="button" class="la-link" id="laForget">Use a different key</button></p>
+            </section>
+
             <h3 style="color:#fff;font-size:1.8rem">The whole club at a glance <span class="sample-badge">Sample data</span></h3>
             <p class="muted" style="margin:6px 0 0">What a league manager checks every morning — who’s coming, what’s full, what grew, and what came in. Live version pulls this from the site, socials, Stripe and DUPR automatically.</p>
             <div class="crm-shortcut">
@@ -4701,6 +4799,120 @@ var qrcode = function() {
   var askForm=$('askForm');
   if(askForm) askForm.addEventListener('submit',function(e){ e.preventDefault(); ask(askInput.value); askInput.value=''; });
   document.querySelectorAll('[data-ask]').forEach(function(b){ b.addEventListener('click',function(){ if(window.BBB_switchTab) window.BBB_switchTab('chat'); ask(b.getAttribute('data-ask')); }); });
+})();
+</script>
+<script>
+/* BBB live website analytics (issue #13, 2026-12-09). Real-time is the requirement: every time the Analytics tab
+   opens (and every 60 s while it stays open, and on Run report) this asks the Ramo Works collector for BBB's numbers.
+   The collector only returns BBB's own product for BBB's own key: never another customer's data.
+   The Dec 7-8 snapshot below is shown ONLY as a dated first paint while the live pull loads, or if it cannot load. */
+(function(){
+  var card=document.getElementById('liveAna'); if(!card) return;
+  var PRODUCT='bbb', KEYNAME='bbb_live_key';
+  var SNAP={label:'Snapshot · Dec 7–8 · not live', views:10, clicks:57, visits:9};
+  function base(){ var ep=(window.RWA&&window.RWA.endpoint)||'https://rw-analytics.onrender.com/collect'; return ep.replace(/\/collect$/,''); }
+  function $(id){return document.getElementById(id);}
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v);}catch(e){return null;} }
+  function n(x){ return Number(x||0).toLocaleString(); }
+  function pl(x,w){ return n(x)+' '+w+(Number(x)===1?'':'s'); }
+  function mmss(sec){ sec=Math.round(sec||0); if(!sec) return '0s'; var m=Math.floor(sec/60), s=sec%60; return m? m+'m '+(s<10?'0':'')+s+'s' : s+'s'; }
+  function row(label,val){ var d=document.createElement('div'); d.className='la-row'; var b=document.createElement('b'); b.textContent=label; var s=document.createElement('span'); s.textContent=val; d.appendChild(b); d.appendChild(s); return d; }
+  function empty(el,msg){ el.innerHTML=''; var p=document.createElement('p'); p.className='la-empty'; p.textContent=msg; el.appendChild(p); }
+  var range='30', timer=null, busy=false;
+  function badge(cls,txt){ var b=$('laBadge'); b.className='la-badge '+cls; b.textContent=txt; }
+  function note(msg,err){ var x=$('laNote'); x.textContent=msg||''; x.className='la-note'+(err?' err':''); }
+  function sinceISO(){ if(range==='all') return ''; var d=new Date(Date.now()-Number(range)*864e5); d.setUTCHours(0,0,0,0); return d.toISOString(); }
+  function days(){ var out=[], n=range==='7'?7:14; for(var i=n-1;i>=0;i--){ var d=new Date(Date.now()-i*864e5); out.push(d.toISOString().slice(0,10)); } return out; }
+
+  function paintSnapshot(reason){
+    badge('snap', SNAP.label);
+    $('laStamp').textContent = reason || 'Showing the verified Dec 7–8 numbers while the live numbers load.';
+    $('laHead').textContent = '10 page views, 57 taps and 9 visits on Dec 7–8. This is a saved snapshot, not today’s numbers.';
+    $('laViews').textContent=SNAP.views; $('laClicks').textContent=SNAP.clicks; $('laVisits').textContent=SNAP.visits; $('laTime').textContent='–';
+    empty($('laChart'),''); $('laDays').innerHTML=''; $('laWhy').innerHTML=''; empty($('laTop'),'Shows once the live numbers load.'); empty($('laRefs'),'Shows once the live numbers load.');
+  }
+
+  function paintLive(r){
+    var s=r.summary||{}, visits=s.sessions||0, views=s.pageviews||0, taps=s.clicks||0, avg=visits? (s.seconds||0)/visits : 0;
+    var when=new Date(r.generated);
+    badge('live','Live');
+    $('laStamp').textContent='Updated '+when.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · '+(range==='all'?'all time':'last '+range+' days')+' · BBB only';
+    $('laViews').textContent=n(views); $('laClicks').textContent=n(taps); $('laVisits').textContent=n(visits); $('laTime').textContent=mmss(avg);
+    $('laHead').textContent = visits
+      ? n(visits)+' visit'+(visits===1?'':'s')+', '+n(views)+' page view'+(views===1?'':'s')+' and '+n(taps)+' tap'+(taps===1?'':'s')+' '+(range==='all'?'so far':'in the last '+range+' days')+'.'
+      : 'No visits recorded '+(range==='all'?'yet':'in the last '+range+' days')+'. Share your link and they will show up here.';
+    // chart: visits per day
+    var ds=days(), by=s.byDay||{}, max=1; ds.forEach(function(d){ max=Math.max(max, by[d]||0); });
+    var ch=$('laChart'), dl=$('laDays'); ch.innerHTML=''; dl.innerHTML='';
+    ds.forEach(function(d){ var v=by[d]||0, i=document.createElement('i'); i.title=d+': '+v+' visits';
+      if(v){ i.style.height=Math.max(6,Math.round(v/max*100))+'%'; var b=document.createElement('b'); b.textContent=v; i.appendChild(b); } else i.className='zero';
+      ch.appendChild(i); var sp=document.createElement('span'); var dt=new Date(d+'T12:00:00Z'); var k=ds.indexOf(d), step=ds.length>7?3:1; if((ds.length-1-k)%step===0) sp.textContent=(dt.getUTCMonth()+1)+'/'+dt.getUTCDate(); dl.appendChild(sp); });
+    ch.setAttribute('aria-label','Visits per day: '+ds.map(function(d){return d+' '+(by[d]||0);}).join(', '));
+    // top taps
+    var top=$('laTop'); top.innerHTML=''; var tc=s.topClicks||[];
+    if(!tc.length) empty(top,'No taps yet.'); else tc.slice(0,6).forEach(function(t){ top.appendChild(row(t[0], n(t[1])+' tap'+(t[1]===1?'':'s'))); });
+    // by link
+    var refs=$('laRefs'); refs.innerHTML=''; var rl=Object.keys(s.refs||{}).map(function(k){ return [k, s.refs[k]]; }).sort(function(a,b){ return (b[1].sessions||0)-(a[1].sessions||0); });
+    if(!rl.length) empty(refs,'No shared links used yet.'); else rl.slice(0,8).forEach(function(x){ var r2=x[1]; refs.appendChild(row(x[0]==='(no tag)'?'Direct / no link tag':'?ref='+x[0], pl(r2.sessions,'visit')+' · '+pl(r2.pageviews,'view')+' · '+pl(r2.clicks,'tap'))); });
+    // why
+    var why=$('laWhy'); why.innerHTML=''; var lines=[];
+    if(visits){
+      if(tc.length) lines.push('Most tapped: “'+tc[0][0]+'” ('+n(tc[0][1])+'). That is what visitors want most from the site.');
+      var tagged=rl.filter(function(x){return x[0]!=='(no tag)';});
+      if(tagged.length) lines.push('Best shared link: ?ref='+tagged[0][0]+' brought '+n(tagged[0][1].sessions)+' visit'+(tagged[0][1].sessions===1?'':'s')+'.');
+      else lines.push('Every visit came in without a link tag. Add ?ref=name to links you share to see which ones work.');
+      var best=ds.reduce(function(a,d){ return (by[d]||0)>(by[a]||0)?d:a; }, ds[0]); if(by[best]) lines.push('Busiest day in this view: '+best+' with '+by[best]+' visit'+(by[best]===1?'':'s')+'.');
+      if(visits) lines.push('Each visit averaged '+(taps/visits).toFixed(1)+' taps and '+mmss(avg)+' on the site.');
+    }
+    lines.forEach(function(l){ var p=document.createElement('p'); p.textContent=l; why.appendChild(p); });
+    note('');
+  }
+
+  function run(){
+    if(busy) return; var key=ls(KEYNAME);
+    if(!key){ $('laKeyForm').hidden=false; if($('laBadge').className.indexOf('live')<0) paintSnapshot('Add your analytics key below to switch on live numbers. Until then this is the saved Dec 7–8 snapshot.'); return; }
+    $('laKeyForm').hidden=true; busy=true; if($('laBadge').className.indexOf('live')<0) badge('', 'Loading…'); note('Getting the latest numbers…');
+    var url=base()+'/site/'+PRODUCT+'.json'+(sinceISO()?'?since='+encodeURIComponent(sinceISO()):'');
+    var ctl=window.AbortController?new AbortController():null, to=setTimeout(function(){ if(ctl) ctl.abort(); }, 20000);
+    fetch(url,{headers:{'x-site-key':key},cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(res){ return res.json().catch(function(){return {};}).then(function(j){ return {code:res.status, j:j}; }); })
+      .then(function(o){
+        if(o.code===200 && o.j && o.j.product===PRODUCT) return paintLive(o.j);
+        if(o.code===401){ ls(KEYNAME,null); $('laKeyForm').hidden=false; paintSnapshot('That analytics key did not work. Paste the key from Ramo Works.'); badge('err','Key not accepted'); return note('Wrong analytics key.',true); }
+        if(o.code===503){ paintSnapshot('Live numbers are not switched on for BBB yet. Ramo Works turns this on once.'); badge('err','Not switched on'); return note(o.j&&o.j.error||'Live analytics is off for this site.',true); }
+        throw new Error('HTTP '+o.code);
+      })
+      .catch(function(e){ if($('laBadge').className.indexOf('live')>=0) return note('Could not refresh just now. The numbers above are from the last update.',true);
+        paintSnapshot('Could not reach the analytics server right now, so this is the saved Dec 7–8 snapshot.'); badge('err','Offline · snapshot'); note('Tap Run report to try again.',true); })
+      .then(function(){ busy=false; clearTimeout(to); });
+  }
+  function isOpen(){ var p=card.closest('[data-panel]'); return p && p.classList.contains('active') && document.visibilityState==='visible'; }
+  function arm(){ clearInterval(timer); timer=setInterval(function(){ if(isOpen()) run(); }, 60000); }
+
+  // open triggers: the Analytics tab button, any "go to dashboard" shortcut, and the helper's switchTab
+  document.addEventListener('click', function(e){ var t=e.target.closest&&e.target.closest('[data-ptab="dashboard"],[data-goto-tab="dashboard"]'); if(t) setTimeout(run, 0); }, true);
+  if(window.BBB_switchTab){ var sw=window.BBB_switchTab; window.BBB_switchTab=function(k){ sw.apply(this, arguments); if(k==='dashboard') run(); }; }
+  document.addEventListener('visibilitychange', function(){ if(isOpen()) run(); });
+  $('laRun').addEventListener('click', run);
+  card.querySelectorAll('[data-la-range]').forEach(function(b){ b.addEventListener('click', function(){ range=b.getAttribute('data-la-range');
+    card.querySelectorAll('[data-la-range]').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); }); run(); }); });
+  $('laKeyForm').addEventListener('submit', function(e){ e.preventDefault(); var v=$('laKey').value.trim(); if(v.length<16){ return note('That key looks too short. Paste the whole key.',true); } ls(KEYNAME,v); $('laKey').value=''; run(); });
+  $('laForget').addEventListener('click', function(){ ls(KEYNAME,null); $('laKeyForm').hidden=false; note('Paste the new key above.'); });
+  // Print: copy the card into its own top-level box so only the report prints (headline, chart, top taps, by-link).
+  function printReport(){
+    var box=document.getElementById('laPrintBox'); if(box) box.remove();
+    box=document.createElement('div'); box.id='laPrintBox';
+    var h=document.createElement('p'); h.style.cssText='font:700 13px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px';
+    h.textContent='Bang Bang Bang Pickleball Club · Website analytics · Built by Ramo Works'; box.appendChild(h);
+    var c=card.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(function(x){ x.removeAttribute('id'); }); box.appendChild(c);
+    document.body.appendChild(box); document.body.classList.add('la-printing'); window.print();
+  }
+  function donePrint(){ document.body.classList.remove('la-printing'); var box=document.getElementById('laPrintBox'); if(box) box.remove(); }
+  $('laPrint').addEventListener('click', printReport);
+  window.addEventListener('afterprint', donePrint);
+  window.BBB_printReport=printReport;
+  paintSnapshot(); arm();
+  window.BBB_liveAnalytics={run:run, print:printReport, donePrint:donePrint};
 })();
 </script>
 <script src="/demo/assets/rw-analytics.js" data-product="bbb" async></script>

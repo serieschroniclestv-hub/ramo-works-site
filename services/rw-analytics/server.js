@@ -2,8 +2,11 @@
 // Ramo Works analytics collector. No dependencies. Node 18+.
 // POST /collect      text/plain JSON {v:1, events:[...]} from demo/assets/rw-analytics.js
 // GET  /report.json  summary for Omar's report page; needs header x-report-key = RW_REPORT_KEY
+// GET  /site/<product>.json  ONE customer's own summary (e.g. bbb) for their portal; needs header
+//                            x-site-key = that product's key from RW_SITE_KEYS. Never returns another product.
 // GET  /health       ok
 // Env: PORT (8787), DATA_DIR (./data), RW_REPORT_KEY (required for reports, never in code),
+//      RW_SITE_KEYS (per-customer portal keys, "bbb=<long random>,other=<long random>", never in code),
 //      ALLOWED_ORIGINS (comma list allowed to read reports; default https://ramoworks.com)
 // Stores behavior events only, one JSON line each. IP addresses are never written.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
@@ -67,16 +70,35 @@ function readAll() {
   if (!fs.existsSync(FILE)) return [];
   return fs.readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 }
-function keyOk(k) {
-  if (!KEY || typeof k !== 'string') return false;
-  const a = Buffer.from(k), b = Buffer.from(KEY); return a.length === b.length && crypto.timingSafeEqual(a, b);
+function same(k, want) {
+  if (!want || typeof k !== 'string') return false;
+  const a = Buffer.from(k), b = Buffer.from(want); return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+const keyOk = k => same(k, KEY);
+// Per-customer keys: each portal can only ever open its own product's numbers.
+function siteKeys(raw) {
+  const m = {};
+  String(raw || '').split(',').forEach(pair => { const i = pair.indexOf('='); if (i < 1) return;
+    const prod = pair.slice(0, i).trim(), key = pair.slice(i + 1).trim();
+    if (/^[a-z0-9_-]{1,24}$/.test(prod) && key.length >= 16) m[prod] = key; });
+  return m;
+}
+const SITE_KEYS = siteKeys(process.env.RW_SITE_KEYS);
+// One product, plus the daily series a portal chart needs (visits = sessions per day).
+function siteReport(rows, product, since) {
+  const mine = rows.filter(r => (r.product || 'site') === product && (!since || r.ts >= since));
+  const s = summarize(mine)[product] || { sessions: 0, pageviews: 0, clicks: 0, seconds: 0, byDay: {}, byPage: [], topClicks: [], refs: {}, games: {} };
+  delete s.funnel;
+  const first = mine.length ? mine.reduce((a, r) => r.ts < a ? r.ts : a, mine[0].ts) : null;
+  const last = mine.length ? mine.reduce((a, r) => r.ts > a ? r.ts : a, mine[0].ts) : null;
+  return { product, generated: new Date().toISOString(), since: since || null, first, last, events: mine.length, summary: s };
 }
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x'), origin = req.headers.origin;
   const send = (code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
   if (origin && ORIGINS.includes(origin)) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
-  if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Methods', 'GET, POST'); res.setHeader('Access-Control-Allow-Headers', 'x-report-key, content-type'); res.setHeader('Access-Control-Max-Age', '600'); return send(204, ''); }
+  if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Methods', 'GET, POST'); res.setHeader('Access-Control-Allow-Headers', 'x-report-key, x-site-key, content-type'); res.setHeader('Access-Control-Max-Age', '600'); return send(204, ''); }
   if (url.pathname === '/health') return send(200, { ok: true });
   if (url.pathname === '/collect' && req.method === 'POST') {
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -97,7 +119,14 @@ const server = http.createServer((req, res) => {
     const rows = readAll(), since = url.searchParams.get('since');
     return send(200, { generated: new Date().toISOString(), events: rows.length, products: summarize(since ? rows.filter(r => r.ts >= since) : rows) });
   }
+  const site = url.pathname.match(/^\/site\/([a-z0-9_-]{1,24})\.json$/);
+  if (site && req.method === 'GET') {
+    const want = SITE_KEYS[site[1]];
+    if (!want) return send(503, { error: 'Live analytics is not switched on for this site yet.' });
+    if (!same(req.headers['x-site-key'], want)) return send(401, { error: 'Wrong analytics key.' });
+    return send(200, siteReport(readAll(), site[1], url.searchParams.get('since')));
+  }
   send(404, { error: 'not found' });
 });
 if (require.main === module) server.listen(PORT, () => console.log('rw-analytics collector on :' + PORT + (KEY ? '' : ' (reports off: set RW_REPORT_KEY)')));
-module.exports = { server, summarize, clean };
+module.exports = { server, summarize, clean, siteKeys, siteReport };

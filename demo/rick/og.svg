@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23201b"/>
+      <stop offset="1" stop-color="#100e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#e8a33d" stroke-width="4"/>
+  <g transform="translate(600,215)">
+    <circle r="86" fill="none" stroke="#e8a33d" stroke-width="6"/>
+    <text text-anchor="middle" dy="30" font-family="Georgia, 'Times New Roman', serif" font-size="84" font-weight="bold" fill="#f5efe4">SP</text>
+  </g>
+  <text x="600" y="395" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="bold" fill="#f5efe4">Smoth Phillips Speed Shop</text>
+  <text x="600" y="465" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" letter-spacing="4" fill="#e8a33d">WE FIND IT. WE BUY IT. WE BUILD IT.</text>
+  <text x="600" y="535" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#cbbfa8">Classic cars found, bought, and built to your request — for a fee.</text>
+</svg>

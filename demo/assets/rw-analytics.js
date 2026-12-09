@@ -12,7 +12,12 @@
    adds one small footer LINK ("Demo analytics") to /demo/analytics.html instead.
 
    ENDPOINT: the collector URL (see services/rw-analytics). Empty = nothing leaves the
-   browser; events are kept in RWA.log for testing. Swap this constant, never the snippet. */
+   browser; events are kept in RWA.log for testing. Swap this constant, never the snippet.
+
+   Privacy hardening (2026-12-09): this script is loaded same-origin and async, and every
+   send is fire-and-forget (sendBeacon / no-cors fetch, all errors swallowed). If a phone's
+   privacy features block the cross-domain collector, events are simply dropped — the send
+   can never block, break, or change the page's rendering. */
 (function () {
   "use strict";
   var ENDPOINT = "https://rw-analytics.onrender.com/collect";
@@ -44,7 +49,10 @@
     try {
       var body = JSON.stringify({ v: 1, events: batch });
       // text/plain keeps it a "simple" request: no CORS preflight, fire and forget.
-      if (navigator.sendBeacon && navigator.sendBeacon(EP, new Blob([body], { type: "text/plain" }))) return;
+      // A blocked or failed send is silent by design: drop the events, never the page.
+      var sent = false;
+      try { sent = !!(navigator.sendBeacon && navigator.sendBeacon(EP, new Blob([body], { type: "text/plain" }))); } catch (e) { sent = false; }
+      if (sent) return;
       fetch(EP, { method: "POST", body: body, keepalive: true, mode: "no-cors", headers: { "Content-Type": "text/plain" } }).catch(function () {});
     } catch (e) { /* never break the page */ }
   }

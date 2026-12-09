@@ -4,6 +4,8 @@
 
 | File | Song (as shown in the player) |
 |---|---|
+| `bah-humbug.mp3` | Bah, Humbug · **MJLYST** |
+| `december-different.mp3` | December Different · **MJLYST** |
 | `looking-at-me-remix.mp3` | Looking at Me (Remix) |
 | `fairytales.mp3` | FairyTales |
 | `supposed-to.mp3` | Supposed To |
@@ -13,6 +15,8 @@
 | `choose-me.mp3` | Choose Me |
 | `little-bit-family-vibe.mp3` | Little Bit |
 | `little-bit-party-club-remix.mp3` | Little Bit (Party Remix) |
+
+**MJLYST exception (Omar, 2026-12-08, ramo-works-site issue 13):** the two MJLYST tracks are credited **MJLYST** by name (not Various Artists), sit 1st and 2nd in the playlist so an early Play draws one, and the ♪ panel links to the album: [Velvet Curfew on Apple Music](https://music.apple.com/us/album/velvet-curfew/6807357832). Files are the originals from Omar's Series Chronicles Drive (MP3, ~205 kbps), unchanged.
 
 **Excluded by Omar:** LoveOnMe. Do not add it.
 

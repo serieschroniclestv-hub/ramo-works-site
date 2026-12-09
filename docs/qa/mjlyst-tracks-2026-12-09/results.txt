@@ -1,0 +1,20 @@
+PASS memory-match: silent before Play :: playing=false level=0.0000
+PASS memory-match: first song on Play is "Bah, Humbug" :: Bah, Humbug
+PASS memory-match: music audible after Play :: playing=true t=1.9s level=0.0070
+PASS memory-match: Now Playing card credits MJLYST :: ♪ NOW PLAYING Bah, Humbug MJLYST
+PASS memory-match: ♪ panel shows MJLYST + Apple Music album link :: https://music.apple.com/us/album/velvet-curfew/6807357832 · 34px tall
+PASS memory-match: tapping the link opens the album URL in a new tab, game kept :: https://music.apple.com/us/album/velvet-curfew/6807357832
+PASS memory-match: Music 0 + Effects 0 = total silence :: level=0.0000
+PASS memory-match: no page errors
+PASS tic-tac-dmv: silent before Play :: playing=false level=0.0000
+PASS tic-tac-dmv: first song on Play is "December Different" :: December Different
+PASS tic-tac-dmv: music audible after Play :: playing=true t=1.9s level=0.0395
+PASS tic-tac-dmv: Now Playing card credits MJLYST :: ♪ NOW PLAYING December Different MJLYST
+PASS tic-tac-dmv: ♪ panel shows MJLYST + Apple Music album link :: https://music.apple.com/us/album/velvet-curfew/6807357832 · 34px tall
+PASS tic-tac-dmv: tapping the link opens the album URL in a new tab, game kept :: https://music.apple.com/us/album/velvet-curfew/6807357832
+PASS tic-tac-dmv: Music 0 + Effects 0 = total silence :: level=0.0000
+PASS tic-tac-dmv: no page errors
+PASS Omar's own tracks still say "Various Artists", no artist link :: Looking at Me (Remix) · ♪ NOW PLAYING Looking at Me (Remix) Various Artists
+PASS playlist is 11 tracks, MJLYST 1st and 2nd
+
+18 pass, 0 fail

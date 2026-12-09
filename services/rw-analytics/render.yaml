@@ -19,6 +19,9 @@ services:
         value: https://ramoworks.com
       - key: RW_REPORT_KEY
         sync: false
+      # Per-customer portal keys, e.g. bbb=<long random>. Each portal reads ONLY its own product. Never committed.
+      - key: RW_SITE_KEYS
+        sync: false
     disk:
       name: rw-analytics-data
       mountPath: /data

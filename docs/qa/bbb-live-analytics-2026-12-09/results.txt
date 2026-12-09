@@ -1,0 +1,25 @@
+PASS signed in, portal shows
+PASS no key: dated snapshot first paint — SNAPSHOT · DEC 7–8 · NOT LIVE
+PASS no key: key form shows
+PASS wrong key refused, not faked — Wrong analytics key.
+PASS right key: Live badge — Updated 4:46 PM · last 30 days · BBB only
+PASS screen = server BBB-only answer — (('4', '9', '4', '23s'), ('4', '9', '4'))
+PASS seeded BBB numbers are in it (>=3 views, >=5 taps)
+PASS no other customer data (Snake, shalu, jamal)
+PASS top tap is Register (3) — Register
+PASS by-link split shows ?ref=ken and ?ref=ditmar and direct
+PASS chart bars = server days with visits — (2, {'2026-12-08': 2, '2026-12-09': 2})
+PASS why text written — Most tapped: “Register” (3). That is what visitors want most from the site.
+PASS buttons 44px tall — [44, 44, 44, 44, 44]
+PASS script-like tap label shows as text, no dialog
+PASS Run report pulls the new visit live — (('4', '9', '4', '23s'), ('5', '10', '5'))
+PASS re-opening the tab pulls fresh — ('6', '13', '6')
+PASS 7-day range works
+PASS print: 1 page, report only — (1, 'BANG BANG BANG PICKLEBALL CLUB · WEBSITE ANALYTICS · BUILT BY RAMO WORKS |  | YOUR WEBSITE, RIGHT NOW |  | LIVE |  | Updated 4:46 PM')
+PASS after print the page is back to normal
+PASS server down after live: keeps last numbers, says so
+PASS server down, never loaded: labeled offline snapshot — Offline · snapshot
+PASS key remembered on this phone
+PASS no sideways scroll
+PASS no page errors
+TOTAL 24 / 24

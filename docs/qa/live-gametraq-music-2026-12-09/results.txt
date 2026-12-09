@@ -1,0 +1,12 @@
+PASS memory-match: opens on Bah, Humbug and is playing {'src': 'bah-humbug.mp3', 'paused': False, 't': 3.493333, 'err': False}
+PASS sound panel shows Bah, Humbug + MJLYST credit NOW PLAYING | Bah, Humbug | MJLYST · Velvet Curfew on Apple Music ↗ | Music | Effects | Done
+PASS Velvet Curfew link, new tab https://music.apple.com/us/album/velvet-curfew/6807357832
+PASS December Different plays second {'src': 'december-different.mp3', 'paused': False, 't': 2.480558, 'err': False}
+PASS after Apple Music trip, KEEP PLAYING resumes the same song at its spot {'src': 'december-different.mp3', 'paused': False, 't': 2.990355, 'err': False} -> {'src': 'december-different.mp3', 'paused': False, 't': 5.413333, 'err': False} ctx=['running']
+PASS tic-tac-dmv: opens on Bah, Humbug and is playing {'src': 'bah-humbug.mp3', 'paused': False, 't': 3.481263, 'err': False}
+PASS monument-skies: opens on Bah, Humbug and is playing {'src': 'bah-humbug.mp3', 'paused': False, 't': 3.474667, 'err': False}
+PASS langley-launch: opens on Bah, Humbug and is playing {'src': 'bah-humbug.mp3', 'paused': False, 't': 3.461333, 'err': False}
+PASS all 19 live game pages open and start with no script errors []
+PASS all 11 MP3s return 200 on the live path []
+
+10/10 pass

@@ -189,24 +189,56 @@
 
   <section id="photos">
     <h2>Photos <span class="accent">// The look</span></h2>
-    <p class="sub">Photo slots are ready — Bugody's own photos drop straight in.</p>
+    <p class="sub">Straight from <strong>@bugody</strong> on Instagram — his real posts. Tap any card to see the full post on Instagram.</p>
     <div class="grid">
-      <div class="photo-slot">Photo drops here</div>
-      <div class="photo-slot">Photo drops here</div>
-      <div class="photo-slot">Photo drops here</div>
+      <div class="card">
+        <span class="tag">Instagram · Photo set</span>
+        <h3>Birthday fit check</h3>
+        <p>Three-photo set from @bugody · Nov 2026 · 49 likes, 24 comments.</p>
+        <a class="btn primary" href="https://www.instagram.com/p/Df8lqTaJVJT/" target="_blank" rel="noopener">See the photos</a>
+      </div>
+      <div class="card">
+        <span class="tag">Instagram · Photo set</span>
+        <h3>Photo set — Feb 2026</h3>
+        <p>From @bugody on Instagram · 30 likes.</p>
+        <a class="btn primary" href="https://www.instagram.com/p/DUllF1AkYZP/" target="_blank" rel="noopener">See the photos</a>
+      </div>
+      <div class="card">
+        <span class="tag">Instagram · Top reel</span>
+        <h3>Most-loved reel</h3>
+        <p>From @bugody on Instagram · 169 likes, 61 comments — his most-loved post.</p>
+        <a class="btn" href="https://www.instagram.com/reel/CwnJlrBrfmb/" target="_blank" rel="noopener">Watch on Instagram</a>
+      </div>
+      <div class="card">
+        <span class="tag">Instagram · Reel</span>
+        <h3>Reel — 149 likes</h3>
+        <p>From @bugody on Instagram · 149 likes, 49 comments.</p>
+        <a class="btn" href="https://www.instagram.com/reel/DZ5jFfWuDKt/" target="_blank" rel="noopener">Watch on Instagram</a>
+      </div>
+      <div class="card">
+        <span class="tag">Instagram · Reel</span>
+        <h3>Reel — 63 likes</h3>
+        <p>From @bugody on Instagram · 63 likes, 12 comments.</p>
+        <a class="btn" href="https://www.instagram.com/reel/DZBZ4VdtMhZ/" target="_blank" rel="noopener">Watch on Instagram</a>
+      </div>
+      <div class="card">
+        <span class="tag">Instagram · Reel</span>
+        <h3>Reel — 57 likes</h3>
+        <p>From @bugody on Instagram · 57 likes, 25 comments.</p>
+        <a class="btn" href="https://www.instagram.com/reel/DZ76_aXBWpF/" target="_blank" rel="noopener">Watch on Instagram</a>
+      </div>
     </div>
   </section>
 
   <section id="merch">
     <h2>Merch <span class="accent">// First drop</span></h2>
-    <p class="sub">No merch yet — the first drop is being decided. When it lands, it sells right here.</p>
+    <p class="sub">First Drop — get on the list. Be the first to know, first in line when it lands.</p>
     <div class="grid">
       <div class="card">
-        <span class="tag soon">Coming soon</span>
-        <h3>First drop — sticker pack / art piece</h3>
-        <p>Product not decided yet. Nothing is for sale in this slot today — this is where the first Bugody memorabilia piece will live.</p>
-        <span class="btn" aria-disabled="true">Coming soon</span>
-        <form id="notify-form" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><input id="notify-email" type="email" placeholder="you@email.com" aria-label="Email for First Drop notification" style="flex:1 1 200px;background:#070a1d;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px" /><button class="btn primary" type="submit">Notify me</button></form>
+        <span class="tag soon">First Drop</span>
+        <h3>Get on the list — become a member</h3>
+        <p>Join the list and you're a member from day one: first word on the First Drop, first shot at the merch and memorabilia, right here.</p>
+        <form id="notify-form" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px"><input id="notify-email" type="email" placeholder="you@email.com" aria-label="Email for First Drop notification" style="flex:1 1 200px;background:#070a1d;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px" /><button class="btn primary" type="submit">Join the list</button></form>
         <div class="msg" id="notify-msg">You're on the First Drop list. (Demo — saved on this page only.)</div>
       </div>
     </div>
@@ -303,11 +335,11 @@
         <div class="msg" id="links-msg">Links saved (demo).</div>
         <h3 style="margin-top:26px">First Drop product slot</h3>
         <p style="color:var(--muted)">One slot, ready when you are. Pick the product, set the price, flip it live — payments run through your own account, straight to you.</p>
-        <div class="field"><label for="drop-name">Product</label><select id="drop-name"><option>Not decided yet</option><option>Bugody sticker pack</option><option>Memorabilia artwork print</option><option>Something else — I'll name it</option></select></div>
+        <div class="field"><label for="drop-name">Product</label><select id="drop-name"><option>Bugody sticker pack</option><option>Memorabilia artwork print</option><option>Something else — I'll name it</option></select></div>
         <div class="field"><label for="drop-price">Price (USD)</label><input id="drop-price" placeholder="e.g. 10" /></div>
         <button class="btn primary" type="button" id="save-drop">Save First Drop</button>
         <div class="msg" id="drop-msg">Saved (demo).</div>
-        <p style="margin-top:10px"><strong>Current status:</strong> <span id="drop-status">Coming soon — product not decided yet.</span></p>
+        <p style="margin-top:10px"><strong>Current status:</strong> <span id="drop-status">First Drop list is open — members are signing up now.</span></p>
       </div>
       <div id="tab-connect" class="hidden">
         <div class="grid" id="connect-grid">
@@ -403,7 +435,7 @@
   var sl = document.getElementById('save-links');
   if(sl){ sl.addEventListener('click', function(){ document.getElementById('links-msg').classList.add('show'); }); }
   var sd = document.getElementById('save-drop');
-  if(sd){ sd.addEventListener('click', function(){ var n=document.getElementById('drop-name').value; var pr=document.getElementById('drop-price').value.trim(); document.getElementById('drop-status').textContent = (n==='Not decided yet') ? 'Coming soon — product not decided yet.' : n + (pr ? ' — $'+pr : ' — price to be set') + '. Ready to flip live.'; document.getElementById('drop-msg').classList.add('show'); }); }
+  if(sd){ sd.addEventListener('click', function(){ var n=document.getElementById('drop-name').value; var pr=document.getElementById('drop-price').value.trim(); document.getElementById('drop-status').textContent = n + (pr ? ' — $'+pr : ' — price to be set') + '. Ready to flip live — the list hears it first.'; document.getElementById('drop-msg').classList.add('show'); }); }
 })();
 </script>
 </body>

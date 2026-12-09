@@ -103,6 +103,135 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 .warn{display:none;margin-top:12px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:12px;font-size:14px}
 @media (prefers-color-scheme: dark){.warn{background:#2a1808;color:#fdba74;border-color:#7c2d12}}
 .warn.show{display:block}
+
+/* ——— Listen Live room ——— */
+.room{margin-top:16px;background:#101613;color:#fff;border-radius:22px;padding:20px;overflow:hidden}
+@media(prefers-color-scheme:dark){.room{background:#050807;border:1px solid var(--line)}}
+.room-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.room-head h2{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.room-head p{margin:4px 0 0;color:rgba(255,255,255,.72);font-size:14px;max-width:520px}
+.room-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pill strong{color:#4ade80}
+.defaults{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.default-chip{display:inline-flex;align-items:center;gap:7px;background:#fff;color:#131c18;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700}
+.default-chip span{font-weight:500;color:#5a6b62}
+.stage{margin-top:16px;background:#1a2420;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px}
+.main-stage{position:relative;border-radius:14px;background:radial-gradient(120% 140% at 20% 0%,#23483a 0%,#16261f 55%,#0f1a15 100%);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 16px;outline:3px solid transparent;transition:outline-color .25s}
+.main-stage.speaking{outline-color:#22c55e}
+.main-stage .big-avatar{width:76px;height:76px;border-radius:50%;background:#0d9a6a;color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800;letter-spacing:-.02em;border:3px solid rgba(255,255,255,.85)}
+.main-stage.cam-on{background:linear-gradient(135deg,#1e3a2f,#0d9a6a 55%,#134e3a)}
+.main-stage .stage-name{margin-top:12px;font-weight:800;font-size:18px}
+.main-stage .stage-sub{font-size:13px;color:rgba(255,255,255,.75)}
+.speaking-tag{position:absolute;top:12px;left:12px;background:#22c55e;color:#052e16;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 9px}
+.stage-mic{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 9px;font-size:12px}
+.filmstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+@media(max-width:560px){.filmstrip{grid-template-columns:repeat(3,1fr)}.filmstrip .mini:nth-child(n+4){display:none}}
+.mini{border-radius:11px;background:#232f2a;border:1px solid rgba(255,255,255,.08);padding:10px 8px;text-align:center;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;outline:2px solid transparent}
+.mini.speaking{outline-color:#22c55e;background:#1d3329}
+.mini .av{width:32px;height:32px;border-radius:50%;background:#33463d;color:#d1fae5;display:grid;place-items:center;font-size:12px;font-weight:800}
+.mini b{font-size:12px;line-height:1.1}
+.mini span{font-size:11px;color:rgba(255,255,255,.6)}
+.gallery{display:none;margin-top:8px}
+.gallery.open{display:block}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;max-height:360px;overflow:auto;padding:2px}
+.gtile{border-radius:11px;background:#232f2a;border:1px solid rgba(255,255,255,.08);padding:10px 6px;text-align:center;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;outline:2px solid transparent}
+.gtile.speaking{outline-color:#22c55e;background:#1d3329}
+.gtile.you{background:#2a2110;border-color:#b7791f}
+.gtile .av{width:30px;height:30px;border-radius:50%;background:#33463d;color:#d1fae5;display:grid;place-items:center;font-size:11px;font-weight:800}
+.gtile b{font-size:11.5px;line-height:1.15}
+.gtile span{font-size:10.5px;color:rgba(255,255,255,.6)}
+.room-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;cursor:pointer;font:inherit;min-width:74px}
+.ctl .icon{width:62px;height:62px;border-radius:50%;background:#2a3530;border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;font-size:24px;transition:background .15s,transform .1s}
+.ctl:active .icon{transform:scale(.96)}
+.ctl small{font-size:12px;font-weight:700;color:rgba(255,255,255,.85)}
+.ctl[aria-pressed="true"] .icon{background:#dc2626;border-color:#dc2626;color:#fff}
+.ctl.cam-on .icon{background:#0d9a6a;border-color:#0d9a6a}
+.ctl.join .icon{background:var(--green2);border-color:var(--green2);width:auto;border-radius:999px;padding:0 22px;font-size:16px;font-weight:800;height:62px}
+.ctl.join.joined .icon{background:#dc2626;border-color:#dc2626}
+.ctl:disabled{opacity:.45;cursor:not-allowed}
+.host-bar{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.host-bar p{margin:0;font-size:13px;color:rgba(255,255,255,.72);max-width:520px}
+.host-bar p b{color:#fff}
+.host-btn{min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.host-btn[aria-pressed="true"]{background:#b7791f;border-color:#b7791f;color:#fff}
+.room-note{font-size:12.5px;color:rgba(255,255,255,.6);text-align:center;margin:12px 0 0}
+.shared-note{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--muted)}
+.shared-note b{color:var(--ink)}
+
+/* ——— Join profile ——— */
+.profile{margin-top:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px}
+.profile h3{margin:0 0 2px;font-size:16px;letter-spacing:-.01em}
+.profile .sub{margin:0;color:rgba(255,255,255,.7);font-size:13.5px}
+.profile-grid{display:flex;gap:16px;margin-top:14px;align-items:flex-start}
+@media(max-width:560px){.profile-grid{flex-direction:column;align-items:stretch}}
+.profile-left{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.profile-avatar{width:84px;height:84px;border-radius:50%;background:#0d9a6a;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;border:3px solid rgba(255,255,255,.85);overflow:hidden;text-align:center}
+.profile-avatar img,.big-avatar img,.av img,.who-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.profile-left small{font-size:11px;color:rgba(255,255,255,.65);text-align:center;max-width:110px}
+.profile-main{flex:1;min-width:220px}
+.profile-main label{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-bottom:6px}
+.profile-main input[type="text"]{width:100%;min-height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:#fff;color:#131c18;padding:12px 14px;font:inherit;font-size:16px}
+.profile-main input[type="text"]::placeholder{color:#8a9a91}
+.photo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.photo-actions [hidden]{display:none!important}
+.photo-btn{min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;padding:10px 14px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.photo-btn.plain{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.appear-line{margin-top:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px 12px;font-size:13.5px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:10px}
+.appear-line .mini-av{width:30px;height:30px;border-radius:50%;background:#0d9a6a;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;overflow:hidden;flex:none}
+.camera-box{display:none;margin-top:12px}
+.camera-box.open{display:block}
+.camera-box video{width:100%;max-height:260px;object-fit:cover;border-radius:12px;background:#000;display:block}
+.camera-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.who-wrap{display:inline-flex;align-items:center;gap:7px}
+.who-avatar{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:inline-grid;place-items:center;font-size:9px;font-weight:800;overflow:hidden;flex:none;font-family:"IBM Plex Sans",sans-serif;letter-spacing:0;text-transform:none}
+.speakers button .sp-av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);font-size:9px;font-weight:800;overflow:hidden;vertical-align:-6px;margin-right:6px}
+.speakers button .sp-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+
+/* ——— Host control + room security ——— */
+.host-hint{font-size:12.5px;color:rgba(255,255,255,.65);margin:10px 2px 0}
+.mini,.gtile{cursor:pointer}
+.manage{margin-top:10px;background:#fff;color:#131c18;border-radius:14px;padding:14px;display:none}
+.manage.open{display:block}
+.manage b{font-size:15px}
+.manage p{margin:2px 0 10px;font-size:13px;color:#5a6b62}
+.manage-actions{display:flex;flex-wrap:wrap;gap:8px}
+.manage-actions button{min-height:44px;border-radius:999px;padding:10px 14px;font-weight:800;font-size:13.5px;cursor:pointer;border:1px solid #d3ddd7;background:#fff;color:#131c18}
+.manage-actions button.danger{background:#dc2626;border-color:#dc2626;color:#fff}
+.manage-actions button.block{background:#131c18;border-color:#131c18;color:#fff}
+.security{margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+.security h3{margin:0 0 2px;font-size:16px}
+.security .sub{margin:0 0 12px;font-size:13.5px;color:rgba(255,255,255,.7)}
+.link-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 12px}
+.link-box code{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:#4ade80;word-break:break-all;flex:1;min-width:200px}
+.code-pill{font-family:"IBM Plex Mono",monospace;font-size:11px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.sec-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sec-btn{min-height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:11px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.sec-btn.lock{flex:1;min-width:170px;min-height:56px;font-size:16px;background:#b7791f;border-color:#b7791f}
+.sec-btn.lock[aria-pressed="true"]{background:#dc2626;border-color:#dc2626}
+.sec-btn.end{background:transparent;border-color:#fca5a5;color:#fca5a5}
+.sec-note{font-size:12.5px;color:rgba(255,255,255,.6);margin:10px 0 0}
+.blocked-line{font-size:13px;color:#fca5a5;margin:8px 0 0;display:none}
+.blocked-line.show{display:block}
+.waiting{margin-top:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px}
+.waiting h3{margin:0 0 2px;font-size:16px}
+.waiting .sub{margin:0 0 12px;font-size:13.5px;color:rgba(255,255,255,.7)}
+.wait-row{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-top:8px;flex-wrap:wrap}
+.wait-row .wav{width:42px;height:42px;border-radius:50%;background:#33463d;color:#d1fae5;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.wait-row .winfo{flex:1;min-width:120px}
+.wait-row .winfo b{display:block;font-size:15px;line-height:1.2}
+.wait-row .winfo span{font-size:12.5px;color:rgba(255,255,255,.65)}
+.wait-row button{min-height:44px;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer;border:0}
+.wait-row .admit{background:var(--green2);color:#fff}
+.wait-row .decline{background:transparent;color:#fca5a5;border:1px solid #fca5a5!important}
+.wait-empty{font-size:13.5px;color:rgba(255,255,255,.65);border:1.5px dashed rgba(255,255,255,.25);border-radius:12px;padding:12px;text-align:center;margin-top:8px}
+.leak{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;color:var(--muted)}
+.leak b{color:var(--ink)}
+.leak ol{margin:8px 0 0;padding-left:20px}
+.leak li{margin:5px 0}
+.ended-banner{display:none;margin-top:12px;background:#dc2626;color:#fff;border-radius:12px;padding:12px 14px;font-weight:800;font-size:15px;text-align:center}
+.ended-banner.show{display:block}
 </style>
 </head>
 <body>
@@ -128,9 +257,152 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
     <div class="warn" id="speechWarn">Live captions aren’t available in this browser (Safari on iPhone doesn’t offer them to web pages). The mic meter above still proves the room is being heard — for full captions, open this same link in Chrome. You can also type notes below during the call.</div>
   </section>
 
+  <!-- LISTEN LIVE ROOM — shared component, same controls in every product -->
+  <section class="room" aria-label="Listen Live room">
+    <div class="room-head">
+      <div>
+        <h2>Listen Live — the room</h2>
+        <p>This is the room everyone joins — on a call, in DeckTraq, everywhere. One set of controls, same look in every product, so nobody has to learn it twice.</p>
+      </div>
+      <div class="room-meta">
+        <span class="pill"><strong>●</strong>&nbsp;<span id="roomCount">12 in room · room holds 50</span></span>
+        <span class="pill" id="roomState">Not joined yet</span>
+      </div>
+    </div>
+
+    <!-- JOIN PROFILE — one screen, before you enter -->
+    <div class="profile" id="profilePanel">
+      <h3>Before you join — how should we call you?</h3>
+      <p class="sub">One name is enough, or first and last — your choice. A photo is optional.</p>
+      <div class="profile-grid">
+        <div class="profile-left">
+          <div class="profile-avatar" id="profileAvatar" aria-label="Your avatar preview">?</div>
+          <small id="profileAvatarHint">No photo? Your initials show here.</small>
+        </div>
+        <div class="profile-main">
+          <label for="profileName">Your name in the room</label>
+          <input type="text" id="profileName" autocomplete="name" placeholder="e.g. Rick — or Rick Thomas" maxlength="40"/>
+          <div class="photo-actions">
+            <label class="photo-btn" for="photoFile">🖼️ Upload a picture</label>
+            <input type="file" id="photoFile" accept="image/*" hidden/>
+            <button type="button" class="photo-btn" id="cameraOpenBtn">📸 Use my camera</button>
+            <button type="button" class="photo-btn plain" id="photoSkipBtn">Skip photo — use my initials</button>
+            <button type="button" class="photo-btn plain" id="photoRemoveBtn" hidden>Remove photo</button>
+          </div>
+          <div class="camera-box" id="cameraBox">
+            <video id="camVideo" playsinline autoplay muted></video>
+            <div class="camera-actions">
+              <button type="button" class="photo-btn" id="snapBtn" style="background:var(--green2);border-color:var(--green2)">● Snap my photo</button>
+              <button type="button" class="photo-btn" id="camCancelBtn">Cancel</button>
+            </div>
+            <canvas id="snapCanvas" width="256" height="256" hidden></canvas>
+          </div>
+          <div class="appear-line"><span class="mini-av" id="appearAvatar">?</span><span id="appearText">You’ll appear as <b>&nbsp;Guest&nbsp;</b> — on your tile, on stage, and next to your lines in the transcript.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="defaults" aria-label="Join defaults">
+      <span class="default-chip">🔇 Muted <span>when you join</span></span>
+      <span class="default-chip">📷 Camera off <span>when you join</span></span>
+      <span class="default-chip">👂 Listen first <span>talk when you tap</span></span>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="main-stage speaking" id="mainStage">
+        <span class="speaking-tag" id="speakingTag">Speaking now</span>
+        <span class="stage-mic" id="mainStageMic">🎙️ Live</span>
+        <div class="big-avatar" id="mainAvatar">OM</div>
+        <div class="stage-name" id="mainName">Omar — Host</div>
+        <div class="stage-sub" id="mainSub">Speaker view — whoever is talking fills this stage and gets the green ring.</div>
+      </div>
+      <div class="filmstrip" id="filmstrip" aria-label="Recent speakers"></div>
+      <div class="gallery" id="gallery" aria-label="Everyone in the room">
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </div>
+    <p class="host-hint">👑 <b style="color:#fff">Host:</b> tap any person above to mute, remove, or block them.</p>
+    <div class="manage" id="managePanel" role="dialog" aria-label="Manage person">
+      <b id="manageName">Person</b>
+      <p>Host controls for this person only.</p>
+      <div class="manage-actions">
+        <button type="button" id="manageMuteBtn">🔇 Mute them</button>
+        <button type="button" class="danger" id="manageRemoveBtn">Remove from room</button>
+        <button type="button" class="block" id="manageBlockBtn">Remove + block rejoin</button>
+        <button type="button" id="manageCloseBtn">Cancel</button>
+      </div>
+    </div>
+    <div class="ended-banner" id="endedBanner">This room has ended for everyone.</div>
+
+    <div class="room-controls" role="group" aria-label="Room controls">
+      <button class="ctl join" id="joinBtn" aria-pressed="false"><span class="icon" id="joinLabel">Listen Live</span><small id="joinSub">Tap to join</small></button>
+      <button class="ctl" id="micBtn" aria-pressed="true" disabled><span class="icon">🔇</span><small id="micLabel">Muted</small></button>
+      <button class="ctl" id="camBtn" aria-pressed="true" disabled><span class="icon">📷</span><small id="camLabel">Camera off</small></button>
+      <button class="ctl" id="viewBtn" aria-pressed="false"><span class="icon">▦</span><small id="viewLabel">See everyone</small></button>
+    </div>
+    <p class="room-note" id="youState">You’re not in the room yet. Tap <b>Listen Live</b> — you’ll come in muted, camera off. Unmute only when you want to talk.</p>
+
+    <div class="host-bar">
+      <p><b>Host controls — Omar.</b> One tap mutes the whole room. People can unmute themselves after, unless you mute again. Works the same in DeckTraq rooms.</p>
+      <button class="host-btn" id="muteAllBtn" aria-pressed="false">🔇 Mute everyone</button>
+    </div>
+
+    <!-- WAITING ROOM — host only -->
+    <div class="waiting" id="waitingPanel">
+      <h3>🚪 Waiting room <span id="waitCount">(2 waiting)</span></h3>
+      <p class="sub">Everyone who opens the link lands here first — you see their name and photo from their join profile. Nobody is in the room until you tap Admit.</p>
+      <div id="waitingList">
+        <div class="wait-row" data-wait-name="Maya R." data-wait-ini="MR">
+          <span class="wav">MR</span>
+          <span class="winfo"><b>Maya R.</b><span>Photo: initials · Wants to join · just now</span></span>
+          <button type="button" class="admit">Admit</button>
+          <button type="button" class="decline">Decline</button>
+        </div>
+        <div class="wait-row" data-wait-name="Devon" data-wait-ini="D">
+          <span class="wav">D</span>
+          <span class="winfo"><b>Devon</b><span>Photo: initials · Wants to join · 1 min ago</span></span>
+          <button type="button" class="admit">Admit</button>
+          <button type="button" class="decline">Decline</button>
+        </div>
+      </div>
+      <div class="wait-empty" id="waitEmpty" hidden>No one is waiting right now.</div>
+    </div>
+
+    <!-- ROOM ACCESS + SECURITY — host only -->
+    <div class="security" id="securityPanel">
+      <h3>🔐 Room access — host only</h3>
+      <p class="sub">This room has its own link and code. No other room shares it.</p>
+      <div class="link-box">
+        <code id="roomLink">ramoworks.com/listen/LL-73924</code>
+        <span class="code-pill">Room code&nbsp;<b id="roomCode">LL-73924</b></span>
+      </div>
+      <div class="sec-actions">
+        <button type="button" class="sec-btn" id="regenBtn">↻ New link — old one dies</button>
+      </div>
+      <p class="sec-note">Send this link and code to the people you want in — they land in the waiting room first, never straight in.</p>
+      <p class="sec-note" id="linkNote">Make a new link any time. The second you do, the old link and code stop working — anyone holding them is out.</p>
+      <p class="blocked-line" id="blockedLine"></p>
+      <div class="sec-actions" style="margin-top:14px">
+        <button type="button" class="sec-btn lock" id="lockBtn" aria-pressed="false">🔓 Lock room</button>
+        <button type="button" class="sec-btn end" id="endBtn">End room for everyone</button>
+      </div>
+      <p class="sec-note">Lock the room once everyone you want is in — no new joins, no new waiting-room arrivals. End room closes it for everybody at once.</p>
+    </div>
+  </section>
+  <div class="leak">
+    <b>If a link leaks — here’s exactly what happens:</b>
+    <ol>
+      <li><b>The waiting room catches them.</b> A stranger with the link doesn’t land in your room — they sit in the waiting room, name and photo showing.</li>
+      <li><b>You decline them.</b> One tap and they never get in. Admit only the people you recognise.</li>
+      <li><b>Lock the room</b> once your group is in, and nobody new can even knock.</li>
+      <li><b>Still worried? Spin a new link.</b> Tap “New link” above — the leaked link dies instantly and only people you send the new one to can knock again. In a big class, that’s the whole fix: waiting room + lock + new link.</li>
+    </ol>
+  </div>
+  <p class="shared-note"><b>Same room, every product:</b> Listen Live uses these exact buttons — Mute, Camera, See everyone, Leave — in DeckTraq and every other Ramo Works room. Join muted, camera off, speaker in front, gallery one tap away. Built for up to <b>50 people</b>.</p>
+
   <div class="card" style="margin-top:16px">
     <h2>Who’s talking?</h2>
-    <p style="margin:0">Tap a name before someone speaks and their lines get labelled that way in the transcript. Switch as the conversation switches.</p>
+    <p style="margin:0">Tap a name before someone speaks and their lines get labelled that way in the transcript — with their photo or initials next to the line. Set your name above and you appear here automatically. Switch as the conversation switches.</p>
     <div class="speakers" role="group" aria-label="Current speaker">
       <button data-speaker="Omar" aria-pressed="true">Omar<small>You — leading the call</small></button>
       <button data-speaker="Guest" aria-pressed="false">Guest<small>Customer in the room / on speaker</small></button>
@@ -214,16 +486,50 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
     });
   });
 
+  function initialsFor(n){ var p=(n||'').trim().split(/\s+/).filter(Boolean); if(!p.length) return '?'; return (p[0][0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase(); }
+  function avatarHTMLFor(who){
+    var prof=window.__listenProfile;
+    if(prof && prof.name && (who===prof.name || who.indexOf(prof.name)===0)){
+      if(prof.photo) return '<img src="'+prof.photo+'" alt=""/>';
+      return initialsFor(prof.name);
+    }
+    return initialsFor(who.replace(/\(typed\)/,''));
+  }
   function addLine(who,text){
     if(!text.trim()) return;
     lines.push({t:stamp(),who:who,text:text.trim()});
     if(emptyEl) emptyEl.remove();
     var d=document.createElement('div'); d.className='entry';
-    d.innerHTML='<div class="meta"><span class="who"></span><span></span></div><p></p>';
-    d.querySelector('.who').textContent=who; d.querySelectorAll('.meta span')[1].textContent=stamp();
+    d.innerHTML='<div class="meta"><span class="who-wrap"><span class="who-avatar"></span><span class="who"></span></span><span class="stamp"></span></div><p></p>';
+    d.querySelector('.who-avatar').innerHTML=avatarHTMLFor(who);
+    d.querySelector('.who').textContent=who; d.querySelector('.stamp').textContent=stamp();
     d.querySelector('p').textContent=text.trim();
     transcriptEl.appendChild(d); transcriptEl.scrollTop=transcriptEl.scrollHeight;
   }
+  // When a join profile is set, add/update that person as a speaker label
+  window.addEventListener('listen-profile',function(e){
+    var name=e.detail&&e.detail.name; if(!name) return;
+    var wrap=document.querySelector('.speakers'); if(!wrap) return;
+    var btn=wrap.querySelector('[data-profile-speaker="1"]');
+    if(!btn){
+      btn=document.createElement('button'); btn.setAttribute('data-profile-speaker','1'); btn.setAttribute('aria-pressed','false');
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('.speakers button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+        btn.setAttribute('aria-pressed','true'); speaker=btn.getAttribute('data-speaker');
+      });
+      wrap.insertBefore(btn,wrap.firstChild);
+    }
+    btn.setAttribute('data-speaker',name);
+    var av=e.detail.photo?'<span class="sp-av"><img src="'+e.detail.photo+'" alt=""/></span>':'<span class="sp-av">'+initialsFor(name)+'</span>';
+    btn.innerHTML=av+document.createTextNode(name).textContent+'<small>You — this device</small>';
+    btn.childNodes[1].textContent=name;
+    // rebuild label safely: avatar + name + sublabel
+    btn.innerHTML=''; var s1=document.createElement('span'); s1.className='sp-av';
+    if(e.detail.photo){ var im=document.createElement('img'); im.src=e.detail.photo; im.alt=''; s1.appendChild(im); } else { s1.textContent=initialsFor(name); }
+    btn.appendChild(s1); btn.appendChild(document.createTextNode(name));
+    var sm=document.createElement('small'); sm.textContent='You — this device'; btn.appendChild(sm);
+    if(speaker && speaker.indexOf(name)===0){ speaker=name; }
+  });
 
   // Waveform + meter
   function draw(){
@@ -310,7 +616,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   });
   document.getElementById('addNoteBtn').addEventListener('click',function(){
     if(!notesEl.value.trim()){ showToast('Type a line in Call notes first.'); notesEl.focus(); return; }
-    addLine('Omar (typed)',notesEl.value); notesEl.value=''; showToast('Added to transcript');
+    addLine(((window.__listenProfile&&window.__listenProfile.name)||'Omar')+' (typed)',notesEl.value); notesEl.value=''; showToast('Added to transcript');
   });
   document.getElementById('clearBtn').addEventListener('click',function(){
     lines=[]; transcriptEl.innerHTML='<div class="empty" id="emptyState">Transcript cleared. Start listening when you’re ready.</div>';
@@ -319,6 +625,218 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   document.getElementById('copyScriptBtn').addEventListener('click',function(){
     copyText('Quick heads-up — my assistant Ray helps me on calls. I’ve got a listening link open so he can follow along and catch the details. It just makes captions on my phone — nothing’s being recorded. That good with you?','Copied — say it at the start of the call');
   });
+})();
+</script>
+<script>
+(function(){
+  var people=[
+    {name:'Omar',role:'Host',ini:'OM'},{name:'You',role:'Guest · you',ini:'YOU',you:true},
+    {name:'Guest',role:'Customer',ini:'G'},{name:'Alex',role:'In room',ini:'A'},
+    {name:'Jordan',role:'In room',ini:'J'},{name:'Sam',role:'In room',ini:'S'},
+    {name:'Taylor',role:'In room',ini:'T'},{name:'Casey',role:'In room',ini:'C'},
+    {name:'Morgan',role:'In room',ini:'M'},{name:'Riley',role:'In room',ini:'R'},
+    {name:'Jamie',role:'In room',ini:'JA'},{name:'Pat',role:'In room',ini:'P'}
+  ];
+  /* 12 people are in this room right now; the room holds up to 50 — the gallery shows only who is actually in. */
+  var joined=false, muted=true, camOff=true, galleryOpen=false, hostMuted=false, speakIdx=0;
+  var joinBtn=document.getElementById('joinBtn'), joinLabel=document.getElementById('joinLabel'), joinSub=document.getElementById('joinSub'),
+      micBtn=document.getElementById('micBtn'), micLabel=document.getElementById('micLabel'),
+      camBtn=document.getElementById('camBtn'), camLabel=document.getElementById('camLabel'),
+      viewBtn=document.getElementById('viewBtn'), viewLabel=document.getElementById('viewLabel'),
+      gallery=document.getElementById('gallery'), galleryGrid=document.getElementById('galleryGrid'),
+      filmstrip=document.getElementById('filmstrip'), mainStage=document.getElementById('mainStage'),
+      mainName=document.getElementById('mainName'), mainSub=document.getElementById('mainSub'), mainAvatar=document.getElementById('mainAvatar'),
+      mainStageMic=document.getElementById('mainStageMic'), roomState=document.getElementById('roomState'),
+      youState=document.getElementById('youState'), muteAllBtn=document.getElementById('muteAllBtn'),
+      toast=document.getElementById('toast');
+  function showToast(m){ if(!toast) return; toast.textContent=m; toast.classList.add('show'); setTimeout(function(){toast.classList.remove('show')},2600); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function tileHTML(p,cls){
+    var av=p.photo?'<div class="av"><img src="'+p.photo+'" alt=""/></div>':'<div class="av">'+esc(p.ini)+'</div>';
+    return '<div class="'+cls+(p.you?' you':'')+'" data-name="'+esc(p.name)+'">'+av+'<b>'+esc(p.name)+'</b><span class="mic-state">'+(p.you&&!muted?'🎙️ Live':'🔇 Muted')+' · 📷 '+(p.you&&!camOff?'On':'Off')+'</span></div>';
+  }
+  function renderFilm(){
+    filmstrip.innerHTML=people.slice(0,5).map(function(p){return tileHTML(p,'mini')}).join('');
+  }
+  function renderGallery(){
+    galleryGrid.innerHTML=people.map(function(p){return tileHTML(p,'gtile')}).join('');
+  }
+  function highlight(){
+    var tiles=document.querySelectorAll('#filmstrip .mini, #galleryGrid .gtile');
+    tiles.forEach(function(t){t.classList.remove('speaking')});
+    var visible=galleryOpen?galleryGrid.children:filmstrip.children;
+    if(visible[speakIdx%visible.length]) visible[speakIdx%visible.length].classList.add('speaking');
+    var p=people[speakIdx%people.length];
+    if(!galleryOpen){ mainName.textContent=p.name+(p.role==='Host'?' — Host':''); if(p.photo){ mainAvatar.innerHTML='<img src="'+p.photo+'" alt=""/>'; } else { mainAvatar.textContent=p.ini; } mainSub.textContent=p.you?'That’s you on stage — tap Mute when you’re done.':'Speaker view — whoever is talking fills this stage and gets the green ring.'; mainStageMic.textContent=(p.you&&muted)?'🔇 Muted':'🎙️ Live'; }
+  }
+  function updateYou(){
+    micBtn.setAttribute('aria-pressed', muted?'true':'false');
+    micBtn.querySelector('.icon').textContent=muted?'🔇':'🎙️';
+    micLabel.textContent=muted?'Muted':'Tap to mute';
+    camBtn.setAttribute('aria-pressed', camOff?'true':'false');
+    camBtn.classList.toggle('cam-on',!camOff);
+    camBtn.querySelector('.icon').textContent=camOff?'📷':'🎥';
+    camLabel.textContent=camOff?'Camera off':'Camera on';
+    youState.innerHTML=joined?('You’re in the room — <b>'+(muted?'muted':'live on mic')+'</b>, camera <b>'+(camOff?'off':'on')+'</b>. '+(muted?'Tap the mic when you want to talk.':'Tap Mute when you’re done talking.')):'You’re not in the room yet. Tap <b>Listen Live</b> — you’ll come in muted, camera off. Unmute only when you want to talk.';
+    renderFilm(); renderGallery(); highlight();
+    // reflect you on main stage if you're the speaker placeholder
+    var youTile=document.querySelector('.gtile.you .mic-state'); if(youTile) youTile.textContent=(muted?'🔇 Muted':'🎙️ Live')+' · 📷 '+(camOff?'Off':'On');
+  }
+  renderFilm(); renderGallery(); highlight();
+  setInterval(function(){ if(joined && !galleryOpen){ speakIdx=(speakIdx+1)%5; highlight(); } },3400);
+  joinBtn.addEventListener('click',function(){
+    joined=!joined;
+    joinBtn.setAttribute('aria-pressed', joined?'true':'false'); joinBtn.classList.toggle('joined',joined);
+    joinLabel.textContent=joined?'Leave':'Listen Live'; joinSub.textContent=joined?'Tap to leave':'Tap to join';
+    micBtn.disabled=!joined; camBtn.disabled=!joined;
+    if(joined){ muted=true; camOff=true; var dn=(window.__listenProfile&&window.__listenProfile.name)||'Guest'; roomState.textContent='In as '+dn+' · muted · camera off'; showToast('Welcome, '+dn+' — you joined muted, camera off'); }
+    else { roomState.textContent='Not joined yet'; showToast('You left the room'); }
+    updateYou();
+  });
+  micBtn.addEventListener('click',function(){ if(!joined) return; muted=!muted; if(!muted&&hostMuted) hostMuted=false; updateYou(); showToast(muted?'You muted yourself':'You’re live — everyone can hear you'); });
+  camBtn.addEventListener('click',function(){
+    if(!joined) return; camOff=!camOff; mainStage.classList.toggle('cam-on',!camOff && speakIdx===1);
+    updateYou(); showToast(camOff?'Camera off':'Camera on — only you changed, no one else');
+  });
+  viewBtn.addEventListener('click',function(){
+    galleryOpen=!galleryOpen; gallery.classList.toggle('open',galleryOpen);
+    viewBtn.setAttribute('aria-pressed',galleryOpen?'true':'false'); viewLabel.textContent=galleryOpen?'Speaker view':'See everyone';
+    filmstrip.style.display=galleryOpen?'none':'grid'; mainStage.style.display=galleryOpen?'none':'flex';
+    document.getElementById('roomCount').textContent=people.length+' in room · room holds 50';
+    highlight(); showToast(galleryOpen?'Gallery — everyone in the room':'Speaker view — talker up front');
+  });
+  muteAllBtn.addEventListener('click',function(){
+    hostMuted=!hostMuted; muteAllBtn.setAttribute('aria-pressed',hostMuted?'true':'false');
+    muteAllBtn.textContent=hostMuted?'🔊 Allow talking':'🔇 Mute everyone';
+    if(hostMuted){ muted=true; updateYou(); }
+    showToast(hostMuted?'Host muted everyone in the room':'Room can talk again — tap your mic to unmute');
+  });
+
+  /* ——— Join profile: name + optional photo ——— */
+  var profileName='', profilePhoto=null;
+  var nameInput=document.getElementById('profileName'), profileAvatar=document.getElementById('profileAvatar'),
+      appearAvatar=document.getElementById('appearAvatar'), appearText=document.getElementById('appearText'),
+      avatarHint=document.getElementById('profileAvatarHint'), photoFile=document.getElementById('photoFile'),
+      removeBtn=document.getElementById('photoRemoveBtn'), skipBtn=document.getElementById('photoSkipBtn'),
+      camBox=document.getElementById('cameraBox'), camVideo=document.getElementById('camVideo'), camStream=null;
+  function pInitials(n){ var parts=(n||'').trim().split(/\s+/).filter(Boolean); if(!parts.length) return '?'; return (parts[0][0]+(parts.length>1?parts[parts.length-1][0]:'')).toUpperCase(); }
+  function setAvatarEl(el,photo,ini){ if(!el) return; if(photo){ el.innerHTML='<img src="'+photo+'" alt=""/>'; } else { el.textContent=ini; } }
+  function applyProfile(announce){
+    var displayName=profileName.trim()||'Guest';
+    var you=people[1]; you.name=displayName; you.ini=pInitials(displayName); you.photo=profilePhoto;
+    // The room tile shows the name they chose; transcript keeps the real name (or Guest)
+    window.__listenProfile={name:displayName,photo:profilePhoto,initials:pInitials(displayName)};
+    setAvatarEl(profileAvatar,profilePhoto,pInitials(displayName));
+    setAvatarEl(appearAvatar,profilePhoto,pInitials(displayName));
+    appearText.innerHTML='You’ll appear as <b>&nbsp;'+displayName.replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; })+'&nbsp;</b> — on your tile, on stage, and next to your lines in the transcript.';
+    avatarHint.textContent=profilePhoto?'That’s your photo — it shows everywhere your name does.':'No photo? Your initials show here.';
+    removeBtn.hidden=!profilePhoto; skipBtn.hidden=!!profilePhoto;
+    window.dispatchEvent(new CustomEvent('listen-profile',{detail:{name:displayName,photo:profilePhoto}}));
+    renderFilm(); renderGallery(); highlight();
+    if(announce) showToast(profilePhoto?'Photo set — that’s you in the room':'Using your initials in the room');
+  }
+  if(nameInput){
+    nameInput.addEventListener('input',function(){ profileName=nameInput.value; applyProfile(false); });
+    photoFile.addEventListener('change',function(){
+      var f=photoFile.files&&photoFile.files[0]; if(!f) return;
+      var r=new FileReader(); r.onload=function(){ profilePhoto=r.result; applyProfile(true); }; r.readAsDataURL(f);
+    });
+    skipBtn.addEventListener('click',function(){ profilePhoto=null; applyProfile(true); });
+    removeBtn.addEventListener('click',function(){ profilePhoto=null; photoFile.value=''; applyProfile(false); showToast('Photo removed — initials instead'); });
+    document.getElementById('cameraOpenBtn').addEventListener('click',function(){
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ showToast('Camera isn’t available here — upload a picture instead.'); return; }
+      navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}}).then(function(s){
+        camStream=s; camVideo.srcObject=s; camBox.classList.add('open');
+      }).catch(function(){ showToast('Camera blocked — upload a picture instead.'); });
+    });
+    function stopCam(){ if(camStream){ camStream.getTracks().forEach(function(t){t.stop()}); camStream=null; } camBox.classList.remove('open'); }
+    document.getElementById('camCancelBtn').addEventListener('click',stopCam);
+    document.getElementById('snapBtn').addEventListener('click',function(){
+      var cv=document.getElementById('snapCanvas'), cx=cv.getContext('2d');
+      var vw=camVideo.videoWidth||256, vh=camVideo.videoHeight||256, side=Math.min(vw,vh);
+      cx.drawImage(camVideo,(vw-side)/2,(vh-side)/2,side,side,0,0,256,256);
+      profilePhoto=cv.toDataURL('image/jpeg',0.85); stopCam(); applyProfile(true);
+    });
+    applyProfile(false);
+  }
+
+  /* ——— Host control + room security ——— */
+  var locked=false, ended=false, blocked=[], selectedName=null;
+  var lockBtn=document.getElementById('lockBtn'), endBtn=document.getElementById('endBtn'),
+      regenBtn=document.getElementById('regenBtn'),
+      roomLinkEl=document.getElementById('roomLink'), roomCodeEl=document.getElementById('roomCode'),
+      linkNote=document.getElementById('linkNote'), blockedLine=document.getElementById('blockedLine'),
+      managePanel=document.getElementById('managePanel'), manageName=document.getElementById('manageName'),
+      waitingList=document.getElementById('waitingList'), waitEmpty=document.getElementById('waitEmpty'),
+      waitCount=document.getElementById('waitCount'), endedBanner=document.getElementById('endedBanner');
+  function refreshWaitCount(){
+    var n=waitingList.querySelectorAll('.wait-row').length;
+    waitCount.textContent=n?('('+n+' waiting)'):''; waitEmpty.hidden=n!==0;
+  }
+  // Waiting room: admit / decline
+  waitingList.addEventListener('click',function(e){
+    var row=e.target.closest('.wait-row'); if(!row) return;
+    var nm=row.getAttribute('data-wait-name'), ini=row.getAttribute('data-wait-ini');
+    if(e.target.classList.contains('admit')){
+      if(locked){ showToast('Room is locked — unlock it to admit anyone'); return; }
+      if(ended){ showToast('This room has ended'); return; }
+      people.push({name:nm,role:'In room',ini:ini}); row.remove(); refreshWaitCount();
+      renderFilm(); renderGallery(); highlight();
+      document.getElementById('roomCount').textContent=people.length+' in room · room holds 50';
+      showToast(nm+' admitted to the room');
+    } else if(e.target.classList.contains('decline')){
+      row.remove(); refreshWaitCount(); showToast(nm+' declined — they stay in the waiting room, not the room');
+    }
+  });
+  // Tap a person to manage them (host)
+  function openManage(name){
+    if(name==='Omar'){ showToast('That’s the host — the host can’t be removed'); return; }
+    selectedName=name; manageName.textContent=name; managePanel.classList.add('open');
+    managePanel.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  [filmstrip,galleryGrid].forEach(function(el){
+    el.addEventListener('click',function(e){ var t=e.target.closest('[data-name]'); if(t) openManage(t.getAttribute('data-name')); });
+  });
+  document.getElementById('manageCloseBtn').addEventListener('click',function(){ managePanel.classList.remove('open'); selectedName=null; });
+  document.getElementById('manageMuteBtn').addEventListener('click',function(){
+    if(!selectedName) return;
+    document.querySelectorAll('[data-name="'+selectedName+'"] .mic-state').forEach(function(s){ s.textContent='🔇 Muted by host · 📷 Off'; });
+    showToast(selectedName+' muted by the host'); managePanel.classList.remove('open');
+  });
+  function removeSelected(block){
+    if(!selectedName) return;
+    var idx=people.findIndex(function(p){ return p.name===selectedName; });
+    if(idx>-1) people.splice(idx,1);
+    if(block){ blocked.push(selectedName); blockedLine.textContent='Blocked from rejoining: '+blocked.join(', '); blockedLine.classList.add('show'); }
+    selectedName=null; managePanel.classList.remove('open');
+    renderFilm(); renderGallery(); highlight();
+    showToast(block?'Removed and blocked — they can’t rejoin this room':'Removed from the room');
+  }
+  document.getElementById('manageRemoveBtn').addEventListener('click',function(){ removeSelected(false); });
+  document.getElementById('manageBlockBtn').addEventListener('click',function(){ removeSelected(true); });
+  // Dynamic access: regenerate link/code
+  function newCode(){ return 'LL-'+Math.floor(10000+Math.random()*90000); }
+  regenBtn.addEventListener('click',function(){
+    var c=newCode(); roomCodeEl.textContent=c; roomLinkEl.textContent='ramoworks.com/listen/'+c;
+    linkNote.textContent='New link made just now. The old link and code are dead — send this new one only to people you want in.';
+    showToast('New link — the old one is dead now');
+  });
+  // Lock room
+  lockBtn.addEventListener('click',function(){
+    if(ended){ showToast('This room has ended'); return; }
+    locked=!locked; lockBtn.setAttribute('aria-pressed',locked?'true':'false');
+    lockBtn.textContent=locked?'🔒 Room locked — tap to unlock':'🔓 Lock room';
+    showToast(locked?'Room locked — nobody new can join or knock':'Room unlocked — new people can knock again');
+  });
+  // End room for everyone
+  endBtn.addEventListener('click',function(){
+    if(ended) return; ended=true; endedBanner.classList.add('show');
+    endBtn.textContent='Room ended'; lockBtn.textContent='🔒 Room ended';
+    joinBtn.disabled=true; micBtn.disabled=true; camBtn.disabled=true;
+    roomState.textContent='Room ended'; showToast('Room ended for everyone');
+    endedBanner.scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+  refreshWaitCount();
 })();
 </script>
 <script src="/demo/assets/rw-analytics.js" data-product="listen-link" async></script>

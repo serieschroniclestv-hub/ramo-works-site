@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>DinkMatch™ — Pickleball Partner Finder</title>
+<meta name="description" content="DinkMatch — Swipe. Match. Dink Together. Find your perfect mixed doubles partner by DUPR, dominant hand, and third-shot style (drive or drop). Created by Jon Raj.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramoworks.com/demo/jonraj/">
+<meta property="og:title" content="DinkMatch™ — Pickleball Partner Finder">
+<meta property="og:description" content="Find your perfect mixed doubles partner — by DUPR, right or left hand, and whether they drive or drop the third shot. Swipe. Match. Dink Together.">
+<meta property="og:image" content="https://ramoworks.com/demo/jonraj/assets/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DinkMatch™ — Pickleball Partner Finder">
+<meta name="twitter:description" content="Swipe. Match. Dink Together. Mixed doubles partner-finding by DUPR, hand, and third-shot style.">
+<meta name="twitter:image" content="https://ramoworks.com/demo/jonraj/assets/og-card.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5ef; --surface:#ffffff; --surface2:#eef3e6; --ink:#0f1e2e; --muted:#5b6b7a; --line:#dde6d6;
+  --navy:#0f2540; --navy2:#14365e; --lime:#c8f04a; --lime-dark:#9dc91f; --coral:#ff5c39; --teal:#0fb5a3; --gold:#ffb81c; --radius:20px;
+  --shadow:0 12px 32px rgba(15,37,64,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1622; --surface:#142334; --surface2:#1a2f46; --ink:#eef4e8; --muted:#a8b8c6; --line:#243a52; --shadow:0 12px 32px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,[role="button"]{min-height:44px;min-width:44px;cursor:pointer;font-family:inherit}
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:44px;height:44px;background:var(--lime);border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.logo-text{line-height:1}
+.logo-text strong{font-family:"Plus Jakarta Sans",sans-serif;font-size:22px;letter-spacing:-.02em;display:block}
+.logo-text strong span{color:var(--lime)}
+.logo-text small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:700}
+.demo-badge{background:#fff;color:var(--navy);font-weight:800;font-size:12px;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill-btn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
+.pill-btn.primary{background:var(--lime);color:#0f2540;border-color:var(--lime)}
+.user-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);padding:6px 10px 6px 6px;border-radius:999px;font-size:13px;font-weight:700}
+.avatar-sm{width:32px;height:32px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.navtabs{max-width:1180px;margin:0 auto;padding:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap}
+.navtabs button{border:0;border-radius:999px;padding:10px 16px;font-weight:700;background:rgba(255,255,255,.14);color:#fff}
+.navtabs button.active{background:#fff;color:var(--navy)}
+.navtabs button .count{background:var(--coral);color:#fff;border-radius:999px;padding:1px 7px;font-size:12px;margin-left:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin:6px 0 16px}
+.hero h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(28px,5vw,44px);line-height:.95;letter-spacing:-.03em;margin:0;max-width:640px}
+.hero h1 em{font-style:normal;color:#5a8a00;background:linear-gradient(transparent 62%, var(--lime) 62%);padding:0 4px}
+@media(prefers-color-scheme:dark){.hero h1 em{color:var(--lime);background:none}}
+.hero p{color:var(--muted);max-width:520px;line-height:1.5;margin:8px 0 0}
+.hero-stats{display:flex;gap:10px}
+.stat-mini{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:center;min-width:86px}
+.stat-mini b{font-size:20px;display:block;font-family:"Plus Jakarta Sans",sans-serif}
+.stat-mini span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.deck-panel{padding:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters select,.filters button{border-radius:999px;border:1px solid var(--line);background:var(--surface2);padding:10px 12px;font-weight:700;font-size:13px;color:var(--ink)}
+.filters button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.deck{position:relative;min-height:560px}
+.card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,opacity .25s ease;touch-action:pan-y;user-select:none}
+.card.current{position:relative}
+.card-head{height:210px;position:relative;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.card-head::after{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;border:22px solid rgba(255,255,255,.18)}
+.big-avatar{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:26px;border:3px solid rgba(255,255,255,.9);position:relative;z-index:1}
+.head-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.dupr-badge{background:#fff;color:#111;border-radius:999px;padding:8px 11px;font-weight:800;text-align:center;line-height:1}
+.dupr-badge small{display:block;font-size:9px;letter-spacing:.08em}
+.level-tag{background:rgba(0,0,0,.28);backdrop-filter:blur(4px);padding:7px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.card-body{padding:16px 16px 12px;flex:1}
+.name-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name-row h2{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:26px;line-height:1}
+.name-row p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.verified{color:var(--teal);font-weight:800;font-size:12px;white-space:nowrap;background:#e6f7f4;padding:6px 8px;border-radius:999px}
+@media(prefers-color-scheme:dark){.verified{background:#123a36}}
+.grid-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
+.gs{background:var(--surface2);border-radius:14px;padding:10px}
+.gs label{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:800;display:block}
+.gs b{font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{font-size:12px;font-weight:700;padding:6px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.tag.highlight{background:#fff3d6;border-color:#ffe19a;color:#7a5200}
+@media(prefers-color-scheme:dark){.tag.highlight{background:#3a2f0d;color:#ffd76a}}
+.bio{font-size:14.5px;line-height:1.55;color:var(--ink);margin:8px 0}
+.meta-list{font-size:13.5px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.meta-list b{color:var(--ink)}
+.compat{display:flex;align-items:center;gap:10px;margin-top:12px;background:linear-gradient(90deg,#eef9c8,#e6f7f4);border-radius:12px;padding:10px 12px}
+@media(prefers-color-scheme:dark){.compat{background:#1e3318}}
+.compat-bar{flex:1;height:8px;background:rgba(0,0,0,.12);border-radius:999px;overflow:hidden}
+.compat-bar i{display:block;height:100%;background:var(--navy)}
+.swipe-actions{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;padding:14px 16px 16px;align-items:center}
+.btn-pass,.btn-like{border-radius:999px;padding:14px;font-weight:800;font-size:15px;border:1px solid var(--line)}
+.btn-pass{background:var(--surface);color:var(--ink)}
+.btn-like{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-super{width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);font-size:20px}
+.stamp{position:absolute;top:18px;padding:8px 12px;border:3px solid;border-radius:8px;font-weight:900;letter-spacing:.08em;transform:rotate(-10deg);opacity:0;z-index:5;background:rgba(255,255,255,.9)}
+.stamp.like{right:16px;color:#1a7a2e;border-color:#1a7a2e}
+.stamp.pass{left:16px;color:#c22e1a;border-color:#c22e1a;transform:rotate(10deg)}
+.progress{font-size:13px;color:var(--muted);text-align:center;margin-top:10px;font-weight:700}
+.side{display:grid;gap:16px}
+.side-panel{padding:16px}
+.side-panel h3{margin:0 0 4px;font-family:"Plus Jakarta Sans",sans-serif;font-size:18px}
+.side-panel p.sub{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.match-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.match-item:first-of-type{border-top:0}
+.mini-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex-shrink:0}
+.match-item b{display:block;font-size:14.5px}
+.match-item span{font-size:12.5px;color:var(--muted)}
+.match-item button{margin-left:auto;border-radius:999px;border:0;background:var(--lime);font-weight:800;padding:9px 12px;font-size:13px}
+.event{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.event b{font-size:14.5px}
+.event p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.event .spots{color:#b45309;font-weight:800}
+.view{display:none}.view.active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.kpi-grid{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{font-size:26px;font-family:"Plus Jakarta Sans",sans-serif;display:block}
+.kpi span{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:2px}
+.kpi small{display:block;line-height:1.45}
+.connect-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);gap:10px;flex-wrap:wrap}
+.badge-on{background:#dcfce7;color:#166534;padding:6px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.badge-demo{background:#fef3c7;color:#92400e;padding:6px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media(max-width:700px){.how{grid-template-columns:1fr}}
+.how article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how h4{margin:0 0 6px;font-family:"Plus Jakarta Sans",sans-serif}
+.how p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+footer{max-width:1180px;margin:0 auto;padding:10px 16px 30px;color:var(--muted);font-size:13px;line-height:1.6}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:22px;background:var(--navy);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:var(--shadow);z-index:50;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;font-weight:700}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+dialog{border:0;border-radius:20px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,35,.6)}
+.modal-body{padding:20px}
+.modal-body h3{margin:0 0 6px;font-family:"Plus Jakarta Sans",sans-serif;font-size:22px}
+.social-btn{width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:13px 14px;font-weight:700;margin-top:8px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.raj-hero{background:linear-gradient(135deg,#0f2540,#14365e 55%,#0fb5a3);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.raj-hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(200,240,74,.25)}
+.raj-hero h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(24px,4vw,34px);margin:0;line-height:1.05;letter-spacing:-.02em;position:relative;z-index:1}
+.raj-hero p{opacity:.92;line-height:1.6;max-width:640px;position:relative;z-index:1}
+.court-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:860px){.court-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.court-grid{grid-template-columns:1fr}}
+.court-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.court-card h4{margin:0 0 4px;font-family:"Plus Jakarta Sans",sans-serif;font-size:16px}
+.court-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.court-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.court-meta span{font-size:11.5px;font-weight:700;background:var(--surface2);padding:5px 8px;border-radius:999px}
+.door-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:700px){.door-grid{grid-template-columns:1fr}}
+.door{border-radius:18px;padding:18px;color:#fff;text-decoration:none;display:block}
+.door h4{margin:0 0 6px;font-family:"Plus Jakarta Sans",sans-serif;font-size:19px}
+.door p{margin:0;line-height:1.55;font-size:14px;opacity:.94}
+.door .go{margin-top:12px;display:inline-block;background:#fff;color:#111;font-weight:800;font-size:13px;padding:9px 12px;border-radius:999px}
+.sponsors{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.sponsors-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.sponsors-head h3{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:19px}
+.sponsors-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55;max-width:620px}
+.demo-label{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:#fef3c7;color:#92400e;padding:6px 9px;border-radius:999px;white-space:nowrap}
+.sponsor-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:900px){.sponsor-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.sponsor-grid{grid-template-columns:1fr}}
+.sponsor{border-radius:16px;padding:16px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.sponsor.featured{background:#0b1220;color:#fff;border-color:#0b1220}
+.sponsor.featured .s-brand{font-family:"Plus Jakarta Sans",sans-serif;font-size:30px;letter-spacing:.12em;line-height:1}
+.sponsor .s-brand-sm{font-family:"Plus Jakarta Sans",sans-serif;font-size:19px;line-height:1.1}
+.sponsor p{font-size:13.5px;line-height:1.55;margin:8px 0 0}
+.sponsor.featured p{color:#cbd5e1}
+.sponsor .s-tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.sponsor.open{border-style:dashed;background:var(--surface2);text-align:left}
+.sponsor.open .price{font-weight:800;color:var(--ink)}
+.sponsor a,.sponsor button.cta{margin-top:12px;display:inline-block;align-self:flex-start;border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;text-decoration:none;border:0}
+.sponsor-strip{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;margin-top:14px;text-align:center}
+.sponsor-strip b{letter-spacing:.06em}
+.creator-hero{background:linear-gradient(135deg,#0b1220,#0f2540 55%,#7a5200);color:#fff;border-radius:22px;padding:26px;position:relative;overflow:hidden}
+.creator-hero::after{content:"4.45";position:absolute;right:6px;top:-18px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:120px;opacity:.08;line-height:1}
+.creator-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;margin-top:16px;align-items:start}
+@media(max-width:800px){.creator-grid{grid-template-columns:1fr}}
+.trophy{border-top:1px solid var(--line);padding:12px 0}
+.trophy:first-of-type{border-top:0}
+.bar-row{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.bar-row .bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.bar-row .bar i{display:block;height:100%;border-radius:999px}
+.bar-row b{text-align:right;font-size:12.5px}
+.split-bar{display:flex;height:26px;border-radius:999px;overflow:hidden;font-size:12px;font-weight:800;color:#fff}
+.split-bar span{display:grid;place-items:center}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:800px){.who-grid{grid-template-columns:1fr}}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:800px){.price-grid{grid-template-columns:1fr}}
+.tier{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surface)}
+.tier.pop{border:2px solid var(--navy);position:relative}
+.tier .fee{font-family:"Plus Jakarta Sans",sans-serif;font-size:34px}
+.tier ul{margin:10px 0 0;padding-left:18px;line-height:1.7;font-size:14px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step .num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--lime);display:grid;place-items:center;font-weight:800;font-family:"Plus Jakarta Sans",sans-serif}
+.trophy b{font-size:15px}
+.trophy p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="11" cy="11" r="8" fill="#0f2540"/><circle cx="8" cy="8" r="1.4" fill="#c8f04a"/><circle cx="12" cy="7" r="1.4" fill="#c8f04a"/><circle cx="9" cy="12" r="1.4" fill="#c8f04a"/><circle cx="13" cy="11" r="1.4" fill="#c8f04a"/><rect x="16" y="16" width="4" height="9" rx="2" transform="rotate(-45 16 16)" fill="#0f2540"/><circle cx="22" cy="6" r="3.2" fill="#ff5c39" stroke="#fff" stroke-width="1"/></svg>
+      </span>
+      <span class="logo-text"><strong>Dink<span>Match</span><sup style="font-size:11px;color:var(--lime)">™</sup></strong><small>Swipe. Match. Dink Together.</small></span>
+    </a>
+    <span class="demo-badge">Ramo Works Customer Demo — Jon Raj</span>
+    <div class="top-actions">
+      <div class="user-chip"><img src="assets/jon-raj-face.jpg" alt="Jon Raj" style="width:32px;height:32px;border-radius:50%;object-fit:cover"> Jon Raj <span style="opacity:.8;font-weight:500">• Demo Account</span></div>
+      <button class="pill-btn" onclick="document.getElementById('signinModal').showModal()">Account</button>
+      <button class="pill-btn primary" onclick="showView('dashboard')">Open Analytics</button>
+    </div>
+  </div>
+  <nav class="navtabs" aria-label="Main">
+    <button id="tab-discover" class="active" onclick="showView('discover')">Discover</button>
+    <button id="tab-matches" onclick="showView('matches')">Matches <span class="count" id="matchCount">3</span></button>
+    <button id="tab-events" onclick="showView('events')">Events</button>
+    <button id="tab-community" onclick="showView('community')">The Raj Court</button>
+    <button id="tab-creator" onclick="showView('creator')">About the Creator</button>
+    <button id="tab-plans" onclick="showView('plans')">Plans &amp; Sign-Up</button>
+    <button id="tab-dashboard" onclick="showView('dashboard')">My Dashboard</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- DISCOVER -->
+  <section id="view-discover" class="view active">
+    <div class="hero">
+      <div>
+        <h1>Find your perfect <em>mixed doubles</em> partner.</h1>
+        <p>Every card shows what actually matters on court — DUPR, dominant hand, third-shot choice (drive or drop), court side, and play style — so you match on game, not just a photo.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-mini"><b id="statNear">248</b><span>Near you</span></div>
+        <div class="stat-mini"><b>25</b><span>To review</span></div>
+        <div class="stat-mini"><b id="statMatches2">3</b><span>Matches</span></div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="panel deck-panel">
+        <div class="filters" role="group" aria-label="Filters">
+          <button class="active" data-filter="all" onclick="setFilter(this)">All players</button>
+          <button data-filter="left" onclick="setFilter(this)">Left-handed</button>
+          <button data-filter="drop" onclick="setFilter(this)">Loves the drop</button>
+          <button data-filter="drive" onclick="setFilter(this)">Loves the drive</button>
+          <button data-filter="coach" onclick="setFilter(this)">Coaches</button>
+          <button data-filter="advanced" onclick="setFilter(this)">4.0+</button>
+          <select id="duprFilter" onchange="applyDupr()" aria-label="DUPR filter" style="min-height:44px">
+            <option value="all">Any DUPR</option><option value="beginner">2.5 – 3.0 Beginner</option><option value="inter">3.0 – 4.0 Intermediate</option><option value="adv">4.0+ Advanced</option>
+          </select>
+        </div>
+
+        <div class="deck" id="deck"></div>
+        <div class="progress" id="progressText"></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+          <button class="pill-btn" style="background:var(--surface2);color:var(--ink);border-color:var(--line)" onclick="undoSwipe()">↩ Undo last swipe</button>
+          <button class="pill-btn" style="background:var(--surface2);color:var(--ink);border-color:var(--line)" onclick="resetDeck()">Restart deck</button>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;margin:12px 0 0">Tip: drag the card left or right, or use the buttons. Right = “I want to play.” A mutual right swipe creates a match and opens chat + court booking.</p>
+      </div>
+
+      <aside class="side">
+        <div class="panel side-panel">
+          <h3>Your matches</h3>
+          <p class="sub">People who swiped right back. Message them, pick a court, and lock in your mixed doubles team.</p>
+          <div id="matchList"></div>
+          <button style="width:100%;border-radius:999px;border:0;background:var(--navy);color:#fff;font-weight:800;padding:12px;margin-top:10px" onclick="showView('matches')">See all matches →</button>
+        </div>
+
+        <div class="panel side-panel">
+          <h3>How matching works</h3>
+          <p class="sub"><strong style="color:var(--ink)">1. Check the game fit</strong> — hand, DUPR gap, and third-shot style are shown up front.<br><strong style="color:var(--ink)">2. Swipe right to team up</strong> — no match unless they swipe back.<br><strong style="color:var(--ink)">3. Play</strong> — chat, share availability, and register for an event together.</p>
+          <div style="background:var(--surface2);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.6"><b>Why third shot matters:</b> A driver + a dropper often balance perfectly — one creates pressure, the other resets and builds the point at the kitchen line.</div>
+        </div>
+
+        <div class="panel side-panel">
+          <h3>This week near Washington, DC</h3>
+          <p class="sub">Mixed doubles events looking for partners right now.</p>
+          <div class="event"><b>Friday Night Mixed Ladder — Dill Dinkers, Rockville</b><p>Fri 7:00 PM • 3.0–4.0 • <span class="spots">4 partner spots left</span></p></div>
+          <div class="event"><b>Sunday Round Robin — Arlington Courts</b><p>Sun 10:00 AM • All levels • Bring a partner or get matched on site</p></div>
+          <div class="event"><b>Capital City Mixed Open — Qualifier</b><p>Next Sat • 4.0+ • DUPR recorded • Prize pool</p></div>
+          <button style="width:100%;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:800;padding:11px" onclick="showView('events')">Browse all events</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="how">
+      <article><h4>Built for mixed doubles</h4><p>Gender-balanced matching, side preference (left / right / either), and stacking compatibility for lefty + righty pairs — not a generic dating-style feed.</p></article>
+      <article><h4>DUPR you can trust</h4><p>Profiles show DUPR, reliability, tournament history, and coach verification so a 3.5 really plays like a 3.5 when it counts.</p></article>
+      <article><h4>From swipe to court</h4><p>Once you match, DinkMatch suggests courts, open times you both share, and events at your level — no endless messaging with no game.</p></article>
+    </div>
+
+    <!-- THE RAJ COURT — COMMUNITY PREVIEW -->
+    <div style="margin-top:18px">
+      <div class="raj-hero">
+        <div style="font-size:11px;letter-spacing:.1em;font-weight:800;text-transform:uppercase;opacity:.85;position:relative;z-index:1">Explore the Community • Inside DinkMatch</div>
+        <h2>The Raj Court — where DC pickleball actually lives.</h2>
+        <p>Matching is just the start. The Raj Court is Jon Raj's home base inside DinkMatch: the best places to play across DC and the DMV, the stories behind the game, and the other rooms in the house — DC Stories, GameTraq, and Bar Trivia — all one tap away.</p>
+        <button onclick="showView('community')" style="position:relative;z-index:1;border:0;background:var(--lime);color:#0f2540;font-weight:800;border-radius:999px;padding:12px 18px">Enter The Raj Court →</button>
+      </div>
+      <div class="court-grid">
+        <article class="court-card"><h4>🏓 Dill Dinkers — Rockville</h4><p>Indoor home base for a lot of our deck. Leagues, ladders, lessons, and open play every day — the Friday Mixed Ladder in Events runs here.</p><div class="court-meta"><span>Indoor</span><span>Rockville, MD</span><span>Ladders + Leagues</span></div></article>
+        <article class="court-card"><h4>🏓 Dill Dinkers — Chantilly</h4><p>The Virginia indoor anchor. Big open-play scene, beginner clinics, and a perfect first court to bring a brand-new DinkMatch partner.</p><div class="court-meta"><span>Indoor</span><span>Chantilly, VA</span><span>Open Play</span></div></article>
+        <article class="court-card"><h4>🌳 Turkey Thicket — DC</h4><p>One of DC's busiest outdoor scenes. Competitive runs in the morning, social games at golden hour. Several profiles in your deck call this home.</p><div class="court-meta"><span>Outdoor</span><span>Washington, DC</span><span>All levels</span></div></article>
+      </div>
+    </div>
+
+    <!-- SPONSORS — PREVIEW STRIP -->
+    <section class="sponsors" aria-label="Sponsors">
+      <div class="sponsors-head">
+        <div><h3>Our sponsors keep the courts open</h3><p>Demo sponsor placements — this is exactly how paid sponsors would appear in DinkMatch: clean, tasteful, and matched to players (not random ads). Tap a sponsor to see the placement in action.</p></div>
+        <span class="demo-label">Demo sponsor placements</span>
+      </div>
+      <div class="sponsor-grid">
+        <article class="sponsor featured">
+          <div><div class="s-tag">★ Featured Sponsor</div><div class="s-brand">JOOLA</div><p>The paddle in half the bags in your deck. Try the latest Perseus &amp; Agassi paddles at Dill Dinkers demo days — DinkMatch members get first dibs.</p></div>
+          <button class="cta" style="background:var(--lime);color:#0f2540" onclick="showToast('Demo placement: JOOLA featured sponsor — would link to JOOLA paddles & demo days.')">Shop JOOLA demo →</button>
+        </article>
+        <article class="sponsor" style="background:#fff7ed">
+          <div><div class="s-tag" style="color:#9a3412">League Sponsor</div><div class="s-brand-sm">BBB Pickleball Club<br><span style="font-size:13px;color:var(--muted);font-weight:500">Bang Bang Bang League</span></div><p style="color:var(--muted)">DC's loudest, friendliest league scene. Weekly league nights, end-of-year ceremony, and the best post-game hang in the DMV.</p></div>
+          <button class="cta" style="background:#0f2540;color:#fff" onclick="showToast('Demo placement: BBB Pickleball Club — would link to league sign-ups.')">Join the league →</button>
+        </article>
+        <article class="sponsor open">
+          <div><div class="s-tag" style="color:var(--muted)">Open Slot • Courtside</div><div class="s-brand-sm">Your brand here</div><p style="color:var(--muted)">Reach 248+ active players near DC every time they open the deck. Perfect for local courts, physios, cafes &amp; gear shops.</p><p class="price">From $149/mo — demo rate card</p></div>
+          <button class="cta" style="background:var(--lime);color:#0f2540" onclick="showToast('Demo: Sponsor inquiry — would open a sponsor form for Jon Raj to sell this slot.')">Sponsor this app →</button>
+        </article>
+        <article class="sponsor open">
+          <div><div class="s-tag" style="color:var(--muted)">Open Slot • Event</div><div class="s-brand-sm">Your brand here</div><p style="color:var(--muted)">Put your name on a Friday Ladder, a clinic, or a match celebration. Event sponsors get the event page + recap shout-out.</p><p class="price">Per-event pricing — demo</p></div>
+          <button class="cta" style="background:#fff;border:1px solid var(--line);color:var(--ink)" onclick="showToast('Demo: Event sponsor slot — would show pricing & availability to a buyer.')">See event slots →</button>
+        </article>
+      </div>
+      <div class="sponsor-strip"><span>Presented by</span> <b>JOOLA</b> <span aria-hidden="true">•</span> <b>BBB PICKLEBALL CLUB</b> <span aria-hidden="true">•</span> <span style="opacity:.85">Your brand could be here — demo placement</span></div>
+    </section>
+
+    <!-- CREATOR TEASER -->
+    <div class="panel" style="margin-top:14px;padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <img src="assets/jon-raj-face.jpg" alt="Jon Raj" style="width:60px;height:60px;border-radius:50%;object-fit:cover;flex-shrink:0">
+      <div style="flex:1;min-width:220px"><b style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px">Built by a player who lived the problem — Jon Raj, DUPR 4.45</b><p style="margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.55">Monday Night Moneyballs DUPR 9.0 champion — with Chris P, $680, Nov 30, 2026 — and a third-shot drop that frustrated half the DMV. He built DinkMatch because finding the right mixed partner shouldn't be luck.</p></div>
+      <button onclick="showView('creator')" style="border:0;background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:12px 16px">About the Creator →</button>
+    </div>
+
+    <!-- RESEARCH LAYER -->
+    <section class="panel" style="margin-top:14px;padding:20px" aria-label="Research">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start"><div><h3 style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px">Why now — the research behind DinkMatch</h3><p style="color:var(--muted);margin:4px 0 0;font-size:13.5px;line-height:1.55;max-width:640px">Real, linked facts from the sport's own sources — not marketing copy. This is the wave DinkMatch is built on.</p></div><span class="demo-label" style="background:#dcfce7;color:#166534">Real sources • linked</span></div>
+      <div class="court-grid">
+        <article class="court-card"><h4>24.3 million players</h4><p>Americans who played pickleball in 2025 — up from 4.2 million in 2020, a 479% rise. Pickleball has been America's fastest-growing sport for five consecutive years.</p><div class="court-meta"><span>SFIA Participation Research</span></div><p style="margin-top:10px"><a href="http://www.sfia.org/u-s-pickleball-participation" target="_blank" rel="noopener" style="font-weight:800;color:var(--navy)">Read the SFIA data →</a></p></article>
+        <article class="court-card"><h4>7.5M core players • 42.9% women</h4><p>7.5 million “core” players played 8+ times in 2025, and women are 42.9% of all players — which is why mixed doubles isn't a side format. It's the center of the sport, and it runs on finding the right partner.</p><div class="court-meta"><span>SFIA</span><span>Mixed doubles</span></div><p style="margin-top:10px"><a href="http://www.sfia.org/u-s-pickleball-participation" target="_blank" rel="noopener" style="font-weight:800;color:var(--navy)">See who plays →</a></p></article>
+        <article class="court-card"><h4>82,613 courts • 18,258 places to play</h4><p>USA Pickleball's court database keeps exploding — the places exist. What players still lack is a reliable way to find the right person to play with at them. That's the partner-finding gap.</p><div class="court-meta"><span>USA Pickleball Growth Report</span></div><p style="margin-top:10px"><a href="https://usapickleball.org/about/annual-growth-report/" target="_blank" rel="noopener" style="font-weight:800;color:var(--navy)">Read the growth report →</a></p></article>
+        <article class="court-card"><h4>DUPR: 2.000 – 8.000, from real results</h4><p>DUPR rates every player from real match results, with separate singles and doubles ratings — and only about 11% of active doubles players rate 4.000–4.499. A rating that precise deserves matching that uses it, which is why DUPR sits on every DinkMatch card.</p><div class="court-meta"><span>DUPR</span><span>Ratings explained</span></div><p style="margin-top:10px"><a href="https://www.dupr.com/post/how-the-dupr-rating-system-works" target="_blank" rel="noopener" style="font-weight:800;color:var(--navy)">How DUPR works →</a></p></article>
+        <article class="court-card"><h4>One rating, everywhere</h4><p>DUPR is the official exclusive rating system for USA Pickleball-owned events — the same number follows a player from open play to nationals. DinkMatch matches on that same number, so a pairing that works at home court travels to tournaments.</p><div class="court-meta"><span>USA Pickleball</span><span>Official rating</span></div><p style="margin-top:10px"><a href="https://usapickleball.org/skill-level/ratings/" target="_blank" rel="noopener" style="font-weight:800;color:var(--navy)">USA Pickleball on ratings →</a></p></article>
+        <article class="court-card" style="background:var(--navy);color:#fff;border-color:var(--navy)"><h4 style="color:#fff">The gap, in one line</h4><p style="color:#dbe7f3">Millions of new players, tens of thousands of courts, one trusted rating — and until now, partner-finding ran on luck and group chats. DinkMatch is the missing layer between the player and the pair.</p><div class="court-meta"><span style="background:rgba(255,255,255,.15);color:#fff">Why DinkMatch exists</span></div><p style="margin-top:10px"><a href="https://www.dupr.com/" target="_blank" rel="noopener" style="font-weight:800;color:var(--lime)">Visit DUPR →</a></p></article>
+      </div>
+    </section>
+  </section>
+
+  <!-- MATCHES -->
+  <section id="view-matches" class="view">
+    <div class="panel" style="padding:20px">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;margin:0 0 6px">Your Matches</h2>
+      <p style="color:var(--muted);margin:0 0 16px;line-height:1.6">These players swiped right back. Say hello, compare availability, and register as a team.</p>
+      <div id="matchListFull"></div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="view-events" class="view">
+    <div class="panel" style="padding:20px">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;margin:0 0 6px">Mixed Doubles Events</h2>
+      <p style="color:var(--muted);margin:0 0 16px">Find a tournament or ladder, then bring a DinkMatch partner — or let the event match you.</p>
+      <div class="event"><b>Friday Night Mixed Ladder — Dill Dinkers, Rockville, MD</b><p>Friday 7:00–10:00 PM • 3.0–4.0 • $25 • Ladder format, DUPR recorded</p></div>
+      <div class="event"><b>Arlington Sunday Round Robin</b><p>Sunday 10:00 AM • All levels • $15 • Social + competitive courts split by DUPR</p></div>
+      <div class="event"><b>Capital City Mixed Open</b><p>Saturday • 4.0+ • $65/team • Double elimination, medals + prize pool</p></div>
+      <div class="event"><b>Beginner Mix &amp; Mingle — Bethesda</b><p>Wednesday 6:30 PM • 2.5–3.0 • $10 • Coach-led intro, partners rotate</p></div>
+      <div class="event"><b>Lefty + Righty Stack Clinic</b><p>Thursday 7:00 PM • 3.5+ • $20 • Learn stacking, switching, and who takes the middle</p></div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY / THE RAJ COURT -->
+  <section id="view-community" class="view">
+    <div class="raj-hero">
+      <div style="font-size:11px;letter-spacing:.1em;font-weight:800;text-transform:uppercase;opacity:.85;position:relative;z-index:1">Explore the Community</div>
+      <h2>The Raj Court</h2>
+      <p>Jon Raj's community home inside DinkMatch. Find a partner above — then actually go play. These are the courts, clubs, stories, and games that make DC / DMV pickleball a community, not just a match list.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1"><button onclick="showView('discover')" style="border:0;background:var(--lime);color:#0f2540;font-weight:800;border-radius:999px;padding:11px 16px">← Back to swiping</button><button onclick="showView('events')" style="border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-weight:800;border-radius:999px;padding:11px 16px">See this week's events</button></div>
+    </div>
+
+    <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;margin:22px 0 4px">Places to play — DC &amp; the DMV</h3>
+    <p style="color:var(--muted);line-height:1.6;margin:0;max-width:720px">From Pickleball Live Courts / DC Stories material — the real rotation DinkMatch players use. Indoor anchors for winter and rain, outdoor favorites for league and social play. In the live product each card would show live court status, distance, and “find a partner for here.”</p>
+    <div class="court-grid">
+      <article class="court-card"><h4>Dill Dinkers — Rockville, MD</h4><p>Indoor flagship. Dedicated pickleball facility with leagues, ladders, lessons, round robins, and demo days. Home of the Friday Night Mixed Ladder in this demo.</p><div class="court-meta"><span>Indoor • Dedicated</span><span>Rockville</span><span>All levels</span><span>Partner hub</span></div></article>
+      <article class="court-card"><h4>Dill Dinkers — Chantilly, VA</h4><p>Virginia indoor anchor with a huge open-play scene. Great first meet-up court for a new match — staffed, welcoming, and easy to book.</p><div class="court-meta"><span>Indoor • Dedicated</span><span>Chantilly</span><span>Open play daily</span></div></article>
+      <article class="court-card"><h4>Turkey Thicket — Washington, DC</h4><p>Legendary DC outdoor courts. Morning competitive runs, evening social games, and one of the strongest walk-on communities in the city.</p><div class="court-meta"><span>Outdoor</span><span>NE DC</span><span>Walk-on friendly</span></div></article>
+      <article class="court-card"><h4>East Potomac / Hains Point — DC</h4><p>Play with the river and monuments behind you. Popular for weekend mixed groups and sunset games — arrive early, courts fill fast.</p><div class="court-meta"><span>Outdoor</span><span>SW DC</span><span>Weekends busy</span></div></article>
+      <article class="court-card"><h4>Walter Reed / The Parks — DC</h4><p>Newer courts in a growing neighborhood hub — exactly the kind of place a new DinkMatch pair can claim as “our home court.”</p><div class="court-meta"><span>Outdoor</span><span>NW DC</span><span>Growing scene</span></div></article>
+      <article class="court-card"><h4>Banneker, Rose Park &amp; neighborhood courts</h4><p>The everyday layer: Banneker, Rose Park in Georgetown, Cabin John (Bethesda), Chinquapin (Alexandria), Bluemont (Arlington) and more — close to home, perfect for a first hit with a match.</p><div class="court-meta"><span>Outdoor • Local</span><span>Across the DMV</span><span>First-hit friendly</span></div></article>
+      <article class="court-card"><h4>BBB Pickleball Club — League Nights</h4><p>Bang Bang Bang league play: organized league nights, standings, and a community that stays for the hang after the last game. See Sponsors below — BBB helps keep this app free.</p><div class="court-meta"><span>League</span><span>DMV</span><span>Social + competitive</span></div></article>
+      <article class="court-card"><h4>Melanin Pickleball</h4><p>Community-first pickleball crew in the DC scene — welcoming runs, culture, and connection on and off the court. A natural doorway from a match to a real community.</p><div class="court-meta"><span>Community</span><span>DC</span><span>All are welcome</span></div></article>
+      <article class="court-card" style="background:var(--surface2)"><h4>+ Add your court</h4><p>Run a court, club, or league in the DMV? In the live product you'd claim this spot, post open-play times, and get matched players sent straight to you.</p><div class="court-meta"><span>For venues</span><span>Claim a listing — demo</span></div></article>
+    </div>
+
+    <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;margin:26px 0 4px">More doors in the house</h3>
+    <p style="color:var(--muted);line-height:1.6;margin:0;max-width:720px">DinkMatch doesn't live alone. It's one room in Jon Raj's wider DC world — same account, same community, one tap across. These are demo doorways showing how the pieces connect.</p>
+    <div class="door-grid">
+      <a class="door" href="#" onclick="event.preventDefault();showToast('Demo doorway: DC Stories — would open the DC Stories experience.')" style="background:linear-gradient(135deg,#7c2d12,#b45309)"><h4>DC Stories →</h4><p>The stories behind the courts — DC legends, neighborhoods, go-go, and the people who built this city's game. Read a story, then go play where it happened.</p><span class="go">Explore stories</span></a>
+      <a class="door" href="#" onclick="event.preventDefault();showToast('Demo doorway: GameTraq — would open GameTraq games & leaderboards.')" style="background:linear-gradient(135deg,#0f2540,#2563eb)"><h4>GameTraq →</h4><p>Games between games. DC-themed arcade, points, and leaderboards you share with your pickleball profile — your DinkMatch crew is already on the board.</p><span class="go">Play GameTraq</span></a>
+      <a class="door" href="#" onclick="event.preventDefault();showToast('Demo doorway: Bar Trivia — would open Bar Trivia nights & league.')" style="background:linear-gradient(135deg,#581c87,#9333ea)"><h4>Bar Trivia →</h4><p>What the crew does after the courts close. League trivia nights at DMV bars — bring your mixed doubles partner, you already know you're a good team.</p><span class="go">Find a trivia night</span></a>
+    </div>
+
+    <section class="sponsors" aria-label="Sponsors in The Raj Court">
+      <div class="sponsors-head">
+        <div><h3>Sponsors of The Raj Court</h3><p>How sponsorship revenue works in DinkMatch, shown with demo placements. Featured and league sponsors get pride of place; open slots are what Jon Raj can sell next — to local businesses who want these players, not random impressions.</p></div>
+        <span class="demo-label">Demo sponsor placements</span>
+      </div>
+      <div class="sponsor-grid">
+        <article class="sponsor featured"><div><div class="s-tag">★ Featured Sponsor</div><div class="s-brand">JOOLA</div><p>Featured across Discover, Events, and The Raj Court. Includes paddle demo days at Dill Dinkers and first access for DinkMatch members.</p></div><button class="cta" style="background:var(--lime);color:#0f2540" onclick="showToast('Demo placement: JOOLA featured sponsor.')">View JOOLA placement →</button></article>
+        <article class="sponsor" style="background:#fff7ed"><div><div class="s-tag" style="color:#9a3412">League Sponsor</div><div class="s-brand-sm">BBB Pickleball Club</div><p style="color:var(--muted)">Bang Bang Bang league sponsor — league nights, standings, and community events presented with DinkMatch matching built in.</p></div><button class="cta" style="background:#0f2540;color:#fff" onclick="showToast('Demo placement: BBB Pickleball Club league sponsor.')">View BBB placement →</button></article>
+        <article class="sponsor open"><div><div class="s-tag" style="color:var(--muted)">Open Slot</div><div class="s-brand-sm">Your brand here</div><p style="color:var(--muted)">Sponsor this app. Your logo here, your offer in the deck footer, and a shout-out in The Raj Court.</p><p class="price">From $149/mo — demo rate card</p></div><button class="cta" style="background:var(--lime);color:#0f2540" onclick="showToast('Demo: Sponsor inquiry flow would open here.')">Sponsor this app →</button></article>
+        <article class="sponsor open"><div><div class="s-tag" style="color:var(--muted)">Open Slot</div><div class="s-brand-sm">Your brand here</div><p style="color:var(--muted)">Sponsor a court, a ladder, or a clinic. Best for local venues and services players actually use every week.</p><p class="price">Per-event / per-court — demo</p></div><button class="cta" style="background:#fff;border:1px solid var(--line);color:var(--ink)" onclick="showToast('Demo: Venue sponsor flow would open here.')">See sponsor options →</button></article>
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0">Revenue model in one line: players use DinkMatch free → sponsors pay to be helpfully present where players already are → Jon Raj keeps the community free and the courts full. All placements above are labeled demo placements for preview.</p>
+    </section>
+  </section>
+
+  <!-- ABOUT THE CREATOR -->
+  <section id="view-creator" class="view">
+    <div class="creator-hero">
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:relative;z-index:1">
+        <img src="assets/jon-raj-face.jpg" alt="Jon Raj — creator of DinkMatch" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--lime);flex-shrink:0">
+        <div style="flex:1;min-width:240px">
+          <div style="font-size:11px;letter-spacing:.1em;font-weight:800;text-transform:uppercase;opacity:.85">About the Creator • Founder of DinkMatch</div>
+          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(30px,5vw,46px);margin:4px 0;line-height:.98;letter-spacing:-.02em">Jon Raj built the swipe<br>he always needed.</h2>
+          <p style="margin:0;opacity:.93;line-height:1.6;max-width:620px">Advanced player. Monday Night Moneyballs DUPR 9.0 champion. And for years, a guy standing at open play thinking the same thing every mixed doubles player thinks: <em>“If I could just find the right partner…”</em></p>
+        </div>
+        <div style="background:#fff;color:#0f2540;border-radius:16px;padding:14px 16px;text-align:center;min-width:118px"><span style="font-size:10px;letter-spacing:.08em;font-weight:800;color:#5b6b7a">DUPR • DOUBLES</span><b style="display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:34px;line-height:1">4.45</b><span style="font-size:12px;font-weight:700">Advanced • Verified</span></div>
+      </div>
+      <p style="font-size:12px;opacity:.75;margin:14px 0 0;position:relative;z-index:1">Demo bio — Jon can make this his own. Highlights below are sample copy for this demo, ready for Jon to edit with his exact wins, dates, and words.</p>
+    </div>
+
+    <div class="creator-grid">
+      <div class="panel" style="padding:20px">
+        <img src="assets/jon-raj-ceo.webp" alt="Stylized portrait of Jon Raj in a suit with arms crossed — based on his real photo" style="width:100%;border-radius:14px;display:block;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:10px;margin:-6px 0 14px"><span style="width:34px;height:34px;background:var(--lime);border-radius:9px;display:grid;place-items:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 28 28" fill="none"><circle cx="11" cy="11" r="8" fill="#0f2540"/><circle cx="22" cy="6" r="3.2" fill="#ff5c39"/></svg></span><p style="font-size:13.5px;color:var(--muted);margin:0"><strong style="color:var(--ink)">Jon Raj — CEO / Creator of DinkMatch™</strong><br>Stylized portrait created from Jon's real photo, shown with the DinkMatch logo.</p></div>
+        <h3 style="margin:0 0 6px;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px">The player</h3>
+        <p style="color:var(--muted);line-height:1.65;margin:0">Jon Raj plays at a <strong style="color:var(--ink)">4.45 DUPR</strong> — firmly advanced, the level where points aren't won by power alone. They're won by patience, placement, and knowing your partner so well you move before the ball is hit.</p>
+        <p style="line-height:1.65">His signature is the <strong>third-shot drop</strong>. Where a lot of players drive the third and dare you to handle the pace, Jon drops it soft into the kitchen, buys his team the line, and turns defense into a dink rally he almost always wins. Ask anyone who's played him: the drop looks easy — until you're the one trying to attack it.</p>
+        <p style="color:var(--muted);line-height:1.65;margin:0">His other edge is rarer: <strong style="color:var(--ink)">he reads partners' games.</strong> Two rallies in, Jon knows if you want the middle, if your backhand roll is on today, if you need him to take more court or get out of your way. That read — not just skill — is what makes a mixed doubles pair dangerous.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">
+          <div class="gs"><label>DUPR</label><b>4.45 — Advanced</b></div>
+          <div class="gs"><label>Dominant hand</label><b>Right-handed</b></div>
+          <div class="gs"><label>Signature shot</label><b>Third-shot drop</b></div>
+          <div class="gs"><label>Superpower</label><b style="font-size:13.5px">Reads partners' games</b></div>
+        </div>
+        <div class="tags" style="margin-top:12px"><span class="tag highlight">Drop specialist</span><span class="tag highlight">Kitchen-line patience</span><span class="tag">Court general</span><span class="tag">Mixed doubles first</span></div>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <div class="panel" style="padding:20px">
+          <h3 style="margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px">🏆 The wins</h3>
+          <div class="trophy"><b>💰 CHAMPION — Monday Night Moneyballs, DUPR 9.0 (MPA / MoCoPBAddictX)</b><p><strong style="color:var(--ink)">Jon R &amp; Chris P — Champions, $680, November 30, 2026.</strong> Winners of the Monday Night Moneyballs DUPR 9.0 double-elimination event, holding the big check to prove it (poster below). This is the real win — money on the table, double elimination, and Jon's drop-and-dink game standing at the end.</p>
+          <img src="assets/jon-raj-moneyball-champions.jpg" alt="Champions poster: Jon R and Chris P, Monday Night Moneyballs DUPR 9.0 champions, $680 check dated Nov 30, 2026" style="width:100%;border-radius:14px;display:block;margin-top:10px">
+          <p style="font-size:12px;color:var(--muted)">The real champions poster — MPA / MoCoPBAddictX “Monday Night Moneyballs,” DUPR 9.0, Jon R &amp; Chris P, $680 • Nov 30, 2026.</p></div>
+          <div class="trophy"><b>👑 Winner — DMV Court Challenge</b><p>Champion of the DMV Court Challenge, the cross-court bragging-rights run through the region's best home courts — from Rockville to Turkey Thicket and beyond. The Raj Court community section is named for the run that earned it. <em>(Demo copy — Jon to confirm or remove.)</em></p></div>
+          <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Demo bio — Jon can make this his own: swap in exact tournament names, dates, partners, and scores before this goes public.</p>
+        </div>
+
+        <div class="panel" style="padding:20px;background:var(--navy);color:#fff;border-color:var(--navy)">
+          <h3 style="margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:20px">Why he built DinkMatch</h3>
+          <p style="line-height:1.7;margin:0;opacity:.95"><strong>The players are already there. That's never been the problem.</strong> Pickleball is the most social sport in America — show up at any court in the DMV and you'll find people who want to play, at every level, every day of the week. Jon's problem was never finding <em>a</em> game. It was finding the <em>right partner</em> for the game that counts.</p>
+          <p style="line-height:1.7;opacity:.95">Because mixed doubles is a social puzzle as much as a sporting one. The right partner isn't just a rating — it's a right-hander to your left hand so you can stack, a drop to balance your drive, a calm reset game next to your speed-ups, someone whose Tuesday evenings match yours and whose idea of “competitive” matches yours too. None of that travels by group chat. So partnerships formed by luck: a walk-on here, a tournament desk pairing strangers an hour before the first serve there. Jon won a moneyball with the right partner beside him — and spent seasons watching the wrong pairings lose winnable matches.</p>
+          <p style="line-height:1.7;margin:0"><strong>That gap — millions of players who want to play, and no good way to find the one who fits — is exactly what DinkMatch fills.</strong> Every card carries the information a partnership actually runs on: DUPR, dominant hand, third-shot choice, best side, style, and availability. Both players swipe. Only a mutual yes becomes a match. It's the introduction the sport was missing, built by a player who needed it himself.</p>
+          <button onclick="showView('discover')" style="margin-top:14px;border:0;background:var(--lime);color:#0f2540;font-weight:800;border-radius:999px;padding:12px 18px">Try Jon's swipe → Find your partner</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS & SIGN-UP -->
+  <section id="view-plans" class="view">
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;margin:0;font-size:28px">How you sign up &amp; register</h2>
+    <p style="color:var(--muted);line-height:1.6;margin:6px 0 0;max-width:720px">Four steps, about two minutes. The ID check is a real step in the live version — it's how DinkMatch keeps a partner-finding community safe and trustworthy.</p>
+    <div class="steps">
+      <article class="step"><span class="num">1</span><h4 style="margin:10px 0 6px;font-family:'Plus Jakarta Sans',sans-serif">Create your account</h4><p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">Sign up with email, or one tap with Facebook, Google, or YouTube. Name, photo, and where you play — that's all we ask up front.</p></article>
+      <article class="step"><span class="num">2</span><h4 style="margin:10px 0 6px;font-family:'Plus Jakarta Sans',sans-serif">Verify your ID</h4><p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6"><strong style="color:var(--ink)">Photo ID check for safety.</strong> In the live version you scan a photo ID so every profile is a real, verified person. <em>Skipped in this demo.</em></p></article>
+      <article class="step"><span class="num">3</span><h4 style="margin:10px 0 6px;font-family:'Plus Jakarta Sans',sans-serif">Set your player card</h4><p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">Your DUPR (or “not rated yet”), right- or left-handed, drive-or-drop third shot, best side, home courts, and when you're free to play.</p></article>
+      <article class="step"><span class="num">4</span><h4 style="margin:10px 0 6px;font-family:'Plus Jakarta Sans',sans-serif">Start swiping</h4><p style="margin:0;color:var(--muted);font-size:14px;line-height:1.6">Swipe right to team up. A mutual right swipe is a match — then chat, pick a court, and register for an event together.</p></article>
+    </div>
+    <button onclick="document.getElementById('signinModal').showModal()" style="margin-top:14px;border:0;background:var(--navy);color:#fff;font-weight:800;border-radius:999px;padding:13px 20px">Create my account (demo) →</button>
+
+    <h2 style="font-family:'Plus Jakarta Sans',sans-serif;margin:28px 0 0;font-size:28px">Subscriptions</h2>
+    <p style="color:var(--muted);line-height:1.6;margin:6px 0 0;max-width:720px">Swiping is free, forever. Paid tiers buy reach and tools — never access to people. <strong style="color:var(--ink)">Sample demo pricing — Jon can change the fees, names, and features.</strong></p>
+    <div class="price-grid">
+      <article class="tier"><div style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Free</div><div class="fee">$0</div><p style="color:var(--muted);margin:2px 0 0;font-size:13.5px">forever • no card needed</p><ul><li>Swipe &amp; match every day</li><li>Full player card with DUPR, hand &amp; third-shot style</li><li>10 team-up requests a day</li><li>Browse events &amp; The Raj Court</li></ul><button onclick="showView('discover')" style="margin-top:14px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-weight:800;padding:12px">Start free</button></article>
+      <article class="tier pop"><span style="position:absolute;top:-11px;right:14px;background:var(--lime);color:#0f2540;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px">MOST POPULAR</span><div style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">DinkMatch Plus</div><div class="fee">$9.99<span style="font-size:15px;color:var(--muted)">/mo</span></div><p style="color:var(--muted);margin:2px 0 0;font-size:13.5px">sample fee • cancel anytime</p><ul><li>Unlimited team-up requests</li><li>See who already swiped right on you</li><li>Advanced filters: hand, side, third-shot, distance</li><li>1 profile boost a month</li><li>Priority event registration</li></ul><button onclick="showToast('Demo checkout: DinkMatch Plus, $9.99/mo sample pricing — no payment taken.')" style="margin-top:14px;width:100%;border:0;background:var(--navy);color:#fff;border-radius:999px;font-weight:800;padding:12px">Go Plus — $9.99/mo</button></article>
+      <article class="tier"><div style="font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)">Pro / Coach</div><div class="fee">$19.99<span style="font-size:15px;color:var(--muted)">/mo</span></div><p style="color:var(--muted);margin:2px 0 0;font-size:13.5px">sample fee • for coaches &amp; 4.5+ competitors</p><ul><li>Everything in Plus</li><li>Verified Coach badge on your card</li><li>Host ladders &amp; clinics, promoted in Events</li><li>Profile analytics: views, swipe-right rate, best times</li><li>Top placement in the deck for your level</li></ul><button onclick="showToast('Demo checkout: Pro / Coach, $19.99/mo sample pricing — no payment taken.')" style="margin-top:14px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-weight:800;padding:12px">Go Pro — $19.99/mo</button></article>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:12px">All prices are sample demo pricing for preview only — no payments are taken in this demo.</p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+      <div><h2 style="font-family:'Plus Jakarta Sans',sans-serif;margin:0;font-size:28px">Welcome back, Jon Raj 👋</h2><p style="color:var(--muted);margin:4px 0 0">Demo account • This is a demo — analytics and connections below are sample data for preview.</p></div>
+      <span class="badge-demo">DEMO ACCOUNT — SAMPLE DATA</span>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><b>1,284</b><span>Visitors — last 7 days</span><small style="color:var(--teal);font-weight:700">↑ 18% • SAMPLE data</small></div>
+      <div class="kpi"><b id="kpiMatches">3</b><span>Your matches</span><small style="color:var(--teal);font-weight:700">Site-wide: 312 • 18 today (sample)</small></div>
+      <div class="kpi"><b>146</b><span>Subscriptions</span><small>Plus 98 • Pro/Coach 48 (sample)</small></div>
+      <div class="kpi"><b>4.45</b><span>Your DUPR</span><small>Doubles • Reliability 92%</small></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px" class="dash-grid">
+      <div class="panel" style="padding:18px">
+        <h3 style="margin:0 0 4px;font-family:'Plus Jakarta Sans',sans-serif">Visits by day — last 7 days</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 12px">Sample analytics for the demo account — all figures on this page are SAMPLE / demo data.</p>
+        <svg viewBox="0 0 520 180" width="100%" height="180" role="img" aria-label="Bar chart of matches per day"><rect x="30" y="120" width="48" height="40" rx="6" fill="#0f2540"/><rect x="100" y="95" width="48" height="65" rx="6" fill="#0fb5a3"/><rect x="170" y="105" width="48" height="55" rx="6" fill="#0f2540"/><rect x="240" y="70" width="48" height="90" rx="6" fill="#c8f04a" stroke="#0f2540"/><rect x="310" y="55" width="48" height="105" rx="6" fill="#ff5c39"/><rect x="380" y="80" width="48" height="80" rx="6" fill="#0f2540"/><rect x="450" y="45" width="48" height="115" rx="6" fill="#0fb5a3"/><text x="30" y="175" font-size="11" fill="#5b6b7a">Mon</text><text x="100" y="175" font-size="11" fill="#5b6b7a">Tue</text><text x="170" y="175" font-size="11" fill="#5b6b7a">Wed</text><text x="240" y="175" font-size="11" fill="#5b6b7a">Thu</text><text x="310" y="175" font-size="11" fill="#5b6b7a">Fri</text><text x="380" y="175" font-size="11" fill="#5b6b7a">Sat</text><text x="450" y="175" font-size="11" fill="#5b6b7a">Sun</text></svg>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0">Weekend spikes are real in pickleball — Friday ladders and Sunday round robins drive most visits. <strong>Best visiting times (sample):</strong> Fri 5–7 PM and Sun 8–10 AM are the two peak windows, when the most new partners are online swiping.</p>
+      </div>
+      <div class="panel" style="padding:18px">
+        <h3 style="margin:0 0 4px;font-family:'Plus Jakarta Sans',sans-serif">Connected accounts</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0">Demo connections — shown as Jon Raj would see them after sign-in.</p>
+        <div class="connect-row"><span><b>Facebook</b><br><small style="color:var(--muted)">Find friends who play • Jon Raj</small></span><span class="badge-on">● Connected</span></div>
+        <div class="connect-row"><span><b>YouTube</b><br><small style="color:var(--muted)">Share match highlights &amp; drills</small></span><span class="badge-on">● Connected</span></div>
+        <div class="connect-row"><span><b>Google Calendar</b><br><small style="color:var(--muted)">Sync court bookings &amp; events</small></span><span class="badge-on">● Connected</span></div>
+        <div class="connect-row"><span><b>DUPR</b><br><small style="color:var(--muted)">Demo copy • 4.45 Doubles (Jon can edit)</small></span><span class="badge-on">● Verified</span></div>
+        <div class="connect-row"><span><b>Instagram</b><br><small style="color:var(--muted)">Optional — share wins</small></span><button style="border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;padding:8px 12px">Connect</button></div>
+        <div style="margin-top:14px;background:var(--surface2);border-radius:12px;padding:12px;font-size:13.5px;line-height:1.6"><b>Your player card:</b> Right-handed • Prefers right side • Third shot: Drop • Looking for: Competitive mixed 3.5–4.5 partner for Friday ladders + weekend tournaments.</div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px">
+      <div><h3 style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px">Who's coming to DinkMatch</h3><p style="color:var(--muted);margin:4px 0 0;font-size:13.5px">Jon's owner view — not generic traffic. Who the visitors are as players: level, rating, hand, style, and where they play. Tailored to a matching site.</p></div>
+      <span class="demo-label">All figures: SAMPLE / demo data</span>
+    </div>
+    <div class="who-grid">
+      <div class="panel" style="padding:18px">
+        <h4 style="margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif">Visitors by player level</h4>
+        <div class="bar-row"><span>Beginner</span><span class="bar"><i style="width:22%;background:#f59e0b"></i></span><b>282 • 22%</b></div>
+        <div class="bar-row"><span>Intermediate</span><span class="bar"><i style="width:41%;background:#0fb5a3"></i></span><b>526 • 41%</b></div>
+        <div class="bar-row"><span>Advanced</span><span class="bar"><i style="width:27%;background:#0f2540"></i></span><b>347 • 27%</b></div>
+        <div class="bar-row"><span>Coach</span><span class="bar"><i style="width:10%;background:#7c3aed"></i></span><b>129 • 10%</b></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Intermediate is the engine of the site — the biggest group, and the most active swipers. (Sample)</p>
+      </div>
+      <div class="panel" style="padding:18px">
+        <h4 style="margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif">Visitors by DUPR range</h4>
+        <div class="bar-row"><span>2.5 – 2.99</span><span class="bar"><i style="width:17%;background:#f59e0b"></i></span><b>218 • 17%</b></div>
+        <div class="bar-row"><span>3.0 – 3.49</span><span class="bar"><i style="width:29%;background:#0fb5a3"></i></span><b>372 • 29%</b></div>
+        <div class="bar-row"><span>3.5 – 3.99</span><span class="bar"><i style="width:26%;background:#2563eb"></i></span><b>334 • 26%</b></div>
+        <div class="bar-row"><span>4.0 – 4.49</span><span class="bar"><i style="width:18%;background:#0f2540"></i></span><b>231 • 18%</b></div>
+        <div class="bar-row"><span>4.5+</span><span class="bar"><i style="width:10%;background:#ff5c39"></i></span><b>129 • 10%</b></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">55% of visitors sit in the 3.0–4.0 band — the heart of mixed doubles ladders. (Sample)</p>
+      </div>
+      <div class="panel" style="padding:18px">
+        <h4 style="margin:0 0 10px;font-family:'Plus Jakarta Sans',sans-serif">Right hand vs left hand</h4>
+        <div class="split-bar"><span style="width:84%;background:#0f2540">Right-handed • 84% (1,079)</span><span style="width:16%;background:#ff5c39">Left • 16%</span></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 14px">Lefties are only 16% of visitors but get swiped right at nearly twice the rate — stacking partners are in demand. (Sample)</p>
+        <h4 style="margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif">Third-shot preference</h4>
+        <div class="bar-row"><span>Drive</span><span class="bar"><i style="width:46%;background:#ff5c39"></i></span><b>46%</b></div>
+        <div class="bar-row"><span>Drop</span><span class="bar"><i style="width:38%;background:#0fb5a3"></i></span><b>38%</b></div>
+        <div class="bar-row"><span>Both / reads it</span><span class="bar"><i style="width:16%;background:#0f2540"></i></span><b>16%</b></div>
+      </div>
+      <div class="panel" style="padding:18px">
+        <h4 style="margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif">Where visitors come from</h4>
+        <div class="bar-row"><span>Washington, DC</span><span class="bar"><i style="width:38%;background:#0f2540"></i></span><b>488 • 38%</b></div>
+        <div class="bar-row"><span>Maryland</span><span class="bar"><i style="width:34%;background:#0fb5a3"></i></span><b>436 • 34%</b></div>
+        <div class="bar-row"><span>Virginia</span><span class="bar"><i style="width:28%;background:#ffb81c"></i></span><b>360 • 28%</b></div>
+        <p style="font-size:13px;margin:10px 0 4px"><b>Top courts visitors play at (sample):</b></p>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.7;margin:0">1. Dill Dinkers, Rockville — 214<br>2. Turkey Thicket, DC — 167<br>3. Dill Dinkers, Chantilly — 121<br>4. East Potomac / Hains Point — 98<br>5. Cabin John, Bethesda — 76</p>
+      </div>
+      <div class="panel" style="padding:18px">
+        <h4 style="margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif">Swipes &amp; matches (sample)</h4>
+        <div class="split-bar"><span style="width:61%;background:#1a7a2e">→ Right (team up) • 61% • 8,412</span><span style="width:39%;background:#94a3b8">← Left • 39%</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+          <div class="gs"><label>Matches made</label><b>312 total • 18 today</b></div>
+          <div class="gs"><label>Subscriptions</label><b>146 (Plus 98 • Pro 48)</b></div>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Roughly 1 in 27 right swipes becomes a match — healthy for a two-sided yes. (Sample)</p>
+      </div>
+      <div class="panel" style="padding:18px">
+        <h4 style="margin:0 0 8px;font-family:'Plus Jakarta Sans',sans-serif">Most-viewed profiles &amp; best times</h4>
+        <p style="font-size:13.5px;color:var(--muted);line-height:1.7;margin:0"><b style="color:var(--ink)">Most viewed (sample):</b> Jon Raj — 486 • Maya Chen — 412 • Jasmine Carter — 356 • Sofia Ramirez — 331 • Kenji Tanaka — 298</p>
+        <div class="bar-row"><span>Morning 9–12</span><span class="bar"><i style="width:24%;background:#0fb5a3"></i></span><b>24%</b></div>
+        <div class="bar-row"><span>Afternoon 12–5</span><span class="bar"><i style="width:18%;background:#2563eb"></i></span><b>18%</b></div>
+        <div class="bar-row"><span>Evening 5–9 PM</span><span class="bar"><i style="width:38%;background:#ff5c39"></i></span><b>38% peak</b></div>
+        <div class="bar-row"><span>Other hours</span><span class="bar"><i style="width:20%;background:#94a3b8"></i></span><b>20%</b></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Best times to be online: <strong style="color:var(--ink)">Fri 5–7 PM</strong> and <strong style="color:var(--ink)">Sun 8–10 AM</strong>. (Sample)</p>
+      </div>
+    </div>
+
+    <div class="panel" style="padding:18px;margin-top:14px">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0;font-family:'Plus Jakarta Sans',sans-serif">Sponsor revenue — demo view</h3><span class="demo-label">Demo sponsor placements</span></div>
+      <p style="color:var(--muted);font-size:13.5px;line-height:1.6">What Jon Raj would see as the owner: which sponsor slots are sold, what they earn, and what's still open to sell. Sample numbers for preview only.</p>
+      <div class="connect-row"><span><b>JOOLA — Featured Sponsor</b><br><small style="color:var(--muted)">Discover + Events + The Raj Court • Demo placement</small></span><span><b>$499/mo</b> &nbsp;<span class="badge-on">● Active (demo)</span></span></div>
+      <div class="connect-row"><span><b>BBB Pickleball Club — League Sponsor</b><br><small style="color:var(--muted)">Bang Bang Bang League • League nights + Raj Court</small></span><span><b>$299/mo</b> &nbsp;<span class="badge-on">● Active (demo)</span></span></div>
+      <div class="connect-row"><span><b>Open Slot — Courtside</b><br><small style="color:var(--muted)">Your brand here — sponsor this app</small></span><span><b>From $149/mo</b> &nbsp;<span class="badge-demo">○ Open — sell next</span></span></div>
+      <div class="connect-row"><span><b>Open Slot — Event Sponsor</b><br><small style="color:var(--muted)">Your brand here — ladders, clinics &amp; events</small></span><span><b>Per-event</b> &nbsp;<span class="badge-demo">○ Open — sell next</span></span></div>
+    </div>
+    <style>@media(max-width:800px){.dash-grid{grid-template-columns:1fr !important}}</style>
+  </section>
+</main>
+
+<footer>
+  <div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px">
+    <div style="max-width:520px">
+      <strong style="color:var(--ink);font-size:16px">DinkMatch<sup>™</sup></strong> — Swipe. Match. Dink Together.<br>
+      DinkMatch™ is Jon Raj's brand. Trademark filing in progress (demo copy). DUPR and JOOLA are trademarks of their respective owners; this demo shows how those names and placements would appear in the product.<br>
+      Demo profiles, analytics, pricing, and sponsor placements are sample data created for preview. No payments are taken in this demo.
+    </div>
+    <nav aria-label="Legal" style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <a href="#" onclick="event.preventDefault();showToast('Demo link: Privacy Policy — would open the full policy in the live site.')" style="font-weight:700;padding:8px 4px">Privacy</a>
+      <a href="#" onclick="event.preventDefault();showToast('Demo link: Terms of Service — would open the full terms in the live site.')" style="font-weight:700;padding:8px 4px">Terms</a>
+      <a href="#" onclick="event.preventDefault();showToast('Demo link: Safety & ID Verification — how the photo ID check keeps players safe.')" style="font-weight:700;padding:8px 4px">Safety</a>
+      <a href="#" onclick="event.preventDefault();showView('plans')" style="font-weight:700;padding:8px 4px">Plans</a>
+    </nav>
+  </div>
+  <p style="margin:12px 0 0">Ramo Works Customer Demo — Jon Raj &nbsp;•&nbsp; <strong style="color:var(--ink)">Built by Ramo Works.</strong></p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<dialog id="signinModal">
+  <div class="modal-body">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>Your DinkMatch account</h3><button onclick="document.getElementById('signinModal').close()" style="border:0;background:var(--surface2);border-radius:50%;width:40px;height:40px">✕</button></div>
+    <p style="color:var(--muted);line-height:1.6;margin:0">You are signed in as a demo user so Jon Raj can explore everything instantly — no password needed in this preview.</p>
+    <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:12px;font-size:14px"><b>Demo Account</b> — Jon Raj • jon.raj.demo@dinkmatch.example<br><span style="color:#92400e">In the live product, sign-in would use the options below.</span></div>
+    <button class="social-btn"><span>Continue with Facebook</span><span class="badge-on">Connected</span></button>
+    <button class="social-btn"><span>Continue with Google</span><span class="badge-on">Connected</span></button>
+    <button class="social-btn"><span>Continue with YouTube / Google</span><span class="badge-on">Connected</span></button>
+    <button class="social-btn"><span>Verify with DUPR</span><span class="badge-on">Demo 4.45</span></button>
+    <button style="width:100%;margin-top:14px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;padding:13px" onclick="document.getElementById('signinModal').close();showView('dashboard')">Go to my analytics →</button>
+  </div>
+</dialog>
+
+<dialog id="matchModal">
+  <div class="modal-body" style="text-align:center">
+    <div style="font-size:44px">🏓</div>
+    <h3>It's a Match!</h3>
+    <p id="matchText" style="color:var(--muted);line-height:1.6"></p>
+    <button style="border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;padding:13px 20px;width:100%" onclick="document.getElementById('matchModal').close();showView('matches')">Message &amp; book a court</button>
+    <button style="border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;padding:12px 20px;width:100%;margin-top:8px" onclick="document.getElementById('matchModal').close()">Keep swiping</button>
+  </div>
+</dialog>
+
+<script>
+var PROFILES=[
+{n:"Jon Raj",a:32,g:"Male",eth:"South Asian-American",dupr:4.45,hand:"Right-handed",third:"Drop",side:"Left side (forehand middle)",level:"Advanced • Creator of DinkMatch",yrs:"6 yrs",loc:"Rockville, MD • 0 mi — that's you!",court:"Dill Dinkers Rockville",avail:"Mon nights + weekends",bio:"Founder of DinkMatch — and a real profile, not just the demo account. Monday Night Moneyballs DUPR 9.0 Champion with Chris P ($680, Nov 30, 2026). My game: a third-shot drop that buys the line, long patient dink rallies, and reading my partner's game in two rallies. This is the profile other players see when they swipe. (DUPR 4.45 and handedness are demo copy — Jon can edit.)",tags:["★ Creator","Moneyballs 9.0 Champion","Drop specialist","Reads partners' games"],compat:100,likesYou:false,color:"#0f2540",style:"Founder • Soft game • Court general",photo:"assets/jon-raj-face.jpg",creator:true},
+{n:"Maya Chen",a:28,g:"Female",eth:"Chinese-American",dupr:4.2,hand:"Right-handed",third:"Drop",side:"Left side (forehand middle)",level:"Advanced",yrs:"4 yrs",loc:"Arlington, VA • 3 mi",court:"Walter Reed Courts",avail:"Tue / Thu evenings, Sun AM",bio:"Former college tennis player who lives at the kitchen line. I reset everything, love long dink rallies, and I'm looking for a steady mixed partner for 4.0 ladders.",tags:["Patient dinker","Great resets","Calm under pressure"],compat:94,likesYou:true,color:"#0fb5a3",style:"All-court • Soft game"},
+{n:"Marcus Johnson",a:34,g:"Male",eth:"Black / African American",dupr:4.8,hand:"Right-handed",third:"Drive",side:"Right side",level:"Advanced • Coach",yrs:"7 yrs • Certified Coach",loc:"Washington, DC • 5 mi",court:"Turkey Thicket",avail:"Mon / Wed / Sat",bio:"Coach and 4.8 tournament player. I drive the third hard to set up the shake-and-bake. Best with a partner who loves to crash and finish at the net.",tags:["Shake-and-bake","Big drive","Coach"],compat:88,likesYou:true,color:"#0f2540",style:"Power • Aggressive net"},
+{n:"Sofia Ramirez",a:26,g:"Female",eth:"Latina",dupr:3.5,hand:"Left-handed",third:"Drop",side:"Right side — perfect stack",level:"Intermediate",yrs:"2 yrs",loc:"Bethesda, MD • 7 mi",court:"Cabin John",avail:"Fri evenings, weekends",bio:"Lefty! That means forehands down the middle for both of us when we stack. Still building consistency but I move well and I never give up on a ball.",tags:["Lefty stack","Fast feet","Improving fast"],compat:96,likesYou:true,color:"#ff5c39",style:"Lefty • Stacking pair"},
+{n:"James Park",a:31,g:"Male",eth:"Korean-American",dupr:5.1,hand:"Right-handed",third:"Drive",side:"Either side",level:"Pro / Coach",yrs:"9 yrs",loc:"Rockville, MD • 9 mi",court:"Dill Dinkers Rockville",avail:"Tournaments + Thu coaching",bio:"5.1, play senior pro qualifiers and coach mixed teams. Looking for a 4.5+ female partner for the Capital City Open — film review and drilling included.",tags:["5.0+","Tournament pro","Film review"],compat:81,likesYou:false,color:"#7c3aed",style:"Pro • High pace"},
+{n:"Aisha Patel",a:29,g:"Female",eth:"Indian-American",dupr:3.8,hand:"Right-handed",third:"Both — reads the return",side:"Left side",level:"Intermediate+",yrs:"3 yrs",loc:"Alexandria, VA • 6 mi",court:"Chinquapin Courts",avail:"Wed / Fri / Sun",bio:"I choose drive vs drop based on the return — deep return, I drop; short return, I drive. Love strategy, calling lines fairly, and post-game coffee.",tags:["High pickle IQ","Both third shots","Fair & fun"],compat:92,likesYou:true,color:"#db2777",style:"Strategic • All-court"},
+{n:"Tyler Brooks",a:24,g:"Male",eth:"White",dupr:3.2,hand:"Right-handed",third:"Drive",side:"Either side",level:"Beginner+",yrs:"1 yr",loc:"Washington, DC • 2 mi",court:"Banneker Courts",avail:"Almost every evening",bio:"New but obsessed — played 4x this week. Big forehand drive, still learning the soft game. Want a patient partner to grow with in 3.0–3.5 ladders.",tags:["New & hooked","Big forehand","Plays a lot"],compat:76,likesYou:false,color:"#2563eb",style:"Power beginner"},
+{n:"Grace Liu",a:42,g:"Female",eth:"Chinese",dupr:4.5,hand:"Right-handed",third:"Drop",side:"Right side",level:"Advanced • Coach",yrs:"8 yrs • Coach",loc:"McLean, VA • 10 mi",court:"Lewinsville Park",avail:"Tue / Sat AM",bio:"Coach Grace — I teach the third-shot drop for a living. In mixed I control tempo, put the drop on a dime, and set my partner up to finish.",tags:["Drop specialist","Coach","Tempo control"],compat:90,likesYou:true,color:"#059669",style:"Soft game • Coach"},
+{n:"DeAndre Williams",a:36,g:"Male",eth:"Black / African American",dupr:4.0,hand:"Left-handed",third:"Drive",side:"Left side in a stack",level:"Advanced",yrs:"5 yrs",loc:"Hyattsville, MD • 8 mi",court:"Prince George's Courts",avail:"Fri / Sat / Sun",bio:"Lefty power player. My forehand drive down the middle causes chaos. Looking for a righty who stacks and loves forehand-middle coverage with me.",tags:["Lefty power","Stacking","Middle chaos"],compat:93,likesYou:false,color:"#111827",style:"Lefty • Power"},
+{n:"Emma Sullivan",a:23,g:"Female",eth:"White",dupr:2.8,hand:"Right-handed",third:"Drop (learning!)",side:"Either side",level:"Beginner",yrs:"6 months",loc:"Washington, DC • 1 mi",court:"Rose Park",avail:"Weekends",bio:"Just started this spring and I'm in love with this game. I can keep a dink rally going and I'm taking lessons. Looking for friendly 2.5–3.0 mixed games, no pressure.",tags:["Beginner friendly","Taking lessons","Social player"],compat:72,likesYou:true,color:"#f59e0b",style:"Social • Learning"},
+{n:"Kenji Tanaka",a:38,g:"Male",eth:"Japanese",dupr:4.9,hand:"Right-handed",third:"Both",side:"Left side",level:"Advanced",yrs:"6 yrs",loc:"Bethesda, MD • 7 mi",court:"Norwood Park",avail:"Mon / Thu / Sat",bio:"Precision player — erne attempts, ATPs, and a backhand roll that stays low. I study every match. Seeking a competitive 4.5+ mixed partner who hates losing as much as I do.",tags:["Erne / ATP","Backhand roll","Studies film"],compat:85,likesYou:false,color:"#0e7490",style:"Precision • Finesse"},
+{n:"Priya Sharma",a:33,g:"Female",eth:"Indian",dupr:3.0,hand:"Left-handed",third:"Drop",side:"Right side",level:"Beginner / Intermediate",yrs:"1.5 yrs",loc:"Silver Spring, MD • 6 mi",court:"Sligo Creek Courts",avail:"Tue / Sun",bio:"Left-handed and steady. I don't hit hard, I just don't miss. Perfect for a partner who wants a wall on the right side who keeps every ball in play.",tags:["Lefty wall","Super consistent","No unforced errors"],compat:89,likesYou:true,color:"#9333ea",style:"Consistency • Defense"},
+{n:"Carlos Mendez",a:45,g:"Male",eth:"Latino",dupr:4.3,hand:"Right-handed",third:"Drive",side:"Either side",level:"Advanced • Coach",yrs:"10 yrs • Coach",loc:"Arlington, VA • 4 mi",court:"Virginia Highlands",avail:"Wed / Fri / Sat",bio:"Playing since before it was cool. I coach on Saturdays and compete on Sundays. My drive sets the tone — bring hands speed for the firefight that follows.",tags:["Veteran","Fast hands","Coach"],compat:87,likesYou:false,color:"#b45309",style:"Veteran • Hands battles"},
+{n:"Jasmine Carter",a:27,g:"Female",eth:"Black / African American",dupr:4.6,hand:"Right-handed",third:"Drive",side:"Left side",level:"Advanced",yrs:"5 yrs",loc:"Washington, DC • 3 mi",court:"Turkey Thicket",avail:"Thu / Fri / Sun",bio:"Ex-D1 athlete, hands like lightning. I speed it up, I drive the third, and I finish. Need a partner who can reset when I get us into a hands battle (it happens).",tags:["D1 athlete","Lightning hands","Speed-ups"],compat:91,likesYou:true,color:"#dc2626",style:"Athletic • Fast hands"},
+{n:"Liam O'Connor",a:30,g:"Male",eth:"White / Irish-American",dupr:3.7,hand:"Right-handed",third:"Drop",side:"Right side",level:"Intermediate",yrs:"3 yrs",loc:"Alexandria, VA • 5 mi",court:"Four Mile Run",avail:"Mon / Wed / Fri",bio:"The steady guy. I drop, dink, and wait for the pop-up. You be the aggressor — I'll be the reason we never lose a dink war.",tags:["Steady Eddie","Dink war winner","Great defense"],compat:86,likesYou:false,color:"#16a34a",style:"Defense • Patience"},
+{n:"Linh Nguyen",a:25,g:"Female",eth:"Vietnamese-American",dupr:3.9,hand:"Right-handed",third:"Both",side:"Either side",level:"Intermediate+",yrs:"2.5 yrs",loc:"Falls Church, VA • 8 mi",court:"Jefferson District Park",avail:"Tue / Thu / Sat",bio:"Quick, scrappy, and I get to balls nobody else reaches. I mix drives and drops to keep returners guessing. Looking for weekend tournament partners.",tags:["Scrappy","Gets everything","Unpredictable third"],compat:90,likesYou:true,color:"#0891b2",style:"Scrappy • All-court"},
+{n:"Omar Haddad",a:39,g:"Male",eth:"Middle Eastern",dupr:4.1,hand:"Left-handed",third:"Drive",side:"Stack — right side",level:"Advanced",yrs:"4 yrs",loc:"Washington, DC • 4 mi",court:"East Potomac",avail:"Fri / Sat evenings",bio:"Lefty with a two-handed backhand drive. Friday night ladder regular. I communicate a lot on court — mine, yours, switch — so we never collide in the middle.",tags:["Lefty","Twoey backhand","Great communicator"],compat:88,likesYou:false,color:"#334155",style:"Lefty • Vocal leader"},
+{n:"Hannah Kim",a:29,g:"Female",eth:"Korean-American",dupr:5.0,hand:"Right-handed",third:"Drop",side:"Left side",level:"Pro",yrs:"7 yrs",loc:"Rockville, MD • 11 mi",court:"Dill Dinkers Rockville",avail:"Tournaments only",bio:"5.0 tournament player, two mixed podiums this year. My drop is my weapon — it buys us the line every time. Looking for a 4.8+ male partner for the Open.",tags:["5.0","Podium finisher","Elite drop"],compat:79,likesYou:false,color:"#be185d",style:"Pro • Soft-to-hard"},
+{n:"David Okafor",a:33,g:"Male",eth:"Nigerian-American",dupr:3.4,hand:"Right-handed",third:"Drive",side:"Left side",level:"Intermediate",yrs:"2 yrs",loc:"Washington, DC • 6 mi",court:"Fort Lincoln",avail:"Wed / Sun",bio:"Big reach, bigger energy. I'm the partner hyping you up after every point. Game is catching up to the enthusiasm — 3.4 and climbing fast.",tags:["Huge reach","Best energy","Climbing fast"],compat:83,likesYou:true,color:"#7c2d12",style:"Energy • Reach"},
+{n:"Chloe Dubois",a:26,g:"Female",eth:"White / French",dupr:3.6,hand:"Left-handed",third:"Drop",side:"Right side — stack ready",level:"Intermediate",yrs:"3 yrs",loc:"Bethesda, MD • 9 mi",court:"Battery Lane Park",avail:"Mon / Thu / Sun",bio:"Lefty from Lyon, now in Bethesda. Touch player — drops, lobs, and angles. A righty driver is my dream pairing: you bring pace, I bring placement.",tags:["Lefty touch","Angles & lobs","Stack ready"],compat:95,likesYou:true,color:"#4f46e5",style:"Lefty • Touch"},
+{n:"Ryan Mitchell",a:28,g:"Male",eth:"White",dupr:2.5,hand:"Right-handed",third:"Drive (it's all I know!)",side:"Either side",level:"Beginner",yrs:"3 months",loc:"Arlington, VA • 2 mi",court:"Bluemont Courts",avail:"Any day — hooked!",bio:"Three months in, fully addicted. I hit everything hard and I'm learning why that's not always the plan. Looking for kind beginners to learn mixed doubles with.",tags:["Brand new","Fully addicted","Learning the drop"],compat:68,likesYou:false,color:"#64748b",style:"Beginner • Power"},
+{n:"Mei-Ling Wong",a:35,g:"Female",eth:"Chinese",dupr:4.4,hand:"Right-handed",third:"Both",side:"Either — I adjust",level:"Advanced • Coach",yrs:"6 yrs • Coach",loc:"Washington, DC • 5 mi",court:"Hains Point",avail:"Tue / Fri / Sat",bio:"Coach Mei-Ling. I read opponents in two rallies and call the adjustment. In mixed I quarterback the middle and put my partner in position to shine.",tags:["Court QB","Coach","Reads opponents"],compat:93,likesYou:true,color:"#0f766e",style:"Coach • Court general"},
+{n:"Andre Silva",a:31,g:"Male",eth:"Brazilian / Latino",dupr:4.7,hand:"Right-handed",third:"Drive",side:"Left side",level:"Advanced",yrs:"5 yrs",loc:"Alexandria, VA • 7 mi",court:"Eisenhower Courts",avail:"Thu / Sat / Sun",bio:"Beach tennis background — overheads and drives with topspin that dips at your feet. If you love finishing at net, my drive will feed you all day.",tags:["Topspin drive","Overheads","Net feeder"],compat:89,likesYou:false,color:"#15803d",style:"Topspin • Power"},
+{n:"Sarah Thompson",a:48,g:"Female",eth:"White",dupr:3.3,hand:"Right-handed",third:"Drop",side:"Right side",level:"Intermediate",yrs:"4 yrs",loc:"Chevy Chase, MD • 8 mi",court:"Meadowbrook Park",avail:"Weekday mornings, Sun",bio:"Morning player, 50+ mixed groups and open ladders. Consistent, friendly, and I bring the post-game brunch plan. Looking for partners who compete hard and laugh harder.",tags:["Morning player","Consistent","Social captain"],compat:84,likesYou:true,color:"#a16207",style:"Social • Steady"},
+{n:"Jaylen Brooks",a:22,g:"Male",eth:"Black / African American",dupr:5.3,hand:"Right-handed",third:"Drive",side:"Left side",level:"Tournament Pro",yrs:"4 yrs",loc:"Washington, DC • 6 mi",court:"Turkey Thicket",avail:"Pro events + exhibitions",bio:"5.3, youngest pro on the local circuit. Flicks, rolls, and a drive that jumps off the paddle. Seeking a pro-level mixed partner for the national qualifier.",tags:["5.3 Pro","Flicks & rolls","National qualifier"],compat:77,likesYou:false,color:"#111827",style:"Pro • Explosive"}
+];
+var matches=[
+ {n:"Sofia Ramirez",dupr:3.5,note:"Lefty • Drop • Fri evenings",color:"#ff5c39",ini:"SR"},
+ {n:"Maya Chen",dupr:4.2,note:"Drop specialist • Sun AM",color:"#0fb5a3",ini:"MC"},
+ {n:"Chloe Dubois",dupr:3.6,note:"Lefty touch • Stack ready",color:"#4f46e5",ini:"CD"}
+];
+var idx=0, history=[], activeFilter="all", duprMode="all";
+function initials(name){return name.split(" ").map(function(w){return w[0]}).join("").slice(0,2).toUpperCase()}
+function filtered(){
+ return PROFILES.filter(function(p,i){ p._i=i;
+   if(activeFilter==="left" && p.hand.indexOf("Left")!==0) return false;
+   if(activeFilter==="drop" && p.third.indexOf("Drop")!==0) return false;
+   if(activeFilter==="drive" && p.third.indexOf("Drive")!==0) return false;
+   if(activeFilter==="coach" && p.level.indexOf("Coach")===-1) return false;
+   if(activeFilter==="advanced" && p.dupr<4.0) return false;
+   if(duprMode==="beginner" && !(p.dupr>=2.5&&p.dupr<3.0)) return false;
+   if(duprMode==="inter" && !(p.dupr>=3.0&&p.dupr<4.0)) return false;
+   if(duprMode==="adv" && p.dupr<4.0) return false;
+   return true;
+ });
+}
+var queue=[];
+function rebuildQueue(){ queue=filtered(); if(idx>=queue.length) idx=0; render(); }
+function setFilter(btn){ document.querySelectorAll(".filters button").forEach(function(b){b.classList.remove("active")}); btn.classList.add("active"); activeFilter=btn.getAttribute("data-filter"); idx=0; rebuildQueue(); }
+function applyDupr(){ duprMode=document.getElementById("duprFilter").value; idx=0; rebuildQueue(); }
+function render(){
+ var deck=document.getElementById("deck"); deck.innerHTML="";
+ var list=queue.slice(idx);
+ document.getElementById("progressText").textContent = list.length? ("Showing "+(idx+1)+" of "+queue.length+" players • "+list.length+" left in this deck") : "";
+ if(!list.length){ deck.innerHTML='<div class="empty"><h3 style="color:var(--ink)">You\'ve seen everyone in this filter 🎉</h3><p>Try a wider filter or restart the deck to review again.</p><button onclick="resetDeck()" style="border:0;background:var(--navy);color:#fff;border-radius:999px;padding:12px 18px;font-weight:800">Restart deck</button></div>'; return; }
+ // render next card underneath
+ deck.appendChild(cardEl(list[0],true));
+ renderMatches();
+}
+function cardEl(p,isCurrent){
+ var d=document.createElement("article"); d.className="card"+(isCurrent?" current":"");
+ d.innerHTML='<div class="stamp like">TEAM UP →</div><div class="stamp pass">← PASS</div>'
+ +'<div class="card-head" style="background:linear-gradient(135deg,'+p.color+',#0f2540)"><div class="head-top"><span class="level-tag">'+p.level+' • '+p.yrs+'</span><span class="dupr-badge"><small>DUPR</small>'+(p.creator?p.dupr.toFixed(2):p.dupr.toFixed(1))+'</span></div><div style="display:flex;gap:12px;align-items:center;position:relative;z-index:1"><span class="big-avatar" style="color:'+p.color+'">'+(p.photo?'<img src="'+p.photo+'" alt="'+p.n+'" style="width:100%;height:100%;border-radius:50%;object-fit:cover">':initials(p.n))+'</span><div><div style="font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;opacity:.9">'+p.loc+'</div><div style="font-size:14px;opacity:.95">'+p.court+'</div></div></div></div>'
+ +'<div class="card-body"><div class="name-row"><div><h2>'+p.n+', '+p.a+'</h2><p>'+p.g+' • '+p.eth+' • '+p.style+'</p></div><span class="verified">'+(p.creator?'★ Creator — demo copy':'✓ DUPR Verified')+'</span></div>'
+ +'<div class="grid-stats"><div class="gs"><label>Dominant hand</label><b>'+p.hand+'</b></div><div class="gs"><label>3rd shot choice</label><b>'+(p.third==="Drop"?"🫳 Drop":p.third==="Drive"?"💥 Drive":"↔ Drive or Drop")+'</b></div><div class="gs"><label>Best side</label><b style="font-size:13px">'+p.side+'</b></div></div>'
+ +'<p class="bio">'+p.bio+'</p><div class="tags">'+p.tags.map(function(t){return '<span class="tag highlight">'+t+'</span>'}).join("")+'<span class="tag">'+p.hand+'</span><span class="tag">Third: '+p.third+'</span></div>'
+ +'<div class="meta-list">📍 <b>Home court:</b> '+p.court+' &nbsp;•&nbsp; 🗓 <b>Available:</b> '+p.avail+'<br>🎯 <b>Looking for:</b> Mixed doubles partner near DUPR '+(p.dupr-0.3).toFixed(1)+'–'+(p.dupr+0.3).toFixed(1)+'</div>'
+ +'<div class="compat"><b style="white-space:nowrap">'+p.compat+'% fit</b><span class="compat-bar"><i style="width:'+p.compat+'%"></i></span><span style="font-size:12px;font-weight:700">Game fit for you</span></div></div>'
+ +(isCurrent?'<div class="swipe-actions"><button class="btn-pass" onclick="swipe(false)">✕ Pass</button><button class="btn-super" onclick="superLike()" aria-label="Super like">★</button><button class="btn-like" onclick="swipe(true)">♥ Team Up</button></div>':"");
+ if(isCurrent) addDrag(d);
+ return d;
+}
+function addDrag(el){
+ var startX=0,dx=0,drag=false;
+ el.addEventListener("pointerdown",function(e){ if(e.target.closest("button")) return; drag=true; startX=e.clientX; el.setPointerCapture(e.pointerId); });
+ el.addEventListener("pointermove",function(e){ if(!drag) return; dx=e.clientX-startX; el.style.transform="translateX("+dx+"px) rotate("+(dx/18)+"deg)"; var like=el.querySelector(".stamp.like"),pass=el.querySelector(".stamp.pass"); if(like) like.style.opacity=dx>40?1:0; if(pass) pass.style.opacity=dx<-40?1:0; });
+ el.addEventListener("pointerup",function(){ if(!drag) return; drag=false; if(dx>90) swipe(true); else if(dx<-90) swipe(false); else { el.style.transform=""; var s=el.querySelectorAll(".stamp"); s.forEach(function(x){x.style.opacity=0}); } dx=0; });
+}
+function swipe(liked){
+ var p=queue[idx]; if(!p) return;
+ history.push({idx:idx,liked:liked});
+ if(liked && p.likesYou){
+   if(!matches.some(function(m){return m.n===p.n})) matches.push({n:p.n,dupr:p.dupr,note:p.third+" • "+p.avail,color:p.color,ini:initials(p.n)});
+   document.getElementById("matchText").textContent="You and "+p.n+" both swiped right! "+p.n+" is "+p.hand.toLowerCase()+", DUPR "+p.dupr.toFixed(1)+", and loves to "+(p.third==="Drive"?"drive":p.third==="Drop"?"drop":"mix up")+" the third shot. You are a "+p.compat+"% game fit.";
+   document.getElementById("matchModal").showModal();
+ } else if(liked){ showToast("Team-up request sent to "+p.n+" — you'll match if they swipe back."); }
+ idx++; render(); updateCounts();
+}
+function superLike(){ showToast("★ Super Team-Up sent — you'll appear first in their deck."); setTimeout(function(){swipe(true)},350); }
+function undoSwipe(){ var h=history.pop(); if(!h) return; if(h.liked){ /* keep matches simple in demo */ } idx=Math.max(0,idx-1); render(); showToast("Undone — back to the previous player."); }
+function resetDeck(){ idx=0; history=[]; rebuildQueue(); showToast("Deck restarted — 25 players ready to review."); }
+function updateCounts(){ document.getElementById("matchCount").textContent=matches.length; document.getElementById("statMatches2").textContent=matches.length; document.getElementById("kpiMatches").textContent=matches.length; }
+function renderMatches(){
+ var html=matches.map(function(m){return '<div class="match-item"><span class="mini-av" style="background:'+m.color+'">'+m.ini+'</span><div><b>'+m.n+' • '+m.dupr.toFixed(1)+'</b><span>'+m.note+'</span></div><button onclick="showToast(\'Opening chat with '+m.n+' — demo chat\')">Chat</button></div>'}).join("");
+ document.getElementById("matchList").innerHTML=html||'<p class="sub">No matches yet — swipe right to start.</p>';
+ document.getElementById("matchListFull").innerHTML=html||'<p>No matches yet.</p>';
+ updateCounts();
+}
+function showToast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},2800); }
+function showView(v){
+ ["discover","matches","events","community","creator","plans","dashboard"].forEach(function(x){ var el=document.getElementById("view-"+x); if(el) el.classList.toggle("active",x===v); var tab=document.getElementById("tab-"+x); if(tab) tab.classList.toggle("active",x===v); });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+rebuildQueue();
+</script>
+<script src="/demo/assets/rw-analytics.js" data-product="jonraj" async></script>
+</body>
+</html>

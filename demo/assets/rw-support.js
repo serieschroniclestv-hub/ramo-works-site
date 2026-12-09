@@ -10,6 +10,11 @@
  *
  * Product-aware: each product key below has its own greeting and quick answers.
  * Add a product by adding a key. Nothing here sends data anywhere.
+ *
+ * Real actions (2026-12-09, Omar): every card carries tappable actions that go
+ * somewhere real — Ray Support reaches Omar on WhatsApp or the Ramo Works
+ * home page; Mo Sales reaches Omar's booking page. A "Built by Ramo Works"
+ * line sits at the bottom of each card so a forwarded demo traces back.
  */
 (function () {
   var me = document.currentScript;
@@ -17,6 +22,23 @@
   var key = (me && me.getAttribute("data-product")) || "ramoworks";
 
   var BOOK = "/demo/racal-ramoworks/";
+  var BOOK_ABS = "https://ramoworks.com/demo/racal-ramoworks/";
+  var HOME_ABS = "https://ramoworks.com/";
+  var WHATSAPP = "https://wa.me/19133431249";
+
+  /* Real destinations for the expanded cards. Same on every product. */
+  var ACTS = {
+    ray: [
+      ["Text Omar on WhatsApp", WHATSAPP],
+      ["Ramo Works home", HOME_ABS]
+    ],
+    mo: [
+      ["Want a demo?", BOOK_ABS],
+      ["Want a website like this?", BOOK_ABS],
+      ["Ramo Works — ramoworks.com", HOME_ABS]
+    ]
+  };
+  var BRAND = '<div class="rws-brand">Built by <a href="' + HOME_ABS + '">Ramo Works</a> · <a href="' + HOME_ABS + '">ramoworks.com</a></div>';
 
   var PRODUCTS = {
     ramoworks: {
@@ -59,6 +81,12 @@
     ".rws-x{margin-left:auto;flex:none;background:none;border:0;color:inherit;font-size:22px;line-height:1;cursor:pointer;width:40px;height:40px;opacity:.7}" +
     ".rws-asks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}" +
     ".rws-asks button{background:transparent;border:1.5px solid #e94e1b;color:inherit;border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;text-align:left}" +
+    ".rws-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}" +
+    ".rws-acts a{display:inline-flex;align-items:center;background:#e94e1b;color:#fff;text-decoration:none;border-radius:999px;padding:9px 15px;font-size:14.5px;font-weight:700;min-height:42px}" +
+    ".rws-acts a.alt{background:transparent;color:inherit;border:1.5px solid #e94e1b}" +
+    ".rws-brand{margin-top:14px;padding-top:10px;border-top:1px solid rgba(128,120,110,.35);font-size:12.5px;letter-spacing:.04em;opacity:.75}" +
+    ".rws-brand a{color:#e94e1b;font-weight:700;text-decoration:none}" +
+    "@media (prefers-color-scheme: dark){.rws-brand a{color:#ff6b35}}" +
     ".rws-ans{display:none;margin-top:10px;font-size:15px;line-height:1.5;background:rgba(233,78,27,.08);border-radius:12px;padding:10px 12px}" +
     ".rws-ans a{color:#e94e1b;font-weight:700}" +
     "@media (prefers-color-scheme: dark){.rws-ans a{color:#ff6b35}}";
@@ -66,11 +94,15 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function card(id, name, role, img, d) {
+    var acts = (ACTS[id] || []).map(function (a, i) {
+      return '<a href="' + a[1] + '"' + (i === 0 ? "" : ' class="alt"') + ">" + esc(a[0]) + "</a>";
+    }).join("");
     return '<div class="rws-pop" id="rws-' + id + '" role="dialog" aria-label="' + esc(name + " " + role) + '"><div class="rws-card">' +
       '<div class="rws-top"><img src="' + img + '" alt="' + esc(name) + '"><div><h3>' + esc(name) + " · " + esc(role) + "</h3><p>" + esc(d.hello) + "</p></div>" +
       '<button class="rws-x" type="button" aria-label="Close">×</button></div>' +
+      '<div class="rws-acts">' + acts + "</div>" +
       '<div class="rws-asks">' + d.asks.map(function (a, i) { return '<button type="button" data-i="' + i + '">' + esc(a[0]) + "</button>"; }).join("") + "</div>" +
-      '<div class="rws-ans" aria-live="polite"></div></div></div>';
+      '<div class="rws-ans" aria-live="polite"></div>' + BRAND + "</div></div>";
   }
 
   function mount() {

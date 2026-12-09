@@ -1,7 +1,32 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Customer demo · Ramo Works</title><link rel="stylesheet" href="portal.css"></head>
-<body><header><details id="workspace-menu"><summary aria-label="Open workspace menu">☰</summary><div class="drawer"><h2>Workspace</h2><a href="#chat">Conversation</a><nav id="tools" aria-label="Workspace tools"></nav><a href="#social">Connected social accounts</a><a href="#requests">Service requests</a><p>More integrations and usage billing are not connected in this demo.</p></div></details><span class="mark" aria-hidden="true">rw</span><span id="label"></span></header>
-<main><section id="home"><h1 id="greeting"></h1><p class="welcome">What would you like to do today?</p>
+<body><header><details id="workspace-menu"><summary aria-label="Open workspace menu">☰</summary><div class="drawer"><h2>Workspace</h2><a href="#chat">Conversation</a><nav id="tools" aria-label="Workspace tools"></nav><a href="#social">Connected social accounts</a><a href="#requests">Service requests</a><p>More integrations and usage billing are not connected in this demo.</p></div></details><span class="mark" aria-hidden="true">rw</span><span id="label"></span><button id="back" type="button" hidden>← Back to chat</button></header>
+<main>
+<details id="support-strip">
+  <summary>
+    <span class="support-faces" aria-hidden="true">
+      <img src="support-ray.webp" alt="" width="28" height="28">
+      <img src="support-mo.webp" alt="" width="28" height="28">
+    </span>
+    <span>Ray Support <span aria-hidden="true">·</span> Mo Sales</span>
+  </summary>
+  <div class="support-options">
+    <div>
+      <h2>Ray Support</h2>
+      <p>Get help with the portal, website or connected accounts.</p>
+      <a href="#support-ray">Draft a support request</a>
+    </div>
+    <div>
+      <h2>Mo Sales</h2>
+      <p>Ask about features, upgrades or services for your account.</p>
+      <a href="#support-mo">Draft a sales inquiry</a>
+    </div>
+  </div>
+</details>
+<section id="home"><h1 id="greeting"></h1><p class="welcome">What would you like to do today?</p>
 <div id="thread" role="log" aria-label="Conversation" aria-live="polite"></div>
-<form id="chat"><label for="question">Message your guide</label><div class="composer"><input id="question" autocomplete="off" maxlength="1500" placeholder="Ask anything…" required><button>Send</button></div><button type="button" id="talk">🎙 Talk</button><small id="voice" role="status"></small></form></section>
-<section id="panel" hidden><button id="back">← Back to chat</button><h1 id="heading" tabindex="-1"></h1><div id="detail"></div></section></main><script type="module" src="portal.js"></script></body></html>
+<form id="chat"><label for="question">Message your guide</label>
+<div id="pending-attachment" class="pending-attachment" hidden><div id="attachment-preview"></div><button type="button" id="remove-attachment" aria-label="Remove attachment">Remove</button></div>
+<div class="composer"><input id="attachment" type="file" accept="image/*,video/*" hidden><button type="button" id="attach" aria-label="Attach a photo or video" title="Attach a photo or video">+</button><input id="question" autocomplete="off" maxlength="1500" placeholder="Ask anything…"><button type="submit" id="send">Send</button></div>
+<button type="button" id="talk">🎙 Talk</button><small id="voice" role="status"></small></form></section>
+<section id="panel" hidden><h1 id="heading" tabindex="-1"></h1><div id="detail"></div></section></main><script type="module" src="portal.js"></script></body></html>

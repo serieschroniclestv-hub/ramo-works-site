@@ -31,6 +31,25 @@ test('sends the user question with site facts, one bounded unstored request', as
   assert.equal(calls, 1); assert.equal(r.status, 200); assert.match(r.body.reply, /gallery/);
 });
 
+test('sends an attached photo or video still only on the current user message', async () => {
+  const image = 'data:image/jpeg;base64,/9j/2Q==';
+  for (const kind of ['photo', 'video']) {
+    const messages = [{role: 'user', content: 'An earlier question'}, ...req.body.messages];
+    const result = await runChat({...req, body: {messages, attachment: {kind, image}}}, env, async (_url, options) => {
+      const {input} = JSON.parse(options.body);
+      assert.deepEqual(input[0], messages[0]);
+      assert.match(input[1].content[0].text, kind === 'video' ? /still frame/ : /photo/);
+      assert.deepEqual(input[1].content[1], {type: 'input_image', image_url: image, detail: 'low'});
+      return ok('Mock media reply')();
+    });
+    assert.equal(result.status, 200);
+  }
+  for (const image of ['https://example.com/photo.jpg', 'data:image/jpeg;base64,' + 'A'.repeat(196001)]) {
+    const body = {...req.body, attachment: {kind: 'photo', image}};
+    assert.equal((await runChat({...req, body}, env, () => assert.fail('unexpected model call'))).status, 400);
+  }
+});
+
 test('provider failure reports only status and known identifiers, with no retry', async (t) => {
   const warn = t.mock.method(console, 'warn', () => {});
   let calls = 0;

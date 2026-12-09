@@ -31,26 +31,39 @@
 body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 a{color:inherit}
 button,[role="button"]{min-height:44px;min-width:44px;cursor:pointer;font-family:inherit}
-.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30}
-.topbar-inner{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo-mark{width:44px;height:44px;background:var(--lime);border-radius:12px;display:grid;place-items:center;flex-shrink:0}
-.logo-text{line-height:1}
-.logo-text strong{font-family:"Plus Jakarta Sans",sans-serif;font-size:22px;letter-spacing:-.02em;display:block}
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(15,37,64,.18)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:6px 12px;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-height:46px}
+.logo{display:flex;align-items:center;gap:7px;text-decoration:none;min-width:0;flex-shrink:0}
+.logo-mark{width:30px;height:30px;background:var(--lime);border-radius:8px;display:grid;place-items:center;flex-shrink:0}
+.logo-text{line-height:1;white-space:nowrap}
+.logo-text strong{font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;letter-spacing:-.02em;display:block}
 .logo-text strong span{color:var(--lime)}
-.logo-text small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:700}
-.demo-badge{background:#fff;color:var(--navy);font-weight:800;font-size:12px;padding:7px 10px;border-radius:999px;white-space:nowrap}
-.top-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.logo-text small{display:none}
+.demo-badge{background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:10.5px;padding:4px 7px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+.top-actions{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;flex-shrink:0}
 .pill-btn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px}
 .pill-btn.primary{background:var(--lime);color:#0f2540;border-color:var(--lime)}
+.analytics-btn{background:var(--lime);color:#0f2540;border:0;border-radius:999px;padding:6px 10px;font-weight:800;font-size:12.5px;line-height:1;min-height:32px;min-width:0;white-space:nowrap}
+.account-btn{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.55);padding:0;overflow:hidden;background:var(--coral);flex-shrink:0;display:grid;place-items:center}
+.account-btn img{width:100%;height:100%;object-fit:cover;display:block}
 .user-chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);padding:6px 10px 6px 6px;border-radius:999px;font-size:13px;font-weight:700}
 .avatar-sm{width:32px;height:32px;border-radius:50%;background:var(--coral);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
-.navtabs{max-width:1180px;margin:0 auto;padding:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap}
-.navtabs button{border:0;border-radius:999px;padding:10px 16px;font-weight:700;background:rgba(255,255,255,.14);color:#fff}
+.navtabs{max-width:1180px;margin:0 auto;padding:0 12px 7px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.navtabs::-webkit-scrollbar{display:none}
+.navtabs button{border:0;border-radius:999px;padding:6px 11px;font-weight:700;background:rgba(255,255,255,.14);color:#fff;font-size:13px;line-height:1;white-space:nowrap;flex:0 0 auto;min-height:30px;min-width:0}
 .navtabs button.active{background:#fff;color:var(--navy)}
-.navtabs button .count{background:var(--coral);color:#fff;border-radius:999px;padding:1px 7px;font-size:12px;margin-left:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
-.hero{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin:6px 0 16px}
+.navtabs button .count{background:var(--coral);color:#fff;border-radius:999px;padding:1px 6px;font-size:11px;margin-left:4px}
+@media(min-width:760px){
+  .topbar-inner{padding:8px 16px;min-height:52px}
+  .logo-mark{width:34px;height:34px;border-radius:9px}
+  .logo-text strong{font-size:19px}
+  .logo-text small{display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:700;margin-top:2px}
+  .demo-badge{font-size:11px;padding:5px 9px}
+  .navtabs{padding:0 16px 9px}
+}
+.wrap{max-width:1180px;margin:0 auto;padding:12px 12px 40px}
+@media(min-width:760px){.wrap{padding:18px 16px 40px}}
+.hero{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:2px 0 12px}
 .hero h1{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(28px,5vw,44px);line-height:.95;letter-spacing:-.03em;margin:0;max-width:640px}
 .hero h1 em{font-style:normal;color:#5a8a00;background:linear-gradient(transparent 62%, var(--lime) 62%);padding:0 4px}
 @media(prefers-color-scheme:dark){.hero h1 em{color:var(--lime);background:none}}
@@ -59,6 +72,16 @@ button,[role="button"]{min-height:44px;min-width:44px;cursor:pointer;font-family
 .stat-mini{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:center;min-width:86px}
 .stat-mini b{font-size:20px;display:block;font-family:"Plus Jakarta Sans",sans-serif}
 .stat-mini span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+@media(max-width:640px){
+  .hero h1{font-size:27px;line-height:1}
+  .hero p{font-size:14px;margin-top:6px}
+  .hero-stats{gap:6px;width:100%}
+  .stat-mini{flex:1;padding:7px 8px;min-width:0}
+  .stat-mini b{font-size:17px}
+  .deck-panel{padding:12px}
+  .filters{gap:6px;margin-bottom:10px}
+  .filters select,.filters button{padding:8px 10px;font-size:12.5px}
+}
 .layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
 @media(max-width:860px){.layout{grid-template-columns:1fr}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -214,17 +237,16 @@ dialog::backdrop{background:rgba(10,20,35,.6)}
 <body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="logo" href="#">
+    <a class="logo" href="#" aria-label="DinkMatch home">
       <span class="logo-mark" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="11" cy="11" r="8" fill="#0f2540"/><circle cx="8" cy="8" r="1.4" fill="#c8f04a"/><circle cx="12" cy="7" r="1.4" fill="#c8f04a"/><circle cx="9" cy="12" r="1.4" fill="#c8f04a"/><circle cx="13" cy="11" r="1.4" fill="#c8f04a"/><rect x="16" y="16" width="4" height="9" rx="2" transform="rotate(-45 16 16)" fill="#0f2540"/><circle cx="22" cy="6" r="3.2" fill="#ff5c39" stroke="#fff" stroke-width="1"/></svg>
+        <svg width="19" height="19" viewBox="0 0 28 28" fill="none"><circle cx="11" cy="11" r="8" fill="#0f2540"/><circle cx="8" cy="8" r="1.4" fill="#c8f04a"/><circle cx="12" cy="7" r="1.4" fill="#c8f04a"/><circle cx="9" cy="12" r="1.4" fill="#c8f04a"/><circle cx="13" cy="11" r="1.4" fill="#c8f04a"/><rect x="16" y="16" width="4" height="9" rx="2" transform="rotate(-45 16 16)" fill="#0f2540"/><circle cx="22" cy="6" r="3.2" fill="#ff5c39" stroke="#fff" stroke-width="1"/></svg>
       </span>
-      <span class="logo-text"><strong>Dink<span>Match</span><sup style="font-size:11px;color:var(--lime)">™</sup></strong><small>Swipe. Match. Dink Together.</small></span>
+      <span class="logo-text"><strong>Dink<span>Match</span><sup style="font-size:9px;color:var(--lime)">™</sup></strong><small>Swipe. Match. Dink Together.</small></span>
     </a>
-    <span class="demo-badge">Ramo Works Customer Demo — Jon Raj</span>
+    <span class="demo-badge" title="Ramo Works Customer Demo — Jon Raj">Demo · Jon Raj</span>
     <div class="top-actions">
-      <div class="user-chip"><img src="assets/jon-raj-face.jpg" alt="Jon Raj" style="width:32px;height:32px;border-radius:50%;object-fit:cover"> Jon Raj <span style="opacity:.8;font-weight:500">• Demo Account</span></div>
-      <button class="pill-btn" onclick="document.getElementById('signinModal').showModal()">Account</button>
-      <button class="pill-btn primary" onclick="showView('dashboard')">Open Analytics</button>
+      <button class="analytics-btn" onclick="showView('dashboard')" aria-label="Open analytics">Analytics</button>
+      <button class="account-btn" onclick="document.getElementById('signinModal').showModal()" aria-label="Jon Raj — demo account" title="Jon Raj · Demo Account"><img src="assets/jon-raj-face.jpg" alt=""></button>
     </div>
   </div>
   <nav class="navtabs" aria-label="Main">

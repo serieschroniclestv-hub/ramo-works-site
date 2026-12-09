@@ -84,3 +84,18 @@ html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:Inte
   .hud-chip{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:2px 6px;border-radius:6px;background:#f4f2ee;margin-left:auto;flex:0 1 auto;min-width:0;align-self:center}
   .hud-chip img{height:17px;max-width:52px;object-fit:contain;display:block}
 }
+/* sound panel + Now Playing card (ported from demo, issue 13) */
+.sndp{position:absolute;z-index:70;top:calc(var(--fest-h) + 50px);right:10px;width:min(260px,80vw);background:rgba(8,12,24,.96);border:1px solid var(--gold-hi);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.5);touch-action:auto}
+.sndp[hidden]{display:none}
+.sndp .np small{display:block;font:800 9px Inter,sans-serif;letter-spacing:.18em;color:var(--gold-hi)}
+.sndp .np b{display:block;font:900 15px Archivo,Inter,sans-serif;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sndp .np span{font-size:11px;opacity:.75}
+.sndp label{display:grid;grid-template-columns:62px 1fr;align-items:center;font:800 12px Inter,sans-serif}
+.sndp input[type=range]{width:100%;accent-color:var(--gold-hi);height:28px}
+.sndp button{border:0;border-radius:10px;padding:9px;font:800 13px Inter,sans-serif;background:#2a3246;color:#fff;cursor:pointer}
+.npcard{position:absolute;z-index:34;left:10px;top:calc(var(--fest-h) + 60px);max-width:min(70vw,280px);background:rgba(8,12,24,.88);border:1px solid var(--gold-hi);border-radius:12px;padding:7px 12px;opacity:0;transform:translateY(-6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.npcard.on{opacity:1;transform:none}
+.npcard small{display:block;font:800 8.5px Inter,sans-serif;letter-spacing:.18em;color:var(--gold-hi)}
+.npcard b{display:block;font:900 14px Archivo,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npcard span{font-size:10.5px;opacity:.75}
+.np-link{color:var(--gold-hi);font-weight:800;text-decoration:underline;display:inline-block;padding:10px 0;min-height:24px}

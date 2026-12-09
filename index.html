@@ -53,7 +53,7 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
   /* Nav */
   header{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:14px}
   .brand{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.02em;font-size:22px;text-decoration:none;line-height:1}
   .brand span{color:var(--accent)}
   .brand small{display:block;font-family:"Public Sans",sans-serif;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:3px}
@@ -62,8 +62,18 @@
   .navlinks a:hover{background:var(--bg-2)}
   .navcta{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;padding:11px 16px;border-radius:999px;white-space:nowrap}
   @media(min-width:860px){.navlinks{display:flex}}
+  .navright{display:flex;align-items:center;gap:6px;flex:none}
+  .signin{text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+  .signin:hover{background:var(--bg-2)}
+  @media(max-width:430px){.navcta{padding:11px 12px;font-size:13px}.brand small{display:none}}
+  @media(max-width:374px){.brand{font-size:19px}.signin{padding:11px 10px;font-size:13px}.navcta{padding:11px 10px;font-size:12.5px}}
+  @media(max-width:339px){.wrap.nav{padding-left:14px;padding-right:14px}.brand{font-size:17px}.signin{padding:10px 8px;font-size:12px}.navcta{padding:10px 8px;font-size:11.5px}}
+  @media(min-width:860px){.navlinks{flex-wrap:nowrap;gap:0}.navlinks a{padding:10px 8px;font-size:13.5px;white-space:nowrap}}
+  @media(min-width:860px){.brand{flex:none}}
+  @media(min-width:860px) and (max-width:1379px){.brand small{display:none}}
+  @media(min-width:860px) and (max-width:1219px){.navlinks{display:none}}
   /* Hero */
-  .hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+  .hero{padding-top:52px;padding-bottom:36px;border-bottom:1px solid var(--line)}
   .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
   .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
   h1,h2,h3{font-family:"Archivo",sans-serif;line-height:.95;letter-spacing:-.03em;margin:0}
@@ -165,8 +175,10 @@
   <meta property="og:image" content="https://ramoworks.com/demo/racal/racal-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script src="/demo/assets/rw-analytics.js" data-product="site"></script>
+  <script src="/demo/assets/rw-support.js" data-product="ramoworks" defer></script>
 </head>
 <body>
+<div id="rw-support"></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">RAMO<span> WORKS</span><small>Washington, DC • Est. by Omar Ahmed</small></a>
@@ -177,7 +189,10 @@
       <a href="#how">How We Work</a>
       <a href="#partners">Partners &amp; Investors</a>
     </nav>
-    <a class="navcta" href="#contact">Start a Conversation →</a>
+    <div class="navright">
+      <a class="signin" href="/signin/">Sign in</a>
+      <a class="navcta" href="#contact">Start a Conversation →</a>
+    </div>
   </div>
 </header>
 

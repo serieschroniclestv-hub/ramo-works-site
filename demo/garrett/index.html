@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>TenantTraq — Landlord &amp; Tenant Portal Demo for Garrett</title>
 <meta name="description" content="TenantTraq is a landlord and tenant portal demo by Ramo Works: manage tenant information and communications, track rent payments, send late-rent notifications, and handle tenant support tickets — all in one link." />
@@ -17,472 +17,524 @@
 <meta name="twitter:card" content="summary_large_image" />
 <script src="/demo/assets/rw-analytics.js" data-product="garrett" defer></script>
 <style>
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f4f0e9; --surface-3:#efe9df;
+  --ink:#211d18; --ink-2:#4a443c; --muted:#7d766c; --line:#e7e0d4; --line-soft:#efe9de;
+  --navy:#1d3557; --navy-2:#274a75; --bronze:#b97a3c; --bronze-soft:#f7ead9;
+  --green:#177a4b; --green-soft:#e3f2e9; --red:#b3402e; --red-soft:#f9e8e4;
+  --amber:#9a6a12; --amber-soft:#fbf0d3;
+  --rail:#171b28; --rail-2:#202637; --rail-ink:#eef0f7; --rail-muted:#9aa3ba;
+  --shadow:0 10px 30px rgba(60,48,28,.07), 0 2px 8px rgba(60,48,28,.05);
+  --shadow-lg:0 18px 44px rgba(60,48,28,.10), 0 4px 14px rgba(60,48,28,.06);
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+}
+@media (prefers-color-scheme: dark){
   :root{
-    --bg:#0d1220;
-    --bg2:#111830;
-    --card:#182238;
-    --card2:#1e2a47;
-    --line:#2b3a5e;
-    --ink:#f2f5fc;
-    --muted:#b9c4dc;
-    --faint:#8fa0c2;
-    --teal:#2fd6c0;
-    --teal-ink:#06231f;
-    --amber:#ffc24d;
-    --amber-bg:#3a2c10;
-    --red:#ff6b7a;
-    --red-bg:#3d1622;
-    --green:#3ddc97;
-    --green-bg:#0f2f24;
-    --radius:20px;
+    --bg:#141210; --surface:#1e1b17; --surface-2:#26221d; --surface-3:#2d2822;
+    --ink:#f2ede6; --ink-2:#cfc8bc; --muted:#9d968a; --line:#353029; --line-soft:#2c2822;
+    --navy:#8fb0dd; --navy-2:#a9c3e8; --bronze:#dfa05e; --bronze-soft:#3a2d1d;
+    --green:#5cc48d; --green-soft:#1d3328; --red:#e88a76; --red-soft:#3a2521;
+    --amber:#e3b959; --amber-soft:#38300f;
+    --shadow:0 10px 30px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.3);
+    --shadow-lg:0 18px 44px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.35);
   }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 340px,var(--bg) 900px);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:18px;
-    line-height:1.55;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  }
-  button,[role="button"],select,summary,input,textarea{font:inherit;}
-  button,select,summary,input:not([type="checkbox"]){min-height:48px;}
-  textarea{min-height:96px;}
-  a{color:var(--teal);}
-  :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:8px;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,summary,input,textarea,a.btn{min-height:2.5rem}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:2px;border-radius:6px}
+svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-  .labelbar{
-    background:#05080f;color:#fff;
-    padding:12px 16px;
-    display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;
-    border-bottom:1px solid var(--line);
-  }
-  .labelbar strong{font-size:16px;letter-spacing:.02em;}
-  .labelbar .locked{color:var(--teal);font-weight:700;font-size:16px;}
+/* ---------- demo label bar ---------- */
+.labelbar{background:var(--bronze);color:#fff;text-align:center;padding:8px 14px;font-size:13.5px;font-weight:700;letter-spacing:.02em}
 
-  .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px;}
+/* ---------- support strip ---------- */
+.strip{position:sticky;top:0;z-index:60;background:var(--rail);color:var(--rail-ink);border-bottom:1px solid rgba(255,255,255,.08)}
+.strip-bar{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:8px 16px;font-size:14px;font-weight:600;min-height:2.5rem}
+.strip-bar .faces{display:flex}
+.face{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--rail);flex:none}
+.face.ray{background:#274a75;color:#fff}
+.face.mo{background:#b97a3c;color:#fff}
+.face+.face{margin-left:-8px}
+.strip-bar .chev{margin-left:auto;color:var(--rail-muted);transition:transform .2s}
+.strip.open .strip-bar .chev{transform:rotate(180deg)}
+.strip-body{display:none;padding:4px 16px 14px;gap:12px;flex-wrap:wrap}
+.strip.open .strip-body{display:flex}
+.strip-card{flex:1 1 260px;display:flex;gap:12px;align-items:flex-start;background:var(--rail-2);border-radius:var(--r-md);padding:12px 14px}
+.strip-card .face{width:44px;height:44px;font-size:17px;border:0}
+.strip-card b{display:block;font-size:15px}
+.strip-card p{margin:2px 0 0;font-size:13.5px;color:var(--rail-muted)}
+.strip-card .who{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze)}
 
-  /* Support strip */
-  .support{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--card);}
-  .support summary{
-    cursor:pointer;list-style:none;padding:12px 18px;font-weight:700;font-size:16px;
-    display:flex;align-items:center;justify-content:space-between;min-height:48px;
-  }
-  .support summary::-webkit-details-marker{display:none;}
-  .support summary .chev{color:var(--faint);font-size:14px;}
-  .support-body{padding:4px 18px 18px;display:grid;gap:12px;}
-  .support-row{display:flex;gap:14px;align-items:flex-start;background:var(--card2);border-radius:14px;padding:14px 16px;}
-  .avatar{
-    flex:0 0 auto;width:46px;height:46px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#081018;
-  }
-  .avatar.ray{background:var(--teal);}
-  .avatar.mo{background:var(--amber);}
-  .support-row h3{margin:0 0 2px;font-size:17px;}
-  .support-row p{margin:0;color:var(--muted);font-size:16px;}
-  .support-note{margin-top:10px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:16px;color:var(--muted);display:none;}
-  .support-note.show{display:block;}
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);display:flex;flex-direction:column;position:sticky;top:41px;height:calc(100vh - 41px);padding:20px 16px 16px;z-index:30}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f3e3c8,#d9a55e);color:#3a2a12;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:19px;flex:none}
+.brand b{display:block;font-size:15.5px;line-height:1.25}
+.brand span{font-size:12px;color:var(--rail-muted)}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--rail-muted);padding:11px 12px;border-radius:12px;font-size:15px;font-weight:500;margin-bottom:2px}
+.nav-item:hover{background:var(--rail-2);color:var(--rail-ink)}
+.nav-item.on{background:var(--rail-2);color:#fff;box-shadow:inset 3px 0 0 var(--bronze)}
+.nav-item .cnt{margin-left:auto;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.rail-foot{margin-top:auto;padding:12px 8px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--rail-muted)}
+.rail-foot b{color:var(--rail-ink)}
 
-  /* Hero */
-  .hero{padding:30px 0 8px;}
-  .hero h1{font-size:44px;line-height:1.08;margin:0 0 10px;letter-spacing:-.01em;}
-  .hero h1 .traq{color:var(--teal);}
-  .hero p.lede{font-size:20px;color:var(--muted);margin:0 0 16px;max-width:640px;}
-  .badges{display:flex;flex-wrap:wrap;gap:8px;}
-  .badge{
-    display:inline-block;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.04em;
-    border:1px solid var(--line);color:var(--muted);background:var(--card);
-  }
-  .badge.sample{border-color:var(--amber);color:var(--amber);background:var(--amber-bg);}
-  .sample-note{
-    margin-top:16px;background:var(--amber-bg);border:1px solid var(--amber);color:#ffe1a1;
-    border-radius:14px;padding:12px 16px;font-size:16px;
-  }
+main{padding:26px 28px 120px;max-width:1080px;width:100%;margin:0 auto}
+.view{display:none}
+.view.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.greet{font-size:32px;margin-bottom:4px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15.5px}
+.section-head{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;flex-wrap:wrap}
+.section-head h2{font-size:22px}
+.section-head .hint{color:var(--muted);font-size:13.5px}
 
-  /* View switcher */
-  .switcher{
-    position:sticky;top:0;z-index:20;
-    display:flex;gap:8px;flex-wrap:wrap;
-    background:rgba(13,18,32,.96);padding:14px 0 10px;margin-top:18px;
-  }
-  .switcher button{
-    flex:1 1 150px;border-radius:999px;border:1px solid var(--line);
-    background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;padding:12px 14px;
-  }
-  .switcher button[aria-pressed="true"]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal);}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat .big{font-family:Georgia,serif;font-size:34px;font-weight:700;line-height:1.05}
+.stat .lbl{color:var(--muted);font-size:13.5px;font-weight:600}
+.stat .delta{font-size:13px;margin-top:4px}
+.up{color:var(--green)} .down{color:var(--red)}
 
-  section.block{margin-top:34px;}
-  section.block > h2{font-size:27px;margin:0 0 6px;}
-  section.block > p.sub{color:var(--muted);margin:0 0 16px;font-size:17px;}
-  h3.group{font-size:20px;margin:24px 0 12px;}
+.sample{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:1px 6px;vertical-align:2px;margin-left:6px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.tag.green{color:var(--green);background:var(--green-soft)}
+.tag.red{color:var(--red);background:var(--red-soft)}
+.tag.amber{color:var(--amber);background:var(--amber-soft)}
+.tag.navy{color:var(--navy);background:var(--surface-3)}
 
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px;box-shadow:0 10px 26px rgba(0,0,0,.28);
-  }
-  .grid{display:grid;gap:16px;}
-  @media(min-width:720px){
-    .grid.two{grid-template-columns:1fr 1fr;}
-    .grid.three{grid-template-columns:1fr 1fr 1fr;}
-  }
+.row-item{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.row-item:last-child{border-bottom:0;padding-bottom:2px}
+.row-item:first-child{padding-top:2px}
+.row-ic{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;color:var(--navy);flex:none}
+.row-item b{font-size:15.5px}
+.row-item p{margin:1px 0 0;color:var(--muted);font-size:13.5px}
+.row-item .amt{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap}
+.row-item .amt small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
 
-  .stat .num{font-size:34px;font-weight:800;line-height:1.1;}
-  .stat .lbl{color:var(--muted);font-size:16px;}
-  .stat.green .num{color:var(--green);}
-  .stat.amber .num{color:var(--amber);}
-  .stat.red .num{color:var(--red);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;font-weight:600;font-size:14.5px;text-decoration:none}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.soft{background:var(--surface-2)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.red-o{background:var(--surface);border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 
-  .prop h3{margin:0 0 4px;font-size:20px;}
-  .prop p{margin:0;color:var(--muted);font-size:16px;}
-  .prop .units{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
-  .chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:15px;color:var(--muted);}
+.status-pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.status-pill.wait{color:var(--amber);background:var(--amber-soft)}
+.status-pill.ok{color:var(--green);background:var(--green-soft)}
+.status-pill.no{color:var(--red);background:var(--red-soft)}
+.status-pill.auto{color:var(--navy);background:var(--surface-3)}
 
-  .tenant-card h3{margin:0;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .initials{
-    width:42px;height:42px;border-radius:50%;background:var(--card2);border:1px solid var(--line);
-    display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--teal);flex:0 0 auto;
-  }
-  .tenant-card dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px;}
-  .tenant-card dt{color:var(--faint);}
-  .tenant-card dd{margin:0;}
-  .tenant-card .contact{margin-top:12px;font-size:16px;color:var(--muted);overflow-wrap:anywhere;}
+.briefing{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;border:0}
+.briefing h3{color:#fff;font-size:20px;margin-bottom:6px}
+.briefing p{color:#dbe5f3;margin:0;font-size:15px}
+.briefing .sample{background:rgba(255,255,255,.16);color:#ffd9a0}
 
-  .pill{
-    display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:.03em;white-space:nowrap;
-  }
-  .pill.paid{background:var(--green-bg);color:var(--green);border:1px solid var(--green);}
-  .pill.pending{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber);}
-  .pill.late{background:var(--red-bg);color:var(--red);border:1px solid var(--red);}
-  .pill.new{background:#173a5e;color:#7cc4ff;border:1px solid #7cc4ff;}
-  .pill.progress{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber);}
-  .pill.done{background:var(--green-bg);color:var(--green);border:1px solid var(--green);}
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th{text-align:left;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding:8px 8px;border-bottom:1px solid var(--line)}
+table.tbl td{padding:10px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto}
 
-  .rentrow{
-    display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;
-    padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);
-  }
-  .rentrow + .rentrow{margin-top:10px;}
-  .rentrow .who{font-weight:700;}
-  .rentrow .meta{color:var(--muted);font-size:16px;}
-  .rentrow .amt{font-weight:800;font-size:20px;}
-  .rentrow.late{border-color:var(--red);background:var(--red-bg);}
-  .rentrow.late .amt{color:var(--red);}
+.bar-row{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.bar-track{height:12px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--bronze)}
+.bar-fill.navy{background:var(--navy)} .bar-fill.green{background:var(--green)} .bar-fill.red{background:var(--red)}
+.bar-row .v{text-align:right;font-weight:600}
 
-  .late-card{border-color:var(--red);background:linear-gradient(180deg,var(--red-bg),var(--card));}
-  .late-card h3{margin:0 0 4px;color:#ffb3bc;font-size:20px;}
-  .late-card p{margin:0 0 6px;color:var(--muted);font-size:16px;}
-  .late-card .big{color:var(--red);font-weight:800;font-size:22px;}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);min-height:2.25rem}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 
-  label.field{display:block;margin-bottom:14px;}
-  label.field span{display:block;font-weight:700;margin-bottom:6px;font-size:16px;}
-  input[type="text"],input[type="email"],input[type="password"],select,textarea{
-    width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);
-    border-radius:12px;padding:12px 14px;
-  }
-  textarea{resize:vertical;}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    background:var(--teal);color:var(--teal-ink);border:none;border-radius:999px;
-    font-weight:800;padding:13px 24px;cursor:pointer;min-height:50px;font-size:17px;
-  }
-  .btn.secondary{background:var(--card2);color:var(--ink);border:1px solid var(--line);}
-  .btn.danger{background:var(--red);color:#2b060c;}
-  .btn.small{padding:9px 18px;min-height:44px;font-size:16px;}
-  .btn:disabled{opacity:.45;cursor:default;}
-  .confirm{
-    display:none;margin-top:14px;border-radius:12px;padding:12px 16px;font-size:16px;
-    background:var(--green-bg);border:1px solid var(--green);color:#b9f5dc;
-  }
-  .confirm.show{display:block;}
-  .inline-msg{
-    display:none;margin-top:12px;border-radius:12px;padding:12px 16px;font-size:16px;
-    background:var(--amber-bg);border:1px solid var(--amber);color:#ffe1a1;
-  }
-  .inline-msg.show{display:block;}
-  .fineprint{color:var(--faint);font-size:15px;margin-top:12px;}
+.guide{background:var(--bronze-soft);border:1px dashed var(--bronze);border-radius:var(--r-md);padding:14px 18px;font-size:14px;margin-bottom:20px}
+.guide b{color:var(--bronze)}
+.foot-note{color:var(--muted);font-size:13px;margin-top:26px}
 
-  .ticket{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;}
-  .ticket + .ticket{margin-top:12px;}
-  .ticket h3{margin:0 0 4px;font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
-  .ticket p{margin:0 0 8px;color:var(--muted);font-size:16px;}
-  .ticket .replies{margin:10px 0;display:grid;gap:8px;}
-  .reply-bubble{background:var(--card2);border-radius:12px;padding:10px 14px;font-size:16px;}
-  .reply-bubble .from{font-weight:700;color:var(--teal);font-size:14px;letter-spacing:.03em;}
-  .ticket .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-  .reply-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
-  .reply-form input{flex:1 1 200px;}
+/* ---------- forms ---------- */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;font-size:15px;background:var(--surface);color:var(--ink)}
+.field textarea{resize:vertical;min-height:74px}
+.form-msg{display:none;background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;margin-top:10px}
+.form-msg.show{display:block}
 
-  .photo-slot{
-    border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--faint);font-size:16px;background:var(--bg);
-  }
+/* ---------- messages ---------- */
+.msg{max-width:82%;border-radius:16px;padding:10px 14px;margin-bottom:9px;font-size:14.5px}
+.msg p{margin:0}
+.msg small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}
+.msg.them{background:var(--surface-2);border:1px solid var(--line-soft)}
+.msg.me{background:var(--navy);color:#fff;margin-left:auto}
+.msg.me small{color:#c9d6ea}
+.notice-item{background:var(--amber-soft);border-radius:14px;padding:11px 14px;margin-bottom:9px;font-size:14.5px}
+.notice-item.red{background:var(--red-soft)}
+.notice-item b{display:block;font-size:14px}
+.notice-item small{color:var(--muted);font-size:12px}
+.late-banner{background:var(--red-soft);border:1.5px solid var(--red);color:var(--red);border-radius:var(--r-md);padding:14px 18px;font-weight:600;margin-bottom:16px}
+.ticket-reply{background:var(--surface-2);border-radius:12px;padding:9px 13px;font-size:14px;margin-top:8px}
+.ticket-reply b{color:var(--navy)}
 
-  .thread{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;}
-  .thread + .thread{margin-top:12px;}
-  .thread h3{margin:0 0 10px;font-size:19px;}
-  .msg{max-width:88%;border-radius:16px;padding:10px 14px;margin-bottom:8px;font-size:16px;}
-  .msg.landlord{background:var(--card2);margin-left:auto;border-bottom-right-radius:4px;}
-  .msg.tenant{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px;}
-  .msg .when{display:block;color:var(--faint);font-size:13px;margin-top:4px;}
-  .msg-form{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
-  .msg-form input{flex:1 1 200px;}
+/* ---------- AI assistant bar ---------- */
+.ai-bar{position:fixed;left:264px;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.ai-inner{max-width:1080px;margin:0 auto}
+.ai-reply{display:none;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14.5px;margin-bottom:10px}
+.ai-reply.show{display:block}
+.ai-reply b{color:var(--navy)}
+.ai-form{display:flex;gap:10px}
+.ai-form input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font:inherit;font-size:15.5px;background:var(--surface);color:var(--ink);min-width:0}
+.ai-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
+.ai-chips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--ink-2);min-height:2.1rem}
 
-  .notice{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);}
-  .notice + .notice{margin-top:10px;}
-  .notice.late{border-color:var(--red);background:var(--red-bg);}
-  .notice h4{margin:0 0 4px;font-size:17px;}
-  .notice p{margin:0;color:var(--muted);font-size:16px;}
-  .notice .when{color:var(--faint);font-size:14px;}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:110px;z-index:80;background:var(--rail);color:#fff;padding:12px 20px;border-radius:12px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
-  .histrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;flex-wrap:wrap;}
-  .histrow:last-child{border-bottom:none;}
+.report{background:var(--surface-2);border-radius:var(--r-md);padding:16px 18px;font-size:14.5px;margin-top:14px;display:none}
+.report.show{display:block}
+.report h3{font-size:18px;margin-bottom:8px}
+.report table{width:100%;border-collapse:collapse}
+.report td{padding:5px 0;border-bottom:1px solid var(--line-soft)}
+.report td:last-child{text-align:right;font-weight:700}
+.report tr:last-child td{border-bottom:0}
 
-  .signin-card{max-width:520px;}
-  .backend-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-  .report-box{display:none;margin-top:16px;}
-  .report-box.show{display:block;}
-  .report-box table{width:100%;border-collapse:collapse;font-size:16px;}
-  .report-box td{padding:9px 4px;border-bottom:1px solid var(--line);}
-  .report-box td:last-child{text-align:right;font-weight:700;}
-  .hidden{display:none !important;}
-  footer{margin-top:48px;color:var(--faint);font-size:15px;border-top:1px solid var(--line);padding-top:18px;}
-  @media(max-width:520px){
-    .hero h1{font-size:36px;}
-    body{font-size:17px;}
-  }
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:41px;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px;gap:4px}
+  .brand{border:0;margin:0;padding:2px 8px 2px 2px}
+  .brand span{display:none}
+  .nav-item{width:auto;white-space:nowrap;padding:9px 11px}
+  .nav-item.on{box-shadow:inset 0 -3px 0 var(--bronze)}
+  .rail-foot{display:none}
+  main{padding:20px 16px 150px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .ai-bar{left:0}
+  .greet{font-size:27px}
+  .bar-row{grid-template-columns:110px 1fr 64px}
+  .row-item .amt{white-space:normal}
+}
 </style>
 </head>
 <body>
 
-<div class="labelbar">
-  <strong>Ramo Works Customer Demo — Garrett</strong>
-  <span class="locked">No app. Just a link.</span>
+<div class="labelbar">Ramo Works Customer Demo — Garrett · No app. Just a link.</div>
+
+<!-- ===== Ray Support / Mo Sales strip (on every Ramo Works build) ===== -->
+<div class="strip" id="supportStrip">
+  <button class="strip-bar" id="stripToggle" aria-expanded="false" aria-controls="stripBody">
+    <span class="faces"><span class="face ray">R</span><span class="face mo">M</span></span>
+    Support
+    <svg class="ic chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="strip-body" id="stripBody">
+    <div class="strip-card">
+      <span class="face ray">R</span>
+      <div><span class="who">Ray Support</span><b>Ray — help when you're having trouble</b>
+      <p>Stuck on anything in your portal? Ray knows this portal and your properties, and can walk you through it — tickets, rent tracking, messages.</p></div>
+    </div>
+    <div class="strip-card">
+      <span class="face mo">M</span>
+      <div><span class="who">Mo Sales</span><b>Mo — features &amp; upgrades for your account</b>
+      <p>Want TenantTraq set up for your own properties, with your tenants and your branding? Mo handles upgrades and new accounts.</p></div>
+    </div>
+  </div>
 </div>
 
-<div class="wrap">
-
-  <details class="support" id="supportStrip">
-    <summary><span>Support &amp; upgrades</span><span class="chev">Tap to open</span></summary>
-    <div class="support-body">
-      <div class="support-row">
-        <div class="avatar ray" aria-hidden="true">R</div>
-        <div>
-          <h3>Ray Support</h3>
-          <p>Stuck on something in this portal? Ray helps with how it works — tickets, rent tracking, messages.</p>
-          <p style="margin-top:10px;"><button class="btn secondary small" type="button" data-support="ray">Ask Ray</button></p>
-          <div class="support-note" id="note-ray">Ray Support: in the live version, this opens a chat with Ray right inside your link. In this demo, try the ticket queue and message threads below — that is where tenant help lands.</div>
-        </div>
-      </div>
-      <div class="support-row">
-        <div class="avatar mo" aria-hidden="true">M</div>
-        <div>
-          <h3>Mo Sales</h3>
-          <p>Want TenantTraq set up for your own properties, with your tenants and your branding? Mo handles upgrades and new accounts.</p>
-          <p style="margin-top:10px;"><button class="btn secondary small" type="button" data-support="mo">Talk to Mo</button></p>
-          <div class="support-note" id="note-mo">Mo Sales: in the live version, this starts your own TenantTraq setup — your properties, your tenants, your link. This demo runs on sample data so you can see every screen first.</div>
-        </div>
-      </div>
+<div class="shell">
+  <!-- ===== Rail ===== -->
+  <nav class="rail" aria-label="Portal sections">
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <div><b>Garrett's Portal</b><span>TenantTraq — Landlord &amp; Tenant</span></div>
     </div>
-  </details>
-
-  <header class="hero">
-    <h1>Tenant<span class="traq">Traq</span></h1>
-    <p class="lede">Every tenant, ticket, and rent payment in one link. Garrett — this is your landlord portal: tenant information, communications, support tickets, and rent tracking with late-rent notifications.</p>
-    <div class="badges">
-      <span class="badge sample">SAMPLE / EXAMPLE DATA</span>
-      <span class="badge">Part of the Traq family</span>
-      <span class="badge">Built by Ramo Works</span>
-    </div>
-    <p class="sample-note"><strong>Please note:</strong> every tenant name, unit, amount, ticket, and message on this page is invented SAMPLE / EXAMPLE data for the demo. Nothing here is a real person or a real property.</p>
-  </header>
-
-  <nav class="switcher" aria-label="Choose a view">
-    <button type="button" data-view="landlord" aria-pressed="true">Landlord Dashboard</button>
-    <button type="button" data-view="tenant" aria-pressed="false">Tenant View</button>
-    <button type="button" data-view="owner" aria-pressed="false">Owner Sign-In &amp; Backend</button>
+    <button class="nav-item on" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+    <button class="nav-item" data-view="properties"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h.01M14 11h.01M14 15h.01"/></svg>Properties — TenantTraq<span class="cnt" id="railLateCount">2</span></button>
+    <button class="nav-item" data-view="rent"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m3-9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3.2 1-3.2 2.4 0 3.4 6.4 1.9 6.4 5 0 1.4-1.4 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6"/></svg>Rent &amp; Payments</button>
+    <button class="nav-item" data-view="tickets"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8Z"/></svg>Tickets &amp; Messages<span class="cnt" id="railTicketCount">1</span></button>
+    <button class="nav-item" data-view="tenant"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Tenant View</button>
+    <button class="nav-item" data-view="backend"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Owner Backend</button>
+    <div class="rail-foot">Built by <b>Ramo Works</b><br>Customer demo — sample data only</div>
   </nav>
 
-  <!-- ============ LANDLORD VIEW ============ -->
-  <div id="view-landlord">
+  <main>
+  <!-- ===== HOME / DAILY ACTION CENTER ===== -->
+  <section class="view on" id="view-home">
+    <h1 class="greet">Good afternoon, Garrett.</h1>
+    <p class="sub">Wednesday, December 9 · Here's what needs you today, across your properties.</p>
 
-    <section class="block" aria-labelledby="h-dash">
-      <h2 id="h-dash">Landlord dashboard — December 2026</h2>
-      <p class="sub">Your properties, your tenants, and where the rent stands this month. <strong>SAMPLE data.</strong></p>
-      <div class="grid three" id="statRow"></div>
+    <div class="guide"><b>Demo guide —</b> This is a Ramo Works customer demo with <b>sample data only</b>. Working in this demo: switching sections in the rail, sending a late-rent notice (it lands in the tenant's view), replying to tickets and moving their status, posting announcements, paying rent from the Tenant View, the owner sign-in, and the Run report in the Owner Backend — every number updates live. Placeholder: real text and email delivery — that is the backend step that connects when TenantTraq goes live for your properties.</div>
 
-      <h3 class="group">Properties &amp; units <span class="badge sample">SAMPLE</span></h3>
-      <div class="grid two" id="propList"></div>
+    <div class="card briefing">
+      <h3>Your daily briefing <span class="sample">Sample</span></h3>
+      <p id="briefingText">Two December rents are late — Priya Nair (Unit 2A, Maple Court) and Sofia Ramirez (Unit A, Oak Ridge Duplexes) are each 8 days past due, $3,175 between them. One new support ticket is waiting: a loud bathroom exhaust fan in Unit 1A. Two more rents show as pending. Occupancy is full — all 6 units are rented.</p>
+    </div>
 
-      <h3 class="group">Rent roll — who paid, who is pending, who is late <span class="badge sample">SAMPLE</span></h3>
-      <div id="rentRoll"></div>
+    <div class="grid-4" style="margin-top:16px">
+      <div class="card stat"><div class="lbl">Rent collected · Dec <span class="sample">Sample</span></div><div class="big" id="statCollected">$2,945</div><div class="delta" id="statCollectedPct">32% of $9,100 expected</div></div>
+      <div class="card stat"><div class="lbl">Late balances <span class="sample">Sample</span></div><div class="big" id="statLate">2</div><div class="delta down" id="statLateAmt">$3,175 past due</div></div>
+      <div class="card stat"><div class="lbl">Open tickets <span class="sample">Sample</span></div><div class="big" id="statTickets">2</div><div class="delta" id="statTicketsDelta">1 new · 1 in progress</div></div>
+      <div class="card stat"><div class="lbl">Occupancy <span class="sample">Sample</span></div><div class="big">6 of 6</div><div class="delta up">All units rented</div></div>
+    </div>
 
-      <h3 class="group">Late rent — needs attention</h3>
-      <div class="grid two" id="lateList"></div>
-    </section>
+    <div class="section-head"><h2>Today's priorities</h2><span class="hint">In the order the system thinks they matter</span></div>
+    <div class="card" id="priorityList"></div>
 
-    <section class="block" aria-labelledby="h-roster">
-      <h2 id="h-roster">Tenant roster</h2>
-      <p class="sub">Tenant information cards — unit, lease, rent, and contact details. <strong>SAMPLE data.</strong></p>
-      <div class="grid two" id="roster"></div>
-    </section>
-
-    <section class="block" aria-labelledby="h-late">
-      <h2 id="h-late">Send a notification</h2>
-      <p class="sub">Compose a late-rent notice (or any notice), pick the tenant, and send it. It lands in that tenant's view instantly.</p>
-      <div class="card">
-        <label class="field"><span>Send to</span>
-          <select id="noticeTenant"></select>
-        </label>
-        <label class="field"><span>Notice type</span>
-          <select id="noticeType">
-            <option value="late">Late rent notice</option>
-            <option value="reminder">Rent reminder</option>
-            <option value="general">General notice</option>
-          </select>
-        </label>
-        <label class="field"><span>Message</span>
-          <textarea id="noticeText">Hi — our records show your December rent is past due. Please send payment as soon as you can, or reply here if you need to talk through timing. Thank you.</textarea>
-        </label>
-        <button class="btn" type="button" id="sendNoticeBtn">Send notice</button>
-        <div class="confirm" id="noticeConfirm" role="status"></div>
-        <p class="fineprint">Demo note: in this demo, sending happens in-page only — the notice appears in the tenant's view on this page. Real text and email delivery is the backend step that connects when TenantTraq goes live for your properties.</p>
-      </div>
-    </section>
-
-    <section class="block" aria-labelledby="h-tickets-l">
-      <h2 id="h-tickets-l">Ticket queue</h2>
-      <p class="sub">Tenant support tickets. Reply to a tenant and move each ticket from New to In progress to Done. <strong>SAMPLE data.</strong></p>
-      <div id="ticketQueue"></div>
-    </section>
-
-    <section class="block" aria-labelledby="h-comms">
-      <h2 id="h-comms">Communications</h2>
-      <p class="sub">A message thread with each tenant, plus announcements that go to everyone. <strong>SAMPLE data.</strong></p>
-      <div class="card" style="margin-bottom:16px;">
-        <h3 style="margin:0 0 10px;font-size:20px;">Announcement to all tenants</h3>
-        <label class="field"><span>Announcement</span>
-          <textarea id="announceText" style="min-height:72px;">Heads up: water will be shut off Tuesday 10 AM–12 PM for scheduled pipe work at Maple Court. Sorry for the inconvenience — we will post here when it is back on.</textarea>
-        </label>
-        <button class="btn" type="button" id="sendAnnounceBtn">Post announcement</button>
-        <div class="confirm" id="announceConfirm" role="status"></div>
-      </div>
-      <div id="threadList"></div>
-    </section>
-  </div>
-
-  <!-- ============ TENANT VIEW ============ -->
-  <div id="view-tenant" class="hidden">
-    <section class="block" aria-labelledby="h-tenant">
-      <h2 id="h-tenant">Tenant view</h2>
-      <p class="sub">This is exactly what a tenant sees in their link. Pick a sample tenant to preview their screen.</p>
-      <label class="field" style="max-width:420px;"><span>Viewing as (SAMPLE tenant)</span>
-        <select id="tenantPicker"></select>
-      </label>
-      <div id="tenantHome"></div>
-    </section>
-
-    <section class="block" aria-labelledby="h-ticket-form">
-      <h2 id="h-ticket-form">Submit a support ticket</h2>
-      <p class="sub">Tenants send maintenance and support requests from their link. New tickets land in the landlord's queue above.</p>
-      <div class="card">
-        <label class="field"><span>What is the issue?</span>
-          <input type="text" id="tkIssue" value="Kitchen faucet is dripping" />
-        </label>
-        <label class="field"><span>Unit</span>
-          <input type="text" id="tkUnit" value="" />
-        </label>
-        <label class="field"><span>Urgency</span>
-          <select id="tkUrgency">
-            <option>Low — whenever is fine</option>
-            <option selected>Normal — this week</option>
-            <option>Urgent — today if possible</option>
-            <option>Emergency — water, heat, or safety</option>
-          </select>
-        </label>
-        <label class="field"><span>Details</span>
-          <textarea id="tkDesc">The kitchen faucet drips all night and the cabinet under the sink is getting damp.</textarea>
-        </label>
-        <div class="field" style="margin-bottom:14px;">
-          <span style="display:block;font-weight:700;margin-bottom:6px;font-size:16px;">Photo</span>
-          <div class="photo-slot">Photo placeholder — in the live version, tenants attach a photo of the issue here.</div>
+    <div class="grid-2">
+      <div>
+        <div class="section-head"><h2>Properties at a glance</h2></div>
+        <div class="card">
+          <div class="row-item"><div><b>December rent roll</b><p id="glanceRollText">2 of 6 tenants paid · $2,945 collected of $9,100</p></div><div class="amt" id="glanceRollAmt">$2,945<small>of $9,100 · SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Occupancy</b><p>6 of 6 units occupied across 2 properties</p></div><div class="amt">100%<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Leases ending soon</b><p>Priya Nair — Jan 14, 2027 · Sofia Ramirez — Jan 31, 2027</p></div><div class="amt">2<small>SAMPLE</small></div></div>
+          <div class="btn-row"><button class="btn soft" data-goto="properties">Open TenantTraq</button></div>
         </div>
-        <button class="btn" type="button" id="submitTicketBtn">Submit ticket</button>
-        <div class="confirm" id="ticketConfirm" role="status"></div>
       </div>
-      <h3 class="group">My tickets</h3>
-      <div id="myTickets"></div>
-    </section>
-
-    <section class="block" aria-labelledby="h-tenant-inbox">
-      <h2 id="h-tenant-inbox">My messages &amp; notifications</h2>
-      <p class="sub">Notices, announcements, and the message thread with the landlord.</p>
-      <div id="tenantInbox"></div>
-    </section>
-  </div>
-
-  <!-- ============ OWNER / BACKEND VIEW ============ -->
-  <div id="view-owner" class="hidden">
-    <section class="block" aria-labelledby="h-owner">
-      <h2 id="h-owner">Owner sign-in</h2>
-      <p class="sub">Garrett's private backend — dashboard, ticket queue, and rent analytics behind one sign-in.</p>
-
-      <div class="card signin-card" id="signinCard">
-        <label class="field"><span>Email</span>
-          <input type="email" id="ownerEmail" value="garrett@demo.ramoworks.com" autocomplete="email" />
-        </label>
-        <label class="field"><span>Password</span>
-          <input type="password" id="ownerPass" value="demo-garrett-2026" autocomplete="current-password" />
-        </label>
-        <button class="btn" type="button" id="signinBtn">Sign in to backend</button>
-        <div class="inline-msg" id="signinMsg" role="alert">Type any email and password — this demo accepts anything.</div>
-        <p class="fineprint">Demo credentials are prefilled — one tap signs you in. This demo accepts any email and password.</p>
-      </div>
-
-      <div id="backend" class="hidden">
-        <div class="card" style="margin-bottom:16px;">
-          <div class="backend-head">
-            <div>
-              <h3 style="margin:0;font-size:22px;">Backend portal — Garrett (Owner)</h3>
-              <p style="margin:2px 0 0;color:var(--muted);font-size:16px;">Signed in as garrett@demo.ramoworks.com · SAMPLE data</p>
-            </div>
-            <button class="btn secondary small" type="button" id="signoutBtn">Sign out</button>
-          </div>
+      <div>
+        <div class="section-head"><h2>Tickets at a glance</h2></div>
+        <div class="card">
+          <div class="row-item"><div><b>New</b><p>Waiting for a first reply</p></div><div class="amt" id="glanceNew">1<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>In progress</b><p>Tech booked or work under way</p></div><div class="amt" id="glanceProg">1<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Done</b><p>Closed tickets</p></div><div class="amt" id="glanceDone">1<small>SAMPLE</small></div></div>
+          <div class="btn-row"><button class="btn soft" data-goto="tickets">Open ticket queue</button></div>
         </div>
-
-        <div class="grid three" id="backendStats"></div>
-
-        <h3 class="group">Backend — rent roll</h3>
-        <div id="backendRent"></div>
-
-        <h3 class="group">Backend — ticket queue</h3>
-        <div id="backendTickets"></div>
-
-        <section class="block" aria-labelledby="h-analytics" style="margin-top:34px;">
-          <h2 id="h-analytics">Rent analytics</h2>
-          <p class="sub">Run a report on this month's rent roll and open tickets. The report is generated in-page from the SAMPLE data above.</p>
-          <div class="card">
-            <button class="btn" type="button" id="runReportBtn">Run report</button>
-            <div class="report-box" id="reportBox">
-              <h3 style="margin:0 0 8px;font-size:20px;">December 2026 — Rent &amp; Tickets Report <span class="badge sample">SAMPLE</span></h3>
-              <div id="reportBody"></div>
-              <p class="fineprint">Generated in-page from the demo data on this page. If you paid rent or closed tickets in the tenant or landlord views, run the report again to see the numbers move.</p>
-            </div>
-          </div>
-        </section>
       </div>
-    </section>
-  </div>
+    </div>
 
-  <footer>
-    TenantTraq — a Ramo Works customer demo built for Garrett. No app. Just a link.<br />
-    All tenant names, units, amounts, tickets, and messages shown are SAMPLE / EXAMPLE data invented for this demo.
-  </footer>
+    <div class="section-head"><h2>Quick add</h2><span class="hint">Jump straight to the work</span></div>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn navy" data-goto="rent">Send a late notice</button>
+      <button class="btn navy" data-goto="tickets">Post announcement</button>
+      <button class="btn soft" data-goto="tenant">Preview a tenant's view</button>
+      <button class="btn soft" data-goto="backend">Run the month report</button>
+    </div>
+    <p class="foot-note">Please note: every tenant name, unit, amount, ticket, and message in this demo is invented SAMPLE / EXAMPLE data. Nothing here is a real person or a real property. Demo analytics are anonymous — page views and taps only, no identity.</p>
+  </section>
+
+  <!-- ===== PROPERTIES — TENANTTRAQ ===== -->
+  <section class="view" id="view-properties">
+    <h1 class="greet">Properties — TenantTraq</h1>
+    <p class="sub">Your properties and everyone in them. All figures are <b>sample data</b> for this demo.</p>
+
+    <div class="section-head"><h2>Your properties</h2><span class="hint">Sample portfolio — real counts confirmed at onboarding</span></div>
+    <div class="grid-2" id="propertyCards"></div>
+
+    <div class="section-head"><h2>Tenant roster</h2><span class="hint">Tenant information — unit, lease, rent, and contact details</span></div>
+    <div class="card">
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Tenant</th><th>Unit</th><th>Lease</th><th>Contact</th><th>Rent</th><th>Status</th></tr></thead>
+        <tbody id="rosterBody"></tbody>
+      </table></div>
+    </div>
+    <p class="foot-note">Tenant contact details shown are SAMPLE — (202) 555 numbers and example.com addresses are the standard fictional placeholders.</p>
+  </section>
+
+  <!-- ===== RENT & PAYMENTS ===== -->
+  <section class="view" id="view-rent">
+    <h1 class="greet">Rent &amp; Payments</h1>
+    <p class="sub">December 2026 rent roll — who paid, who is pending, who is late. <b>Sample data.</b></p>
+
+    <div class="card">
+      <div class="bar-row"><span>Collected</span><div class="bar-track"><div class="bar-fill green" id="barCollected" style="width:32%"></div></div><span class="v" id="barCollectedV">$2,945</span></div>
+      <div class="bar-row"><span>Pending</span><div class="bar-track"><div class="bar-fill navy" id="barPending" style="width:33%"></div></div><span class="v" id="barPendingV">$2,980</span></div>
+      <div class="bar-row"><span>Late</span><div class="bar-track"><div class="bar-fill red" id="barLate" style="width:35%"></div></div><span class="v" id="barLateV">$3,175</span></div>
+      <p class="foot-note" style="margin-top:10px">Expected this month: <b id="barExpected">$9,100</b> across 6 tenants · SAMPLE</p>
+    </div>
+
+    <div class="section-head"><h2>Rent roll</h2><span class="hint">Mark a payment received, or send a notice, right from the row</span></div>
+    <div class="card">
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Tenant</th><th>Unit</th><th>Due</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+        <tbody id="rentRollBody"></tbody>
+      </table></div>
+    </div>
+
+    <div class="section-head"><h2>Late rent — needs attention</h2><span class="hint">One tap sends the notice — it lands in that tenant's view instantly</span></div>
+    <div class="card" id="lateList"></div>
+
+    <div class="section-head"><h2>Send a notification</h2><span class="hint">Compose a late-rent notice (or any notice), pick the tenant, and send it</span></div>
+    <div class="card">
+      <div class="grid-2">
+        <div class="field"><label for="noticeTenant">Send to</label><select id="noticeTenant"></select></div>
+        <div class="field"><label for="noticeType">Notice type</label>
+          <select id="noticeType"><option>Late rent notice</option><option>Rent reminder</option><option>General notice</option></select></div>
+      </div>
+      <div class="field"><label for="noticeText">Message</label>
+      <textarea id="noticeText">Hi — our records show your December rent is past due. Please send payment as soon as you can, or reply here if you need to talk through timing. Thank you.</textarea></div>
+      <div class="btn-row" style="margin-top:2px"><button class="btn navy" id="sendNoticeBtn">Send notice</button></div>
+      <p class="foot-note">Demo note: in this demo, sending happens in-page only — the notice appears in the tenant's view on this page. Real text and email delivery is the backend step that connects when TenantTraq goes live for your properties.</p>
+    </div>
+
+    <div class="section-head"><h2>Payment calendar</h2><span class="hint">What's coming up — sample dates</span></div>
+    <div class="card">
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg></div>
+        <div><b>January rent due — all units</b><p>Jan 1, 2027 · 6 tenants · $9,100 expected</p></div>
+        <div class="amt"><span class="tag navy">Scheduled</span></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+        <div><b>Lease ends — Priya Nair, Unit 2A</b><p>Jan 14, 2027 · Maple Court · renewal conversation due</p></div>
+        <div class="amt"><span class="tag amber">Coming up</span></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+        <div><b>Lease ends — Sofia Ramirez, Unit A</b><p>Jan 31, 2027 · Oak Ridge Duplexes · renewal conversation due</p></div>
+        <div class="amt"><span class="tag amber">Coming up</span></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg></div>
+        <div><b>Lease ends — Maya Thompson, Unit 1A</b><p>Feb 28, 2027 · Maple Court</p></div>
+        <div class="amt"><span class="tag navy">Scheduled</span></div></div>
+    </div>
+  </section>
+
+  <!-- ===== TICKETS & MESSAGES ===== -->
+  <section class="view" id="view-tickets">
+    <h1 class="greet">Tickets &amp; Messages</h1>
+    <p class="sub">Tenant support tickets and every conversation, in one place. <b>Sample data.</b></p>
+
+    <div class="section-head"><h2>Ticket queue</h2><span class="hint">Reply to a tenant and move each ticket from New to In progress to Done</span></div>
+    <div id="ticketList"></div>
+
+    <div class="section-head"><h2>Messages</h2><span class="hint">A thread with each tenant</span></div>
+    <div class="card">
+      <div class="seg" id="threadSeg" style="margin-bottom:16px"></div>
+      <div id="threadBody"></div>
+      <div class="field" style="margin-top:6px"><label for="threadReply">Reply</label>
+      <textarea id="threadReply" placeholder="Type a reply to this tenant…"></textarea></div>
+      <div class="btn-row" style="margin-top:2px"><button class="btn navy" id="threadSendBtn">Send reply</button></div>
+      <div class="form-msg" id="threadMsg">Type a reply first — the box above is empty.</div>
+    </div>
+
+    <div class="section-head"><h2>Announcement to all tenants</h2><span class="hint">Posts to every tenant's view at once</span></div>
+    <div class="card">
+      <div class="field"><label for="announceText">Announcement</label>
+      <textarea id="announceText">Heads up: water will be shut off Tuesday 10 AM–12 PM for scheduled pipe work at Maple Court. Sorry for the inconvenience — we will post here when it is back on.</textarea></div>
+      <div class="btn-row" style="margin-top:2px"><button class="btn navy" id="announceBtn">Post announcement</button></div>
+      <div id="announceList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ===== TENANT VIEW ===== -->
+  <section class="view" id="view-tenant">
+    <h1 class="greet">Tenant View</h1>
+    <p class="sub">This is exactly what a tenant sees in their link. Pick a sample tenant to preview their screen.</p>
+
+    <div class="seg" id="tenantSeg" style="margin-bottom:18px"></div>
+    <div id="tenantLateBanner"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-head" style="margin-top:0"><h2>My rent</h2></div>
+        <div id="tenantRent"></div>
+      </div>
+      <div class="card">
+        <div class="section-head" style="margin-top:0"><h2>Payment history</h2></div>
+        <div id="tenantHistory"></div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Submit a support ticket</h2><span class="hint">New tickets land in the landlord's queue</span></div>
+    <div class="card">
+      <div class="field"><label for="tIssue">What is the issue?</label><input id="tIssue" type="text" placeholder="e.g. Kitchen faucet drips" /></div>
+      <div class="grid-2">
+        <div class="field"><label for="tUnit">Unit</label><input id="tUnit" type="text" readonly /></div>
+        <div class="field"><label for="tUrgency">Urgency</label>
+          <select id="tUrgency"><option>Low — whenever is fine</option><option selected>Normal — this week</option><option>Urgent — today if possible</option><option>Emergency — water, heat, or safety</option></select></div>
+      </div>
+      <div class="field"><label for="tDetails">Details</label>
+      <textarea id="tDetails">The kitchen faucet drips all night and the cabinet under the sink is getting damp.</textarea></div>
+      <p class="foot-note" style="margin:0 0 10px">Photo placeholder — in the live version, tenants attach a photo of the issue here.</p>
+      <div class="btn-row" style="margin-top:2px"><button class="btn navy" id="tSubmitBtn">Submit ticket</button></div>
+      <div class="form-msg" id="tSubmitMsg">Give the issue a short title first — the first box is empty.</div>
+    </div>
+
+    <div class="section-head"><h2>My tickets</h2></div>
+    <div class="card" id="tenantTickets"></div>
+
+    <div class="section-head"><h2>My messages &amp; notifications</h2><span class="hint">Notices, announcements, and the thread with your landlord</span></div>
+    <div class="card">
+      <div id="tenantNotices"></div>
+      <div id="tenantThread"></div>
+    </div>
+  </section>
+
+  <!-- ===== OWNER BACKEND ===== -->
+  <section class="view" id="view-backend">
+    <h1 class="greet">Owner Backend</h1>
+    <p class="sub">Garrett's private backend — dashboard, ticket queue, and rent analytics behind one sign-in.</p>
+
+    <div class="card" id="signinCard">
+      <h2 style="font-size:22px;margin-bottom:6px">Owner sign-in</h2>
+      <p style="color:var(--muted);margin:0 0 16px;font-size:14.5px">Demo credentials are prefilled — one tap signs you in. This demo accepts any email and password.</p>
+      <div class="field"><label for="siEmail">Email</label><input id="siEmail" type="email" value="garrett@demo.ramoworks.com" autocomplete="username" /></div>
+      <div class="field"><label for="siPass">Password</label><input id="siPass" type="password" value="demo-password" autocomplete="current-password" /></div>
+      <div class="btn-row" style="margin-top:2px"><button class="btn navy" id="signinBtn">Sign in to backend</button>
+      <button class="btn soft" id="googleBtn" type="button">Continue with Google</button></div>
+      <div class="form-msg" id="signinMsg">Type any email and password — this demo accepts anything.</div>
+    </div>
+
+    <div id="backendBody" style="display:none">
+      <div class="card" style="margin-bottom:16px">
+        <div class="row-item" style="border:0;padding:0">
+          <div><b>Backend portal — Garrett (Owner)</b><p id="signedInAs">Signed in as garrett@demo.ramoworks.com · SAMPLE data</p></div>
+          <div class="amt"><button class="btn soft" id="signoutBtn">Sign out</button></div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card stat"><div class="lbl">Expected · Dec</div><div class="big" id="beExpected">$9,100</div><div class="delta">6 tenants · SAMPLE</div></div>
+        <div class="card stat"><div class="lbl">Collected</div><div class="big" id="beCollected">$2,945</div><div class="delta up" id="beCollectedPct">32%</div></div>
+        <div class="card stat"><div class="lbl">Late</div><div class="big" id="beLate">2</div><div class="delta down" id="beLateAmt">$3,175 past due</div></div>
+        <div class="card stat"><div class="lbl">Open tickets</div><div class="big" id="beTickets">2</div><div class="delta">1 new · 1 in progress</div></div>
+      </div>
+
+      <div class="section-head"><h2>Backend — rent roll</h2></div>
+      <div class="card"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Tenant</th><th>Unit</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody id="beRentBody"></tbody>
+      </table></div></div>
+
+      <div class="section-head"><h2>Backend — ticket queue</h2></div>
+      <div class="card" id="beTicketList"></div>
+
+      <div class="section-head"><h2>Rent analytics</h2><span class="hint">Generated in-page from the demo data on this page</span></div>
+      <div class="card">
+        <p style="margin:0;color:var(--muted);font-size:14.5px">Run a report on this month's rent roll and open tickets. If you paid rent or closed tickets in the tenant or landlord views, run the report again to see the numbers move.</p>
+        <div class="btn-row"><button class="btn navy" id="runReportBtn">Run report</button></div>
+        <div class="report" id="reportBox"></div>
+      </div>
+    </div>
+    <p class="foot-note">TenantTraq — a Ramo Works customer demo built for Garrett. No app. Just a link. All tenant names, units, amounts, tickets, and messages shown are SAMPLE / EXAMPLE data invented for this demo.</p>
+  </section>
+  </main>
 </div>
+
+<!-- ===== AI assistant bar ===== -->
+<div class="ai-bar">
+  <div class="ai-inner">
+    <div class="ai-reply" id="aiReply"></div>
+    <div class="ai-chips">
+      <button data-chip="late">Who's late on rent?</button>
+      <button data-chip="tickets">Open tickets?</button>
+      <button data-chip="collected">Rent collected?</button>
+      <button data-chip="leases">Leases ending soon?</button>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input id="aiInput" type="text" placeholder="Ask about your properties… (sample answers in this demo)" aria-label="Ask about your properties" />
+      <button class="btn navy" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 "use strict";
-/* ---------- SAMPLE / EXAMPLE data (invented for this demo) ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function money(n){return "$"+n.toLocaleString("en-US");}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
 var tenants = [
   { id:"maya", name:"Maya Thompson", unit:"1A", property:"Maple Court", rent:1450, due:"Dec 1, 2026", status:"paid",
     lease:"Mar 1, 2026 – Feb 28, 2027", phone:"(202) 555-0148", email:"maya.t@example.com", daysLate:0,
@@ -539,323 +591,395 @@ var announcements = [
   { title:"Announcement — all tenants", body:"Lobby painting is finished at Maple Court. Thanks for your patience this week.", when:"Dec 2, 2026" }
 ];
 
-function $(id){ return document.getElementById(id); }
-function money(n){ return "$" + n.toLocaleString("en-US"); }
-function tenantById(id){ for (var i=0;i<tenants.length;i++){ if (tenants[i].id===id) return tenants[i]; } return tenants[0]; }
-function initials(name){ var p=name.split(" "); return (p[0][0] + (p[1]?p[1][0]:"")).toUpperCase(); }
-function statusPill(s){ return '<span class="pill ' + s + '">' + (s==="paid"?"PAID":s==="pending"?"PENDING":"LATE") + "</span>"; }
-function ticketPill(s){ var c = s==="New" ? "new" : (s==="In progress" ? "progress" : "done"); return '<span class="pill ' + c + '">' + s.toUpperCase() + "</span>"; }
-function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+var currentTenantId = "priya";
+var threadTenantId = "maya";
+var signedIn = false;
 
+function tenantById(id){ for (var i=0;i<tenants.length;i++) if (tenants[i].id===id) return tenants[i]; return tenants[0]; }
 function totals(){
-  var t = { expected:0, collected:0, paid:0, pending:0, late:0, lateAmt:0 };
-  tenants.forEach(function(x){
-    t.expected += x.rent;
-    if (x.status==="paid"){ t.collected += x.rent; t.paid++; }
-    if (x.status==="pending"){ t.pending++; }
-    if (x.status==="late"){ t.late++; t.lateAmt += x.rent; }
+  var t={expected:0,collected:0,paid:0,pending:0,late:0,lateAmt:0,pendingAmt:0};
+  tenants.forEach(function(x){ t.expected+=x.rent;
+    if(x.status==="paid"){t.collected+=x.rent;t.paid++;}
+    else if(x.status==="pending"){t.pending++;t.pendingAmt+=x.rent;}
+    else if(x.status==="late"){t.late++;t.lateAmt+=x.rent;}
   });
   return t;
 }
+function ticketCounts(){
+  var c={"New":0,"In progress":0,"Done":0};
+  tickets.forEach(function(k){ c[k.status]=(c[k.status]||0)+1; });
+  return c;
+}
+function statusTag(st){
+  if(st==="paid") return '<span class="tag green">Paid</span>';
+  if(st==="pending") return '<span class="tag amber">Pending</span>';
+  return '<span class="tag red">Late</span>';
+}
+function statusPill(st){
+  if(st==="paid") return '<span class="status-pill ok">Paid</span>';
+  if(st==="pending") return '<span class="status-pill wait">Pending</span>';
+  return '<span class="status-pill no">Late</span>';
+}
+function ticketPill(st){
+  if(st==="New") return '<span class="status-pill no">New</span>';
+  if(st==="In progress") return '<span class="status-pill wait">In progress</span>';
+  return '<span class="status-pill ok">Done</span>';
+}
+var toastTimer=null;
+function toast(msg){
+  var el=$("#toast"); el.textContent=msg; el.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ el.classList.remove("show"); },2600);
+}
+
+/* ---------- navigation (Julie shell pattern) ---------- */
+function showView(name){
+  $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'view-' + name); });
+  $$('.nav-item').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-view') === name); });
+  window.scrollTo({top:0});
+}
+$$('.nav-item').forEach(function(n){ n.addEventListener('click', function(){ showView(n.getAttribute('data-view')); }); });
+$$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
+
+/* ---------- support strip ---------- */
+$("#stripToggle").addEventListener("click", function(){
+  var strip=$("#supportStrip"), open=strip.classList.toggle("open");
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+/* ---------- renders ---------- */
+function renderPriorities(){
+  var t=totals(), c=ticketCounts(), rows=[];
+  tenants.forEach(function(x){
+    if(x.status==="late"){
+      rows.push('<div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>'
+        +'<div><b>'+esc(x.name)+' — Unit '+esc(x.unit)+' rent is '+x.daysLate+' days late</b><p>'+esc(x.property)+' · '+money(x.rent)+' due '+esc(x.due)+'. Send a late-rent notice, or check her thread in Tickets &amp; Messages.</p></div>'
+        .replace('her thread', (x.id==='sofia'||x.id==='priya'||x.id==='maya') ? 'the tenant thread' : 'the tenant thread')
+        +'<div class="amt"><button class="btn navy" data-goto="rent">Review</button></div></div>');
+    }
+  });
+  tickets.forEach(function(k){
+    if(k.status==="New"){
+      var tn=tenantById(k.tenantId);
+      rows.push('<div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></div>'
+        +'<div><b>New ticket: '+esc(k.issue)+'</b><p>'+esc(tn.name)+' · '+esc(k.unit)+' · '+esc(k.urgency)+'</p></div>'
+        +'<div class="amt"><button class="btn soft" data-goto="tickets">Open</button></div></div>');
+    }
+  });
+  tenants.forEach(function(x){
+    if(x.status==="pending"){
+      rows.push('<div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m3-9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3.2 1-3.2 2.4 0 3.4 6.4 1.9 6.4 5 0 1.4-1.4 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6"/></svg></div>'
+        +'<div><b>'+esc(x.name)+' — December rent pending</b><p>'+esc(x.property)+' · Unit '+esc(x.unit)+' · '+money(x.rent)+'. A friendly nudge usually closes these.</p></div>'
+        +'<div class="amt"><span class="tag amber">Watching</span></div></div>');
+    }
+  });
+  if(!rows.length) rows.push('<div class="row-item"><div><b>All clear</b><p>Nothing needs you right now — rent is in and the ticket queue is empty.</p></div></div>');
+  $("#priorityList").innerHTML=rows.join("");
+  $$('#priorityList [data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
+}
 
 function renderStats(){
-  var t = totals();
-  var rate = t.expected ? Math.round(t.collected / t.expected * 100) : 0;
-  var html =
-    '<div class="card stat green"><div class="num">' + money(t.collected) + '</div><div class="lbl">Collected in December — ' + t.paid + ' of ' + tenants.length + ' tenants paid (' + rate + '%)</div></div>' +
-    '<div class="card stat amber"><div class="num">' + t.pending + ' pending</div><div class="lbl">Rent sent or on its way — not yet cleared</div></div>' +
-    '<div class="card stat red"><div class="num">' + t.late + ' late · ' + money(t.lateAmt) + '</div><div class="lbl">Past due since Dec 1 — flagged in red below</div></div>';
-  $("statRow").innerHTML = html;
-  $("backendStats").innerHTML = html;
+  var t=totals(), c=ticketCounts(), open=c["New"]+c["In progress"];
+  $("#statCollected").textContent=money(t.collected);
+  $("#statCollectedPct").textContent=Math.round(t.collected/t.expected*100)+"% of "+money(t.expected)+" expected";
+  $("#statLate").textContent=t.late;
+  $("#statLateAmt").textContent=money(t.lateAmt)+" past due";
+  $("#statTickets").textContent=open;
+  $("#statTicketsDelta").textContent=c["New"]+" new · "+c["In progress"]+" in progress";
+  $("#glanceRollText").textContent=t.paid+" of "+tenants.length+" tenants paid · "+money(t.collected)+" collected of "+money(t.expected);
+  $("#glanceRollAmt").innerHTML=money(t.collected)+"<small>of "+money(t.expected)+" · SAMPLE</small>";
+  $("#glanceNew").innerHTML=c["New"]+"<small>SAMPLE</small>";
+  $("#glanceProg").innerHTML=c["In progress"]+"<small>SAMPLE</small>";
+  $("#glanceDone").innerHTML=c["Done"]+"<small>SAMPLE</small>";
+  $("#railLateCount").textContent=t.late;
+  $("#railLateCount").style.display=t.late? "" : "none";
+  $("#railTicketCount").textContent=c["New"];
+  $("#railTicketCount").style.display=c["New"]? "" : "none";
+  /* rent bars */
+  $("#barCollected").style.width=(t.collected/t.expected*100)+"%";
+  $("#barPending").style.width=(t.pendingAmt/t.expected*100)+"%";
+  $("#barLate").style.width=(t.lateAmt/t.expected*100)+"%";
+  $("#barCollectedV").textContent=money(t.collected);
+  $("#barPendingV").textContent=money(t.pendingAmt);
+  $("#barLateV").textContent=money(t.lateAmt);
+  $("#barExpected").textContent=money(t.expected);
+  /* backend stats */
+  $("#beExpected").textContent=money(t.expected);
+  $("#beCollected").textContent=money(t.collected);
+  $("#beCollectedPct").textContent=Math.round(t.collected/t.expected*100)+"% collected";
+  $("#beLate").textContent=t.late;
+  $("#beLateAmt").textContent=money(t.lateAmt)+" past due";
+  $("#beTickets").textContent=open;
 }
 
-function renderProps(){
-  $("propList").innerHTML = properties.map(function(p){
-    return '<div class="card prop"><h3>' + esc(p.name) + '</h3><p>' + esc(p.addr) + ' · ' + esc(p.note) + '</p><div class="units">' +
-      p.units.map(function(u){ return '<span class="chip">Unit ' + esc(u) + '</span>'; }).join("") + "</div></div>";
+function renderProperties(){
+  $("#propertyCards").innerHTML=properties.map(function(p){
+    var rows=p.units.map(function(u){
+      var tn=null; tenants.forEach(function(x){ if(x.property===p.name && x.unit===u) tn=x; });
+      if(!tn) return "";
+      return '<div class="row-item"><div><b>Unit '+esc(u)+' — '+esc(tn.name)+'</b><p>Lease '+esc(tn.lease)+'</p></div><div class="amt">'+money(tn.rent)+'<small>'+tn.status+'</small></div></div>';
+    }).join("");
+    return '<div class="card"><h3 style="font-size:20px">'+esc(p.name)+'</h3>'
+      +'<p style="color:var(--muted);margin:2px 0 6px;font-size:14px">'+esc(p.addr)+' · '+esc(p.note)+'</p>'+rows+'</div>';
   }).join("");
-}
-
-function rentRow(x, compact){
-  var lateCls = x.status==="late" ? " late" : "";
-  var extra = x.status==="late" ? ' · <span style="color:var(--red);font-weight:700;">' + x.daysLate + ' days past due</span>' : "";
-  return '<div class="rentrow' + lateCls + '"><div><div class="who">' + esc(x.name) + ' — Unit ' + esc(x.unit) + '</div>' +
-    '<div class="meta">' + esc(x.property) + ' · Due ' + esc(x.due) + extra + '</div></div>' +
-    '<div style="display:flex;gap:12px;align-items:center;"><span class="amt">' + money(x.rent) + '</span>' + statusPill(x.status) + "</div></div>";
+  $("#rosterBody").innerHTML=tenants.map(function(x){
+    return '<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.unit)+' · '+esc(x.property)+'</td><td>'+esc(x.lease)+'</td>'
+      +'<td>'+esc(x.phone)+'<br><span style="color:var(--muted)">'+esc(x.email)+'</span></td>'
+      +'<td>'+money(x.rent)+'</td><td>'+statusTag(x.status)+'</td></tr>';
+  }).join("");
 }
 
 function renderRent(){
-  $("rentRoll").innerHTML = tenants.map(function(x){ return rentRow(x); }).join("");
-  $("backendRent").innerHTML = tenants.map(function(x){ return rentRow(x, true); }).join("");
-  var late = tenants.filter(function(x){ return x.status==="late"; });
-  $("lateList").innerHTML = late.length ? late.map(function(x){
-    return '<div class="card late-card"><h3>' + esc(x.name) + ' — Unit ' + esc(x.unit) + '</h3>' +
-      '<p>' + esc(x.property) + ' · Lease ' + esc(x.lease) + '</p>' +
-      '<p class="big">' + money(x.rent) + ' past due · ' + x.daysLate + ' days late</p>' +
-      '<p>Due ' + esc(x.due) + ' · ' + esc(x.phone) + ' · ' + esc(x.email) + '</p>' +
-      '<p style="margin-top:10px;"><button class="btn danger small" type="button" data-notice-jump="' + x.id + '">Send late notice</button></p></div>';
-  }).join("") : '<div class="card"><p style="margin:0;">Nobody is late right now. Nice month.</p></div>';
-  var jumps = document.querySelectorAll("[data-notice-jump]");
-  for (var i=0;i<jumps.length;i++){
-    jumps[i].addEventListener("click", function(){
-      $("noticeTenant").value = this.getAttribute("data-notice-jump");
-      $("noticeType").value = "late";
-      $("h-late").scrollIntoView({ behavior:"smooth", block:"start" });
-    });
+  $("#rentRollBody").innerHTML=tenants.map(function(x){
+    var action = x.status==="paid"
+      ? '<span class="tag green">Received</span>'
+      : '<button class="btn soft" data-markpaid="'+x.id+'">Mark paid</button> <button class="btn red-o" data-notice="'+x.id+'">Send notice</button>';
+    return '<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.unit)+' · '+esc(x.property)+'</td><td>'+esc(x.due)+'</td>'
+      +'<td>'+money(x.rent)+'</td><td>'+statusPill(x.status)+(x.status==="late" ? '<div style="color:var(--red);font-size:12.5px;font-weight:600">'+x.daysLate+' days late</div>' : '')+'</td>'
+      +'<td style="white-space:nowrap">'+action+'</td></tr>';
+  }).join("");
+  $$('#rentRollBody [data-markpaid]').forEach(function(b){ b.addEventListener('click', function(){
+    var x=tenantById(b.getAttribute('data-markpaid')); x.status="paid"; x.daysLate=0; renderAll();
+    toast("Marked paid — "+x.name+", "+money(x.rent));
+  });});
+  $$('#rentRollBody [data-notice]').forEach(function(b){ b.addEventListener('click', function(){
+    $("#noticeTenant").value=b.getAttribute('data-notice'); showView("rent");
+    $("#noticeText").focus();
+  });});
+  var late=tenants.filter(function(x){ return x.status==="late"; });
+  $("#lateList").innerHTML = late.length ? late.map(function(x){
+    return '<div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>'
+      +'<div><b>'+esc(x.name)+' — Unit '+esc(x.unit)+', '+esc(x.property)+'</b><p>'+money(x.rent)+' due '+esc(x.due)+' · '+x.daysLate+' days late</p></div>'
+      +'<div class="amt"><button class="btn red-o" data-sendlate="'+x.id+'">Send late notice</button></div></div>';
+  }).join("") : '<div class="row-item"><div><b>No late rent</b><p>Every tenant is current or pending. Nice month.</p></div></div>';
+  $$('#lateList [data-sendlate]').forEach(function(b){ b.addEventListener('click', function(){
+    sendNotice(tenantById(b.getAttribute('data-sendlate')), "Late rent notice",
+      "Hi — our records show your December rent is past due. Please send payment as soon as you can, or reply here if you need to talk through timing. Thank you.");
+  });});
+  var sel=$("#noticeTenant");
+  if(!sel.options.length){
+    sel.innerHTML=tenants.map(function(x){ return '<option value="'+x.id+'">'+esc(x.name)+' — Unit '+esc(x.unit)+'</option>'; }).join("");
   }
 }
-
-function renderRoster(){
-  $("roster").innerHTML = tenants.map(function(x){
-    return '<div class="card tenant-card"><h3><span class="initials">' + initials(x.name) + '</span>' + esc(x.name) + " " + statusPill(x.status) + "</h3>" +
-      "<dl><dt>Unit</dt><dd>" + esc(x.unit) + " · " + esc(x.property) + "</dd>" +
-      "<dt>Lease</dt><dd>" + esc(x.lease) + "</dd>" +
-      "<dt>Rent</dt><dd>" + money(x.rent) + " / month · Due " + esc(x.due) + "</dd></dl>" +
-      '<p class="contact">Phone ' + esc(x.phone) + "<br />Email " + esc(x.email) + "</p></div>";
-  }).join("");
-}
-
-function ticketCard(tk, landlord){
-  var t = tenantById(tk.tenantId);
-  var replies = tk.replies.map(function(r){
-    return '<div class="reply-bubble"><span class="from">' + esc(r.from) + '</span><br />' + esc(r.text) + "</div>";
-  }).join("");
-  var advanceLabel = tk.status==="New" ? "Move to In progress" : (tk.status==="In progress" ? "Mark Done" : "");
-  var controls = "";
-  if (landlord){
-    controls = '<div class="reply-form"><input type="text" id="reply-' + tk.id + '" placeholder="Reply to ' + esc(t.name.split(" ")[0]) + '…" aria-label="Reply to ticket" />' +
-      '<button class="btn secondary small" type="button" data-reply="' + tk.id + '">Send reply</button></div>' +
-      (advanceLabel ? '<div class="actions"><button class="btn small" type="button" data-advance="' + tk.id + '">' + advanceLabel + "</button></div>" : '<p class="fineprint" style="margin-top:10px;">This ticket is closed.</p>');
-  }
-  return '<div class="ticket"><h3>' + esc(tk.issue) + " " + ticketPill(tk.status) + "</h3>" +
-    "<p><strong>" + esc(t.name) + "</strong> · Unit " + esc(tk.unit) + " · Urgency: " + esc(tk.urgency) + "</p>" +
-    "<p>" + esc(tk.desc) + "</p>" +
-    (replies ? '<div class="replies">' + replies + "</div>" : "") + controls + "</div>";
+function sendNotice(x, type, text){
+  x.notifications.unshift({type:type, text:text, when:"Dec 9, 2026 · just now"});
+  renderAll();
+  toast(type+" sent to "+x.name+" — it's in their tenant view");
 }
 
 function renderTickets(){
-  $("ticketQueue").innerHTML = tickets.map(function(tk){ return ticketCard(tk, true); }).join("");
-  $("backendTickets").innerHTML = tickets.map(function(tk){ return ticketCard(tk, false); }).join("");
-  wireTicketButtons();
-  renderMyTickets();
-}
-
-function wireTicketButtons(){
-  var adv = document.querySelectorAll("[data-advance]");
-  for (var i=0;i<adv.length;i++){
-    adv[i].addEventListener("click", function(){
-      var id = Number(this.getAttribute("data-advance"));
-      tickets.forEach(function(tk){
-        if (tk.id===id){ tk.status = tk.status==="New" ? "In progress" : "Done"; }
-      });
-      renderTickets();
-    });
-  }
-  var rep = document.querySelectorAll("[data-reply]");
-  for (var j=0;j<rep.length;j++){
-    rep[j].addEventListener("click", function(){
-      var id = Number(this.getAttribute("data-reply"));
-      var input = $("reply-" + id);
-      var text = input.value.trim();
-      if (!text){ input.focus(); return; }
-      tickets.forEach(function(tk){ if (tk.id===id){ tk.replies.push({ from:"Landlord", text:text }); } });
-      renderTickets();
-    });
-  }
-}
-
-function renderThreads(){
-  $("threadList").innerHTML = tenants.map(function(x){
-    var msgs = x.messages.length ? x.messages.map(function(m){
-      return '<div class="msg ' + m.from + '">' + esc(m.text) + '<span class="when">' + (m.from==="landlord" ? "Landlord" : esc(x.name)) + " · " + esc(m.when) + "</span></div>";
-    }).join("") : '<p style="color:var(--muted);font-size:16px;margin:0 0 8px;">No messages yet with this tenant.</p>';
-    return '<div class="thread"><h3>' + esc(x.name) + ' — Unit ' + esc(x.unit) + '</h3>' + msgs +
-      '<div class="msg-form"><input type="text" id="msg-' + x.id + '" placeholder="Message ' + esc(x.name.split(" ")[0]) + '…" aria-label="Message tenant" />' +
-      '<button class="btn secondary small" type="button" data-msg="' + x.id + '">Send</button></div></div>';
+  $("#ticketList").innerHTML=tickets.map(function(k){
+    var tn=tenantById(k.tenantId);
+    var replies=k.replies.map(function(r){ return '<div class="ticket-reply"><b>'+esc(r.from)+':</b> '+esc(r.text)+'</div>'; }).join("");
+    var next = k.status==="New" ? "In progress" : (k.status==="In progress" ? "Done" : null);
+    return '<div class="card" style="margin-bottom:14px">'
+      +'<div class="row-item" style="border:0;padding:0"><div><b>'+esc(k.issue)+'</b> '+ticketPill(k.status)
+      +'<p>'+esc(tn.name)+' · '+esc(k.unit)+' · '+esc(k.urgency)+'</p><p style="color:var(--ink-2)">'+esc(k.desc)+'</p>'+replies+'</div></div>'
+      +'<div class="field" style="margin-top:12px"><label for="reply-'+k.id+'">Reply to '+esc(tn.name.split(" ")[0])+'</label>'
+      +'<textarea id="reply-'+k.id+'" placeholder="Type a reply…"></textarea></div>'
+      +'<div class="btn-row" style="margin-top:2px"><button class="btn navy" data-reply="'+k.id+'">Send reply</button>'
+      +(next ? '<button class="btn soft" data-advance="'+k.id+'">Move to '+next+'</button>' : '<span class="tag green">Closed</span>')
+      +'</div></div>';
   }).join("");
-  var btns = document.querySelectorAll("[data-msg]");
-  for (var i=0;i<btns.length;i++){
-    btns[i].addEventListener("click", function(){
-      var id = this.getAttribute("data-msg");
-      var input = $("msg-" + id);
-      var text = input.value.trim();
-      if (!text){ input.focus(); return; }
-      tenantById(id).messages.push({ from:"landlord", text:text, when:"Just now" });
-      renderThreads();
-      renderTenantInbox();
-    });
-  }
-}
-
-/* ---------- Tenant view ---------- */
-function currentTenant(){ return tenantById($("tenantPicker").value || "maya"); }
-
-function renderTenantHome(){
-  var x = currentTenant();
-  var statusWord = x.status==="paid" ? "Paid" : (x.status==="pending" ? "Pending" : "Late");
-  var lateBanner = x.status==="late" ?
-    '<div class="card late-card" style="margin-bottom:16px;"><h3>Your rent is late</h3><p class="big">' + money(x.rent) + ' was due ' + esc(x.due) + ' — ' + x.daysLate + ' days past due.</p><p>If you already sent it, reply to the landlord in your messages below. Otherwise, use Pay Rent to take care of it now.</p></div>' : "";
-  var payBtn = x.status==="paid" ?
-    '<p style="margin:12px 0 0;color:var(--green);font-weight:700;">December rent is paid in full. Thank you.</p>' :
-    '<p style="margin-top:14px;"><button class="btn" type="button" id="payRentBtn">Pay Rent — ' + money(x.rent) + '</button></p><div class="confirm" id="payConfirm" role="status"></div>';
-  var hist = x.history.map(function(h){
-    return '<div class="histrow"><span>' + esc(h[0]) + '</span><span>' + esc(h[1]) + '</span><span style="color:var(--muted);">' + esc(h[2]) + "</span></div>";
+  $$('#ticketList [data-reply]').forEach(function(b){ b.addEventListener('click', function(){
+    var id=+b.getAttribute('data-reply'), box=$("#reply-"+id), txt=box.value.trim();
+    var k=tickets.filter(function(z){ return z.id===id; })[0];
+    if(!txt){ box.focus(); toast("Type a reply first — the box is empty"); return; }
+    k.replies.push({from:"Landlord", text:txt}); box.value="";
+    if(k.status==="New") k.status="In progress";
+    renderAll(); toast("Reply sent to "+tenantById(k.tenantId).name);
+  });});
+  $$('#ticketList [data-advance]').forEach(function(b){ b.addEventListener('click', function(){
+    var id=+b.getAttribute('data-advance');
+    var k=tickets.filter(function(z){ return z.id===id; })[0];
+    k.status = k.status==="New" ? "In progress" : "Done";
+    renderAll(); toast("Ticket moved to "+k.status);
+  });});
+  $("#beTicketList").innerHTML=tickets.map(function(k){
+    var tn=tenantById(k.tenantId);
+    return '<div class="row-item"><div><b>'+esc(k.issue)+'</b><p>'+esc(tn.name)+' · '+esc(k.unit)+'</p></div><div class="amt">'+ticketPill(k.status)+'</div></div>';
   }).join("");
-  $("tenantHome").innerHTML =
-    lateBanner +
-    '<div class="grid two"><div class="card"><h3 style="margin:0 0 6px;font-size:20px;">My rent — ' + esc(x.name) + '</h3>' +
-    '<p style="margin:0 0 4px;color:var(--muted);">Unit ' + esc(x.unit) + " · " + esc(x.property) + " · Lease " + esc(x.lease) + "</p>" +
-    '<p style="font-size:30px;font-weight:800;margin:10px 0 2px;">' + money(x.rent) + ' <span style="font-size:17px;color:var(--muted);font-weight:600;">due ' + esc(x.due) + "</span></p>" +
-    "<p>Status: " + statusPill(x.status) + ' <span style="color:var(--muted);">(' + statusWord + ")</span></p>" + payBtn + "</div>" +
-    '<div class="card"><h3 style="margin:0 0 8px;font-size:20px;">Payment history</h3>' + hist + "</div></div>";
-  $("tkUnit").value = x.unit + " · " + x.property;
-  var pb = $("payRentBtn");
-  if (pb){
-    pb.addEventListener("click", function(){
-      x.status = "paid"; x.daysLate = 0;
-      x.history.unshift(["December 2026", money(x.rent), "Paid just now (demo)"]);
-      renderStats(); renderRent(); renderRoster();
-      renderTenantHome();
-      var c = $("payConfirm");
-      if (c){ c.textContent = "Payment received — thank you, " + x.name.split(" ")[0] + ". This is a demo confirmation; no real money moved."; c.classList.add("show"); }
-      renderTenantInbox();
-    });
-  }
-  renderMyTickets();
-  renderTenantInbox();
 }
 
-function renderMyTickets(){
-  var x = currentTenant();
-  var mine = tickets.filter(function(tk){ return tk.tenantId===x.id; });
-  $("myTickets").innerHTML = mine.length ? mine.map(function(tk){ return ticketCard(tk, false); }).join("") :
-    '<div class="card"><p style="margin:0;color:var(--muted);">No tickets yet for ' + esc(x.name) + ". Submit one above and it shows up here and in the landlord's queue.</p></div>";
-}
-
-function renderTenantInbox(){
-  var host = $("tenantInbox");
-  if (!host) return;
-  var x = currentTenant();
-  var notes = x.notifications.map(function(n){
-    return '<div class="notice' + (n.kind==="late" ? " late" : "") + '"><h4>' + esc(n.title) + '</h4><p>' + esc(n.body) + '</p><p class="when">' + esc(n.when) + "</p></div>";
+function renderThread(){
+  $("#threadSeg").innerHTML=tenants.map(function(x){
+    return '<button data-thread="'+x.id+'" class="'+(x.id===threadTenantId?'on':'')+'">'+esc(x.name.split(" ")[0])+' · '+esc(x.unit)+'</button>';
   }).join("");
-  var anns = announcements.map(function(a){
-    return '<div class="notice"><h4>' + esc(a.title) + '</h4><p>' + esc(a.body) + '</p><p class="when">' + esc(a.when) + "</p></div>";
+  $$('#threadSeg [data-thread]').forEach(function(b){ b.addEventListener('click', function(){ threadTenantId=b.getAttribute('data-thread'); renderThread(); }); });
+  var x=tenantById(threadTenantId);
+  $("#threadBody").innerHTML = x.messages.length ? x.messages.map(function(m){
+    return '<div class="msg '+(m.from==="landlord"?"me":"them")+'"><p>'+esc(m.text)+'</p><small>'+(m.from==="landlord"?"Landlord":"Tenant")+' · '+esc(m.when)+'</small></div>';
+  }).join("") : '<p style="color:var(--muted)">No messages yet with '+esc(x.name)+'.</p>';
+  renderAnnouncements();
+}
+function renderAnnouncements(){
+  $("#announceList").innerHTML=announcements.map(function(a){
+    return '<div class="notice-item"><b>'+esc(a.title)+'</b>'+esc(a.body)+'<br><small>'+esc(a.when)+'</small></div>';
   }).join("");
-  var msgs = x.messages.length ? x.messages.map(function(m){
-    return '<div class="msg ' + (m.from==="landlord" ? "tenant" : "landlord") + '">' + esc(m.text) + '<span class="when">' + (m.from==="landlord" ? "Landlord" : "You") + " · " + esc(m.when) + "</span></div>";
-  }).join("") : '<p style="color:var(--muted);margin:0;">No messages yet.</p>';
-  host.innerHTML =
-    '<h3 class="group" style="margin-top:0;">Notifications for ' + esc(x.name) + "</h3>" +
-    (notes || '<p style="color:var(--muted);">No personal notifications right now.</p>') +
-    '<h3 class="group">Announcements</h3>' + anns +
-    '<h3 class="group">Thread with landlord</h3><div class="thread">' + msgs + "</div>";
 }
 
-/* ---------- Wiring ---------- */
+function renderTenant(){
+  $("#tenantSeg").innerHTML=tenants.map(function(x){
+    return '<button data-tenant="'+x.id+'" class="'+(x.id===currentTenantId?'on':'')+'">'+esc(x.name)+'</button>';
+  }).join("");
+  $$('#tenantSeg [data-tenant]').forEach(function(b){ b.addEventListener('click', function(){ currentTenantId=b.getAttribute('data-tenant'); renderTenant(); }); });
+  var x=tenantById(currentTenantId);
+  $("#tenantLateBanner").innerHTML = x.status==="late"
+    ? '<div class="late-banner">Your December rent of '+money(x.rent)+' is '+x.daysLate+' days past due. Please pay below, or message your landlord if you need to talk through timing.</div>' : "";
+  $("#tenantRent").innerHTML =
+    '<div class="row-item"><div><b>'+esc(x.name)+'</b><p>Unit '+esc(x.unit)+' · '+esc(x.property)+'</p></div><div class="amt">'+statusPill(x.status)+'</div></div>'
+    +'<div class="row-item"><div><b>December rent</b><p>Due '+esc(x.due)+'</p></div><div class="amt">'+money(x.rent)+'</div></div>'
+    +(x.status==="paid"
+      ? '<p style="color:var(--green);font-weight:600;margin:10px 0 0">Paid — thank you. Your December rent is in.</p>'
+      : '<div class="btn-row"><button class="btn green" id="payRentBtn">Pay rent — '+money(x.rent)+'</button></div>'
+        +'<p class="foot-note" style="margin-top:8px">Demo button — no real payment is taken.</p>');
+  var payBtn=$("#payRentBtn");
+  if(payBtn) payBtn.addEventListener("click", function(){
+    x.status="paid"; x.daysLate=0;
+    x.history.unshift(["December 2026", money(x.rent), "Paid Dec 9"]);
+    renderAll(); toast("Rent paid — "+money(x.rent)+" received. Thank you, "+x.name.split(" ")[0]+".");
+  });
+  $("#tenantHistory").innerHTML=x.history.map(function(h){
+    return '<div class="row-item"><div><b>'+esc(h[0])+'</b><p>'+esc(h[2])+'</p></div><div class="amt">'+esc(h[1])+'</div></div>';
+  }).join("");
+  $("#tUnit").value="Unit "+x.unit+" · "+x.property;
+  var mine=tickets.filter(function(k){ return k.tenantId===x.id; });
+  $("#tenantTickets").innerHTML = mine.length ? mine.map(function(k){
+    var replies=k.replies.map(function(r){ return '<div class="ticket-reply"><b>'+esc(r.from)+':</b> '+esc(r.text)+'</div>'; }).join("");
+    return '<div class="row-item"><div><b>'+esc(k.issue)+'</b> '+ticketPill(k.status)+'<p>'+esc(k.urgency)+' · '+esc(k.desc)+'</p>'+replies+'</div></div>';
+  }).join("") : '<p style="color:var(--muted);margin:0">No tickets yet.</p>';
+  var notes=x.notifications.map(function(n){
+    return '<div class="notice-item'+(n.type==="Late rent notice"?" red":"")+'"><b>'+esc(n.type)+'</b>'+esc(n.text)+'<br><small>'+esc(n.when)+'</small></div>';
+  }).join("");
+  var anns=announcements.map(function(a){
+    return '<div class="notice-item"><b>'+esc(a.title)+'</b>'+esc(a.body)+'<br><small>'+esc(a.when)+'</small></div>';
+  }).join("");
+  $("#tenantNotices").innerHTML=notes+anns;
+  $("#tenantThread").innerHTML = x.messages.length
+    ? '<div style="margin-top:12px">'+x.messages.map(function(m){
+        return '<div class="msg '+(m.from==="tenant"?"me":"them")+'"><p>'+esc(m.text)+'</p><small>'+(m.from==="tenant"?"You":"Landlord")+' · '+esc(m.when)+'</small></div>';
+      }).join("")+'</div>' : "";
+}
+
+function renderBackendRent(){
+  $("#beRentBody").innerHTML=tenants.map(function(x){
+    return '<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.unit)+' · '+esc(x.property)+'</td><td>'+money(x.rent)+'</td><td>'+statusPill(x.status)+'</td></tr>';
+  }).join("");
+}
+
 function renderAll(){
-  renderStats(); renderProps(); renderRent(); renderRoster(); renderTickets(); renderThreads(); renderTenantHome();
+  renderStats(); renderPriorities(); renderProperties(); renderRent(); renderTickets(); renderThread(); renderTenant(); renderBackendRent();
 }
 
-function fillPickers(){
-  var opts = tenants.map(function(x){ return '<option value="' + x.id + '">' + esc(x.name) + " — Unit " + esc(x.unit) + " (" + esc(x.property) + ")</option>"; }).join("");
-  $("noticeTenant").innerHTML = opts;
-  $("tenantPicker").innerHTML = opts;
-  $("tenantPicker").value = "priya";
-}
-
-var viewBtns = document.querySelectorAll("[data-view]");
-for (var v=0; v<viewBtns.length; v++){
-  viewBtns[v].addEventListener("click", function(){
-    var name = this.getAttribute("data-view");
-    for (var k=0;k<viewBtns.length;k++){ viewBtns[k].setAttribute("aria-pressed", viewBtns[k]===this ? "true" : "false"); }
-    $("view-landlord").classList.toggle("hidden", name!=="landlord");
-    $("view-tenant").classList.toggle("hidden", name!=="tenant");
-    $("view-owner").classList.toggle("hidden", name!=="owner");
-    window.scrollTo({ top:0, behavior:"smooth" });
-  });
-}
-
-$("tenantPicker").addEventListener("change", renderTenantHome);
-
-$("sendNoticeBtn").addEventListener("click", function(){
-  var x = tenantById($("noticeTenant").value);
-  var type = $("noticeType").value;
-  var text = $("noticeText").value.trim();
-  if (!text){ $("noticeText").focus(); return; }
-  var title = type==="late" ? "Late rent notice" : (type==="reminder" ? "Rent reminder" : "Notice from your landlord");
-  x.notifications.unshift({ title:title, body:text, when:"Just now · sent in this demo", kind: type==="late" ? "late" : "general" });
-  var c = $("noticeConfirm");
-  c.textContent = "Sent to " + x.name + " (Unit " + x.unit + "). Switch to Tenant View and pick " + x.name.split(" ")[0] + " to see it land in their inbox.";
-  c.classList.add("show");
-  if (currentTenant().id === x.id){ renderTenantInbox(); }
+/* ---------- actions ---------- */
+$("#sendNoticeBtn").addEventListener("click", function(){
+  var x=tenantById($("#noticeTenant").value);
+  var txt=$("#noticeText").value.trim();
+  if(!txt){ $("#noticeText").focus(); toast("Write the notice first — the message box is empty"); return; }
+  sendNotice(x, $("#noticeType").value, txt);
+});
+$("#announceBtn").addEventListener("click", function(){
+  var txt=$("#announceText").value.trim();
+  if(!txt){ $("#announceText").focus(); toast("Write the announcement first — the box is empty"); return; }
+  announcements.unshift({title:"Announcement — all tenants", body:txt, when:"Dec 9, 2026 · just now"});
+  renderAll(); toast("Announcement posted to all tenants");
+});
+$("#threadSendBtn").addEventListener("click", function(){
+  var box=$("#threadReply"), txt=box.value.trim(), msg=$("#threadMsg");
+  if(!txt){ msg.classList.add("show"); box.focus(); return; }
+  msg.classList.remove("show");
+  tenantById(threadTenantId).messages.push({from:"landlord", text:txt, when:"Dec 9, 2026 · just now"});
+  box.value=""; renderAll(); toast("Reply sent");
+});
+$("#tSubmitBtn").addEventListener("click", function(){
+  var issue=$("#tIssue").value.trim(), msg=$("#tSubmitMsg"), x=tenantById(currentTenantId);
+  if(!issue){ msg.classList.add("show"); $("#tIssue").focus(); return; }
+  msg.classList.remove("show");
+  tickets.unshift({ id:nextTicketId++, tenantId:x.id, issue:issue, unit:"Unit "+x.unit+" · "+x.property,
+    urgency:$("#tUrgency").value, desc:$("#tDetails").value.trim() || "No details given.", status:"New", replies:[] });
+  $("#tIssue").value=""; renderAll();
+  toast("Ticket submitted — it's in the landlord's queue");
 });
 
-$("sendAnnounceBtn").addEventListener("click", function(){
-  var text = $("announceText").value.trim();
-  if (!text){ $("announceText").focus(); return; }
-  announcements.unshift({ title:"Announcement — all tenants", body:text, when:"Just now · posted in this demo" });
-  var c = $("announceConfirm");
-  c.textContent = "Announcement posted. Every tenant sees it in their view under Announcements.";
-  c.classList.add("show");
-  renderTenantInbox();
-});
-
-$("submitTicketBtn").addEventListener("click", function(){
-  var x = currentTenant();
-  var issue = $("tkIssue").value.trim();
-  if (!issue){ $("tkIssue").focus(); return; }
-  tickets.unshift({ id: nextTicketId++, tenantId: x.id, issue: issue, unit: $("tkUnit").value || x.unit, urgency: $("tkUrgency").value, desc: $("tkDesc").value.trim(), status:"New", replies:[] });
-  renderTickets();
-  var c = $("ticketConfirm");
-  c.textContent = "Ticket sent for " + x.name + ". It is now at the top of the landlord's queue with status New.";
-  c.classList.add("show");
-});
-
-$("signinBtn").addEventListener("click", function(){
-  var email = $("ownerEmail").value.trim();
-  var pass = $("ownerPass").value;
-  if (!email || !pass){
-    $("signinMsg").classList.add("show");
-    return;
-  }
-  $("signinMsg").classList.remove("show");
-  $("signinCard").classList.add("hidden");
-  $("backend").classList.remove("hidden");
+/* ---------- sign-in ---------- */
+function doSignIn(){
+  var email=$("#siEmail").value.trim(), pass=$("#siPass").value;
+  var msg=$("#signinMsg");
+  if(!email || !pass){ msg.classList.add("show"); return; }
+  msg.classList.remove("show");
+  signedIn=true;
+  $("#signedInAs").textContent="Signed in as "+email+" · SAMPLE data";
+  $("#signinCard").style.display="none";
+  $("#backendBody").style.display="";
   renderAll();
-});
-
-$("signoutBtn").addEventListener("click", function(){
-  $("backend").classList.add("hidden");
-  $("signinCard").classList.remove("hidden");
-});
-
-$("runReportBtn").addEventListener("click", function(){
-  var t = totals();
-  var rate = t.expected ? Math.round(t.collected / t.expected * 100) : 0;
-  var open = tickets.filter(function(tk){ return tk.status!=="Done"; }).length;
-  $("reportBody").innerHTML =
-    "<table>" +
-    "<tr><td>Total rent expected (December)</td><td>" + money(t.expected) + "</td></tr>" +
-    "<tr><td>Collected</td><td>" + money(t.collected) + "</td></tr>" +
-    "<tr><td>Collection rate</td><td>" + rate + "%</td></tr>" +
-    "<tr><td>Tenants paid</td><td>" + t.paid + "</td></tr>" +
-    "<tr><td>Tenants pending</td><td>" + t.pending + "</td></tr>" +
-    "<tr><td>Tenants late</td><td>" + t.late + " (" + money(t.lateAmt) + " past due)</td></tr>" +
-    "<tr><td>Open tickets (New or In progress)</td><td>" + open + " of " + tickets.length + "</td></tr>" +
-    "</table>";
-  $("reportBox").classList.add("show");
-});
-
-var supBtns = document.querySelectorAll("[data-support]");
-for (var s=0; s<supBtns.length; s++){
-  supBtns[s].addEventListener("click", function(){
-    var note = $("note-" + this.getAttribute("data-support"));
-    if (note){ note.classList.toggle("show"); }
-  });
+  toast("Signed in — welcome back, Garrett");
 }
+$("#signinBtn").addEventListener("click", doSignIn);
+$("#googleBtn").addEventListener("click", function(){
+  $("#siEmail").value="garrett@demo.ramoworks.com"; doSignIn();
+});
+$("#signoutBtn").addEventListener("click", function(){
+  signedIn=false;
+  $("#siEmail").value="garrett@demo.ramoworks.com";
+  $("#siPass").value="demo-password";
+  $("#signinCard").style.display="";
+  $("#backendBody").style.display="none";
+  $("#reportBox").classList.remove("show");
+  toast("Signed out");
+});
 
-fillPickers();
+/* ---------- Run report ---------- */
+$("#runReportBtn").addEventListener("click", function(){
+  var t=totals(), c=ticketCounts(), pct=Math.round(t.collected/t.expected*100);
+  $("#reportBox").innerHTML =
+    '<h3>December 2026 — Rent &amp; Tickets Report <span class="sample">Sample</span></h3>'
+    +'<p style="color:var(--muted);margin:0 0 8px">Generated in-page from the demo data on this page.</p>'
+    +'<table>'
+    +'<tr><td>Expected rent</td><td>'+money(t.expected)+'</td></tr>'
+    +'<tr><td>Collected</td><td>'+money(t.collected)+' ('+pct+'%)</td></tr>'
+    +'<tr><td>Pending</td><td>'+money(t.pendingAmt)+' · '+t.pending+' tenants</td></tr>'
+    +'<tr><td>Late</td><td>'+money(t.lateAmt)+' · '+t.late+' tenants</td></tr>'
+    +'<tr><td>Tickets — New</td><td>'+c["New"]+'</td></tr>'
+    +'<tr><td>Tickets — In progress</td><td>'+c["In progress"]+'</td></tr>'
+    +'<tr><td>Tickets — Done</td><td>'+c["Done"]+'</td></tr>'
+    +'</table>';
+  $("#reportBox").classList.add("show");
+  toast("Report generated");
+});
+
+/* ---------- AI assistant bar (sample answers, Julie pattern) ---------- */
+function aiAnswer(q){
+  var t=totals(), c=ticketCounts();
+  q=(q||"").toLowerCase();
+  if(q.indexOf("late")>-1 || q.indexOf("behind")>-1){
+    var late=tenants.filter(function(x){ return x.status==="late"; });
+    if(!late.length) return "<b>All clear.</b> No tenant is late right now. (Sample answer from demo data.)";
+    return "<b>Late on rent:</b> "+late.map(function(x){ return esc(x.name)+" (Unit "+esc(x.unit)+", "+money(x.rent)+", "+x.daysLate+" days)"; }).join(" · ")
+      +". That's "+money(t.lateAmt)+" past due. Send a notice from Rent &amp; Payments. (Sample answer from demo data.)";
+  }
+  if(q.indexOf("ticket")>-1 || q.indexOf("repair")>-1 || q.indexOf("maintenance")>-1){
+    return "<b>Tickets:</b> "+c["New"]+" new, "+c["In progress"]+" in progress, "+c["Done"]+" done. The newest is in Tickets &amp; Messages. (Sample answer from demo data.)";
+  }
+  if(q.indexOf("collect")>-1 || q.indexOf("rent")>-1 || q.indexOf("money")>-1 || q.indexOf("paid")>-1){
+    return "<b>December rent:</b> "+money(t.collected)+" collected of "+money(t.expected)+" expected ("+Math.round(t.collected/t.expected*100)+"%); "
+      +money(t.pendingAmt)+" pending, "+money(t.lateAmt)+" late. (Sample answer from demo data.)";
+  }
+  if(q.indexOf("lease")>-1 || q.indexOf("end")>-1){
+    return "<b>Leases ending soon:</b> Priya Nair — Jan 14, 2027 · Sofia Ramirez — Jan 31, 2027 · Maya Thompson — Feb 28, 2027. (Sample answer from demo data.)";
+  }
+  return "<b>Sample assistant:</b> ask me who's late, what's collected, open tickets, or leases ending soon — I answer from the demo data on this page. In the live portal I answer from your real properties.";
+}
+function showAi(q){
+  var box=$("#aiReply"); box.innerHTML=aiAnswer(q); box.classList.add("show");
+}
+$$('.ai-chips [data-chip]').forEach(function(b){ b.addEventListener("click", function(){
+  showAi({late:"who is late", tickets:"open tickets", collected:"rent collected", leases:"leases ending"}[b.getAttribute("data-chip")]);
+});});
+$("#aiForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v=$("#aiInput").value.trim(); if(v) showAi(v);
+});
+
 renderAll();
 </script>
 </body>

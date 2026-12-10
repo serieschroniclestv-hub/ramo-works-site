@@ -86,10 +86,28 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 .srccard a{color:var(--navy);font-weight:700;font-size:14px}
 .pillstatus{display:inline-block;background:#fdf3e0;color:#7a5a22;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px}
 .pillstatus.on{background:#e7f4ea;color:var(--green)}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(250,246,239,.98);border-bottom:1px solid var(--line);padding:8px 14px;box-shadow:0 2px 8px rgba(60,45,20,.06)}
+.topbrand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--navy);font-size:19px;letter-spacing:-.01em}
+.topbrand svg{width:38px;height:38px;flex:none}
+.top-signin{border:none;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:16px;padding:11px 20px;cursor:pointer;min-height:44px;box-shadow:0 2px 7px rgba(43,58,103,.22)}
+.top-signin:active{transform:scale(.97)}
+.askbox{background:var(--soft);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+.askrow{display:flex;gap:8px;margin-top:10px}
+.askrow input{flex:1;min-width:0}
+.askbtn{border:none;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:16px;padding:12px 20px;cursor:pointer;flex:none}
+.askbtn:active,.askchip:active{transform:scale(.97)}
+.askchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.askchip{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.askout{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:10px;font-size:15px}
+.askout strong{color:var(--navy)}
 </style>
 </head>
 <body>
 <div class="labelbar">Ramo Works Customer Demo — Necole · No app. Just a link.</div>
+<div class="topbar">
+  <div class="topbrand"><svg viewBox="0 0 64 64" role="img" aria-label="StatTraq logo"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2b3a67"/><polyline points="12,46 24,38 34,28 44,16 52,20" fill="none" stroke="#e9b949" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="16" r="5" fill="#b07d3c" stroke="#fff" stroke-width="2"/><line x1="12" y1="52" x2="52" y2="52" stroke="#a8b6d8" stroke-width="4" stroke-linecap="round"/></svg><span>StatTraq</span></div>
+  <button class="top-signin" id="topSignIn" type="button">Sign in</button>
+</div>
 <div class="strip" id="strip">
   <button class="strip-head" id="stripHead" aria-expanded="false">
     <span class="faces"><span class="face r">R</span><span class="face m">M</span></span>
@@ -176,6 +194,21 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 <section class="card hidden" id="portalCard">
   <div class="kicker">Necole's Portal</div>
   <h2>Research dashboard</h2>
+  <div class="askbox" id="portalAsk">
+    <div class="kicker">Ask your portal</div>
+    <p class="sub" style="font-size:14px;margin-top:4px">Type what you want. The portal can open a career, run a comparison, save a case note, or answer from the athletes and stats already in StatTraq.</p>
+    <div class="askrow">
+      <input type="text" id="portalAskInput" placeholder="Try: Compare Brady and Mahomes" aria-label="Ask your portal">
+      <button class="askbtn" id="portalAskBtn" type="button">Ask</button>
+    </div>
+    <div class="askchips">
+      <button class="askchip" type="button" data-q="Show me Curry's career arc">Curry's career arc</button>
+      <button class="askchip" type="button" data-q="Compare Brady and Mahomes">Compare Brady &amp; Mahomes</button>
+      <button class="askchip" type="button" data-q="How many real athletes are in here?">How many real athletes?</button>
+      <button class="askchip" type="button" data-q="Add a case note on Taurasi: Review the seasons missed or shortened by injury.">Add a Taurasi case note</button>
+    </div>
+    <div class="askout" id="portalAskOut" aria-live="polite"></div>
+  </div>
   <div class="statgrid">
     <div class="stat"><div class="num" id="pAthletes"></div><div class="lbl">Athletes tracked — real + sample</div></div>
     <div class="stat"><div class="num" id="pNotes">0</div><div class="lbl">Case notes this session</div></div>
@@ -340,6 +373,7 @@ document.getElementById('siBtn').onclick=function(){
  document.getElementById('siMsg').style.display='none';
  document.getElementById('signinCard').classList.add('hidden');
  document.getElementById('portalCard').classList.remove('hidden');
+ setTopSignIn(true);
  document.getElementById('pViews').textContent=state.views;
  renderNotes();
  document.getElementById('portalCard').scrollIntoView({behavior:'smooth'});
@@ -347,6 +381,7 @@ document.getElementById('siBtn').onclick=function(){
 document.getElementById('signOut').onclick=function(){
  document.getElementById('portalCard').classList.add('hidden');
  document.getElementById('signinCard').classList.remove('hidden');
+ setTopSignIn(false);
  document.getElementById('siEmail').value='nicole@demo.ramoworks.com';
  document.getElementById('siPass').value='demo-password';
 };
@@ -354,6 +389,106 @@ document.getElementById('runReport').onclick=function(){
  document.getElementById('pViews').textContent=state.views;
  document.getElementById('reportOut').innerHTML='<div class="noteitem"><strong>StatTraq session report:</strong> '+state.views+' career views opened · '+state.compares+' comparisons run · '+state.notes.length+' case notes added · '+ATHLETES.filter(function(a){return a.real}).length+' real athletes with verified stats (pulled December 9, 2026) + '+ATHLETES.filter(function(a){return !a.real}).length+' sample athletes across 4 sports (basketball, football, baseball, soccer), pro and college. Longest real career on file: Tom Brady, 25 seasons (2 college + 23 NFL). Longest sample career: Marcus Delaney, 18 seasons.</div>';
 };
+function setTopSignIn(signedIn){
+ var b=document.getElementById('topSignIn');
+ b.textContent=signedIn?'Open portal':'Sign in';
+}
+document.getElementById('topSignIn').onclick=function(){
+ var portal=document.getElementById('portalCard');
+ if(!portal.classList.contains('hidden')){
+   portal.scrollIntoView({behavior:'smooth'});
+   document.getElementById('portalAskInput').focus({preventScroll:true});
+   return;
+ }
+ var card=document.getElementById('signinCard');
+ card.classList.remove('hidden');
+ card.scrollIntoView({behavior:'smooth'});
+ setTimeout(function(){document.getElementById('siBtn').focus({preventScroll:true})},350);
+};
+function athleteMatches(text){
+ var low=' '+text.toLowerCase().replace(/[^a-z0-9 ]/g,' ')+' ';
+ var aliases={curry:['curry','stephen','steph'],lebron:['lebron','james'],clark:['clark','caitlin'],taurasi:['taurasi','diana'],mahomes:['mahomes','patrick'],brady:['brady','tom']};
+ var found=[];
+ ATHLETES.forEach(function(a){
+   var names=[a.name.toLowerCase()];
+   var parts=a.name.toLowerCase().split(' ');
+   names.push(parts[parts.length-1]);names.push(parts[0]);
+   if(aliases[a.id])names=names.concat(aliases[a.id]);
+   var best=-1;
+   names.forEach(function(n){var i=low.indexOf(' '+n+' ');if(i>=0&&(best<0||i<best))best=i});
+   if(best>=0)found.push({a:a,at:best});
+ });
+ found.sort(function(x,y){return x.at-y.at});
+ return found.map(function(x){return x.a});
+}
+function careerSummary(a){
+ var t=totals(a);
+ var peakSeason=null;
+ a.seasons.forEach(function(s){if(s.s[0]===t.peak)peakSeason=s});
+ return '<strong>'+a.name+':</strong> '+t.seasons+' seasons · '+fmt(t.gp)+' games · '+t.dur+'% durability · peak '+a.cols[0]+' '+fmt(t.peak)+(peakSeason&&peakSeason.yr?' in '+peakSeason.yr:'')+'. '+(a.real?'REAL DATA — source: '+a.source+', pulled December 9, 2026.':'SAMPLE athlete.');
+}
+function showAsk(html){
+ var out=document.getElementById('portalAskOut');
+ out.innerHTML=html;out.style.display='block';
+}
+function askPortal(){
+ var input=document.getElementById('portalAskInput');
+ var q=input.value.trim();
+ if(!q){showAsk('Type a question or tap one of the examples above.');input.focus();return}
+ var low=q.toLowerCase();
+ var matches=athleteMatches(q);
+ if(low.indexOf('case note')>=0||low.indexOf('add a note')>=0){
+   if(!matches.length){showAsk('Name the athlete for the case note — for example, “Add a case note on Taurasi: …”.');return}
+   var athlete=matches[0];
+   var cut=q.search(/[:—–]/);
+   var note=cut>=0?q.slice(cut+1).trim():'';
+   if(!note){
+     showAsk('What should the case note say? Add it after a colon — for example, “Add a case note on '+athlete.name+': Review the injury-shortened seasons.”');
+     return;
+   }
+   state.current=athlete;
+   state.notes.push({athlete:athlete.name,text:note});
+   renderNotes();
+   showAsk('<strong>Case note saved on '+athlete.name+'.</strong> It is now in Saved research below. Notes stay in this demo session only.');
+   return;
+ }
+ if(low.indexOf('compare')>=0||low.indexOf(' vs ')>=0||low.indexOf('versus')>=0){
+   if(matches.length<2){showAsk('Name two athletes to compare — for example, “Compare Brady and Mahomes.”');return}
+   document.getElementById('cmpA').value=matches[0].id;
+   document.getElementById('cmpB').value=matches[1].id;
+   document.getElementById('runCompare').click();
+   showAsk('<strong>Comparison ready:</strong><br>'+careerSummary(matches[0])+'<br>'+careerSummary(matches[1])+'<br>The side-by-side career charts are in “Compare two careers” on this page.');
+   return;
+ }
+ if(low.indexOf('how many')>=0&&(low.indexOf('real')>=0||low.indexOf('athlete')>=0||low.indexOf('player')>=0)){
+   var real=ATHLETES.filter(function(a){return a.real});
+   var sample=ATHLETES.filter(function(a){return !a.real});
+   showAsk('<strong>'+real.length+' real athletes</strong> are in StatTraq with verified stats pulled December 9, 2026: '+real.map(function(a){return a.name}).join(', ')+'. There are also '+sample.length+' SAMPLE athletes — '+ATHLETES.length+' total across basketball, football, baseball and soccer.');
+   return;
+ }
+ if(low.indexOf('longest')>=0||low.indexOf('longevity record')>=0){
+   var longest=ATHLETES.slice().sort(function(x,y){return totals(y).seasons-totals(x).seasons})[0];
+   showAsk(careerSummary(longest)+'<br>That is the longest career currently in StatTraq.');
+   return;
+ }
+ if(low.indexOf('source')>=0||low.indexOf('where')>=0&&low.indexOf('data')>=0){
+   showAsk('The real athletes’ career tables were pulled from public Sports-Reference sources on December 9, 2026; each athlete’s source is named in their career view and in Stat sources &amp; connections below.');
+   return;
+ }
+ if(low.indexOf('live')>=0||low.indexOf('latest')>=0||low.indexOf('today')>=0||low.indexOf('current season')>=0){
+   showAsk('Live, up-to-the-minute athlete feeds are not connected in this demo — that needs the launch backend.');
+   return;
+ }
+ if(matches.length){
+   openCareer(matches[0]);
+   showAsk(careerSummary(matches[0])+'<br>The full season-by-season career view is now open on this page.');
+   return;
+ }
+ showAsk('I can’t do that inside this demo yet — it needs the live StatTraq backend. Try an athlete’s name, a comparison, or a case note.');
+}
+document.getElementById('portalAskBtn').onclick=askPortal;
+document.getElementById('portalAskInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();askPortal()}});
+document.querySelectorAll('.askchip').forEach(function(chip){chip.onclick=function(){document.getElementById('portalAskInput').value=chip.dataset.q;askPortal()}});
 document.getElementById('pAthletes').textContent=ATHLETES.length;
 renderList();fillCompare();openCareer(ATHLETES[0]);
 </script>

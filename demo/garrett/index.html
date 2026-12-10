@@ -275,6 +275,24 @@ body.entry .shell{grid-template-columns:1fr}
 @media (max-width:860px){
   .switch-btn{width:auto;margin:0 0 0 auto;padding:8px 13px;white-space:nowrap;flex:none}
 }
+
+/* ---------- phase 2: standing, timeline, lease, log, sheet ---------- */
+.overlay{position:fixed;inset:0;background:rgba(33,29,24,.48);display:none;z-index:200;padding:16px;overflow:auto}
+.overlay.open{display:block}
+.sheet{background:var(--surface);border-radius:var(--r-lg);max-width:640px;margin:22px auto;padding:22px;box-shadow:var(--shadow-lg)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sheet-head b{font-family:Georgia,"Times New Roman",serif;font-size:21px;color:var(--ink)}
+.tl-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.tl-item:last-child{border-bottom:0}
+.tl-dot{width:11px;height:11px;border-radius:50%;margin-top:6px;flex:none;background:var(--bronze)}
+.tl-dot.pay{background:var(--green)} .tl-dot.late,.tl-dot.missed{background:var(--red)} .tl-dot.credit{background:var(--navy)} .tl-dot.ticket{background:var(--amber)} .tl-dot.lease{background:var(--navy)}
+.tl-item small{color:var(--muted);display:block;font-size:12.5px;margin-top:1px}
+.ai-line{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 13px;font-size:14.5px;margin-bottom:12px;line-height:1.55}
+.ai-note{background:var(--bronze-soft);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.5}
+.sig-name{font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive;font-size:27px;color:var(--navy)}
+#sigPad{border:1.5px dashed var(--bronze);border-radius:12px;background:#fffdf8;width:100%;height:150px;touch-action:none;display:block}
+.lease-doc{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.6}
+.lease-doc h3{font-family:Georgia,"Times New Roman",serif}
 </style>
 </head>
 <body class="entry">
@@ -365,6 +383,7 @@ body.entry .shell{grid-template-columns:1fr}
 
     <div class="card briefing">
       <h3>Your daily briefing</h3>
+      <div class="ai-line" id="aiLine"></div>
       <p id="briefingText">Two December rents are late — Priya Nair (Unit 2A, Short Hills Court) and Sofia Ramirez (Unit A, Ridgewood Duplexes) are each 8 days past due, $3,175 between them. One new support ticket is waiting: a loud bathroom exhaust fan in Unit 1A. Two more rents show as pending. Occupancy is full — all 6 units are rented.</p>
     </div>
 
@@ -478,7 +497,7 @@ body.entry .shell{grid-template-columns:1fr}
     <div class="section-head"><h2>Tenant roster</h2><span class="hint">Tenant information — unit, lease, rent, and contact details</span></div>
     <div class="card">
       <div class="tbl-wrap"><table class="tbl">
-        <thead><tr><th>Tenant</th><th>Unit</th><th>Lease</th><th>Contact</th><th>Rent</th><th>Status</th></tr></thead>
+        <thead><tr><th>Tenant</th><th>Unit</th><th>Lease</th><th>Contact</th><th>Rent</th><th>Status</th><th>Record</th></tr></thead>
         <tbody id="rosterBody"></tbody>
       </table></div>
     </div>
@@ -534,6 +553,11 @@ body.entry .shell{grid-template-columns:1fr}
 
     <div class="section-head"><h2>Ticket queue</h2><span class="hint">Reply to a tenant and move each ticket from New to In progress to Done</span></div>
     <div id="ticketList"></div>
+    <div class="section-head"><h2>Maintenance log</h2><span class="hint">Every issue on record — AI priority order, most urgent first</span></div>
+    <div class="card"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Date logged</th><th>Tenant</th><th>Unit</th><th>Issue</th><th>Status</th><th>Handler</th></tr></thead>
+        <tbody id="maintLogBody"></tbody>
+      </table></div></div>
 
   </section>
 
@@ -620,6 +644,12 @@ body.entry .shell{grid-template-columns:1fr}
 
     <div class="seg" id="tenantSeg" style="margin-bottom:18px"></div>
     <div id="tenantLateBanner"></div>
+    <div class="grid-2">
+      <div class="card"><div class="section-head" style="margin-top:0"><h2>My standing</h2></div><div id="tenantStanding"></div></div>
+      <div class="card"><div class="section-head" style="margin-top:0"><h2>My lease</h2></div><div id="tenantLease"></div></div>
+    </div>
+    <div class="section-head"><h2>My record</h2><span class="hint">Your timeline — payments, messages, tickets</span></div>
+    <div class="card" id="tenantTimeline"></div>
 
     <div class="grid-2">
       <div class="card">
@@ -743,6 +773,10 @@ body.entry .shell{grid-template-columns:1fr}
 </nav>
 
 
+<div class="overlay" id="overlay"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="sheet-head"><b id="sheetTitle"></b><button class="btn soft" id="sheetClose" type="button">Close</button></div>
+  <div id="sheetBody"></div>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -981,10 +1015,11 @@ function renderProperties(){
     c.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
   });
   $("#rosterBody").innerHTML=tenants.map(function(x){
-    return '<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.unit)+' · '+esc(x.property)+'</td><td>'+esc(x.lease)+'</td>'
+    return '<tr><td><b>'+esc(x.name)+'</b><br><span style="color:var(--muted);font-size:12.5px">✦ '+esc(aiSummary(x))+'</span></td><td>'+esc(x.unit)+' · '+esc(x.property)+'</td><td>'+esc(x.lease)+'<br><span style="color:var(--muted)">'+(x.leaseSigned?'Signed':'Awaiting signature')+'</span></td>'
       +'<td>'+esc(x.phone)+'<br><span style="color:var(--muted)">'+esc(x.email)+'</span></td>'
-      +'<td>'+money(x.rent)+'</td><td>'+statusTag(x.status)+'</td></tr>';
+      +'<td>'+money(x.rent)+'</td><td>'+statusTag(x.status)+'</td><td><button class="btn soft" data-record="'+x.id+'" type="button">Record</button></td></tr>';
   }).join("");
+  $$('#rosterBody [data-record]').forEach(function(b){ b.addEventListener('click', function(){ openRecord(b.getAttribute('data-record')); }); });
 }
 
 function renderProperty(name){
@@ -994,7 +1029,7 @@ function renderProperty(name){
   var bldTickets=tickets.filter(function(k){ return k.unit.indexOf(name)>=0; });
   var rentSum=mine.reduce(function(a,x){ return a+x.rent; },0);
   var rows=mine.map(function(x){
-    return '<div class="row-item"><div><b>Unit '+esc(x.unit)+' — '+esc(x.name)+'</b><p>Lease '+esc(x.lease)+' · '+esc(x.phone)+'</p></div><div class="amt">'+money(x.rent)+'<small>'+x.status+'</small></div></div>';
+    return '<div class="row-item"><div><b>Unit '+esc(x.unit)+' — '+esc(x.name)+'</b><p>Lease '+esc(x.lease)+' · '+esc(x.phone)+'</p></div><div class="amt">'+money(x.rent)+'<small>'+x.status+'</small><div><button class="btn soft" data-record="'+x.id+'" type="button" style="margin-top:6px">Record</button></div></div></div>';
   }).join("");
   var tix=bldTickets.length ? bldTickets.map(function(k){
     var tn=tenantById(k.tenantId);
@@ -1008,6 +1043,7 @@ function renderProperty(name){
     +'<div class="section-head"><h2>Repairs at this building</h2></div><div class="card">'+tix+'</div>'
     +'<div class="btn-row"><button class="btn soft" data-goto="tickets">Open the repair queue</button><button class="btn soft" data-goto="rent">Open Rents &amp; Payments</button></div>';
   $$('#propDetail [data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
+  $$('#propDetail [data-record]').forEach(function(b){ b.addEventListener('click', function(){ openRecord(b.getAttribute('data-record')); }); });
 }
 
 function renderApprovals(){
@@ -1140,7 +1176,7 @@ function renderTenant(){
   $("#tenantSeg").innerHTML=tenants.map(function(x){
     return '<button data-tenant="'+x.id+'" class="'+(x.id===currentTenantId?'on':'')+'">'+esc(x.name)+'</button>';
   }).join("");
-  $$('#tenantSeg [data-tenant]').forEach(function(b){ b.addEventListener('click', function(){ currentTenantId=b.getAttribute('data-tenant'); renderTenant(); }); });
+  $$('#tenantSeg [data-tenant]').forEach(function(b){ b.addEventListener('click', function(){ currentTenantId=b.getAttribute('data-tenant'); renderTenant(); renderTenantExtras(); }); });
   var x=tenantById(currentTenantId);
   $("#tenantLateBanner").innerHTML = x.status==="late"
     ? '<div class="late-banner">Your December rent of '+money(x.rent)+' is '+x.daysLate+' days past due. Please pay below, or message your landlord if you need to talk through timing.</div>' : "";
@@ -1154,6 +1190,7 @@ function renderTenant(){
   if(payBtn) payBtn.addEventListener("click", function(){
     x.status="paid"; x.daysLate=0;
     x.history.unshift(["December 2026", money(x.rent), "Paid Dec 9"]);
+    x.marks.unshift({d:"Dec 9, 2026", k:"pay", t:"December rent paid — "+money(x.rent)});
     renderAll(); toast("Rent paid — "+money(x.rent)+" received. Thank you, "+x.name.split(" ")[0]+".");
   });
   $("#tenantHistory").innerHTML=x.history.map(function(h){
@@ -1267,6 +1304,7 @@ setInterval(function(){
 /* ---------- role picker (on the sign-in screen) ---------- */
 function renderAll(){
   renderStats(); renderPriorities(); renderProperties(); renderRent(); renderTickets(); renderThread(); renderTenant(); renderBackendRent(); renderMaintenance(); renderApprovals();
+  renderTenantExtras(); renderLog(); renderAiLine();
 }
 
 /* ---------- actions ---------- */
@@ -1293,12 +1331,219 @@ $("#tSubmitBtn").addEventListener("click", function(){
   var issue=$("#tIssue").value.trim(), msg=$("#tSubmitMsg"), x=tenantById(currentTenantId);
   if(!issue){ msg.classList.add("show"); $("#tIssue").focus(); return; }
   msg.classList.remove("show");
-  tickets.unshift({ id:nextTicketId++, tenantId:x.id, issue:issue, unit:"Unit "+x.unit+" · "+x.property,
+  tickets.unshift({ id:nextTicketId++, tenantId:x.id, issue:issue, logged:"Dec 9, 2026", unit:"Unit "+x.unit+" · "+x.property,
     urgency:$("#tUrgency").value, desc:$("#tDetails").value.trim() || "No details given.", status:"New", replies:[], assignee:"Unassigned",
     access:{ entry:"Garrett adds entry details when he assigns this job", code:"—", permission:"Not set yet", pets:"Not set yet" }, pass:"hidden", passEndsAt:0 });
+  x.marks.unshift({d:"Dec 9, 2026", k:"ticket", t:"Filed a ticket — "+issue});
   $("#tIssue").value=""; renderAll();
   toast("Ticket submitted — it's in the landlord's queue");
 });
+
+/* ================= PHASE 2: leases, tenant records, maintenance log, edits, AI ================= */
+var tenantExtras = {
+  maya: { deposit:2175, signed:true, signedDate:"Feb 24, 2026", credit:0, marks:[
+    {d:"Dec 8, 2026", k:"ticket", t:"Filed a ticket — Bathroom exhaust fan is loud"},
+    {d:"Dec 3, 2026", k:"msg", t:"Sent a message — asked about the parking pass renewal"},
+    {d:"Dec 1, 2026", k:"pay", t:"December rent paid on time — $1,450"},
+    {d:"Nov 1, 2026", k:"pay", t:"November rent paid on time — $1,450"},
+    {d:"Oct 1, 2026", k:"pay", t:"October rent paid on time — $1,450"},
+    {d:"Feb 24, 2026", k:"lease", t:"Lease signed for Unit 1A"}
+  ]},
+  jordan: { deposit:2070, signed:false, signedDate:"", credit:0, marks:[
+    {d:"Nov 20, 2026", k:"question", t:"Asked about adding a second parking spot"},
+    {d:"Nov 2, 2026", k:"pay", t:"November rent paid — $1,380"},
+    {d:"Oct 1, 2026", k:"pay", t:"October rent paid on time — $1,380"},
+    {d:"Sep 10, 2026", k:"missed", t:"September rent missed on the 1st — paid in full Sep 10"}
+  ]},
+  priya: { deposit:2288, signed:true, signedDate:"Jan 12, 2026", credit:0, marks:[
+    {d:"Dec 6, 2026", k:"ticket", t:"Filed a ticket — Heater clicks and stops"},
+    {d:"Dec 4, 2026", k:"msg", t:"Sent a message — paycheck moved to the 10th, rent will be a few days behind"},
+    {d:"Dec 1, 2026", k:"late", t:"December rent late — 8 days past due, $1,525"},
+    {d:"Nov 1, 2026", k:"pay", t:"November rent paid on time — $1,525"},
+    {d:"Oct 3, 2026", k:"pay", t:"October rent paid — $1,525"},
+    {d:"Jan 12, 2026", k:"lease", t:"Lease signed for Unit 2A"}
+  ]},
+  deshawn: { deposit:2243, signed:true, signedDate:"Aug 28, 2026", credit:200, marks:[
+    {d:"Dec 1, 2026", k:"credit", t:"Overpaid December rent — credit balance $200"},
+    {d:"Dec 1, 2026", k:"pay", t:"December rent paid on time — $1,495"},
+    {d:"Nov 28, 2026", k:"msg", t:"Sent a message — thanked Garrett for the fast hallway light fix"},
+    {d:"Nov 24, 2026", k:"ticket", t:"Filed a ticket — Hallway light out (now Done)"},
+    {d:"Nov 1, 2026", k:"pay", t:"November rent paid on time — $1,495"},
+    {d:"Aug 28, 2026", k:"lease", t:"Lease signed for Unit 2B"}
+  ]},
+  sofia: { deposit:2475, signed:true, signedDate:"Jan 29, 2026", credit:0, marks:[
+    {d:"Dec 1, 2026", k:"late", t:"December rent late — 8 days past due, $1,650"},
+    {d:"Nov 5, 2026", k:"late", t:"November rent paid late — Nov 5, $1,650"},
+    {d:"Oct 2, 2026", k:"pay", t:"October rent paid — $1,650"},
+    {d:"Jan 29, 2026", k:"lease", t:"Lease signed for Unit A"}
+  ]},
+  ben: { deposit:2400, signed:false, signedDate:"", credit:0, marks:[
+    {d:"Nov 1, 2026", k:"pay", t:"November rent paid on time — $1,600"},
+    {d:"Oct 1, 2026", k:"pay", t:"October rent paid on time — $1,600"}
+  ]}
+};
+tenants.forEach(function(x){ var e=tenantExtras[x.id]; if(!e) return;
+  x.deposit=e.deposit; x.leaseSigned=e.signed; x.signedDate=e.signedDate; x.signedName=e.signed?x.name:"";
+  x.credit=e.credit; x.marks=e.marks; x.notes=[]; });
+tickets.forEach(function(k){ k.logged = ({1:"Dec 8, 2026",2:"Dec 6, 2026",3:"Nov 24, 2026"})[k.id] || "Dec 9, 2026"; });
+
+function standingOf(x){
+  if(x.credit>0) return {label:"Credit balance "+money(x.credit), cls:"navy"};
+  if(x.status==="late") return {label:"Late — "+x.daysLate+" days past due", cls:"red"};
+  if(x.status==="pending") return {label:"Payment pending", cls:"amber"};
+  return {label:"Paid on time", cls:"green"};
+}
+function aiSummary(x){
+  var parts=[];
+  var lateN=x.marks.filter(function(m){return m.k==="late"||m.k==="missed";}).length;
+  if(x.status==="late") parts.push("December rent is "+x.daysLate+" days late");
+  else if(x.status==="pending") parts.push("December rent still pending");
+  else if(lateN===0) parts.push("Pays on time, every month");
+  else parts.push("Pays reliably — "+lateN+" late mark"+(lateN>1?"s":"")+" on record");
+  var open=tickets.filter(function(k){return k.tenantId===x.id&&k.status!=="Done";}).length;
+  parts.push(open===0?"no open tickets":(open===1?"one open ticket":open+" open tickets"));
+  parts.push(x.leaseSigned?"lease signed":"lease awaiting signature");
+  if(x.credit>0) parts.push("carries a "+money(x.credit)+" credit");
+  var s=parts.join(" · "); return s.charAt(0).toUpperCase()+s.slice(1);
+}
+function marksHtml(x){
+  if(!x.marks.length) return '<p style="color:var(--muted)">No activity on record yet.</p>';
+  return x.marks.map(function(m){ return '<div class="tl-item"><span class="tl-dot '+m.k+'"></span><div><b style="font-size:15px">'+esc(m.t)+'</b><small>'+esc(m.d)+'</small></div></div>'; }).join("");
+}
+function renderAiLine(){
+  var t=totals(), c=ticketCounts();
+  var late=tenants.filter(function(x){return x.status==="late";});
+  var bits=[];
+  if(late.length) bits.push(late.length+" rent"+(late.length>1?"s":"")+" late ("+money(t.lateAmt)+")");
+  if(c["New"]) bits.push(c["New"]+" new ticket"+(c["New"]>1?"s":"")+" waiting");
+  if(t.pending) bits.push(t.pending+" payment"+(t.pending>1?"s":"")+" pending");
+  bits.push("occupancy full — 6 of 6 units rented");
+  var next = late.length ? "Start with "+late[0].name+" — Unit "+late[0].unit+", "+money(late[0].rent)+" late."
+    : (c["New"] ? "Start with the new ticket: "+tickets.filter(function(k){return k.status==="New";})[0].issue+"." : "Nothing urgent — the portfolio is in good shape.");
+  $("#aiLine").innerHTML="<b>AI briefing —</b>&nbsp;"+bits.join(" · ")+". "+next;
+}
+function renderTenantExtras(){
+  var x=tenantById(currentTenantId), st=standingOf(x);
+  $("#tenantStanding").innerHTML='<p style="margin:0 0 8px"><span class="tag '+st.cls+'" style="font-size:14px;padding:6px 12px">'+esc(st.label)+'</span></p>'
+    +'<div class="ai-note">✦ AI summary — '+esc(aiSummary(x))+'</div>';
+  $("#tenantLease").innerHTML='<p style="margin:0 0 4px"><b>Unit '+esc(x.unit)+' · '+esc(x.property)+'</b></p>'
+    +'<p style="color:var(--muted);margin:0 0 4px;font-size:14px">Term '+esc(x.lease)+' · '+money(x.rent)+'/month · Deposit '+money(x.deposit)+'</p>'
+    +'<p style="margin:0 0 10px">'+(x.leaseSigned?'<span class="tag green">Signed · '+esc(x.signedDate)+'</span>':'<span class="tag amber">Awaiting your signature</span>')+'</p>'
+    +'<button class="btn navy" data-lease="'+x.id+'" type="button">'+(x.leaseSigned?'View my lease':'View &amp; sign my lease')+'</button>';
+  $("#tenantTimeline").innerHTML=marksHtml(x);
+  $$('#tenantLease [data-lease]').forEach(function(b){ b.addEventListener('click', function(){ openLease(b.getAttribute('data-lease')); }); });
+}
+function urgScore(k){ if(/^Emergency/.test(k.urgency)) return 0; if(/^Urgent/.test(k.urgency)) return 1; if(/^Normal/.test(k.urgency)) return 2; return 3; }
+function renderLog(){
+  var rows=tickets.slice().sort(function(a,b){
+    var da=a.status==="Done"?1:0, db=b.status==="Done"?1:0;
+    if(da!==db) return da-db;
+    var u=urgScore(a)-urgScore(b); if(u) return u;
+    return b.id-a.id;
+  }).map(function(k){ var tn=tenantById(k.tenantId);
+    return '<tr><td>'+esc(k.logged||"Dec 9, 2026")+'</td><td><b>'+esc(tn.name)+'</b></td><td>'+esc(k.unit)+'</td><td>'+esc(k.issue)+'</td><td>'+ticketPill(k.status)+'</td><td>'+esc(k.assignee||"Unassigned")+'</td></tr>';
+  }).join("");
+  $("#maintLogBody").innerHTML=rows;
+}
+/* ---------- sheet (lease / record / edit) ---------- */
+function openSheet(title, html){ $("#sheetTitle").textContent=title; $("#sheetBody").innerHTML=html; $("#overlay").classList.add("open"); window.scrollTo({top:0}); }
+function closeSheet(){ $("#overlay").classList.remove("open"); }
+$("#sheetClose").addEventListener("click", closeSheet);
+$("#overlay").addEventListener("click", function(e){ if(e.target===this) closeSheet(); });
+function propAddr(name){ var p=null; properties.forEach(function(z){ if(z.name===name) p=z; }); return p? p.addr : ""; }
+function openLease(id){
+  var x=tenantById(id);
+  var doc='<div class="lease-doc">'
+    +'<h3 style="margin-top:0">Residential Lease Agreement</h3>'
+    +'<p><b>Landlord:</b> Garrett · <b>Tenant:</b> '+esc(x.name)+'</p>'
+    +'<p><b>Property:</b> '+esc(x.property)+', Unit '+esc(x.unit)+'<br>'+esc(propAddr(x.property))+'</p>'
+    +'<p><b>Rent:</b> '+money(x.rent)+' per month, due on the 1st · <b>Term:</b> '+esc(x.lease)+'<br><b>Security deposit:</b> '+money(x.deposit)+' (1.5 months of rent, held in escrow as New Jersey law requires)</p>'
+    +'<b>Key terms</b><ul style="margin:8px 0 0;padding-left:20px;line-height:1.65">'
+    +'<li>Rent is due on the 1st; a $75 late fee applies after the 5th.</li>'
+    +'<li>Maintenance requests go through this portal — every request is logged with a date and status.</li>'
+    +'<li>Either side gives 30 days of written notice to end the lease at term.</li>'
+    +'<li>Quiet hours 10 PM – 8 AM; no smoking inside the unit.</li>'
+    +'<li>The deposit is returned within 30 days of move-out, less any lawful deductions.</li></ul>'
+    +'<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px" id="sigArea"></div></div>';
+  openSheet("Lease — Unit "+x.unit+" · "+x.property, doc);
+  var area=$("#sigArea");
+  if(x.leaseSigned){
+    area.innerHTML='<p style="margin:0 0 2px;color:var(--muted);font-size:13px">Signed by tenant</p><div class="sig-name">'+esc(x.signedName||x.name)+'</div>'
+      +'<p style="margin:4px 0 0"><span class="tag green">Signed · '+esc(x.signedDate)+'</span></p>';
+  } else {
+    area.innerHTML='<b>Sign your lease</b>'
+      +'<p style="color:var(--muted);margin:4px 0 10px;font-size:14px">Draw your signature in the box, or type your full name below — either one signs the lease.</p>'
+      +'<canvas id="sigPad" width="560" height="150"></canvas>'
+      +'<div class="field" style="margin-top:10px"><label for="signName">Type your full name to sign</label><input id="signName" type="text" value="'+esc(x.name)+'"></div>'
+      +'<div class="btn-row"><button class="btn soft" id="sigClear" type="button">Clear</button><button class="btn navy" id="signBtn" type="button">Sign lease</button></div>';
+    var pad=$("#sigPad"), ctx=null;
+    try{ ctx=pad.getContext("2d"); }catch(e){ ctx=null; }
+    if(ctx){ ctx.lineWidth=2.4; ctx.lineCap="round"; ctx.strokeStyle="#2b3a55";
+      var drawing=false, last=null;
+      function pos(e){ var r=pad.getBoundingClientRect(); return {x:(e.clientX-r.left)*(pad.width/r.width), y:(e.clientY-r.top)*(pad.height/r.height)}; }
+      pad.addEventListener("pointerdown", function(e){ drawing=true; last=pos(e); });
+      pad.addEventListener("pointermove", function(e){ if(!drawing) return; var p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
+      pad.addEventListener("pointerup", function(){ drawing=false; });
+      $("#sigClear").addEventListener("click", function(){ ctx.clearRect(0,0,pad.width,pad.height); });
+    } else {
+      $("#sigClear").addEventListener("click", function(){ $("#signName").value=""; $("#signName").focus(); });
+    }
+    $("#signBtn").addEventListener("click", function(){
+      var nm=$("#signName").value.trim() || x.name;
+      x.leaseSigned=true; x.signedDate="Dec 9, 2026"; x.signedName=nm;
+      x.marks.unshift({d:"Dec 9, 2026", k:"lease", t:"Lease signed for Unit "+x.unit});
+      renderAll(); openLease(x.id); toast("Lease signed — thank you, "+nm.split(" ")[0]);
+    });
+  }
+}
+function openRecord(id){
+  var x=tenantById(id), st=standingOf(x);
+  var notes=x.notes.length ? x.notes.map(function(n){ return '<div class="tl-item"><span class="tl-dot"></span><div><b style="font-size:15px">'+esc(n.t)+'</b><small>'+esc(n.d)+' · Garrett\'s note</small></div></div>'; }).join("") : '<p style="color:var(--muted)">No notes yet.</p>';
+  openSheet(x.name+" — Unit "+x.unit,
+    '<p style="margin:0 0 8px"><span class="tag '+st.cls+'" style="font-size:14px;padding:6px 12px">'+esc(st.label)+'</span></p>'
+    +'<div class="ai-note" style="margin-bottom:14px">✦ AI summary — '+esc(aiSummary(x))+'</div>'
+    +'<p style="margin:0 0 4px"><b>'+esc(x.property)+'</b> · '+esc(propAddr(x.property))+'</p>'
+    +'<p style="color:var(--muted);margin:0 0 14px;font-size:14px">'+esc(x.phone)+' · '+esc(x.email)+' · Lease '+esc(x.lease)+' · '+(x.leaseSigned? 'Signed '+esc(x.signedDate) : 'Awaiting signature')+'</p>'
+    +'<div class="btn-row" style="margin-bottom:16px"><button class="btn navy" data-act="lease" type="button">View lease</button><button class="btn soft" data-act="edit" type="button">Edit record</button></div>'
+    +'<div class="section-head" style="margin-top:0"><h2>Timeline</h2></div>'+marksHtml(x)
+    +'<div class="section-head"><h2>Garrett\'s notes</h2></div><div id="noteList">'+notes+'</div>'
+    +'<div class="field" style="margin-top:10px"><label for="noteText">Add a note</label><textarea id="noteText" placeholder="e.g. Prefers texts after 5 PM, gate code changed…"></textarea></div>'
+    +'<div class="btn-row"><button class="btn navy" data-act="note" type="button">Add note</button></div>');
+  $$('#sheetBody [data-act]').forEach(function(b){ b.addEventListener('click', function(){
+    var act=b.getAttribute('data-act');
+    if(act==='lease') openLease(x.id);
+    else if(act==='edit') openEdit(x.id);
+    else if(act==='note'){ var t=$("#noteText").value.trim(); if(!t){ $("#noteText").focus(); toast("Write the note first — the box is empty"); return; }
+      x.notes.unshift({d:"Dec 9, 2026", t:t}); openRecord(x.id); toast("Note added to "+x.name+"'s record"); }
+  });});
+}
+function openEdit(id){
+  var x=tenantById(id);
+  function opts(cur){ return ["paid","pending","late"].map(function(s){ return '<option value="'+s+'"'+(s===cur?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>'; }).join(""); }
+  openSheet("Edit — "+x.name,
+    '<div class="field"><label for="eName">Tenant name</label><input id="eName" type="text" value="'+esc(x.name)+'"></div>'
+    +'<div class="grid-2"><div class="field"><label for="eRent">Monthly rent ($)</label><input id="eRent" type="number" value="'+x.rent+'"></div>'
+    +'<div class="field"><label for="eStatus">Payment status</label><select id="eStatus">'+opts(x.status)+'</select></div></div>'
+    +'<div class="grid-2"><div class="field"><label for="ePhone">Phone</label><input id="ePhone" type="text" value="'+esc(x.phone)+'"></div>'
+    +'<div class="field"><label for="eEmail">Email</label><input id="eEmail" type="text" value="'+esc(x.email)+'"></div></div>'
+    +'<div class="grid-2"><div class="field"><label for="eLease">Lease status</label><select id="eLease"><option value="signed"'+(x.leaseSigned?' selected':'')+'>Signed</option><option value="awaiting"'+(x.leaseSigned?'':' selected')+'>Awaiting signature</option></select></div>'
+    +'<div class="field"><label for="eCredit">Credit balance ($)</label><input id="eCredit" type="number" value="'+x.credit+'"></div></div>'
+    +'<div class="btn-row"><button class="btn navy" id="editSave" type="button">Save changes</button><button class="btn soft" id="editBack" type="button">Back to record</button></div>');
+  $("#editBack").addEventListener("click", function(){ openRecord(x.id); });
+  $("#editSave").addEventListener("click", function(){
+    var newRent=parseInt($("#eRent").value,10); if(isNaN(newRent)||newRent<0){ $("#eRent").focus(); toast("Enter the rent as a number"); return; }
+    var newStatus=$("#eStatus").value, statusChanged=newStatus!==x.status;
+    x.name=$("#eName").value.trim()||x.name; x.rent=newRent; x.status=newStatus;
+    if(newStatus!=="late") x.daysLate=0;
+    x.phone=$("#ePhone").value.trim(); x.email=$("#eEmail").value.trim();
+    var wantSigned=$("#eLease").value==="signed";
+    if(wantSigned&&!x.leaseSigned){ x.leaseSigned=true; x.signedDate="Dec 9, 2026"; x.signedName=x.name; x.marks.unshift({d:"Dec 9, 2026", k:"lease", t:"Lease marked signed by Garrett"}); }
+    if(!wantSigned){ x.leaseSigned=false; x.signedDate=""; x.signedName=""; }
+    x.credit=Math.max(0, parseInt($("#eCredit").value,10)||0);
+    if(statusChanged) x.marks.unshift({d:"Dec 9, 2026", k:newStatus==="late"?"late":"pay", t:"Payment status updated to "+newStatus.charAt(0).toUpperCase()+newStatus.slice(1)+" by Garrett"});
+    renderAll(); openRecord(x.id); toast("Record updated — "+x.name);
+  });
+}
 
 /* ---------- sign-in ---------- */
 function doSignIn(){
@@ -1391,6 +1636,7 @@ function showAi(card, q){
   if(ans){ box.innerHTML=ans; box.classList.add("show"); return; }
   var target=maintTopic(q.toLowerCase()) ? "maintenance" : "owner";
   askedQuestions.unshift({ text:q, target:target });
+  if(card.closest && card.closest('#view-tenant')){ tenantById(currentTenantId).marks.unshift({d:"Dec 9, 2026", k:"question", t:"Asked a question — left for Garrett"}); renderTenantExtras(); }
   renderQuestions();
   box.innerHTML = target==="maintenance"
     ? "<b>Sorry, I can't answer that</b> \u2014 I've left a message for <b>maintenance</b>, and Garrett can see it in his Inbox too."

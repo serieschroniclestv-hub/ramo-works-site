@@ -10,6 +10,7 @@
 <meta property="og:title" content="StatTraq — How long did the numbers last?">
 <meta property="og:description" content="Season-by-season stats and career longevity for pro and college athletes in every sport — a research tool for case scenarios. A Ramo Works customer demo for Necole.">
 <meta property="og:url" content="https://ramoworks.com/demo/nicole/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22%232b3a67%22/%3E%3Cpolyline%20points%3D%2212%2C46%2024%2C38%2034%2C28%2044%2C16%2052%2C20%22%20fill%3D%22none%22%20stroke%3D%22%23e9b949%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%23b07d3c%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2212%22%20y1%3D%2252%22%20x2%3D%2252%22%20y2%3D%2252%22%20stroke%3D%22%23a8b6d8%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <meta property="og:image" content="https://ramoworks.com/demo/nicole/og.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -485,8 +486,8 @@ ATHLETES.forEach(function(a){ if(!a.tier) a.tier='sourced'; });
 function addRoster(list){
  var have={};ATHLETES.forEach(function(a){have[a.id]=1});var added=0,skipped=0;
  (list||[]).forEach(function(r){
-   if(!r||!r.id||have[r.id]||!r.name||!r.sport||!r.source||!TIERS[r.tier]||!r.seasons||!r.seasons.length||!r.cols){skipped++;return}
-   r.real=true;r.level=r.level||'pro';r.meta=r.meta||r.sport;
+   if(!r||!r.id||have[r.id]||!r.name||!r.sport||!r.source||!TIERS[r.tier]||!r.seasons||!r.seasons.length||!r.cols||!r.cols.length){skipped++;return}
+   r.real=true;r.level=r.level||'pro';r.meta=r.meta||r.sport;if(!r.prod)r.prod=r.cols[0]+' per season';
    r.seasons=r.seasons.map(function(x){return Array.isArray(x)?{lvl:x[0],yr:x[1],gp:x[2],ps:x[3],s:[x[4],x[5],x[6]],inj:!!x[7]}:x});
    var known={Basketball:1,Football:1,Baseball:1,Soccer:1};
    if(!known[r.sport]&&r.seasons.some(function(x){return !(x.ps>0)})){skipped++;return}
@@ -552,8 +553,8 @@ function openCareer(a,noScroll){
   '<div class="stat"><div class="num">'+t.dur+'%</div><div class="lbl">Durability — share of possible games played</div></div>'+
   '<div class="stat"><div class="num">'+t.peakYrs+'</div><div class="lbl">Seasons at peak production (within 10% of peak)</div></div>'+
   '<div class="stat"><div class="num">'+fmt(t.peak)+'</div><div class="lbl">Peak '+a.cols[0]+'</div></div>'+
-  '<div class="stat"><div class="num">'+(a.seasons.filter(function(s){return s.inj}).length)+'</div><div class="lbl">Injury-shortened seasons</div></div>';
- document.getElementById('cChartTitle').textContent='Career arc — '+a.prod+' per season';
+  '<div class="stat"><div class="num">'+(a.injuryData===false?'\u2014':a.seasons.filter(function(s){return s.inj}).length)+'</div><div class="lbl">Injury-shortened seasons'+(a.injuryData===false?' (not in this source)':'')+'</div></div>';
+ document.getElementById('cChartTitle').textContent='Career arc — '+a.prod.replace(/ per season$/,'')+' per season';
  var ch=document.getElementById('cChart');ch.innerHTML='';ch.classList.toggle('dense',a.seasons.length>14);
  a.seasons.forEach(function(s){
    var d=document.createElement('div');d.className='bar'+(s.lvl.indexOf('NCAA')===0?' college':'')+(s.s[0]===t.peak?' peak':'')+(s.inj?' inj':'');
@@ -903,7 +904,7 @@ function renderInjury(a){
  var html='<h3 style="margin-top:14px">'+a.name+' '+tagOf(a)+'</h3>';
  html+='<div class="statgrid">'+
   '<div class="stat"><div class="num">'+fmt(p.missed)+'</div><div class="lbl">Games missed, career (of '+fmt(p.poss)+' possible)</div></div>'+
-  '<div class="stat"><div class="num">'+p.flagged.length+'</div><div class="lbl">Seasons marked injury-shortened'+(sample?' (sample)':'')+'</div></div>'+
+  '<div class="stat"><div class="num">'+(a.injuryData===false?'\u2014':p.flagged.length)+'</div><div class="lbl">Seasons marked injury-shortened'+(a.injuryData===false?' (not in this source)':'')+'</div></div>'+
   '<div class="stat"><div class="num">'+p.low.length+'</div><div class="lbl">Other seasons missing 20%+ of games (cause not in the data)</div></div>'+
   '<div class="stat"><div class="num">'+(function(){var v=p.returns.filter(function(x){return x.prodPct!==null});if(!v.length)return '—';return Math.round(v.reduce(function(m,x){return m+x.prodPct},0)/v.length)+'%'})()+'</div><div class="lbl">Production the season after an injury year, vs the season before it</div></div>'+
  '</div>';

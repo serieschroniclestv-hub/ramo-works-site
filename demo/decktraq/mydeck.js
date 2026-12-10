@@ -3,12 +3,11 @@
    Every file is turned into slide pictures so the screen and audience
    phones only ever have to show an image. */
 (function(){
-const CDN = window.DECKTRAQ_CDN || "https://cdn.jsdelivr.net/npm/";
 const LIBS = {
-  pdf: CDN + "pdfjs-dist@3.11.174/build/pdf.min.js",
-  pdfWorker: CDN + "pdfjs-dist@3.11.174/build/pdf.worker.min.js",
-  zip: CDN + "jszip@3.10.1/dist/jszip.min.js",
-  sortable: CDN + "sortablejs@1.15.6/Sortable.min.js"
+  pdf: "../assets/pdf.min.js",
+  pdfWorker: "../assets/pdf.worker.min.js",
+  zip: "../assets/jszip.min.js",
+  sortable: "../assets/Sortable.min.js"
 };
 const MAX_B64 = 280000;          // keep each slide picture small enough for the relay
 const SLIDE_W = 1600, SLIDE_H = 900;

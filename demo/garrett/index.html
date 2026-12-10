@@ -270,6 +270,7 @@ body.entry .shell{grid-template-columns:1fr}
   body.entry main{padding-bottom:36px}
 }
 /* ---------- switch view ---------- */
+.signout-link{background:none;border:0;color:var(--muted);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 4px;white-space:nowrap;flex:none}
 .switch-btn{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--bronze-soft);border:1.5px solid var(--bronze);color:var(--ink);padding:10px 12px;border-radius:12px;font-size:14.5px;font-weight:700;margin-bottom:12px;cursor:pointer}
 .switch-btn .ic{color:var(--bronze)}
 @media (max-width:860px){
@@ -325,9 +326,10 @@ body.entry .shell{grid-template-columns:1fr}
   <nav class="rail" aria-label="Portal sections">
     <div class="brand">
       <div class="brand-mark">G</div>
-      <div><b>Garrett's Portal</b><span>UnitTraq — Landlord &amp; Tenant</span></div>
+      <div><b>UnitTraq Owner's Portal</b><span>Garrett — Owner</span></div>
     </div>
     <button class="switch-btn" id="switchViewBtn" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 8h11l-3-3m2 11H6l3 3"/></svg>Switch view</button>
+    <button class="signout-link" id="signOutLink" type="button">Sign out</button>
     <button class="nav-item on" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
     <button class="nav-item" data-view="properties"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h.01M14 11h.01M14 15h.01"/></svg>Buildings</button>
     <button class="nav-item" data-view="rent"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m3-9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3.2 1-3.2 2.4 0 3.4 6.4 1.9 6.4 5 0 1.4-1.4 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6"/></svg>Rents &amp; Payments<span class="cnt" id="railLateCount">2</span></button>
@@ -346,8 +348,8 @@ body.entry .shell{grid-template-columns:1fr}
     <div class="entry-head">
       <div class="brand-mark">G</div>
       <div>
-        <h1>Garrett's Portal</h1>
-        <p>UnitTraq — Landlord &amp; Tenant</p>
+        <h1>UnitTraq</h1>
+        <p>Landlord &amp; Tenant Portal</p>
       </div>
     </div>
     <p class="entry-line">One link, three views. Tap a view and you're in — no hunting, no tabs to find.</p>
@@ -705,32 +707,9 @@ body.entry .shell{grid-template-columns:1fr}
   <!-- ===== OWNER BACKEND ===== -->
   <section class="view" id="view-backend">
     <h1 class="greet">Finances</h1>
-    <p class="sub">Garrett's money view — and his private owner backend: dashboard, ticket queue, and rent analytics behind one sign-in.</p>
+    <p class="sub">Garrett's money view — and his private owner backend: dashboard, ticket queue, and rent analytics.</p>
 
-    <div class="card" id="signinCard">
-      <h2 style="font-size:22px;margin-bottom:6px">Sign in — pick your view</h2>
-      <p style="color:var(--muted);margin:0 0 4px;font-size:14.5px">Three people use this one link. Pick your view — you're in:</p>
-      <div class="pick-grid">
-        <button class="pick" data-pick="owner"><span class="who">Owner</span><b>Garrett — Owner view</b><span>Sign in below for the full backend</span></button>
-        <button class="pick" data-pick="tenant"><span class="who">Tenant</span><b>Tenant view</b><span>Opens the tenant's screen directly</span></button>
-        <button class="pick" data-pick="maintenance"><span class="who">Services</span><b>Maintenance view</b><span>Opens the worker's screen directly</span></button>
-      </div>
-      <h3 style="font-size:18px;margin-bottom:6px">Owner sign-in</h3>
-      <p style="color:var(--muted);margin:0 0 16px;font-size:14.5px">Your sign-in is prefilled — one tap and you're in.</p>
-      <div class="field"><label for="siEmail">Email</label><input id="siEmail" type="email" value="garrett@demo.ramoworks.com" autocomplete="username" /></div>
-      <div class="field"><label for="siPass">Password</label><input id="siPass" type="password" value="garrett-2026" autocomplete="current-password" /></div>
-      <div class="btn-row" style="margin-top:2px"><button class="btn navy" id="signinBtn">Sign in to backend</button>
-      <button class="btn soft" id="googleBtn" type="button">Continue with Google</button></div>
-      <div class="form-msg" id="signinMsg">Enter your email and password to sign in.</div>
-    </div>
-
-    <div id="backendBody" style="display:none">
-      <div class="card" style="margin-bottom:16px">
-        <div class="row-item" style="border:0;padding:0">
-          <div><b>Backend portal — Garrett (Owner)</b><p id="signedInAs">Signed in as garrett@demo.ramoworks.com</p></div>
-          <div class="amt"><button class="btn soft" id="signoutBtn">Sign out</button></div>
-        </div>
-      </div>
+    <div id="backendBody">
 
       <div class="grid-4">
         <div class="card stat"><div class="lbl">Expected · Dec</div><div class="big" id="beExpected">$9,100</div><div class="delta">6 tenants</div></div>
@@ -739,13 +718,13 @@ body.entry .shell{grid-template-columns:1fr}
         <div class="card stat"><div class="lbl">Open tickets</div><div class="big" id="beTickets">2</div><div class="delta">1 new · 1 in progress</div></div>
       </div>
 
-      <div class="section-head"><h2>Backend — rent roll</h2></div>
+      <div class="section-head"><h2>Rent roll</h2></div>
       <div class="card"><div class="tbl-wrap"><table class="tbl">
         <thead><tr><th>Tenant</th><th>Unit</th><th>Amount</th><th>Status</th></tr></thead>
         <tbody id="beRentBody"></tbody>
       </table></div></div>
 
-      <div class="section-head"><h2>Backend — ticket queue</h2></div>
+      <div class="section-head"><h2>Ticket queue</h2></div>
       <div class="card" id="beTicketList"></div>
 
       <div class="section-head"><h2>Rent analytics</h2><span class="hint">Generated from your rent roll and tickets</span></div>
@@ -847,7 +826,6 @@ var announcements = [
 
 var currentTenantId = "priya";
 var threadTenantId = "maya";
-var signedIn = false;
 
 function tenantById(id){ for (var i=0;i<tenants.length;i++) if (tenants[i].id===id) return tenants[i]; return tenants[0]; }
 function totals(){
@@ -897,15 +875,16 @@ function showView(name){
 }
 $$('.nav-item').forEach(function(n){ n.addEventListener('click', function(){ showView(n.getAttribute('data-view')); }); });
 $$('.tab-item').forEach(function(n){ n.addEventListener('click', function(){ showView(n.getAttribute('data-view')); }); });
-/* sign-in picks — homepage card + sign-in card */
+/* view picks — entry screen */
 $$('[data-pick]').forEach(function(b){ b.addEventListener('click', function(){
   var pick=b.getAttribute('data-pick');
   if(pick==='tenant'){ showView('tenant'); toast('Tenant view — what a tenant sees in their link'); }
   else if(pick==='maintenance'){ showView('maintenance'); toast('Maintenance view — Mike sees only his jobs'); }
-  else { showView('backend'); toast('Owner view — sign in as Garrett below'); }
+  else { showView('backend'); toast('Owner view — Garrett\'s full portal'); }
 });});
 $$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
 $("#switchViewBtn").addEventListener("click", function(){ showView('entry'); });
+$("#signOutLink").addEventListener("click", function(){ showView('entry'); toast('Signed out — pick a view to come back in'); });
 
 /* ---------- support strip ---------- */
 $("#stripToggle").addEventListener("click", function(){
@@ -1544,33 +1523,6 @@ function openEdit(id){
     renderAll(); openRecord(x.id); toast("Record updated — "+x.name);
   });
 }
-
-/* ---------- sign-in ---------- */
-function doSignIn(){
-  var email=$("#siEmail").value.trim(), pass=$("#siPass").value;
-  var msg=$("#signinMsg");
-  if(!email || !pass){ msg.classList.add("show"); return; }
-  msg.classList.remove("show");
-  signedIn=true;
-  $("#signedInAs").textContent="Signed in as "+email;
-  $("#signinCard").style.display="none";
-  $("#backendBody").style.display="";
-  renderAll();
-  toast("Signed in — welcome back, Garrett");
-}
-$("#signinBtn").addEventListener("click", doSignIn);
-$("#googleBtn").addEventListener("click", function(){
-  $("#siEmail").value="garrett@demo.ramoworks.com"; doSignIn();
-});
-$("#signoutBtn").addEventListener("click", function(){
-  signedIn=false;
-  $("#siEmail").value="garrett@demo.ramoworks.com";
-  $("#siPass").value="garrett-2026";
-  $("#signinCard").style.display="";
-  $("#backendBody").style.display="none";
-  $("#reportBox").classList.remove("show");
-  toast("Signed out");
-});
 
 /* ---------- Run report ---------- */
 $("#runReportBtn").addEventListener("click", function(){

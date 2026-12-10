@@ -124,6 +124,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 .repbar .rb-top{display:flex;justify-content:space-between;gap:10px;font-size:15.5px}
 .repbar .rb-track{height:15px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:4px}
 .repbar .rb-fill{height:100%;background:linear-gradient(90deg,var(--bronze),var(--gold));border-radius:99px}
+.ivchart{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:12px;border-bottom:2px solid var(--line)}
+.ivbar{flex:1 1 0;min-width:0;border-radius:4px 4px 0 0;background:var(--navy)}
+.ivbar.inj{background:var(--red)}.ivbar.low{background:var(--gold)}.ivbar.college{background:#a8b6d8}
+.ivends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.ivtable td:nth-child(-n+2){white-space:nowrap}
+.guard{background:#eef1f8;border:1px solid #cfd6ea;border-radius:14px;padding:10px 12px;font-size:14px;color:#33406a;margin-top:12px}
+select{min-height:44px}
 @media print{.labelbar,.topbar,.strip,header.hero,footer{display:none!important}section.card{display:none!important}#reportsCard{display:block!important;box-shadow:none;border:none}#reportsCard .repcontrols{display:none!important}}
 </style>
 </head>
@@ -206,6 +213,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
   <div id="compareOut"></div>
 </section>
 
+<section class="card" id="injuryCard">
+  <div class="kicker">Injury intelligence</div>
+  <h2>Availability &amp; injury history</h2>
+  <p class="sub" style="font-size:14px;margin-top:0">Every season's games played against games possible, the seasons marked injury-shortened in the sourced data, and what came back the season after.</p>
+  <select id="ivPick" aria-label="Choose an athlete for injury intelligence" style="margin-top:10px"></select>
+  <div id="ivOut"></div>
+</section>
+
 <section class="card" id="reportsCard">
   <h2>Reports</h2>
   <p class="sub" style="font-size:14px;margin-top:0">Ten built reports, run live from the athlete data on this page. Or type the report you want.</p>
@@ -248,6 +263,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
     <div class="askchips">
       <button class="askchip" type="button" data-q="Show me Curry's career arc">Curry's career arc</button>
       <button class="askchip" type="button" data-q="Compare Brady and Mahomes">Compare Brady &amp; Mahomes</button>
+      <button class="askchip" type="button" data-q="Show Curry's injury history">Curry's injury history</button>
       <button class="askchip" type="button" data-q="How many real athletes are in here?">How many real athletes?</button>
       <button class="askchip" type="button" data-q="Add a case note on Taurasi: Review the seasons missed or shortened by injury.">Add a Taurasi case note</button>
     </div>
@@ -428,6 +444,7 @@ function openCareer(a){
  tb.innerHTML=html;
  document.getElementById('cNote').textContent=(a.note||'')+(a.real?' Source: '+a.source+' — data pulled December 9, 2026.':'');
  renderNotes();
+ if(typeof openInjury==='function')openInjury(a,false);
  document.getElementById('careerCard').scrollIntoView({behavior:'smooth'});
 }
 function renderNotes(){
@@ -594,6 +611,12 @@ function askPortal(){
    showAsk('<strong>Case note saved on '+athlete.name+'.</strong> It is now in Saved research below. Notes stay in this demo session only.');
    return;
  }
+ if((low.indexOf('injur')>=0||low.indexOf('availab')>=0||low.indexOf('games missed')>=0)&&matches.length){
+   openInjury(matches[0],true);
+   var ip=injuryProfile(matches[0]);
+   showAsk('<strong>'+matches[0].name+' — injury intelligence:</strong> '+fmt(ip.missed)+' games missed of '+fmt(ip.poss)+' possible · '+ip.flagged.length+' season'+(ip.flagged.length===1?'':'s')+' marked injury-shortened · '+ip.low.length+' other season'+(ip.low.length===1?'':'s')+' missing 20%+ (cause not recorded). '+(matches[0].real?'REAL DATA — '+matches[0].source+'.':'SAMPLE athlete.')+'<br>The full view is open in “Availability &amp; injury history”.');
+   return;
+ }
  if(low.indexOf('compare')>=0||low.indexOf(' vs ')>=0||low.indexOf('versus')>=0){
    if(matches.length<2){showAsk('Name two athletes to compare — for example, “Compare Brady and Mahomes.”');return}
    document.getElementById('cmpA').value=matches[0].name;
@@ -697,6 +720,59 @@ function buildMyReport(){
  document.getElementById('repInput').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();buildMyReport()}});
  document.getElementById('repPrint').onclick=function(){window.print()};
 })();
+// ===== Capability 3: injury intelligence =====
+// Only two facts are used: games played vs games possible (from the season lines) and the
+// injury-shortened flag already in the sourced data. A missed game is never treated as an injury
+// unless the data flags it, and no medical detail is added beyond each athlete's own sourced note.
+function injuryProfile(a){
+ var rows=a.seasons.map(function(s,i){var poss=possFor(a,s);var gp=Math.min(s.gp,poss);return{i:i,s:s,poss:poss,gp:gp,missed:poss-gp,share:gp/poss,inj:s.inj,low:!s.inj&&gp/poss<0.8}});
+ var flagged=rows.filter(function(r){return r.inj});
+ var returns=flagged.map(function(r){
+   var prior=null;for(var k=r.i-1;k>=0;k--){if(!a.seasons[k].inj){prior=rows[k];break}}
+   var next=rows[r.i+1]||null;
+   return{inj:r,prior:prior,next:next,prodPct:(prior&&next&&prior.s.s[0])?Math.round(next.s.s[0]/prior.s.s[0]*100):null};
+ });
+ return{rows:rows,flagged:flagged,low:rows.filter(function(r){return r.low}),missed:rows.reduce(function(m,r){return m+r.missed},0),poss:rows.reduce(function(m,r){return m+r.poss},0),returns:returns};
+}
+function seasonLabel(a,r){return r.s.yr||('Season '+(r.i+1))}
+function pf(a,v){if(a.cols[0]==='AVG')return v.toFixed(3).replace(/^0/,'');if(v>=1000)return Math.round(v).toLocaleString('en-US');return Math.round(v*10)/10}
+function renderInjury(a){
+ var p=injuryProfile(a);var sample=!a.real;
+ var html='<h3 style="margin-top:14px">'+a.name+' '+tagOf(a)+'</h3>';
+ html+='<div class="statgrid">'+
+  '<div class="stat"><div class="num">'+fmt(p.missed)+'</div><div class="lbl">Games missed, career (of '+fmt(p.poss)+' possible)</div></div>'+
+  '<div class="stat"><div class="num">'+p.flagged.length+'</div><div class="lbl">Seasons marked injury-shortened'+(sample?' (sample)':'')+'</div></div>'+
+  '<div class="stat"><div class="num">'+p.low.length+'</div><div class="lbl">Other seasons missing 20%+ of games (cause not in the data)</div></div>'+
+  '<div class="stat"><div class="num">'+(function(){var v=p.returns.filter(function(x){return x.prodPct!==null});if(!v.length)return '—';return Math.round(v.reduce(function(m,x){return m+x.prodPct},0)/v.length)+'%'})()+'</div><div class="lbl">Production the season after an injury year, vs the season before it</div></div>'+
+ '</div>';
+ html+='<h3>Games played, season by season</h3><div class="ivchart" role="img" aria-label="Share of possible games played each season">';
+ p.rows.forEach(function(r){html+='<div class="ivbar'+(r.inj?' inj':(r.low?' low':(r.s.lvl.indexOf('NCAA')===0?' college':'')))+'" style="height:'+Math.max(4,Math.round(r.share*100))+'%" title="'+seasonLabel(a,r)+': '+r.gp+' of '+r.poss+'"></div>'});
+ html+='</div><div class="ivends"><span>'+seasonLabel(a,p.rows[0])+'</span><span>'+seasonLabel(a,p.rows[p.rows.length-1])+'</span></div>';
+ html+='<div class="legend"><span><i style="background:#c0453e"></i>Marked injury-shortened</span><span><i style="background:#e9b949"></i>Missed 20%+, cause not recorded</span><span><i style="background:#2b3a67"></i>Pro</span><span><i style="background:#a8b6d8"></i>College</span></div>';
+ var flagged=p.rows.filter(function(r){return r.inj||r.low});
+ if(flagged.length){
+   html+='<h3>Seasons to look at</h3><div style="overflow-x:auto"><table class="ivtable"><tr><th>Season</th><th>Games</th><th>Missed</th><th>What the data says</th></tr>';
+   flagged.forEach(function(r){html+='<tr class="'+(r.inj?'injrow':'')+'"><td>'+seasonLabel(a,r)+'</td><td>'+r.gp+' of '+r.poss+'</td><td>'+r.missed+'</td><td>'+(r.inj?'<span class="tag inj">'+(sample?'INJURY · SAMPLE':'INJURY')+'</span>':'Cause not recorded')+'</td></tr>'});
+   html+='</table></div>';
+ } else html+='<p class="sub" style="font-size:14px">No season marked injury-shortened and no season missing 20% or more of games.</p>';
+ if(p.returns.length){
+   html+='<h3>Recovery after each injury season</h3>';
+   p.returns.forEach(function(x){
+     var line='<strong>'+seasonLabel(a,x.inj)+':</strong> ';
+     if(!x.next)line+='last season in the data — no return season yet.';
+     else{line+='came back in '+seasonLabel(a,x.next)+' playing '+x.next.gp+' of '+x.next.poss+' games';
+       if(x.prodPct!==null)line+=', '+a.cols[0]+' '+pf(a,x.next.s.s[0])+' vs '+pf(a,x.prior.s.s[0])+' the season before the injury ('+x.prodPct+'%)';
+       line+=x.next.inj?' — and the return season was also marked injury-shortened.':'.';}
+     html+='<div class="noteitem">'+line+'</div>';
+   });
+   if(p.flagged.length>1)html+='<p class="sub" style="font-size:14px">Recurrence: '+p.flagged.length+' injury-shortened seasons, in '+p.flagged.map(function(r){return seasonLabel(a,r)}).join(', ')+'.</p>';
+ }
+ if(a.note)html+='<p class="sub" style="font-size:14px">'+a.note+'</p>';
+ html+='<div class="guard"><strong>What this does and does not say.</strong> Built only from public game counts and the injury flags in the sourced data'+(a.real?' ('+a.source+', pulled December 9, 2026)':'')+'. A missed game is not proof of an injury — rest, suspension, a backup role or a call-up all look the same in a box score. No medical records are used, and nothing here suggests an athlete hid a condition.'+(sample?' This athlete is an invented SAMPLE career.':'')+'</div>';
+ document.getElementById('ivOut').innerHTML=html;
+}
+function openInjury(a,scroll){var sel=document.getElementById('ivPick');sel.value=a.id;renderInjury(a);if(scroll)document.getElementById('injuryCard').scrollIntoView({behavior:'smooth'})}
+(function(){var sel=document.getElementById('ivPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+(a.real?' — REAL DATA':' — SAMPLE');sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderInjury(a)}})();
 document.getElementById('pAthletes').textContent=ATHLETES.length;
 renderList();fillCompare();openCareer(ATHLETES[0]);
 </script>

@@ -475,6 +475,11 @@ select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("
 .pk-opt.on .pk-check{visibility:visible}
 .pk-empty{color:var(--muted);padding:16px 10px;font-size:14.5px}
 .pk-count{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px 6px}
+
+/* UnitTraq logo mark (replaces the serif G) */
+.brand-mark{background:none!important;padding:0;overflow:hidden}
+.brand-mark svg{width:100%;height:100%;display:block}
+.sheet-head b,.stat .big,.kpi .v{font-family:inherit;letter-spacing:-.01em}
 </style>
 </head>
 <body class="entry">
@@ -508,7 +513,7 @@ select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("
     <div class="rail-top">
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="railMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <div class="brand">
-        <div class="brand-mark">G</div>
+        <div class="brand-mark"><svg viewBox="0 0 64 64" role="img" aria-label="UnitTraq logo"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2b3a67"/><rect x="11" y="24" width="12" height="27" rx="3" fill="#e9b949"/><rect x="26" y="13" width="12" height="38" rx="3" fill="#e9b949"/><rect x="41" y="28" width="12" height="23" rx="3" fill="#b07d3c"/><g fill="#2b3a67"><rect x="14" y="29" width="2.6" height="3"/><rect x="18" y="29" width="2.6" height="3"/><rect x="14" y="36" width="2.6" height="3"/><rect x="18" y="36" width="2.6" height="3"/><rect x="29" y="18" width="2.6" height="3"/><rect x="33" y="18" width="2.6" height="3"/><rect x="29" y="25" width="2.6" height="3"/><rect x="33" y="25" width="2.6" height="3"/><rect x="29" y="32" width="2.6" height="3"/><rect x="33" y="32" width="2.6" height="3"/><rect x="44" y="33" width="2.6" height="3"/><rect x="48" y="33" width="2.6" height="3"/><rect x="44" y="40" width="2.6" height="3"/><rect x="48" y="40" width="2.6" height="3"/></g><line x1="9" y1="54" x2="55" y2="54" stroke="#a8b6d8" stroke-width="3.5" stroke-linecap="round"/></svg></div>
         <div><b>UnitTraq Owner's Portal</b><span>Garrett — Owner</span></div>
       </div>
     </div>
@@ -516,7 +521,7 @@ select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("
     <button class="signout-link" id="signOutLink" type="button">Sign out</button>
     <button class="menu-scrim" id="menuScrim" type="button" aria-label="Close menu" tabindex="-1"></button>
     <div class="rail-menu" id="railMenu">
-    <div class="menu-head"><div class="brand-mark" style="width:36px;height:36px;font-size:16px;border-radius:11px">G</div><b>Menu</b><button class="menu-close" id="menuClose" type="button" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="menu-head"><div class="brand-mark" style="width:36px;height:36px;border-radius:11px"><svg viewBox="0 0 64 64" role="img" aria-label="UnitTraq logo"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2b3a67"/><rect x="11" y="24" width="12" height="27" rx="3" fill="#e9b949"/><rect x="26" y="13" width="12" height="38" rx="3" fill="#e9b949"/><rect x="41" y="28" width="12" height="23" rx="3" fill="#b07d3c"/><g fill="#2b3a67"><rect x="14" y="29" width="2.6" height="3"/><rect x="18" y="29" width="2.6" height="3"/><rect x="14" y="36" width="2.6" height="3"/><rect x="18" y="36" width="2.6" height="3"/><rect x="29" y="18" width="2.6" height="3"/><rect x="33" y="18" width="2.6" height="3"/><rect x="29" y="25" width="2.6" height="3"/><rect x="33" y="25" width="2.6" height="3"/><rect x="29" y="32" width="2.6" height="3"/><rect x="33" y="32" width="2.6" height="3"/><rect x="44" y="33" width="2.6" height="3"/><rect x="48" y="33" width="2.6" height="3"/><rect x="44" y="40" width="2.6" height="3"/><rect x="48" y="40" width="2.6" height="3"/></g><line x1="9" y1="54" x2="55" y2="54" stroke="#a8b6d8" stroke-width="3.5" stroke-linecap="round"/></svg></div><b>Menu</b><button class="menu-close" id="menuClose" type="button" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="menu-group">Quick</div>
     <button class="nav-item nav-quick" data-quick="ask" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ask a question</button>
     <button class="nav-item nav-quick" data-quick="late" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Who's late on rent</button>
@@ -525,7 +530,7 @@ select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("
     <button class="nav-item on" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
     <button class="nav-item" data-view="properties"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h.01M14 11h.01M14 15h.01"/></svg>Buildings</button>
     <button class="nav-item" data-view="rent"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m3-9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3.2 1-3.2 2.4 0 3.4 6.4 1.9 6.4 5 0 1.4-1.4 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6"/></svg>Rents &amp; Payments<span class="cnt" id="railLateCount">2</span></button>
-    <button class="nav-item" data-view="tickets"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Repairs<span class="cnt" id="railTicketCount">1</span></button>
+    <button class="nav-item" data-view="tickets"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Repairs<span class="cnt" id="railTicketCount">2</span></button>
     <button class="nav-item" data-view="notices"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>Notices</button>
     <button class="nav-item" data-view="inbox"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8Z"/></svg>Inbox</button>
     <button class="nav-item" data-view="backend"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-8m4 8v-8m6 8v-8m4 8v-8M3 9l9-6 9 6H3z"/></svg>Finances</button>
@@ -539,7 +544,7 @@ select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("
   <!-- ===== ENTRY — PICK YOUR VIEW (the front door) ===== -->
   <section class="view on" id="view-entry">
     <div class="entry-head">
-      <div class="brand-mark">G</div>
+      <div class="brand-mark"><svg viewBox="0 0 64 64" role="img" aria-label="UnitTraq logo"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2b3a67"/><rect x="11" y="24" width="12" height="27" rx="3" fill="#e9b949"/><rect x="26" y="13" width="12" height="38" rx="3" fill="#e9b949"/><rect x="41" y="28" width="12" height="23" rx="3" fill="#b07d3c"/><g fill="#2b3a67"><rect x="14" y="29" width="2.6" height="3"/><rect x="18" y="29" width="2.6" height="3"/><rect x="14" y="36" width="2.6" height="3"/><rect x="18" y="36" width="2.6" height="3"/><rect x="29" y="18" width="2.6" height="3"/><rect x="33" y="18" width="2.6" height="3"/><rect x="29" y="25" width="2.6" height="3"/><rect x="33" y="25" width="2.6" height="3"/><rect x="29" y="32" width="2.6" height="3"/><rect x="33" y="32" width="2.6" height="3"/><rect x="44" y="33" width="2.6" height="3"/><rect x="48" y="33" width="2.6" height="3"/><rect x="44" y="40" width="2.6" height="3"/><rect x="48" y="40" width="2.6" height="3"/></g><line x1="9" y1="54" x2="55" y2="54" stroke="#a8b6d8" stroke-width="3.5" stroke-linecap="round"/></svg></div>
       <div>
         <h1>UnitTraq</h1>
         <p>Landlord &amp; Tenant Portal</p>
@@ -594,7 +599,7 @@ select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("
       <div class="card stat"><div class="lbl">Rent collected · Dec</div><div class="big" id="statCollected">$2,945</div><div class="delta" id="statCollectedPct">32% of $9,100 expected</div></div>
       <div class="card stat"><div class="lbl">Late balances</div><div class="big" id="statLate">2</div><div class="delta down" id="statLateAmt">$3,175 past due</div></div>
       <div class="card stat"><div class="lbl">Open tickets</div><div class="big" id="statTickets">2</div><div class="delta" id="statTicketsDelta">1 new · 1 in progress</div></div>
-      <div class="card stat"><div class="lbl">Occupancy</div><div class="big">6 of 6</div><div class="delta up">All units rented</div></div>
+      <div class="card stat"><div class="lbl">Occupancy</div><div class="big" id="statOcc">6 of 6</div><div class="delta up" id="statOccDelta">All units rented</div></div>
     </div>
 
     <div class="section-head"><h2>Today's priorities</h2><span class="hint">In the order the system thinks they matter</span></div>
@@ -924,7 +929,7 @@ select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("
         <div class="card stat"><div class="lbl">Expected · Dec</div><div class="big" id="beExpected">$9,100</div><div class="delta">6 tenants</div></div>
         <div class="card stat"><div class="lbl">Collected</div><div class="big" id="beCollected">$2,945</div><div class="delta up" id="beCollectedPct">32%</div></div>
         <div class="card stat"><div class="lbl">Late</div><div class="big" id="beLate">2</div><div class="delta down" id="beLateAmt">$3,175 past due</div></div>
-        <div class="card stat"><div class="lbl">Open tickets</div><div class="big" id="beTickets">2</div><div class="delta">1 new · 1 in progress</div></div>
+        <div class="card stat"><div class="lbl">Open tickets</div><div class="big" id="beTickets">2</div><div class="delta" id="beTicketsDelta">1 new · 1 in progress</div></div>
       </div>
 
       <div class="section-head"><h2>Rent roll</h2></div>
@@ -1086,7 +1091,7 @@ select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("
   <button class="tab-item on" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
   <button class="tab-item" data-view="properties"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h.01M14 11h.01M14 15h.01"/></svg>Buildings</button>
   <button class="tab-item" data-view="rent"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m3-9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3.2 1-3.2 2.4 0 3.4 6.4 1.9 6.4 5 0 1.4-1.4 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6"/></svg>Rents<span class="cnt" id="tabLateCount">2</span></button>
-  <button class="tab-item" data-view="tickets"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Repairs<span class="cnt" id="tabTicketCount">1</span></button>
+  <button class="tab-item" data-view="tickets"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Repairs<span class="cnt" id="tabTicketCount">2</span></button>
   <button class="tab-item" data-view="inbox"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8Z"/></svg>Inbox</button>
   <button class="tab-item" data-view="notices"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>Notices</button>
   <button class="tab-item" data-view="backend"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-8m4 8v-8m6 8v-8m4 8v-8M3 9l9-6 9 6H3z"/></svg>Finances</button>
@@ -1176,6 +1181,12 @@ var currentTenantId = "priya";
 var threadTenantId = "maya";
 
 function tenantById(id){ for (var i=0;i<tenants.length;i++) if (tenants[i].id===id) return tenants[i]; return tenants[0]; }
+function occupancy(){
+  var units=0, occ=0, by={};
+  properties.forEach(function(p){ var o=p.units.filter(function(u){ return tenants.some(function(t){ return t.property===p.name && t.unit===u; }); }).length; units+=p.units.length; occ+=o; by[p.name]={units:p.units.length,occ:o}; });
+  return {units:units, occ:occ, vac:units-occ, pct:units? Math.round(occ/units*100):0, by:by};
+}
+function propNote(p){ var b=occupancy().by[p.name]||{units:p.units.length,occ:0}; return b.units+" unit"+(b.units===1?"":"s")+" · "+b.occ+" occupied"; }
 function totals(){
   var t={expected:0,collected:0,paid:0,pending:0,late:0,lateAmt:0,pendingAmt:0};
   tenants.forEach(function(x){ t.expected+=x.rent;
@@ -1293,13 +1304,13 @@ function renderStats(){
   $("#glanceDone").innerHTML=c["Done"]+"";
   $("#railLateCount").textContent=t.late;
   $("#railLateCount").style.display=t.late? "" : "none";
-  $("#railTicketCount").textContent=c["New"];
-  $("#railTicketCount").style.display=c["New"]? "" : "none";
+  $("#railTicketCount").textContent=open;
+  $("#railTicketCount").style.display=open? "" : "none";
   var tl=$("#tabLateCount"), tt=$("#tabTicketCount");
   if(tl){ tl.textContent=t.late; tl.style.display=t.late? "" : "none"; }
-  if(tt){ tt.textContent=c["New"]; tt.style.display=c["New"]? "" : "none"; }
+  if(tt){ tt.textContent=open; tt.style.display=open? "" : "none"; }
   /* Buildings KPI strip + donut tracker */
-  var occ=tenants.length, vac=0, pctOcc=100;
+  var oc=occupancy(), occ=oc.occ, vac=oc.vac, pctOcc=oc.pct;
   var kDue=$("#kpiDue"), kCol=$("#kpiCollected"), kOcc=$("#kpiOcc");
   if(kDue) kDue.textContent=money(t.expected);
   if(kCol) kCol.textContent=money(t.collected);
@@ -1325,6 +1336,25 @@ function renderStats(){
   $("#beLate").textContent=t.late;
   $("#beLateAmt").textContent=money(t.lateAmt)+" past due";
   $("#beTickets").textContent=open;
+  $("#beTicketsDelta").textContent=c["New"]+" new · "+c["In progress"]+" in progress";
+  var so=$("#statOcc"), sd=$("#statOccDelta");
+  if(so){ so.textContent=occ+" of "+oc.units; sd.textContent=vac? vac+" vacant · "+pctOcc+"% rented" : "All units rented"; sd.className="delta "+(vac?"down":"up"); }
+  var bt=$("#briefingText"); if(bt) bt.textContent=briefingLine(t,c,oc);
+}
+function briefingLine(t,c,oc){
+  var late=tenants.filter(function(x){ return x.status==="late"; }), out=[];
+  if(late.length){
+    var names=late.map(function(x){ return x.name+" (Unit "+x.unit+", "+x.property+")"; });
+    var days=late.map(function(x){ return x.daysLate; }), same=days.every(function(d){ return d===days[0]; });
+    out.push((late.length===1? "One December rent is late — " : (late.length===2?"Two":late.length)+" December rents are late — ")+names.join(late.length===2?" and ":", ")
+      +(late.length===1? " is "+days[0]+" days past due, "+money(t.lateAmt)+"." : (same? " are each "+days[0]+" days past due, " : " are past due, ")+money(t.lateAmt)+" between them."));
+  } else out.push("No December rents are late.");
+  var nw=tickets.filter(function(x){ return x.status==="New"; }), ip=tickets.filter(function(x){ return x.status==="In progress"; });
+  if(nw.length) out.push((nw.length===1?"One new support ticket is waiting: ":nw.length+" new support tickets are waiting, starting with: ")+nw[0].issue.toLowerCase()+" in Unit "+nw[0].unit.split(" · ")[0]+".");
+  if(ip.length) out.push((ip.length===1?"One repair is in progress: ":ip.length+" repairs are in progress, including: ")+ip[0].issue.toLowerCase()+" in Unit "+ip[0].unit.split(" · ")[0]+".");
+  if(t.pending) out.push((t.pending===1?"One more rent shows":(t.pending===2?"Two":t.pending)+" more rents show")+" as pending.");
+  out.push(oc.vac? "Occupancy: "+oc.occ+" of "+oc.units+" units rented." : "Occupancy is full — all "+oc.units+" units are rented.");
+  return out.join(" ");
 }
 
 function renderProperties(){
@@ -1372,7 +1402,7 @@ function renderProperty(name){
   $("#propDetail").innerHTML =
     '<div class="card"><div class="prop-thumb"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h.01M14 11h.01M14 15h.01"/></svg></div>'
     +'<h1 class="greet" style="font-size:28px">'+esc(p.name)+'</h1>'
-    +'<p class="sub" style="margin-bottom:6px">'+esc(p.addr)+' · '+esc(p.note)+' · '+money(rentSum)+' / month in rent</p></div>'
+    +'<p class="sub" style="margin-bottom:6px">'+esc(p.addr)+' · '+esc(propNote(p))+' · '+money(rentSum)+' / month in rent</p></div>'
     +'<div class="section-head"><h2>Units &amp; tenants</h2></div><div class="card">'+rows+'</div>'
     +'<div class="section-head"><h2>Repairs at this building</h2></div><div class="card">'+tix+'</div>'
     +'<div class="btn-row"><button class="btn soft" data-goto="tickets">Open the repair queue</button><button class="btn soft" data-goto="rent">Open Rents &amp; Payments</button></div>';
@@ -1906,6 +1936,9 @@ function openRentBreakdown(only){
   drill(card('#beLate'), function(){ openRentBreakdown('late'); }, 'Late tenants, open the list');
   drill(card('#beTickets'), function(){ showView('tickets'); }, 'Open tickets, go to Repairs');
   drill(card('#statCollected'), function(){ openRentBreakdown(); }, 'Rent collected, open the breakdown');
+  drill(card('#statLate'), function(){ openRentBreakdown('late'); }, 'Late balances, open the list');
+  drill(card('#statTickets'), function(){ showView('tickets'); }, 'Open tickets, go to Repairs');
+  drill(card('#statOcc'), function(){ showView('properties'); }, 'Occupancy, go to Buildings');
   var kd=$('#kpiDue'); drill(kd && kd.closest ? kd.closest('.kpi') : kd, function(){ openRentBreakdown(); }, 'Monthly rent due, open the breakdown');
   var dd=$('#donutDue'); drill(dd && dd.closest ? dd.closest('.row-item') : dd, function(){ openRentBreakdown(); }, 'Monthly rent total, open the breakdown');
   drill($('#barExpected') && $('#barExpected').parentNode, function(){ openRentBreakdown(); }, 'Expected this month, open the breakdown');

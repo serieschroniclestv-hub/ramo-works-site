@@ -1,0 +1,25 @@
+{
+ "statTickets": "2",
+ "railTicketCount": "2",
+ "tabTicketCount": "2",
+ "statOcc": "6 of 6",
+ "statOccDelta": "All units rented",
+ "beTicketsDelta": "1 new · 1 in progress",
+ "statLate": "2",
+ "statLateAmt": "$3,175 past due",
+ "hero": "$2,945of $9,100",
+ "briefing": "Two December rents are late — Priya Nair (Unit 2A, Short Hills Court) and Sofia Ramirez (Unit A, Ridgewood Duplexes) are each 8 days past due, $3,175 between them. One new support ticket is waiting: bathroom exhaust fan is loud in Unit 1A. One repair is in progress: heater clicks and stops in Unit 2A. Two more rents show as pending. Occupancy is full — all 6 units are rented.",
+ "brandSvg": 3,
+ "brandG": false,
+ "tap_late": "view-home | sheets:0 | ",
+ "tap_tickets": "view-tickets | sheets:0 | ",
+ "tap_occ": "view-properties | sheets:0 | ",
+ "after_change": {
+  "statOcc": "5 of 6",
+  "occDelta": "1 vacant · 83% rented",
+  "badge": "1",
+  "tiles": "1",
+  "briefing": "One December rent is late — Sofia Ramirez (Unit A, Ridgewood Duplexes) is 8 days past due, $1,650. One new support ticket is waiting: bathroom exhaust fan is loud in Unit 1A. One more rent shows as pending. Occupancy: 5 of 6 units rented."
+ },
+ "errors": []
+}

@@ -188,6 +188,18 @@ table.tbl tr:last-child td{border-bottom:0}
 .report table{width:100%;border-collapse:collapse}
 .report td{padding:5px 0;border-bottom:1px solid var(--line-soft)}
 .report td:last-child{text-align:right;font-weight:700}
+.rep-head{font-size:19px;font-weight:800;color:var(--ink);margin:0 0 2px}
+.rep-why{color:var(--muted);font-size:14px;margin:10px 0 0}
+.rep-flex{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.rep-legend{font-size:14px;line-height:1.9}
+.rep-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+.bar-row .bl{flex:0 0 118px;color:var(--ink-2)}
+.bar-row .bt{flex:1;background:var(--surface-3);border-radius:999px;height:16px;overflow:hidden}
+.bar-row .bf{height:100%;border-radius:999px}
+.bar-row .bv{flex:0 0 74px;text-align:right;font-weight:700}
+.crm-row{cursor:pointer}
+@media print{ body>*{display:none!important} #printArea{display:block!important} }
 .report tr:last-child td{border-bottom:0}
 
 @media (max-width:860px){
@@ -733,6 +745,55 @@ body.entry .shell{grid-template-columns:1fr}
         <div class="btn-row"><button class="btn navy" id="runReportBtn">Run report</button></div>
         <div class="report" id="reportBox"></div>
       </div>
+
+      <div class="card ask-card" id="askPortalCard">
+        <div class="section-head" style="margin-top:0"><h2>Ask your portal</h2><span class="hint">About your site and your properties</span></div>
+        <div class="ask-reply"></div>
+        <div class="ask-chips">
+          <button data-chip="properties">What's on my site?</button>
+          <button data-chip="late">Who's late on rent?</button>
+          <button data-chip="tickets">Open tickets?</button>
+          <button data-chip="collected">Rent collected?</button>
+        </div>
+        <form class="ask-form">
+          <input class="askInput" type="text" placeholder="Ask your portal…" aria-label="Ask your portal" />
+          <button class="btn navy" type="submit">Ask</button>
+        </form>
+      </div>
+
+      <div class="section-head"><h2>Reports</h2><span class="hint">Built from your live numbers</span></div>
+      <div class="card" id="reportsCard">
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn soft" data-report="rent" type="button">Rent — collected vs outstanding</button>
+          <button class="btn soft" data-report="occupancy" type="button">Occupancy by property</button>
+          <button class="btn soft" data-report="tickets" type="button">Tickets by status</button>
+          <button class="btn soft" data-report="ontime" type="button">On-time vs late</button>
+          <button class="btn soft" data-report="compare" type="button">Compare my properties</button>
+          <button class="btn soft" data-report="maint" type="button">Maintenance by priority</button>
+          <button class="btn soft" data-report="activity" type="button">Activity — visits &amp; people</button>
+        </div>
+        <form class="ask-form" id="reportForm" style="margin-top:14px">
+          <input id="reportInput" type="text" placeholder="Or type the report you want — e.g. compare my properties" aria-label="Type the report you want" />
+          <button class="btn navy" type="submit">Build it</button>
+        </form>
+        <div class="report" id="visualReport"></div>
+      </div>
+
+      <div class="section-head"><h2>Your book of business</h2><span class="hint">Every tenant, their standing, and the latest activity — tap one to open their record</span></div>
+      <div class="card" id="crmCard"><div id="crmList"></div></div>
+
+      <div class="section-head"><h2>Connect your accounts</h2><span class="hint">Connect once — your posts and messages run from here</span></div>
+      <div class="card" id="connectCard">
+        <div class="row-item"><div><b>Google / Gmail</b><p>Email and calendar for your properties</p></div><div class="amt"><span class="tag navy">Connects at launch</span><div><button class="btn soft" data-conn="Google" type="button" style="margin-top:6px">Connect</button></div></div></div>
+        <div class="row-item"><div><b>Instagram</b><p>Share openings and updates</p></div><div class="amt"><span class="tag navy">Connects at launch</span><div><button class="btn soft" data-conn="Instagram" type="button" style="margin-top:6px">Connect</button></div></div></div>
+        <div class="row-item"><div><b>TikTok</b><p>Post walk-throughs and openings</p></div><div class="amt"><span class="tag navy">Connects at launch</span><div><button class="btn soft" data-conn="TikTok" type="button" style="margin-top:6px">Connect</button></div></div></div>
+        <div class="row-item"><div><b>YouTube</b><p>Publish property tours</p></div><div class="amt"><span class="tag navy">Connects at launch</span><div><button class="btn soft" data-conn="YouTube" type="button" style="margin-top:6px">Connect</button></div></div></div>
+        <div class="row-item"><div><b>Facebook</b><p>Share listings and notices</p></div><div class="amt"><span class="tag navy">Connects at launch</span><div><button class="btn soft" data-conn="Facebook" type="button" style="margin-top:6px">Connect</button></div></div></div>
+        <div class="ask-reply" id="connMsg" style="margin:12px 0 0"></div>
+      </div>
+
+      <div class="section-head"><h2>Your tools</h2><span class="hint">Your plan — tools switch on and off here</span></div>
+      <div class="card"><div id="toolsList"></div></div>
     </div>
     <p class="foot-note">UnitTraq · by Ramo Works · It really works. · No app. Just a link.</p>
   </section>
@@ -764,6 +825,11 @@ function $(s,r){return (r||document).querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function money(n){return "$"+n.toLocaleString("en-US");}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+/* Portal tools — one config switches each tool on or off per customer plan. */
+var FEATURES = { askPortal:true, reports:true, crm:true, connectCards:true, jobPass:true, advancedComparisons:false };
+var activityLog = [];
+function logActivity(who, what){ activityLog.unshift({ who:who, what:what, when:"Just now" }); }
 
 var tenants = [
   { id:"maya", name:"Maya Thompson", unit:"1A", property:"Short Hills Court", rent:1450, due:"Dec 1, 2026", status:"paid",
@@ -1283,7 +1349,7 @@ setInterval(function(){
 /* ---------- role picker (on the sign-in screen) ---------- */
 function renderAll(){
   renderStats(); renderPriorities(); renderProperties(); renderRent(); renderTickets(); renderThread(); renderTenant(); renderBackendRent(); renderMaintenance(); renderApprovals();
-  renderTenantExtras(); renderLog(); renderAiLine();
+  renderTenantExtras(); renderLog(); renderAiLine(); renderCrm();
 }
 
 /* ---------- actions ---------- */
@@ -1549,6 +1615,16 @@ var askedQuestions = [];
 function aiAnswer(q){
   var t=totals(), c=ticketCounts();
   q=(q||"").toLowerCase();
+  if(q.indexOf("change")>-1 || q.indexOf("update")>-1){
+    var who=null;
+    tenants.forEach(function(x){ if(q.indexOf(x.name.split(" ")[0].toLowerCase())>-1) who=x; });
+    if(who) return "<b>"+esc(who.name)+"'s record</b> — open their record from your book of business below (or the roster) and choose <b>Edit record</b>. The change shows across your portal right away, and your records save to your account when your portal is live.";
+    return "<b>Changing a record</b> — open the tenant in your book of business below and choose <b>Edit record</b>. The change shows across your portal right away.";
+  }
+  if(q.indexOf("propert")>-1 || q.indexOf("site")>-1 || q.indexOf("building")>-1){
+    return "<b>On your site:</b> "+properties.map(function(p){ var n=tenants.filter(function(x){ return x.property===p.name; }).length; return "<b>"+esc(p.name)+"</b> — "+esc(p.addr)+" · "+p.units.length+" units, "+n+" tenants"; }).join(" · ")
+      +". Plus your rent roll, ticket queue, reports, book of business, and account connections — all in this portal.";
+  }
   if(q.indexOf("late")>-1 || q.indexOf("behind")>-1){
     var late=tenants.filter(function(x){ return x.status==="late"; });
     if(!late.length) return "<b>All clear.</b> No tenant is late right now.";
@@ -1598,7 +1674,7 @@ function showAi(card, q){
 }
 $$('.ask-card').forEach(function(card){
   card.querySelectorAll('.ask-chips [data-chip]').forEach(function(b){ b.addEventListener("click", function(){
-    showAi(card, {late:"who is late", tickets:"open tickets", collected:"rent collected", leases:"leases ending"}[b.getAttribute("data-chip")]);
+    showAi(card, {late:"who is late", tickets:"open tickets", collected:"rent collected", leases:"leases ending", properties:"what is on my site"}[b.getAttribute("data-chip")]);
   });});
   card.querySelector(".ask-form").addEventListener("submit", function(e){
     e.preventDefault();
@@ -1606,6 +1682,143 @@ $$('.ask-card').forEach(function(card){
   });
 });
 renderQuestions();
+
+/* ---------- Book of business (CRM) — same tenant records, contacts view ---------- */
+function renderCrm(){
+  var box=$("#crmList"); if(!box) return;
+  box.innerHTML=tenants.map(function(x){
+    var st=standingOf(x), last=x.marks.length? x.marks[0] : null;
+    return '<div class="row-item crm-row" data-crm="'+x.id+'" role="button" tabindex="0"><div><b>'+esc(x.name)+'</b>'
+      +'<p>'+esc(x.property)+' · Unit '+esc(x.unit)+' · '+esc(x.phone)+'</p>'
+      +(last? '<p>Latest: '+esc(last.t)+' — '+esc(last.d)+'</p>' : '')
+      +'</div><div class="amt"><span class="tag '+st.cls+'">'+esc(st.label)+'</span><small>'+money(x.rent)+' / mo</small></div></div>';
+  }).join("");
+  $$('#crmList [data-crm]').forEach(function(r){ r.addEventListener('click', function(){ openRecord(r.getAttribute('data-crm')); }); });
+}
+
+/* ---------- Connect your accounts ---------- */
+$$('#backendBody [data-conn]').forEach(function(b){ b.addEventListener('click', function(){
+  var svc=b.getAttribute('data-conn'), box=$("#connMsg");
+  box.innerHTML="<b>"+esc(svc)+" connects at launch.</b> When your portal is live, you tap Connect here and sign in once on "+esc(svc)+"'s own sign-in page. Your portal never sees or stores your "+esc(svc)+" password, and nothing is connected until you do it.";
+  box.classList.add('show');
+});});
+
+/* ---------- Reports — visual, generated live from the portal's own data ---------- */
+var REP_COLORS={green:"#177a4b", bronze:"#b97a3c", red:"#b3402e", navy:"#1d3557", amber:"#9a6a12", soft:"#d9c9a8"};
+function donutSVG(parts){
+  var total=parts.reduce(function(s,p){ return s+p.v; },0)||1, C=2*Math.PI*52, off=0, segs="";
+  parts.forEach(function(p){ if(p.v<=0) return; var len=p.v/total*C;
+    segs+='<circle cx="70" cy="70" r="52" fill="none" stroke="'+p.color+'" stroke-width="22" stroke-dasharray="'+Math.max(len-2,0.5)+' '+C+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 70 70)"/>';
+    off+=len; });
+  var legend=parts.map(function(p){ return '<div><i style="background:'+p.color+'"></i>'+esc(p.label)+' — <b>'+esc(p.display)+'</b></div>'; }).join("");
+  return '<div class="rep-flex"><svg width="140" height="140" viewBox="0 0 140 140" role="img">'+segs+'<circle cx="70" cy="70" r="40" fill="var(--surface-2)"/></svg><div class="rep-legend">'+legend+'</div></div>';
+}
+function barsHTML(rows){
+  var max=Math.max.apply(null, rows.map(function(r){ return r.v; }).concat([1]));
+  return rows.map(function(r){ return '<div class="bar-row"><span class="bl">'+esc(r.label)+'</span><span class="bt"><span class="bf" style="display:block;width:'+Math.round(r.v/max*100)+'%;background:'+r.color+'"></span></span><span class="bv">'+esc(r.display)+'</span></div>'; }).join("");
+}
+function buildReport(kind){
+  var t=totals(), c=ticketCounts();
+  if(kind==="rent"){
+    return { head:"December rent — "+money(t.collected)+" of "+money(t.expected)+" is in",
+      chart:donutSVG([ {v:t.collected,color:REP_COLORS.green,label:"Collected",display:money(t.collected)}, {v:t.pendingAmt,color:REP_COLORS.bronze,label:"Pending",display:money(t.pendingAmt)}, {v:t.lateAmt,color:REP_COLORS.red,label:"Late",display:money(t.lateAmt)} ]),
+      why:"Why it matters: "+Math.round(t.collected/t.expected*100)+"% of the month is collected. The late slice — "+money(t.lateAmt)+" — is where a notice today does the most good." };
+  }
+  if(kind==="occupancy"){
+    var rows=properties.map(function(p){ var n=tenants.filter(function(x){ return x.property===p.name; }).length;
+      return { label:p.name, v:n, display:n+" of "+p.units.length+" units", color:REP_COLORS.navy }; });
+    return { head:"Occupancy — every unit is filled", chart:barsHTML(rows),
+      why:"Why it matters: full occupancy at both properties means income is at its ceiling here — the next gain comes from renewals, not new leases." };
+  }
+  if(kind==="tickets"){
+    return { head:"Tickets — "+(c["New"]+c["In progress"])+" open, "+c["Done"]+" done",
+      chart:barsHTML([ {label:"New",v:c["New"],display:String(c["New"]),color:REP_COLORS.red}, {label:"In progress",v:c["In progress"],display:String(c["In progress"]),color:REP_COLORS.amber}, {label:"Done",v:c["Done"],display:String(c["Done"]),color:REP_COLORS.green} ]),
+      why:"Why it matters: anything sitting in New is a tenant still waiting on a first response — that is the queue to clear first." };
+  }
+  if(kind==="ontime"){
+    return { head:"On-time vs late — "+t.paid+" paying on time",
+      chart:barsHTML([ {label:"Paid on time",v:t.paid,display:t.paid+" tenants",color:REP_COLORS.green}, {label:"Pending",v:t.pending,display:t.pending+" tenants",color:REP_COLORS.bronze}, {label:"Late",v:t.late,display:t.late+" tenants",color:REP_COLORS.red} ]),
+      why:"Why it matters: "+t.paid+" of "+tenants.length+" tenants pay on time — a reliable book. The late tenants are the only collection risk this month." };
+  }
+  if(kind==="compare"){
+    var rows=[];
+    properties.forEach(function(p){ var exp=0, col=0;
+      tenants.forEach(function(x){ if(x.property===p.name){ exp+=x.rent; if(x.status==="paid") col+=x.rent; } });
+      rows.push({ label:p.name+" — expected", v:exp, display:money(exp), color:REP_COLORS.navy });
+      rows.push({ label:p.name+" — collected", v:col, display:money(col), color:REP_COLORS.green }); });
+    return { head:"Property comparison — side by side", chart:barsHTML(rows),
+      why:"Why it matters: Short Hills Court carries most of the rent roll. Compare the collected bar to the expected bar at each property to see where December is lagging." };
+  }
+  if(kind==="activity"){
+    var byWho={}; activityLog.forEach(function(a){ byWho[a.who]=(byWho[a.who]||0)+1; });
+    var arows=Object.keys(byWho).map(function(k){ return { label:k, v:byWho[k], display:byWho[k]+" actions", color:REP_COLORS.navy }; });
+    var recent=activityLog.slice(0,3).map(function(a){ return esc(a.who)+" — "+esc(a.what); }).join(" · ");
+    return { head:"Activity — "+activityLog.length+" actions across your portal", chart:barsHTML(arows),
+      why:"Why it matters: you see who is actually using your portal and what they did — sign-ins, payments, tickets, Job Passes. Latest: "+recent+". Visits to your site itself are counted automatically by your site tracker, the same count your analytics runs on." };
+  }
+  var open=tickets.filter(function(k){ return k.status!=="Done"; });
+  var buckets=[["Urgent",0,REP_COLORS.red],["Normal",0,REP_COLORS.amber],["Low",0,REP_COLORS.green]];
+  open.forEach(function(k){ var u=(k.urgency||"").toLowerCase();
+    if(u.indexOf("urgent")>-1) buckets[0][1]++; else if(u.indexOf("low")>-1) buckets[2][1]++; else buckets[1][1]++; });
+  return { head:"Maintenance by priority — "+open.length+" open", chart:barsHTML(buckets.map(function(b){ return { label:b[0], v:b[1], display:b[1]+" open", color:b[2] }; })),
+    why:"Why it matters: urgent work goes first — the heater at Short Hills Court is the one job that can't wait for the weekly run." };
+}
+function showReport(kind, note){
+  var r=buildReport(kind), box=$("#visualReport");
+  box.innerHTML=(note? '<p style="margin:0 0 8px;color:var(--muted)">'+esc(note)+'</p>' : '')
+    +'<p class="rep-head">'+esc(r.head)+'</p>'+r.chart+'<p class="rep-why">'+esc(r.why)+'</p>'
+    +'<div class="btn-row"><button class="btn navy" id="repPrint" type="button">Print this report</button></div>';
+  box.classList.add("show");
+  $("#repPrint").addEventListener("click", function(){
+    var pa=$("#printArea");
+    if(!pa){ pa=document.createElement("div"); pa.id="printArea"; pa.style.display="none"; document.body.appendChild(pa); }
+    pa.innerHTML='<h1 style="font-size:22px;margin:0 0 4px">UnitTraq — Report</h1><p style="color:#555;margin:0 0 14px">December 2026 · Garrett</p>'+box.innerHTML.replace(/<div class="btn-row">[\s\S]*?<\/div>/,"");
+    window.print();
+  });
+}
+$$('#backendBody [data-report]').forEach(function(b){ b.addEventListener('click', function(){ showReport(b.getAttribute('data-report')); }); });
+
+/* ---------- Activity log — sign-ins and actions across the portal ---------- */
+tenants.forEach(function(x){ if(x.marks && x.marks.length) activityLog.push({ who:x.name, what:x.marks[0].t, when:x.marks[0].d }); });
+document.addEventListener("click", function(e){
+  var b=e.target.closest ? e.target.closest("button") : null; if(!b) return;
+  var txt=(b.textContent||"").trim().toLowerCase();
+  if(b.id==="signinBtn") logActivity("Garrett", "Signed in — owner portal");
+  else if(b.hasAttribute("data-pick")){ var p=b.getAttribute("data-pick"); logActivity(p==="owner"?"Garrett":(p==="tenant"?"Tenant view":"Maintenance"), "Opened the "+p+" view"); }
+  else if(txt.indexOf("pay rent")>-1) logActivity(tenantById(currentTenantId).name, "Paid rent — "+money(tenantById(currentTenantId).rent));
+  else if(b.id==="tSubmitBtn") logActivity(tenantById(currentTenantId).name, "Filed a support ticket");
+  else if(txt.indexOf("activate job pass")>-1) logActivity("Maintenance", "Activated a Job Pass");
+  else if(txt.indexOf("sign")>-1 && b.id!=="signOutLink" && b.closest && b.closest("#sheetBody")) logActivity(tenantById(currentTenantId).name, "Signed the lease");
+}, true);
+
+/* ---------- Your tools — plan switches (FEATURES config) ---------- */
+var TOOL_LABELS=[["askPortal","Ask your portal","Questions answered from your own data"],["reports","Reports","Visual reports, plus type-your-own"],["crm","Book of business","Your tenants as contacts, with timelines"],["connectCards","Connect accounts","Gmail and socials — one sign-in each"],["jobPass","Job Pass","One-time entry codes for maintenance"],["advancedComparisons","Advanced comparisons","Compare across years and properties"]];
+function renderTools(){
+  var box=$("#toolsList"); if(!box) return;
+  box.innerHTML=TOOL_LABELS.map(function(t){
+    var on=FEATURES[t[0]];
+    return '<div class="row-item"><div><b>'+t[1]+'</b><p>'+t[2]+'</p></div><div class="amt">'+(on? '<span class="tag green">On</span>' : '<span class="tag amber">Locked</span><small>Not in your plan — ask Mo Sales to unlock</small>')+'</div></div>';
+  }).join("");
+}
+function applyFeatureLocks(){
+  var map={ askPortal:"#askPortalCard", reports:"#reportsCard", crm:"#crmCard", connectCards:"#connectCard" };
+  Object.keys(map).forEach(function(k){ if(!FEATURES[k]){ var el=$(map[k]); if(el) el.innerHTML='<p style="margin:0;color:var(--muted)"><b style="color:var(--ink)">Locked.</b> Not in your plan — ask Mo Sales to unlock.</p>'; } });
+}
+renderTools(); applyFeatureLocks();
+$("#reportForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v=$("#reportInput").value.trim().toLowerCase(); if(!v) return;
+  var kind=null;
+  if(v.indexOf("compar")>-1 || v.indexOf("side by side")>-1 || v.indexOf(" vs ")>-1) kind="compare";
+  else if(v.indexOf("occup")>-1) kind="occupancy";
+  else if(v.indexOf("ticket")>-1) kind="tickets";
+  else if(v.indexOf("maint")>-1 || v.indexOf("priorit")>-1 || v.indexOf("repair")>-1) kind="maint";
+  else if(v.indexOf("activ")>-1 || v.indexOf("visit")>-1 || v.indexOf("signed in")>-1) kind="activity";
+  else if(v.indexOf("late")>-1 || v.indexOf("on-time")>-1 || v.indexOf("on time")>-1) kind="ontime";
+  else if(v.indexOf("rent")>-1 || v.indexOf("collect")>-1 || v.indexOf("outstanding")>-1 || v.indexOf("money")>-1) kind="rent";
+  if(kind) showReport(kind);
+  else showReport("rent", "I can't build that exact report yet — here is the closest one I have: rent, collected vs outstanding. The buttons above list everything I can build.");
+});
 
 renderAll();
 </script>

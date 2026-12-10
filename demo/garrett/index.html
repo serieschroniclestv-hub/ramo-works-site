@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0d1220" />
 <link rel="icon" href="data:," />
 <title>UnitTraq — Landlord &amp; Tenant Portal for Garrett</title>
 <meta name="description" content="UnitTraq is a landlord and tenant portal by Ramo Works: manage tenant information and communications, track rent payments, send late-rent notifications, and handle tenant support tickets — all in one link." />
@@ -31,7 +32,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-button,[role="button"],select,summary,input,textarea,a.btn{min-height:2.5rem}
+button,[role="button"],select,summary,input,textarea,a.btn{min-height:2.75rem}
 button{font:inherit;cursor:pointer}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
 a{color:var(--navy)}
@@ -40,7 +41,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 
 /* ---------- support strip ---------- */
 .strip{position:sticky;top:0;z-index:60;background:var(--rail);color:var(--rail-ink);border-bottom:1px solid rgba(60,48,28,.14)}
-.strip-bar{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:8px 16px;font-size:14px;font-weight:600;min-height:2.5rem}
+.strip-bar{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:8px 16px;font-size:14px;font-weight:600;min-height:2.75rem}
 .strip-bar .faces{display:flex}
 .face{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--rail);flex:none}
 .face.ray{background:#274a75;color:#fff}
@@ -138,7 +139,7 @@ table.tbl tr:last-child td{border-bottom:0}
 .bar-row .v{text-align:right;font-weight:600}
 
 .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
-.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);min-height:2.25rem}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);min-height:2.75rem}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 
 .guide{background:var(--bronze-soft);border:1px dashed var(--bronze);border-radius:var(--r-md);padding:14px 18px;font-size:14px;margin-bottom:20px}
@@ -176,7 +177,7 @@ table.tbl tr:last-child td{border-bottom:0}
 .ask-form{display:flex;gap:10px}
 .ask-form input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font:inherit;font-size:15.5px;background:var(--surface);color:var(--ink);min-width:0}
 .ask-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
-.ask-chips button{flex:none;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink-2);min-height:2.3rem;box-shadow:0 3px 10px rgba(60,48,28,.06);transition:transform .12s ease, background .12s ease}
+.ask-chips button{flex:none;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink-2);min-height:2.75rem;box-shadow:0 3px 10px rgba(60,48,28,.06);transition:transform .12s ease, background .12s ease}
 .ask-chips button:active{transform:scale(.96);background:var(--bronze-soft)}
 
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:110px;z-index:80;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
@@ -332,6 +333,148 @@ body.entry .shell{grid-template-columns:1fr}
 #sigPad{border:1.5px dashed var(--bronze);border-radius:12px;background:#fffdf8;width:100%;height:150px;touch-action:none;display:block}
 .lease-doc{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.6}
 .lease-doc h3{font-family:Georgia,"Times New Roman",serif}
+.drill{cursor:pointer;position:relative}
+.drill:hover{box-shadow:0 0 0 2px var(--line) inset}
+.card.stat.drill::after{content:"\203A";position:absolute;top:10px;right:14px;font-size:20px;color:var(--muted)}
+.drill-tot td:last-child{text-align:right}
+.drill-row{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.picker{width:100%;min-height:48px;font-size:16px;border-radius:12px;padding:10px 12px;margin-bottom:16px}
+
+/* =====================================================================
+   DESIGN PASS (Dec 10): dark house look, side menu, designed people picker
+   ===================================================================== */
+:root{
+  --bg:#0d1220; --surface:#182238; --surface-2:#1e2a47; --surface-3:#26355a;
+  --ink:#f2f5fc; --ink-2:#cdd7ea; --muted:#9fb0d0; --line:#2b3a5e; --line-soft:#223052;
+  --navy:#9db7ff; --navy-2:#2c4a8a; --bronze:#e9b949; --bronze-soft:rgba(233,185,73,.12);
+  --green:#5fd39a; --green-soft:rgba(95,211,154,.14); --red:#ef6b63; --red-soft:rgba(239,107,99,.14);
+  --amber:#f0c25a; --amber-soft:rgba(240,194,90,.13);
+  --rail:#0f1628; --rail-2:#182238; --rail-ink:#f2f5fc; --rail-muted:#9fb0d0;
+  --shadow:0 10px 28px rgba(0,0,0,.32), 0 2px 8px rgba(0,0,0,.22);
+  --shadow-lg:0 22px 48px rgba(0,0,0,.45), 0 6px 16px rgba(0,0,0,.3);
+}
+body{background:radial-gradient(1200px 600px at 80% -10%,#1a2647 0%,transparent 60%),var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:750;letter-spacing:-.01em}
+.stat .big,.kpi .v{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.card{background:linear-gradient(180deg,#1b2640,#162036);border-color:var(--line)}
+.strip{border-bottom-color:var(--line)}
+.face.ray{background:#2c4a8a;color:#fff} .face.mo{background:#8a6420;color:#fff}
+.brand-mark{background:linear-gradient(145deg,#f4d27a,#c9922e);color:#1a1408}
+.nav-item:hover{background:var(--surface-2);color:var(--ink)}
+.nav-item.on{background:var(--surface-2);color:var(--ink);box-shadow:inset 3px 0 0 var(--bronze)}
+.btn{background:var(--surface-2);border-color:var(--line);color:var(--ink);box-shadow:none}
+.btn.navy{background:var(--bronze);border-color:var(--bronze);color:#1a1408}
+.btn.green{color:#062915}
+.btn.red-o{background:transparent}
+.briefing{background:linear-gradient(150deg,#1e2f57,#16223f);border:1px solid var(--line)}
+.briefing p{color:var(--ink-2)}
+.ai-line{background:rgba(255,255,255,.06)}
+.msg.me{background:#2c4a8a;color:#fff}
+.msg.me small{color:#c9d6ea}
+.toast{background:var(--surface-3);color:var(--ink);border:1px solid var(--line)}
+.chip-navy{background:rgba(157,183,255,.14);color:var(--navy)}
+.prop-thumb{background:linear-gradient(150deg,#22325a,#1a2747);color:var(--bronze)}
+.strip-card .sbtn{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
+.strip-card .sbtn.alt{background:var(--bronze);color:#1a1408;border-color:var(--bronze)}
+.overlay{background:rgba(4,7,15,.72)}
+.lease-doc{color:#211d18}
+.lease-doc h3{color:#211d18}
+.field input,.field textarea,.ask-form input{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#7f90b2}
+.tl-dot{border-radius:50%;flex:none;width:11px;height:11px;min-width:11px;aspect-ratio:1/1}
+@media (max-width:860px){
+  .tabbar{background:rgba(13,18,32,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top-color:var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+}
+/* native selects that stay visible get the house style, never the grey browser control */
+select{-webkit-appearance:none;appearance:none;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e9b949' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);border:1.5px solid var(--line);padding-right:40px}
+
+/* ---------- home: rent hero (big number, one slim bar, one action) ---------- */
+.hero{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:end;margin-bottom:16px}
+.hero .lbl{grid-column:1/-1;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero .num{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.hero .num small{font-size:17px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:6px}
+.hero .slim{grid-column:1/-1;height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden;display:flex}
+.hero .slim i{display:block;height:100%}
+.hero .meta{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.hero .meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.hero .meta .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+@media (max-width:480px){ .hero{grid-template-columns:1fr} .hero .num{font-size:40px} .hero .btn{width:100%} }
+
+/* ---------- side menu: small, collapsible, icon-led, always in the same place ---------- */
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);flex:none;padding:0}
+.menu-btn svg{width:22px;height:22px}
+.rail-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rail-top .brand{flex:1;min-width:0;margin:0;padding:0;border:0}
+.rail-menu{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto}
+.menu-head{display:none}
+.menu-group{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:12px 12px 6px}
+.nav-quick{color:var(--ink-2)}
+.nav-quick svg{color:var(--bronze)}
+.menu-scrim{display:none}
+/* desktop: the rail collapses to icons */
+@media (min-width:861px){
+  body.rail-mini .shell{grid-template-columns:78px minmax(0,1fr)}
+  body.rail-mini .rail{padding:16px 10px}
+  body.rail-mini .rail-top{flex-direction:column}
+  body.rail-mini .brand,body.rail-mini .menu-group,body.rail-mini .rail-foot,body.rail-mini .signout-link{display:none}
+  body.rail-mini .switch-btn{font-size:0;justify-content:center;padding:10px}
+  body.rail-mini .nav-item{font-size:0;justify-content:center;padding:12px 0;position:relative}
+  body.rail-mini .nav-item .cnt{position:absolute;top:4px;right:6px;font-size:10px;padding:0 5px}
+  .shell{transition:grid-template-columns .2s ease}
+}
+/* phone: the menu is a drawer from the left; collapsed it takes no room */
+@media (max-width:860px){
+  .rail{gap:8px}
+  .rail-top{margin:0;flex:1;min-width:0}
+  .rail-top .brand > div:last-child{display:none}
+  .rail-top .brand{flex:none}
+  .rail-menu{position:fixed;top:0;left:0;bottom:0;width:min(304px,84vw);background:#0f1628;border-right:1px solid var(--line);box-shadow:var(--shadow-lg);padding:14px 12px calc(16px + env(safe-area-inset-bottom));transform:translateX(-105%);transition:transform .22s ease;z-index:2;visibility:hidden}
+  body.menu-open .rail{z-index:300}
+  body.menu-open .rail-menu{transform:none;visibility:visible}
+  .rail .rail-menu .nav-item{display:flex;width:100%;white-space:normal;padding:12px 12px}
+  .rail .rail-menu .nav-item.on{box-shadow:inset 3px 0 0 var(--bronze)}
+  .menu-head{display:flex;align-items:center;gap:10px;padding:2px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .menu-head b{flex:1;font-size:16px}
+  .menu-close{width:44px;height:44px;min-height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;padding:0}
+  .menu-scrim{position:fixed;inset:0;background:rgba(4,7,15,.6);z-index:1;border:0;padding:0;min-height:0}
+  body.menu-open .menu-scrim{display:block}
+  .rail-menu .rail-foot{display:block;margin-top:auto}
+}
+
+/* ---------- designed people picker (replaces every grey browser select) ---------- */
+.pk-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0!important;pointer-events:none!important;margin:0!important;padding:0!important;border:0!important}
+.pk-trigger{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface-2);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;color:var(--ink);font:inherit;min-height:56px;margin-bottom:14px;transition:border-color .15s ease}
+.pk-trigger:hover,.pk-trigger:focus-visible{border-color:var(--bronze)}
+.pk-trigger .pk-txt{flex:1;min-width:0}
+.pk-trigger .pk-txt b{display:block;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-trigger .pk-txt small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-trigger .pk-chev{color:var(--bronze);flex:none}
+.field .pk-trigger{margin-bottom:0}
+.pk-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none;color:#0d1220}
+.pk-av.all{background:var(--surface-3);color:var(--bronze)}
+.pk-wrap{position:fixed;inset:0;z-index:400;display:none}
+.pk-wrap.open{display:block}
+.pk-scrim{position:absolute;inset:0;background:rgba(4,7,15,.66);border:0;padding:0;min-height:0;width:100%;cursor:default}
+.pk-sheet{position:absolute;left:0;right:0;bottom:0;max-height:84vh;display:flex;flex-direction:column;background:#141d33;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:var(--shadow-lg);padding:8px 14px calc(14px + env(safe-area-inset-bottom));animation:pkUp .22s ease}
+@keyframes pkUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (min-width:700px){ .pk-sheet{left:50%;top:50%;bottom:auto;right:auto;width:min(520px,92vw);transform:translate(-50%,-50%);border-radius:24px;border-bottom:1px solid var(--line);animation:none} }
+.pk-grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.pk-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pk-head b{flex:1;font-size:19px}
+.pk-x{width:44px;height:44px;min-height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;padding:0;flex:none}
+.pk-search{width:100%;background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font:inherit;font-size:16px;margin-bottom:10px}
+.pk-search:focus{border-color:var(--bronze);outline:none}
+.pk-list{overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px}
+.pk-opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:0;border-radius:16px;padding:11px 10px;color:var(--ink);font:inherit;min-height:64px}
+.pk-opt:hover,.pk-opt:focus-visible{background:var(--surface-2)}
+.pk-opt.on{background:rgba(233,185,73,.1);box-shadow:inset 0 0 0 1.5px rgba(233,185,73,.55)}
+.pk-opt .pk-txt{flex:1;min-width:0}
+.pk-opt .pk-txt b{display:block;font-size:16.5px;line-height:1.3}
+.pk-opt .pk-txt small{display:block;color:var(--muted);font-size:13.5px}
+.pk-opt .pk-check{color:var(--bronze);flex:none;visibility:hidden}
+.pk-opt.on .pk-check{visibility:visible}
+.pk-empty{color:var(--muted);padding:16px 10px;font-size:14.5px}
+.pk-count{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px 6px}
 </style>
 </head>
 <body class="entry">
@@ -362,12 +505,23 @@ body.entry .shell{grid-template-columns:1fr}
 <div class="shell">
   <!-- ===== Rail ===== -->
   <nav class="rail" aria-label="Portal sections">
-    <div class="brand">
-      <div class="brand-mark">G</div>
-      <div><b>UnitTraq Owner's Portal</b><span>Garrett — Owner</span></div>
+    <div class="rail-top">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="railMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div><b>UnitTraq Owner's Portal</b><span>Garrett — Owner</span></div>
+      </div>
     </div>
     <button class="switch-btn" id="switchViewBtn" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 8h11l-3-3m2 11H6l3 3"/></svg>Switch view</button>
     <button class="signout-link" id="signOutLink" type="button">Sign out</button>
+    <button class="menu-scrim" id="menuScrim" type="button" aria-label="Close menu" tabindex="-1"></button>
+    <div class="rail-menu" id="railMenu">
+    <div class="menu-head"><div class="brand-mark" style="width:36px;height:36px;font-size:16px;border-radius:11px">G</div><b>Menu</b><button class="menu-close" id="menuClose" type="button" aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="menu-group">Quick</div>
+    <button class="nav-item nav-quick" data-quick="ask" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ask a question</button>
+    <button class="nav-item nav-quick" data-quick="late" type="button"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Who's late on rent</button>
+    <button class="nav-item nav-quick" data-quick="tickets" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/></svg>Open repair tickets</button>
+    <div class="menu-group">Sections</div>
     <button class="nav-item on" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
     <button class="nav-item" data-view="properties"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h.01M14 11h.01M14 15h.01"/></svg>Buildings</button>
     <button class="nav-item" data-view="rent"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m3-9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3.2 1-3.2 2.4 0 3.4 6.4 1.9 6.4 5 0 1.4-1.4 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6"/></svg>Rents &amp; Payments<span class="cnt" id="railLateCount">2</span></button>
@@ -378,6 +532,7 @@ body.entry .shell{grid-template-columns:1fr}
     <button class="nav-item" data-view="maintenance"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg>Maintenance View<span class="cnt" id="railJobCount">2</span></button>
     <button class="nav-item" data-view="tenant"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Tenant View</button>
     <div class="rail-foot"><b>by Ramo Works</b><br>It really works. · No app. Just a link.</div>
+    </div>
   </nav>
 
   <main>
@@ -404,9 +559,17 @@ body.entry .shell{grid-template-columns:1fr}
     <h1 class="greet">Good afternoon, Garrett.</h1>
     <p class="sub">Wednesday, December 9 · Here's what needs you today, across your properties.</p>
 
+    <div class="card hero" id="rentHero">
+      <div class="lbl">December rent</div>
+      <div class="num" id="heroCollected">$2,945<small>of $9,100</small></div>
+      <button class="btn navy" type="button" id="heroOpen">See who's paid</button>
+      <div class="slim" aria-hidden="true"><i id="heroBarPaid" style="background:var(--green)"></i><i id="heroBarPend" style="background:var(--amber)"></i><i id="heroBarLate" style="background:var(--red)"></i></div>
+      <div class="meta"><span><span class="dot" style="background:var(--green)"></span>Collected <b id="heroPaidV">$2,945</b></span><span><span class="dot" style="background:var(--amber)"></span>Pending <b id="heroPendV">$2,980</b></span><span><span class="dot" style="background:var(--red)"></span>Late <b id="heroLateV">$3,175</b></span></div>
+    </div>
+
     <div class="card ask-card">
       <div class="section-head" style="margin-top:0"><h2>Ask about your properties</h2><span class="hint">Answers from your properties</span></div>
-      <p style="color:var(--muted);margin:0 0 12px;font-size:14.5px">Type any question — rent, tickets, leases, maintenance. If I can't answer it, I'll leave a message for Garrett, and it lands in his Inbox.</p>
+      <p style="color:var(--muted);margin:0 0 12px;font-size:14.5px">Type any question — rent, tickets, leases, maintenance. If I can't answer it, I save it to your Inbox under Unanswered questions so nothing gets lost.</p>
       <div class="ask-reply"></div>
       <div class="ask-chips">
         <button data-chip="late">Who's late on rent?</button>
@@ -642,7 +805,7 @@ body.entry .shell{grid-template-columns:1fr}
 
     <div class="section-head"><h2>Messages</h2><span class="hint">A thread with each tenant</span></div>
     <div class="card">
-      <div class="seg" id="threadSeg" style="margin-bottom:16px"></div>
+      <label class="sr-only" for="threadPick" style="position:absolute;left:-9999px">Conversation with</label><select class="picker" id="threadPick" aria-label="Conversation with"></select>
       <div id="threadBody"></div>
       <div class="field" style="margin-top:6px"><label for="threadReply">Reply</label>
       <textarea id="threadReply" placeholder="Type a reply to this tenant…"></textarea></div>
@@ -682,7 +845,7 @@ body.entry .shell{grid-template-columns:1fr}
     <h1 class="greet">Tenant View</h1>
     <p class="sub">This is exactly what a tenant sees in their link. Pick a tenant to preview their screen.</p>
 
-    <div class="seg" id="tenantSeg" style="margin-bottom:18px"></div>
+    <select class="picker" id="tenantSeg" aria-label="Viewing as tenant"></select>
     <div id="tenantLateBanner"></div>
     <div class="grid-2">
       <div class="card"><div class="section-head" style="margin-top:0"><h2>My standing</h2></div><div id="tenantStanding"></div></div>
@@ -717,14 +880,13 @@ body.entry .shell{grid-template-columns:1fr}
       <div class="form-msg" id="tSubmitMsg">Give the issue a short title first — the first box is empty.</div>
     </div>
 
-    <div class="section-head"><h2>Ask a question</h2><span class="hint">If I can't answer, I leave a message for Garrett</span></div>
-    <div class="card ask-card">
+    <div class="section-head"><h2>Ask a question</h2><span class="hint">About your rent, repairs and lease. If I can't answer, I leave a message for Garrett</span></div>
+    <div class="card ask-card" data-scope="tenant">
       <div class="ask-reply"></div>
       <div class="ask-chips">
-        <button data-chip="late">Who's late on rent?</button>
-        <button data-chip="tickets">Open tickets?</button>
-        <button data-chip="collected">Rent collected?</button>
-        <button data-chip="leases">Leases ending soon?</button>
+        <button data-chip="myrent">When is my rent due?</button>
+        <button data-chip="mytickets">My open tickets?</button>
+        <button data-chip="mylease">When does my lease end?</button>
       </div>
       <form class="ask-form">
         <input class="askInput" type="text" placeholder="Ask about your rent, repairs, or lease…" aria-label="Ask a question" />
@@ -1111,6 +1273,13 @@ function renderPriorities(){
 
 function renderStats(){
   var t=totals(), c=ticketCounts(), open=c["New"]+c["In progress"];
+  if($("#heroCollected")){
+    $("#heroCollected").innerHTML=money(t.collected)+"<small>of "+money(t.expected)+"</small>";
+    $("#heroBarPaid").style.width=(t.collected/t.expected*100)+"%";
+    $("#heroBarPend").style.width=(t.pendingAmt/t.expected*100)+"%";
+    $("#heroBarLate").style.width=(t.lateAmt/t.expected*100)+"%";
+    $("#heroPaidV").textContent=money(t.collected); $("#heroPendV").textContent=money(t.pendingAmt); $("#heroLateV").textContent=money(t.lateAmt);
+  }
   $("#statCollected").textContent=money(t.collected);
   $("#statCollectedPct").textContent=Math.round(t.collected/t.expected*100)+"% of "+money(t.expected)+" expected";
   $("#statLate").textContent=t.late;
@@ -1267,7 +1436,7 @@ function renderRent(){
   });});
   var sel=$("#noticeTenant");
   if(!sel.options.length){
-    sel.innerHTML=tenants.map(function(x){ return '<option value="'+x.id+'">'+esc(x.name)+' — Unit '+esc(x.unit)+'</option>'; }).join("");
+    sel.innerHTML=tenants.map(function(x){ return '<option value="'+x.id+'">'+esc(x.name)+' \u00b7 Unit '+esc(x.unit)+' \u00b7 '+esc(x.property)+'</option>'; }).join("");
   }
 }
 function sendNotice(x, type, text){
@@ -1321,10 +1490,12 @@ function renderTickets(){
 }
 
 function renderThread(){
-  $("#threadSeg").innerHTML=tenants.map(function(x){
-    return '<button data-thread="'+x.id+'" class="'+(x.id===threadTenantId?'on':'')+'">'+esc(x.name.split(" ")[0])+' · '+esc(x.unit)+'</button>';
+  /* one people picker: scales to 100 tenants, never a row of name tabs */
+  var pk=$("#threadPick");
+  pk.innerHTML=tenants.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(x){
+    return '<option value="'+x.id+'"'+(x.id===threadTenantId?' selected':'')+'>'+esc(x.name)+' \u00b7 Unit '+esc(x.unit)+' \u00b7 '+esc(x.property)+'</option>';
   }).join("");
-  $$('#threadSeg [data-thread]').forEach(function(b){ b.addEventListener('click', function(){ threadTenantId=b.getAttribute('data-thread'); renderThread(); }); });
+  pk.onchange=function(){ threadTenantId=pk.value; renderThread(); };
   var x=tenantById(threadTenantId);
   $("#threadBody").innerHTML = x.messages.length ? x.messages.map(function(m){
     return '<div class="msg '+(m.from==="landlord"?"me":"them")+'"><p>'+esc(m.text)+'</p><small>'+(m.from==="landlord"?"Landlord":"Tenant")+' · '+esc(m.when)+'</small></div>';
@@ -1338,10 +1509,11 @@ function renderAnnouncements(){
 }
 
 function renderTenant(){
-  $("#tenantSeg").innerHTML=tenants.map(function(x){
-    return '<button data-tenant="'+x.id+'" class="'+(x.id===currentTenantId?'on':'')+'">'+esc(x.name)+'</button>';
+  var ts=$("#tenantSeg");
+  ts.innerHTML=tenants.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(x){
+    return '<option value="'+x.id+'"'+(x.id===currentTenantId?' selected':'')+'>'+esc(x.name)+' \u00b7 Unit '+esc(x.unit)+' \u00b7 '+esc(x.property)+'</option>';
   }).join("");
-  $$('#tenantSeg [data-tenant]').forEach(function(b){ b.addEventListener('click', function(){ currentTenantId=b.getAttribute('data-tenant'); renderTenant(); renderTenantExtras(); }); });
+  ts.onchange=function(){ currentTenantId=ts.value; renderTenant(); renderTenantExtras(); };
   var x=tenantById(currentTenantId);
   $("#tenantLateBanner").innerHTML = x.status==="late"
     ? '<div class="late-banner">Your December rent of '+money(x.rent)+' is '+x.daysLate+' days past due. Please pay below, or message your landlord if you need to talk through timing.</div>' : "";
@@ -1710,6 +1882,35 @@ function openEdit(id){
   });
 }
 
+/* ---------- Drill-down: every rent figure opens the rent roll behind it (issue #13, Omar 2026-12-10) ---------- */
+function openRentBreakdown(only){
+  var t=totals(), list=tenants.filter(function(x){ return !only || x.status===only; });
+  var rows=list.map(function(x){
+    return '<button type="button" class="row-item drill-row" data-open-tenant="'+x.id+'"><div><b>'+esc(x.name)+'</b><p>Unit '+esc(x.unit)+' \u00b7 '+esc(x.property)+'</p></div><div class="amt">'+money(x.rent)+'<br>'+statusPill(x.status)+'</div></button>';
+  }).join("");
+  var sum=list.reduce(function(m,x){ return m+x.rent; },0);
+  openSheet(only==="late" ? "Late on rent \u00b7 December" : "Expected December \u00b7 "+money(t.expected),
+    '<p style="color:var(--muted);margin:0 0 10px">'+(only==="late" ? list.length+" tenants, "+money(sum)+" past due. Tap a tenant to open their record." : "The rent roll that adds up to "+money(t.expected)+". Tap a tenant to open their record.")+'</p>'
+    +rows
+    +'<table class="drill-tot" style="margin-top:12px;width:100%"><tr><td>Collected</td><td>'+money(t.collected)+'</td></tr><tr><td>Pending</td><td>'+money(t.pendingAmt)+'</td></tr><tr><td>Late</td><td>'+money(t.lateAmt)+'</td></tr><tr><td><b>Expected</b></td><td><b>'+money(t.expected)+'</b></td></tr></table>');
+  $$('#sheetBody [data-open-tenant]').forEach(function(b){ b.addEventListener('click', function(){ openRecord(b.getAttribute('data-open-tenant')); }); });
+}
+(function(){
+  function drill(el, fn, label){
+    if(!el) return; el.classList.add('drill'); el.setAttribute('role','button'); el.setAttribute('tabindex','0'); el.setAttribute('aria-label', label);
+    el.addEventListener('click', fn); el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } });
+  }
+  function card(id){ var e=$(id); return e && e.closest ? e.closest('.card.stat') || e : e; }
+  drill(card('#beExpected'), function(){ openRentBreakdown(); }, 'Expected December rent, open the breakdown');
+  drill(card('#beCollected'), function(){ openRentBreakdown(); }, 'Rent collected, open the breakdown');
+  drill(card('#beLate'), function(){ openRentBreakdown('late'); }, 'Late tenants, open the list');
+  drill(card('#beTickets'), function(){ showView('tickets'); }, 'Open tickets, go to Repairs');
+  drill(card('#statCollected'), function(){ openRentBreakdown(); }, 'Rent collected, open the breakdown');
+  var kd=$('#kpiDue'); drill(kd && kd.closest ? kd.closest('.kpi') : kd, function(){ openRentBreakdown(); }, 'Monthly rent due, open the breakdown');
+  var dd=$('#donutDue'); drill(dd && dd.closest ? dd.closest('.row-item') : dd, function(){ openRentBreakdown(); }, 'Monthly rent total, open the breakdown');
+  drill($('#barExpected') && $('#barExpected').parentNode, function(){ openRentBreakdown(); }, 'Expected this month, open the breakdown');
+})();
+
 /* ---------- Run report ---------- */
 $("#runReportBtn").addEventListener("click", function(){
   var t=totals(), c=ticketCounts(), pct=Math.round(t.collected/t.expected*100);
@@ -1741,6 +1942,12 @@ function aiAnswer(q){
     if(who) return "<b>"+esc(who.name)+"'s record</b> — open their record from your book of business below (or the roster) and choose <b>Edit record</b>. The change shows across your portal right away, and your records save to your account when your portal is live.";
     return "<b>Changing a record</b> — open the tenant in your book of business below and choose <b>Edit record</b>. The change shows across your portal right away.";
   }
+  if(/vacan|occupan|empty|available|units? (are |is )?(open|rented|free)|how many units/.test(q)){
+    var tot=0, occ=0;
+    var per=properties.map(function(p){ var n=tenants.filter(function(x){ return x.property===p.name; }).length; tot+=p.units.length; occ+=Math.min(n,p.units.length); return esc(p.name)+" "+Math.min(n,p.units.length)+" of "+p.units.length; });
+    var vac=tot-occ;
+    return "<b>Occupancy: "+occ+" of "+tot+" units rented ("+Math.round(occ/tot*100)+"%).</b> "+(vac ? vac+" vacant." : "No vacant units.")+" "+per.join(" \u00b7 ")+".";
+  }
   if(q.indexOf("propert")>-1 || q.indexOf("site")>-1 || q.indexOf("building")>-1){
     return "<b>On your site:</b> "+properties.map(function(p){ var n=tenants.filter(function(x){ return x.property===p.name; }).length; return "<b>"+esc(p.name)+"</b> — "+esc(p.addr)+" · "+p.units.length+" units, "+n+" tenants"; }).join(" · ")
       +". Plus your rent roll, ticket queue, reports, book of business, and account connections — all in this portal.";
@@ -1763,6 +1970,31 @@ function aiAnswer(q){
   }
   return null;
 }
+/* Tenant Ask: answers only about the signed-in tenant. Never another tenant's rent, tickets or lease. */
+function tenantAnswer(q, me){
+  q=(q||"").toLowerCase();
+  var mine=me.name.toLowerCase().split(/\s+/);
+  var other=tenants.some(function(x){
+    if(x.id===me.id) return false;
+    return x.name.toLowerCase().split(/\s+/).some(function(part){
+      return part.length>1 && mine.indexOf(part)<0 && new RegExp("\\b"+part.replace(/[^a-z]/g,"")+"\\b").test(q);
+    });
+  });
+  if(other || /\bwho\b|everyone|other tenant|tenants|neighbo|all units|rent roll|collected|occupan|vacan/.test(q))
+    return "<b>I can only answer about your own home.</b> Your rent, your repair tickets and your lease. Other tenants' information stays private.";
+  if(/rent|due|pay|owe|late|balance/.test(q)){
+    if(me.status==="paid") return "<b>Your December rent is paid.</b> "+money(me.rent)+", thank you. January rent is due Jan 1, 2027.";
+    if(me.status==="late") return "<b>Your December rent of "+money(me.rent)+" is "+me.daysLate+" days past due.</b> It was due "+esc(me.due)+". You can pay it above, or message Garrett if you need to talk through timing.";
+    return "<b>Your December rent of "+money(me.rent)+" was due "+esc(me.due)+".</b> Your payment is pending. It shows as paid once it clears.";
+  }
+  if(/ticket|repair|fix|broken|maint/.test(q)){
+    var mine=tickets.filter(function(k){ return k.tenantId===me.id && k.status!=="Done"; });
+    if(!mine.length) return "<b>You have no open tickets.</b> Submit one above if something needs fixing.";
+    return "<b>Your open tickets:</b> "+mine.map(function(k){ return esc(k.issue)+" ("+esc(k.status)+")"; }).join(" \u00b7 ")+".";
+  }
+  if(/lease|renew|move out|end/.test(q)) return "<b>Your lease:</b> "+esc(me.lease)+". Garrett will reach out about renewal before it ends.";
+  return null;
+}
 function maintTopic(q){
   return /(maint|fix|broken|leak|heat|plumb|electric|appliance|hvac|sink|toilet|faucet|door|lock|window|stove|fridge|water heater|noisy|noise)/.test(q);
 }
@@ -1780,25 +2012,30 @@ function renderQuestions(){
 }
 function showAi(card, q){
   var box=card.querySelector(".ask-reply");
-  var ans=aiAnswer(q);
+  var isTenant=card.getAttribute("data-scope")==="tenant";
+  var ans=isTenant ? tenantAnswer(q, tenantById(currentTenantId)) : aiAnswer(q);
   if(ans){ box.innerHTML=ans; box.classList.add("show"); return; }
   var target=maintTopic(q.toLowerCase()) ? "maintenance" : "owner";
   askedQuestions.unshift({ text:q, target:target });
   if(card.closest && card.closest('#view-tenant')){ tenantById(currentTenantId).marks.unshift({d:"Dec 9, 2026", k:"question", t:"Asked a question — left for Garrett"}); renderTenantExtras(); }
   renderQuestions();
-  box.innerHTML = target==="maintenance"
+  box.innerHTML = !isTenant
+    ? "<b>I don't have that answer in your portal data yet.</b> I saved the question to your Inbox under Unanswered questions so it doesn't get lost."
+    : target==="maintenance"
     ? "<b>Sorry, I can't answer that</b> \u2014 I've left a message for <b>maintenance</b>, and Garrett can see it in his Inbox too."
     : "<b>Sorry, I can't answer that</b> \u2014 I've left a message for <b>Garrett</b>, and he'll see it in his Inbox.";
   box.classList.add("show");
-  toast(target==="maintenance" ? "Message left for maintenance" : "Message left for Garrett");
+  toast(!isTenant ? "Saved to your Inbox" : target==="maintenance" ? "Message left for maintenance" : "Message left for Garrett");
 }
 $$('.ask-card').forEach(function(card){
   card.querySelectorAll('.ask-chips [data-chip]').forEach(function(b){ b.addEventListener("click", function(){
-    showAi(card, {late:"who is late", tickets:"open tickets", collected:"rent collected", leases:"leases ending", properties:"what is on my site"}[b.getAttribute("data-chip")]);
+    showAi(card, {late:"who is late", tickets:"open tickets", collected:"rent collected", leases:"leases ending", properties:"what is on my site", myrent:"when is my rent due", mytickets:"my open tickets", mylease:"when does my lease end"}[b.getAttribute("data-chip")]);
   });});
   card.querySelector(".ask-form").addEventListener("submit", function(e){
     e.preventDefault();
-    var v=card.querySelector(".askInput").value.trim(); if(v) showAi(card, v);
+    var v=card.querySelector(".askInput").value.trim();
+    if(v){ showAi(card, v); return; }
+    var bx=card.querySelector(".ask-reply"); bx.innerHTML="<b>Type a question first</b>, or tap one of the suggestions above."; bx.classList.add("show"); card.querySelector(".askInput").focus();
   });
 });
 renderQuestions();
@@ -1968,7 +2205,9 @@ function portalSearch(q){
 }
 (function(){ var inp=$("#portalSearch"); if(!inp) return;
   inp.addEventListener("input", function(){ portalSearch(inp.value); });
-  $("#searchForm").addEventListener("submit", function(e){ e.preventDefault(); portalSearch(inp.value); });
+  $("#searchForm").addEventListener("submit", function(e){ e.preventDefault();
+    if(!inp.value.trim()){ $("#searchResults").innerHTML='<p style="color:var(--muted);margin:10px 0 0">Type a tenant name, a ticket or a report name to search.</p>'; inp.focus(); return; }
+    portalSearch(inp.value); });
 })();
 
 /* ---------- Add-on sign-ups (DeckTraq / RaCaL) — interest only, Mo Sales follows up ---------- */
@@ -2017,7 +2256,8 @@ $$('[data-try]').forEach(function(b){ b.addEventListener('click', function(){ ai
 renderTools(); applyFeatureLocks();
 $("#reportForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var v=$("#reportInput").value.trim().toLowerCase(); if(!v) return;
+  var v=$("#reportInput").value.trim().toLowerCase();
+  if(!v){ toast("Type the report you want first, like \u201ccompare my properties\u201d."); $("#reportInput").focus(); return; }
   var kind=null;
   if(v.indexOf("compar")>-1 || v.indexOf("side by side")>-1 || v.indexOf(" vs ")>-1) kind="compare";
   else if(v.indexOf("occup")>-1) kind="occupancy";
@@ -2029,6 +2269,142 @@ $("#reportForm").addEventListener("submit", function(e){
   if(kind) showReport(kind);
   else showReport("rent", "I can't build that exact report yet — here is the closest one I have: rent, collected vs outstanding. The buttons above list everything I can build.");
 });
+
+
+/* =====================================================================
+   DESIGN PASS: side menu (drawer on phone, icon rail on desktop)
+   ===================================================================== */
+(function(){
+  var body=document.body, btn=$("#menuBtn"), menu=$("#railMenu");
+  function isPhone(){ return window.matchMedia("(max-width:860px)").matches; }
+  function setOpen(open){
+    body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if(open){ var f=menu.querySelector(".nav-item.on")||menu.querySelector(".nav-item"); if(f) f.focus(); }
+  }
+  btn.addEventListener("click", function(){
+    if(isPhone()) setOpen(!body.classList.contains("menu-open"));
+    else { var mini=body.classList.toggle("rail-mini"); btn.setAttribute("aria-expanded", mini ? "false" : "true"); btn.setAttribute("aria-label", mini ? "Expand menu" : "Collapse menu"); try{ localStorage.setItem("ut-rail-mini", mini ? "1" : ""); }catch(e){} }
+  });
+  $("#menuClose").addEventListener("click", function(){ setOpen(false); btn.focus(); });
+  $("#menuScrim").addEventListener("click", function(){ setOpen(false); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && body.classList.contains("menu-open")){ setOpen(false); btn.focus(); } });
+  /* any menu choice closes the drawer on a phone */
+  $$("#railMenu .nav-item").forEach(function(n){
+    n.setAttribute("title", n.textContent.trim());
+    n.addEventListener("click", function(){ if(isPhone()) setOpen(false); });
+  });
+  if(!isPhone()) btn.setAttribute("aria-expanded","true"), btn.setAttribute("aria-label","Collapse menu");
+  try{ if(localStorage.getItem("ut-rail-mini")==="1" && !isPhone()){ body.classList.add("rail-mini"); btn.setAttribute("aria-expanded","false"); btn.setAttribute("aria-label","Expand menu"); } }catch(e){}
+  /* quick actions */
+  $$("[data-quick]").forEach(function(q){ q.addEventListener("click", function(){
+    var k=q.getAttribute("data-quick");
+    if(k==="ask"){ showView("home"); var i=$("#view-home .askInput"); if(i) setTimeout(function(){ i.focus(); i.scrollIntoView({block:"center"}); }, 60); }
+    else if(k==="late"){ openRentBreakdown("late"); }
+    else if(k==="tickets"){ showView("tickets"); }
+  });});
+  var ho=$("#heroOpen"); if(ho) ho.addEventListener("click", function(){ openRentBreakdown(); });
+})();
+
+/* =====================================================================
+   DESIGN PASS: one designed picker for every choice (people first).
+   The native <select> stays as the source of truth, hidden; the big
+   picker sets its value and fires "change", so every handler still works.
+   ===================================================================== */
+var PEOPLE_PICKERS=["threadPick","tenantSeg","noticeTenant","activityFilter"];
+var PK_COLORS=["#e9b949","#9db7ff","#5fd39a","#f29a7a","#c7a6ff","#6fd3e0","#f0c25a","#ff9fc4"];
+function pkParts(text){
+  var parts=String(text).split(/\s+·\s+|\s+—\s+/);
+  return { main:parts[0], sub:parts.slice(1).join(" · ") };
+}
+function pkInitials(name){ var w=String(name).trim().split(/\s+/); return ((w[0]||"")[0]||"").toUpperCase()+((w[1]||"")[0]||"").toUpperCase(); }
+function pkColor(name){ var h=0; for(var i=0;i<name.length;i++) h=(h*31+name.charCodeAt(i))>>>0; return PK_COLORS[h%PK_COLORS.length]; }
+function pkAvatar(opt, people){
+  if(!people) return "";
+  if(!opt || !opt.value) return '<span class="pk-av all" aria-hidden="true">All</span>';
+  var m=pkParts(opt.text).main;
+  return '<span class="pk-av" aria-hidden="true" style="background:'+pkColor(m)+'">'+esc(pkInitials(m))+'</span>';
+}
+var CHEV='<svg class="pk-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+var CHECK='<svg class="pk-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+function pkTitle(sel){
+  var l=sel.id && document.querySelector('label[for="'+sel.id+'"]');
+  return (sel.getAttribute("aria-label") || (l && l.textContent) || "Choose").trim();
+}
+function pkSync(sel){
+  var t=sel._pk; if(!t) return;
+  var o=sel.options[sel.selectedIndex], p=pkParts(o ? o.text : "Choose");
+  t.innerHTML=pkAvatar(o, sel._people)+'<span class="pk-txt"><b>'+esc(p.main)+'</b>'+(p.sub?'<small>'+esc(p.sub)+'</small>':'')+'</span>'+CHEV;
+  t.setAttribute("aria-label", pkTitle(sel)+": "+(o ? o.text : "none")+". Tap to change");
+}
+function pkEnhance(sel){
+  if(!sel || sel._pk) return;
+  var people=PEOPLE_PICKERS.indexOf(sel.id)>-1;
+  sel._people=people;
+  var t=document.createElement("button");
+  t.type="button"; t.className="pk-trigger"+(people?" pk-people":"");
+  t.setAttribute("aria-haspopup","dialog");
+  if(sel.id) t.id=sel.id+"Btn";
+  sel.parentNode.insertBefore(t, sel.nextSibling);
+  sel.classList.add("pk-native"); sel.setAttribute("tabindex","-1"); sel.setAttribute("aria-hidden","true");
+  sel._pk=t;
+  t.addEventListener("click", function(){ pkOpen(sel); });
+  sel.addEventListener("change", function(){ pkSync(sel); });
+  if(window.MutationObserver) new MutationObserver(function(){ pkSync(sel); }).observe(sel, {childList:true, subtree:true, attributes:true});
+  pkSync(sel);
+}
+function pkEnhanceAll(root){ $$("select", root||document).forEach(pkEnhance); $$("select").forEach(pkSync); }
+var pkWrap=null, pkCurrent=null;
+function pkClose(){ if(!pkWrap) return; pkWrap.classList.remove("open"); var s=pkCurrent; pkCurrent=null; if(s && s._pk) s._pk.focus(); }
+function pkOpen(sel){
+  if(!pkWrap){
+    pkWrap=document.createElement("div"); pkWrap.className="pk-wrap"; pkWrap.id="pkWrap";
+    pkWrap.innerHTML='<button class="pk-scrim" type="button" aria-label="Close" tabindex="-1"></button><div class="pk-sheet" role="dialog" aria-modal="true" aria-labelledby="pkTitle"><div class="pk-grab"></div><div class="pk-head"><b id="pkTitle"></b><button class="pk-x" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><input class="pk-search" type="search" placeholder="Search by name, unit or building" aria-label="Search"><div class="pk-count"></div><div class="pk-list" role="listbox"></div></div>';
+    document.body.appendChild(pkWrap);
+    pkWrap.querySelector(".pk-scrim").addEventListener("click", pkClose);
+    pkWrap.querySelector(".pk-x").addEventListener("click", pkClose);
+    pkWrap.addEventListener("keydown", function(e){
+      if(e.key==="Escape"){ e.preventDefault(); pkClose(); return; }
+      if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+        var opts=$$(".pk-opt", pkWrap).filter(function(b){ return b.style.display!=="none"; });
+        var i=opts.indexOf(document.activeElement); if(!opts.length) return; e.preventDefault();
+        i = e.key==="ArrowDown" ? Math.min(opts.length-1, i+1) : Math.max(0, i-1); opts[i].focus();
+      }
+    });
+    pkWrap.querySelector(".pk-search").addEventListener("input", function(){ pkFilter(this.value); });
+  }
+  pkCurrent=sel;
+  var people=sel._people, list=pkWrap.querySelector(".pk-list"), search=pkWrap.querySelector(".pk-search");
+  pkWrap.querySelector("#pkTitle").textContent=pkTitle(sel);
+  list.innerHTML=Array.prototype.map.call(sel.options, function(o, i){
+    var p=pkParts(o.text), on=i===sel.selectedIndex;
+    return '<button type="button" class="pk-opt'+(on?' on':'')+'" role="option" aria-selected="'+on+'" data-i="'+i+'" data-q="'+esc(o.text.toLowerCase())+'">'+pkAvatar(o, people)+'<span class="pk-txt"><b>'+esc(p.main)+'</b>'+(p.sub?'<small>'+esc(p.sub)+'</small>':'')+'</span>'+CHECK+'</button>';
+  }).join("");
+  $$(".pk-opt", list).forEach(function(b){ b.addEventListener("click", function(){
+    sel.selectedIndex=+b.getAttribute("data-i");
+    sel.dispatchEvent(new Event("change", {bubbles:true}));
+    pkSync(sel); pkClose();
+  });});
+  var showSearch = people || sel.options.length>8;
+  search.style.display = showSearch ? "" : "none"; search.value="";
+  pkFilter("");
+  pkWrap.classList.add("open");
+  setTimeout(function(){ var on=list.querySelector(".pk-opt.on")||list.querySelector(".pk-opt"); if(on){ on.focus(); on.scrollIntoView({block:"nearest"}); } }, 30);
+}
+function pkFilter(q){
+  q=(q||"").trim().toLowerCase(); var n=0, total=0;
+  $$(".pk-opt", pkWrap).forEach(function(b){ total++; var hit=!q || b.getAttribute("data-q").indexOf(q)>-1; b.style.display=hit?"":"none"; if(hit) n++; });
+  var c=pkWrap.querySelector(".pk-count"), list=pkWrap.querySelector(".pk-list");
+  c.textContent = q ? n+" of "+total+" match" : (pkCurrent && pkCurrent._people ? total+" people · A to Z" : "");
+  c.style.display = c.textContent ? "" : "none";
+  var empty=list.querySelector(".pk-empty"); if(empty) empty.remove();
+  if(!n){ var d=document.createElement("div"); d.className="pk-empty"; d.textContent="No one matches “"+q+"”."; list.appendChild(d); }
+}
+/* selects built inside sheets (edit record) get the picker too */
+(function(){ var os=openSheet; openSheet=function(t,h){ os(t,h); pkEnhanceAll($("#sheetBody")); }; })();
+(function(){ var sv=showView; showView=function(n){ sv(n); $$("select").forEach(pkSync); }; })();
+pkEnhanceAll();
 
 renderAll();
 </script>

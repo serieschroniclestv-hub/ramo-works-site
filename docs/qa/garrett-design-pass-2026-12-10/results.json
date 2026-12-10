@@ -1,0 +1,227 @@
+[
+ {
+  "check": "support strip sits at the top",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "check": "no RaSupport spelling",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "owner view opens",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "menu button visible, 44px",
+  "pass": true,
+  "detail": "{\"x\":12,\"y\":55,\"width\":44,\"height\":44,\"top\":55,\"right\":56,\"bottom\":99,\"left\":12}"
+ },
+ {
+  "check": "menu collapsed takes no room",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "menu opens from the left side",
+  "pass": true,
+  "detail": "{\"x\":0,\"y\":0,\"width\":304,\"height\":844,\"top\":0,\"right\":304,\"bottom\":844,\"left\":0}"
+ },
+ {
+  "check": "menu lists quick actions and every section",
+  "pass": true,
+  "detail": "['Ask a question', \"Who's late on rent\", 'Open repair tickets', 'Home', 'Buildings', 'Rents & Payments2', 'Repairs1', 'Notices', 'Inbox', 'Finances', 'Maintenance View2', 'Tenant View']"
+ },
+ {
+  "check": "Who's late opens the late list",
+  "pass": true,
+  "detail": "Late on rent \u00b7 December"
+ },
+ {
+  "check": "menu closed after a choice",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "late list shows 2 tenants",
+  "pass": true,
+  "detail": "2"
+ },
+ {
+  "check": "Ask a question lands on Home with the box focused",
+  "pass": true,
+  "detail": "askInput"
+ },
+ {
+  "check": "menu button in the same place on another view",
+  "pass": true,
+  "detail": "{\"x\":12,\"y\":51,\"width\":44,\"height\":44,\"top\":51,\"right\":56,\"bottom\":95,\"left\":12}"
+ },
+ {
+  "check": "Open repair tickets goes to Repairs",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Escape closes the menu",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "home hero shows $2,945 of $9,100",
+  "pass": true,
+  "detail": "$2,945of $9,100"
+ },
+ {
+  "check": "See who's paid opens the $9,100 rent roll",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "finding 1: owner Ask intro no longer says 'message for Garrett'",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "tenant picker is the designed button",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "grey browser select is hidden",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "tenant picker is big (56px+)",
+  "pass": true,
+  "detail": "62.9375"
+ },
+ {
+  "check": "picker sheet opens with 6 tenants",
+  "pass": true,
+  "detail": "6"
+ },
+ {
+  "check": "picker sorted A to Z",
+  "pass": true,
+  "detail": "['Ben Okafor', 'Deshawn Carter', 'Jordan Ellis', 'Maya Thompson', 'Priya Nair', 'Sofia Ramirez']"
+ },
+ {
+  "check": "picker has avatars and search",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "each option is a big tap target",
+  "pass": true,
+  "detail": "64.359375"
+ },
+ {
+  "check": "search finds by last name",
+  "pass": true,
+  "detail": "['Jordan Ellis']"
+ },
+ {
+  "check": "search finds by building",
+  "pass": true,
+  "detail": "2"
+ },
+ {
+  "check": "picking Jordan switches the tenant view",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "picker closed after pick",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "Escape closes the picker",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "finding 2: last-name question gets the privacy line",
+  "pass": true,
+  "detail": "I can only answer about your own home. Your rent, your repair tickets and your lease. Other tenants' information stays p"
+ },
+ {
+  "check": "tenant still gets her own rent",
+  "pass": true,
+  "detail": "Your December rent is paid. $1,450, thank you. January rent is due Jan 1, 2027."
+ },
+ {
+  "check": "no other tenant's rent leaks on last-name questions",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "inbox picker opens (6 people, unit and building)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "picking Ben opens his thread",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "notices Send to is the designed picker",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "picking Sofia sets the notice recipient",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "notice type uses the same picker (no search for 3 options)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "every select on the page is replaced by the picker",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "selects inside the edit sheet use the picker too",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "no sideways drift on any view at 390",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "dark house look applied",
+  "pass": true,
+  "detail": "rgb(13, 18, 32)"
+ },
+ {
+  "check": "no page errors",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "desktop: menu collapses the rail to icons",
+  "pass": true,
+  "detail": "(264, 78)"
+ },
+ {
+  "check": "desktop: menu expands again",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "desktop: no page errors",
+  "pass": true,
+  "detail": "[]"
+ }
+]

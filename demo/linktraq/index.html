@@ -6,9 +6,15 @@
 <meta name="theme-color" content="#0d0c0b" />
 <meta name="robots" content="noindex" />
 <title>Omar Ahmed · LinkTraq by Ramo Works</title>
-<meta name="description" content="One personal link. Flip it between booking, DeckTraq and games. Ramo Works Customer Demo." />
+<meta name="description" content="One personal link. Flip it between booking, DeckTraq and games. LinkTraq by Ramo Works." />
 <meta property="og:title" content="Omar Ahmed · LinkTraq by Ramo Works" />
 <meta property="og:description" content="One link. Booking, DeckTraq or games, whichever is on right now." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22LinkTraq%20logo%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22%232b3a67%22/%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%225.5%22%3E%3Crect%20x%3D%229%22%20y%3D%2227%22%20width%3D%2226%22%20height%3D%2215%22%20rx%3D%227.5%22%20stroke%3D%22%23ff6b35%22%20transform%3D%22rotate%28-35%2022%2034.5%29%22/%3E%3Crect%20x%3D%2225%22%20y%3D%2222%22%20width%3D%2226%22%20height%3D%2215%22%20rx%3D%227.5%22%20stroke%3D%22%23e9b949%22%20transform%3D%22rotate%28-35%2038%2029.5%29%22/%3E%3C/g%3E%3Cpath%20d%3D%22M40%2011h13v13%22%20fill%3D%22none%22%20stroke%3D%22%23f6f2ec%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cline%20x1%3D%229%22%20y1%3D%2254%22%20x2%3D%2255%22%20y2%3D%2254%22%20stroke%3D%22%23a8b6d8%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" />
+<meta property="og:image" content="https://ramoworks.com/demo/linktraq/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ramoworks.com/demo/linktraq/og.jpg" />
 <script src="/demo/assets/rw-analytics.js" data-product="linktraq" async></script>
 <style>
   :root{
@@ -30,7 +36,11 @@
   .wordmark{font-weight:900;letter-spacing:-.02em;font-size:20px;line-height:1;text-decoration:none;color:var(--ink)}
   .wordmark span{color:var(--accent)}
   .lt-mark{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--mute)}
-  .lt-mark i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#c2410c);font-style:normal;color:#fff;font-size:14px}
+  .lt-mark{font-size:15px;color:var(--ink);letter-spacing:.01em}
+  .lt-mark i{width:36px;height:36px;border-radius:11px;display:block;overflow:hidden;font-style:normal}
+  .lt-mark i svg{width:100%;height:100%;display:block}
+  .rw-logo{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:5px 9px;line-height:0}
+  .rw-logo img{height:30px;width:auto;display:block}
 
   /* Visitor card */
   .hero{margin-top:34px;text-align:center}
@@ -90,11 +100,10 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="demo-tag">Ramo Works Customer Demo · LinkTraq</p>
 
   <div class="logo">
-    <a class="wordmark" href="/" aria-label="Ramo Works home">RAMO<span> WORKS</span></a>
-    <span class="lt-mark"><i>↗</i>LinkTraq</span>
+    <a class="rw-logo" href="/" aria-label="Ramo Works home"><img src="ramo-works-logo.png" alt="Ramo Works" width="92" height="30" /></a>
+    <span class="lt-mark"><i><svg viewBox="0 0 64 64" role="img" aria-label="LinkTraq logo"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2b3a67"/><g fill="none" stroke-linecap="round" stroke-width="5.5"><rect x="9" y="27" width="26" height="15" rx="7.5" stroke="#ff6b35" transform="rotate(-35 22 34.5)"/><rect x="25" y="22" width="26" height="15" rx="7.5" stroke="#e9b949" transform="rotate(-35 38 29.5)"/></g><path d="M40 11h13v13" fill="none" stroke="#f6f2ec" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="9" y1="54" x2="55" y2="54" stroke="#a8b6d8" stroke-width="3.5" stroke-linecap="round"/></svg></i>LinkTraq</span>
   </div>
 
   <!-- VISITOR VIEW -->

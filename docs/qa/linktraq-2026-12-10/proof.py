@@ -10,7 +10,7 @@ def check(name, ok, info=""):
     else: F += 1
     print(("PASS " if ok else "FAIL ") + name + (("  " + str(info)) if info else ""))
 with sync_playwright() as pw:
-    b = pw.chromium.launch()
+    b = pw.chromium.launch(**({"executable_path": os.environ["CHROME"], "args": ["--no-sandbox"]} if os.environ.get("CHROME") else {}))
     ctx = b.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, color_scheme="dark")
     errs = []
     pg = ctx.new_page()
@@ -19,7 +19,10 @@ with sync_playwright() as pw:
 
     # 1 visitor default: booking, auto opens after ~3s
     pg.goto(U); pg.wait_for_timeout(400)
-    check("logo wordmark shows", pg.locator(".wordmark").inner_text().replace("\n"," ").strip() == "RAMO WORKS")
+    check("Ramo Works logo image loads", pg.evaluate("(function(i){return !!i && i.complete && i.naturalWidth>0})(document.querySelector('.rw-logo img'))"))
+    check("LinkTraq mark shows", pg.locator(".lt-mark svg").count() == 1 and "LinkTraq" in pg.locator(".lt-mark").inner_text())
+    check("no demo label bar", "Customer Demo" not in pg.locator("body").inner_text())
+    check("preview card tag", pg.evaluate("(document.querySelector('meta[property=\"og:image\"]')||{}).content") == "https://ramoworks.com/demo/linktraq/og.jpg")
     check("default label", pg.locator("#vLabel").inner_text() == "Omar Ahmed")
     check("default destination is booking", pg.locator("#vTitle").inner_text() == "Book a call")
     check("dark background", pg.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(13, 12, 11)")

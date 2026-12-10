@@ -1482,12 +1482,23 @@ body.in-game #board, body.in-game #new-games-19, body.in-game .tonight-panel, bo
 .dev-credit .gts-badge small { color:var(--ink-soft); }
 @media (max-width:640px) { .ezd-banner { gap:10px; padding:10px; } .ezd-banner img { width:52px; height:52px; } .ezd-txt b { font-size:1.02rem; } .ezd-txt em { font-size:.78rem; } .ezd-cta { padding:9px 12px; font-size:.82rem; } }
 body.in-game .ezd-banner { display:none; }
+
+/* Coming Soon (issue #13): no links, no buttons, nothing to tap into */
+#gt-soon{padding:24px 0 8px}
+#gt-soon .soon-sub{color:var(--ink-soft,#9fb0c3);margin:4px 0 14px}
+#gt-soon .soon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#gt-soon .soon-card{border:1.5px dashed var(--line,#2c4660);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;opacity:.85}
+#gt-soon .soon-card.wide{grid-column:1/-1}
+#gt-soon .soon-card b{font-size:1.02rem}
+#gt-soon .soon-card span{font-size:.88rem;color:var(--ink-soft,#9fb0c3)}
+#gt-soon .soon-card em{font-style:normal;font-weight:800;font-size:.82rem;color:var(--amber,#f5b921);margin-top:4px}
 </style>
 <script>if(/[?&]owner=1\b/.test(location.search))document.addEventListener('DOMContentLoaded',function(){document.body.classList.add('owner')});</script>
 <!-- ================= GAMETRAQ DASHBOARD (Omar, 2026-12-03) =================
      The DC Stories GameTraq look, standalone: same layout, same order, same
      style — wired to THIS page's own profile, points, games and rooms.
      Styles + behaviour: dash/dash.css, dash/dash.js. -->
+<script>window.GT_PLAYABLE_FIRST = true; /* playable games first, room play shown as Coming Soon (issue #13) */</script>
 <link rel="stylesheet" href="dash/dash.css?v=2" />
 <link rel="stylesheet" href="dash/home.css?v=2" />
 <section id="gtdash" aria-label="GameTraq dashboard">
@@ -1528,34 +1539,6 @@ body.in-game .ezd-banner { display:none; }
       </div>
       <img src="dash/game-trivia.svg" alt="Illustration of a trivia night in a DC bar — friends at a table cheering under a big glowing question mark, the Capitol dome through the window" />
     </div>
-
-    <!-- join (biggest) + host -->
-    <div class="gd-actions">
-      <form class="gd-join" id="gd-join">
-        <h3>Join with a code</h3>
-        <p>The host shows a code in the room. Type it, add your name — you're on the board.</p>
-        <div class="gj-row">
-          <input id="gd-code" type="text" inputmode="text" autocomplete="off" placeholder="CODE" maxlength="10" aria-label="Game code" />
-          <input id="gd-join-name" type="text" autocomplete="off" placeholder="Your name" maxlength="30" aria-label="Your name" />
-          <button type="submit" class="gj-btn">Join game</button>
-        </div>
-        <p class="gj-note" id="gd-join-note" aria-live="polite"></p>
-      </form>
-      <a class="gd-host" href="#gd-hostform" id="gd-host">
-        <b>Host a game</b>
-        <span>Run the night at your venue or your house party — you pick the game, the prize, the seats.</span>
-        <span class="gh-go">Set up your night →</span>
-      </a>
-    </div>
-    <form class="gd-hostform" id="gd-hostform" hidden>
-      <h3>Host a game</h3>
-      <p>Type your name — you get a room code to share. Players type it in Join with a code.</p>
-      <div class="gj-row">
-        <input id="gd-host-name" type="text" autocomplete="name" placeholder="Your name" maxlength="30" aria-label="Your name" />
-        <button type="submit" class="gj-btn">Create my room</button>
-      </div>
-      <p class="gj-note" id="gd-host-note" aria-live="polite"></p>
-    </form>
 
     <!-- tonight / live rooms -->
     <div class="gd-tonight" aria-label="Tonight in the room">
@@ -1598,83 +1581,14 @@ body.in-game .ezd-banner { display:none; }
     </div>
 
     <!-- the games -->
-    <h3 class="gd-h">Pick your game</h3>
-    <p class="gd-sub">Tap a kind, tap a game. That's it.</p>
-    <div class="gd-filters" role="group" aria-label="Kinds of games">
-      <button type="button" class="gd-chip" data-gfilter="all" aria-pressed="true">All games</button>
-      <button type="button" class="gd-chip" data-gfilter="trivia" aria-pressed="false">Trivia</button>
-      <button type="button" class="gd-chip" data-gfilter="cards" aria-pressed="false">Cards &amp; tables</button>
-      <button type="button" class="gd-chip" data-gfilter="arcade" aria-pressed="false">Arcade</button>
-      <button type="button" class="gd-chip" data-gfilter="duel" aria-pressed="false">1-on-1</button>
-    </div>
-    <div class="gd-grid" id="gd-grid">
-      <article class="gd-card" data-kind="trivia">
-        <div class="gc-art"><img src="dash/game-trivia.svg" alt="Illustration of a trivia night — a team cheering at a bar table under a glowing question-mark screen" loading="lazy" /><span class="gc-tag"><i></i>Play right now</span></div>
-        <div class="gc-body">
-          <h3>DC Bar Trivia</h3>
-          <p>DC questions, bar-night style — go-go, neighborhoods, the city's firsts.</p>
-          <div class="gc-meta"><span>Solo</span><span>On your phone</span><span>Points count</span></div>
-          <a class="gc-btn" href="play/bar-trivia.html">▶ Play DC Bar Trivia</a>
-        </div>
-      </article>
-      <article class="gd-card" data-kind="trivia">
-        <div class="gc-art"><img src="dash/festival-crowd-laughing-2023.svg" alt="A packed crowd at a Home Rule night, hands up under the stage lights" loading="lazy" /><span class="gc-tag soon">In the room</span></div>
-        <div class="gc-body">
-          <h3>Trivia Night</h3>
-          <p>The hosted room game — a new genre every day, teams on one board, prizes at the venue.</p>
-          <div class="gc-meta"><span>Teams</span><span>At venues</span><span>Code to join</span></div>
-          <a class="gc-btn navy" href="#gd-join">Join with a code</a>
-        </div>
-      </article>
-      <article class="gd-card" data-kind="cards">
-        <div class="gc-art"><img src="dash/game-poker.svg" alt="Illustration of a poker table from above — aces fanned out between stacks of red and gold chips under a brass lamp" loading="lazy" /><span class="gc-tag soon">In the room</span></div>
-        <div class="gc-body">
-          <h3>Poker Night</h3>
-          <p>Cards, chips, and a table at a partner venue. Seats and the prize are set by the host.</p>
-          <div class="gc-meta"><span>Table game</span><span>At venues</span><span>Code to join</span></div>
-          <a class="gc-btn navy" href="#gd-join">Join with a code</a>
-        </div>
-      </article>
-      <article class="gd-card" data-kind="arcade">
-        <div class="gc-art"><img src="dash/game-arcade.svg" alt="Illustration of glowing arcade cabinets — snake, maze and brick-breaker screens — with a player at the controls" loading="lazy" /><span class="gc-tag"><i></i>Play right now</span></div>
-        <div class="gc-body">
-          <h3>The Cabinet</h3>
-          <p>Snake, Maze Muncher, Breakout, Memory Match and more — solo, right here, no code.</p>
-          <div class="gc-meta"><span>Solo</span><span>Right here</span><span>Points count</span></div>
-          <a class="gc-btn teal" href="#new-games-19">▶ Open the cabinet</a>
-        </div>
-      </article>
-      <article class="gd-card" data-kind="duel cards">
-        <div class="gc-art"><img src="dash/game-duels.svg" alt="Illustration of a head-to-head game table — a chess board mid-game, a row of dominoes, playing cards and racked pool balls" loading="lazy" /><span class="gc-tag duel">1-on-1</span></div>
-        <div class="gc-body">
-          <h3>Head-to-head</h3>
-          <p>Tonk, Spades, Chess, Dominoes, Checkers, Pool — pick your game, challenge a friend.</p>
-          <div class="gc-meta"><span>2 players</span><span>Challenge</span><span>Winner takes the board</span></div>
-          <a class="gc-btn navy" href="#gd-duels">Pick your duel ↓</a>
-        </div>
-      </article>
-    </div>
-
-    <div id="gd-duels" style="margin-top:22px">
-      <h3 class="gd-h" style="margin-top:0;font-size:clamp(21px,3.4vw,26px)">1-on-1 — challenge a friend</h3>
-      <div class="gd-duels">
-            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#b3392e" aria-hidden="true">♥</span><span><b>Tonk</b><span>Fast cards — knock before you're caught holding points.</span></span><span class="du-go">Challenge →</span></a>
-            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#14304d" aria-hidden="true">♠</span><span><b>Spades</b><span>Partners, bids, and books — the cookout classic.</span></span><span class="du-go">Challenge →</span></a>
-            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#1f6f6b" aria-hidden="true">♞</span><span><b>Chess</b><span>The quiet duel. Your move says everything.</span></span><span class="du-go">Challenge →</span></a>
-            <a class="gd-duel" href="#gd-join"><span class="du-glyph" style="background:#3d2b52" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="11" y="4" width="16" height="30" rx="3" fill="#fff"/><line x1="11" y1="19" x2="27" y2="19" stroke="#3d2b52" stroke-width="2"/><circle cx="19" cy="11" r="2.6" fill="#3d2b52"/><circle cx="15" cy="27" r="2.4" fill="#3d2b52"/><circle cx="23" cy="27" r="2.4" fill="#3d2b52"/></svg></span><span><b>Dominoes</b><span>Bones on the table — first to empty their hand.</span></span><span class="du-go">Challenge →</span></a>
-            <a class="gd-duel" href="play/checkers.html"><span class="du-glyph" style="background:#8a5a12" aria-hidden="true"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="12" fill="#fff"/><circle cx="19" cy="19" r="7.5" fill="none" stroke="#8a5a12" stroke-width="2.5"/></svg></span><span><b>Checkers</b><span>Jump your way to the king row.</span></span><span class="du-go play">Play now ▶</span></a>
-            <a class="gd-duel" href="play/corner-pocket.html"><span class="du-glyph" style="background:#7c231b" aria-hidden="true">8</span><span><b>Pool — eight-ball</b><span>Run the table, call the 8, sink it clean.</span></span><span class="du-go play">Play now ▶</span></a>
-      </div>
-    </div>
-
     <details class="gd-info">
       <summary><span class="qmark" aria-hidden="true">?</span> How GameTraq works</summary>
       <p>Two ways in: play solo right here (DC Bar Trivia, the Cabinet and every game below — points land on the one leaderboard), or join a room game at a venue with the host's code and your name. No app to download, no account to make. Hosting? A venue or a house party sets the game, the prize and the seats — see Host a game above. Placement points in room games run 10 / 8 / 6 / 4 / 2 / 1, and they all feed the same board as everything else here.</p>
     </details>
   </div>
 </section>
-<script src="dash/dash.js?v=3" defer></script>
-<script src="dash/home.js?v=2" defer></script>
+<script src="dash/dash.js?v=4" defer></script>
+<script src="dash/home.js?v=3" defer></script>
 <!-- ================= /GAMETRAQ DASHBOARD ================= -->
 <div id="gt-hub" style="position:sticky;top:0;z-index:1200;background:#0d2136;border-bottom:2px solid #f5b921;font-family:Archivo,Inter,system-ui,sans-serif;color:#ffffff;">
   <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;max-width:960px;margin:0 auto;flex-wrap:wrap;">
@@ -1863,22 +1777,10 @@ body.in-game .ezd-banner { display:none; }
             <button class="play-btn" data-load="snake" type="button">Play Snake</button>
           </article>
 
-          <article class="game-card g-reaction" data-game="reaction" data-cats="quick arcade" data-search="memory reaction pattern simon remember pads sequence play reaction">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/memory-reaction.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Reaction</span></div>
-            <h3>Reaction</h3>
-            <button class="play-btn" data-load="reaction" disabled type="button">Full-screen version in the works</button>
-          </article>
-
           <article class="game-card g-memory" data-game="memory" data-cats="brain quick" data-search="memory match cards pairs play memory">
             <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/memory-match.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Memory Match</span></div>
             <h3>Memory Match</h3>
             <button class="play-btn" data-load="memory" type="button">Play Memory Match</button>
-          </article>
-
-          <article class="game-card g-corridor" data-game="corridor" data-cats="arcade quick" data-search="duck shooter hunt tap shooting ducks play duck shooter">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/duck-shooter.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Duck Shooter</span></div>
-            <h3>Duck Shooter</h3>
-            <button class="play-btn" data-load="corridor" disabled type="button">Full-screen version in the works</button>
           </article>
 
           <article class="game-card g-ratleap" data-game="ratleap" data-cats="arcade quick" data-search="rat leap alley jump rats runner endless tap jump play rat leap">
@@ -1959,11 +1861,6 @@ body.in-game .ezd-banner { display:none; }
             <h3 class="cat-title">Card &amp; Table</h3>
             <p class="cat-desc">Pull up a chair.</p>
           </div>
-          <article class="game-card g-poker" data-game="poker" data-cats="cards brain 2player group live" data-search="poker texas holdem omaha cards tournament play poker">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/poker.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Poker</span></div>
-            <h3>Poker</h3>
-            <button class="play-btn" data-load="poker" disabled type="button">Full-screen version in the works</button>
-          </article>
 
           <article class="game-card g-trivia active" data-game="trivia" data-cats="brain quick group live" data-search="bar trivia dc edition questions go-go play trivia">
             <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/dc-trivia.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Trivia</span></div>
@@ -1983,11 +1880,6 @@ body.in-game .ezd-banner { display:none; }
             <h3 class="cat-title">Puzzle &amp; Brain</h3>
             <p class="cat-desc">Slow down and think it through.</p>
           </div>
-          <article class="game-card g-mahjong" data-game="mahjong" data-cats="brain" data-search="tile match mahjong tiles pairs puzzle play tile match">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/tile-match.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Tile Match</span></div>
-            <h3>Tile Match</h3>
-            <button class="play-btn" data-load="mahjong" disabled type="button">Full-screen version in the works</button>
-          </article>
 
           <article class="game-card g-wordhunt" data-game="wordhunt" data-cats="brain quick" data-search="word hunt letters words search puzzle dc play word hunt">
             <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/word-hunt.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Word Hunt</span></div>
@@ -2040,18 +1932,12 @@ body.in-game .ezd-banner { display:none; }
             <h3>Wheelie City</h3>
             <button class="play-btn" data-load="biker" type="button">Play Wheelie City</button>
           </article>
-
-          <article class="game-card g-hopper" data-game="hopper" data-cats="arcade quick" data-search="road hopper frogger crossing traffic logs river hop play road hopper">
-            <div class="tile-art" aria-hidden="true"><img class="tile-img" src="tiles/road-hopper.jpg" alt="" loading="lazy" decoding="async"><span class="ta-bar">Road Hopper</span></div>
-            <h3>Road Hopper</h3>
-            <button class="play-btn" data-load="hopper" disabled type="button">Full-screen version in the works</button>
-          </article>
         </div>
 
         <div class="search-row" style="margin-top:20px;">
           <label class="sr-only" for="gameSearch" style="position:absolute;left:-9999px;">Search games</label>
-          <input type="search" id="gameSearch" placeholder="Search games — try “poker”, “trivia”, “snake”…" aria-label="Search games by name" />
-          <span class="search-note" id="searchNote" aria-live="polite">28 games · sorted by most played tonight</span>
+          <input type="search" id="gameSearch" placeholder="Search games — try “checkers”, “trivia”, “snake”…" aria-label="Search games by name" />
+          <span class="search-note" id="searchNote" aria-live="polite">23 games · sorted by most played tonight</span>
         </div>
         <div class="filter-bar" role="group" aria-label="Filter games">
           <button class="filter-btn active" data-filter="all" type="button">All games</button>
@@ -2060,9 +1946,26 @@ body.in-game .ezd-banner { display:none; }
           <button class="filter-btn" data-filter="quick" type="button">Quick — under 5 min</button>
           <button class="filter-btn" data-filter="2player" type="button">2 players</button>
           <button class="filter-btn" data-filter="group" type="button">Group / room</button>
-          <button class="filter-btn" data-filter="cards" type="button">Cards</button>
           <button class="filter-btn" data-filter="live" type="button">● Live now</button>
         </div>
+
+        <section id="gt-soon" aria-labelledby="gt-soon-h">
+          <h2 id="gt-soon-h">Coming Soon</h2>
+          <p class="soon-sub">These are on the way. Nothing here opens yet. Every game above plays right now.</p>
+          <div class="soon-grid">
+            <div class="soon-card"><b>Reaction</b><span>Quick play</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card"><b>Duck Shooter</b><span>Quick play</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card"><b>Poker</b><span>Cards &amp; table, plus poker nights at venues</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card"><b>Tile Match</b><span>Puzzle &amp; brain</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card"><b>Road Hopper</b><span>Arcade</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card"><b>Tonk</b><span>1-on-1 cards</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card"><b>Spades</b><span>1-on-1 cards</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card"><b>Chess</b><span>1-on-1</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card"><b>Dominoes</b><span>1-on-1</span><em>Gameplay coming soon</em></div>
+            <div class="soon-card wide"><b>Room play</b><span>Join a room with a code, host your own game, Trivia Night at venues, and challenge a friend 1-on-1</span><em>Gameplay coming soon</em></div>
+          </div>
+        </section>
+
 
         </div>
         <p class="music-row" style="margin-top:18px;"><button class="mus-btn" id="musBtnMain" type="button" aria-label="Toggle music">♪ Off</button><span style="font-weight:600;">A go-go groove while you play — off unless you turn it on.</span></p>
@@ -2178,6 +2081,7 @@ body.in-game .ezd-banner { display:none; }
           <div id="flagList"></div>
         </div>
       </section>
+
 
       <section id="board" aria-label="Leaderboard">
 <div class="home-board hb-collapsed" id="homeBoard">

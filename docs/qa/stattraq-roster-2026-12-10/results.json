@@ -1,0 +1,77 @@
+[
+ {
+  "check": "page opens at the top (strip and search in view)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "check": "1. no 'Customer Demo' label bar",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "1. no 'Nicole' misspelling in visible text",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "2. zero SAMPLE hits anywhere (copy, badges, placeholders, options, hidden panels)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "3. Ray Support / Mo Sales strip at the top, above the content",
+  "pass": true,
+  "detail": "[61, 61, 128, 112]"
+ },
+ {
+  "check": "3. no generic faces, no RaSupport",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "4. filters are pickers, no button rows",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "every athlete row carries an accuracy label and a source line",
+  "pass": true,
+  "detail": "(10, 10, 10)"
+ },
+ {
+  "check": "roster count line shows real athletes by label",
+  "pass": true,
+  "detail": "10 real athletes \u00b7 10 Sourced"
+ },
+ {
+  "check": "sport picker built from the roster",
+  "pass": true,
+  "detail": "['All sports', 'Baseball', 'Basketball', 'Football', 'Soccer']"
+ },
+ {
+  "check": "career view shows label and source under the name",
+  "pass": true,
+  "detail": "Guard \u00b7 Golden State Warriors \u00b7 College: Davidson\n\nSource: Basketball-Reference & Sports-R"
+ },
+ {
+  "check": "no sideways drift at 390",
+  "pass": true,
+  "detail": "390"
+ },
+ {
+  "check": "roster drop-in adds a labeled, sourced record and skips unlabeled, unsourced, duplicate and no-season-length ones",
+  "pass": true,
+  "detail": "[1, 4, True, True, True]"
+ },
+ {
+  "check": "roster.json absent today: page still loads the 10 real athletes",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "check": "no page errors",
+  "pass": true,
+  "detail": "[]"
+ }
+]

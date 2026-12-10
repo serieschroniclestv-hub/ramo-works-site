@@ -332,6 +332,12 @@ body.entry .shell{grid-template-columns:1fr}
 #sigPad{border:1.5px dashed var(--bronze);border-radius:12px;background:#fffdf8;width:100%;height:150px;touch-action:none;display:block}
 .lease-doc{background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.6}
 .lease-doc h3{font-family:Georgia,"Times New Roman",serif}
+.drill{cursor:pointer;position:relative}
+.drill:hover{box-shadow:0 0 0 2px var(--line) inset}
+.card.stat.drill::after{content:"\203A";position:absolute;top:10px;right:14px;font-size:20px;color:var(--muted)}
+.drill-tot td:last-child{text-align:right}
+.drill-row{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.picker{width:100%;min-height:48px;font-size:16px;border-radius:12px;padding:10px 12px;margin-bottom:16px}
 </style>
 </head>
 <body class="entry">
@@ -642,7 +648,7 @@ body.entry .shell{grid-template-columns:1fr}
 
     <div class="section-head"><h2>Messages</h2><span class="hint">A thread with each tenant</span></div>
     <div class="card">
-      <div class="seg" id="threadSeg" style="margin-bottom:16px"></div>
+      <label class="sr-only" for="threadPick" style="position:absolute;left:-9999px">Conversation with</label><select class="picker" id="threadPick" aria-label="Conversation with"></select>
       <div id="threadBody"></div>
       <div class="field" style="margin-top:6px"><label for="threadReply">Reply</label>
       <textarea id="threadReply" placeholder="Type a reply to this tenant…"></textarea></div>
@@ -682,7 +688,7 @@ body.entry .shell{grid-template-columns:1fr}
     <h1 class="greet">Tenant View</h1>
     <p class="sub">This is exactly what a tenant sees in their link. Pick a tenant to preview their screen.</p>
 
-    <div class="seg" id="tenantSeg" style="margin-bottom:18px"></div>
+    <select class="picker" id="tenantSeg" aria-label="Viewing as tenant"></select>
     <div id="tenantLateBanner"></div>
     <div class="grid-2">
       <div class="card"><div class="section-head" style="margin-top:0"><h2>My standing</h2></div><div id="tenantStanding"></div></div>
@@ -1320,10 +1326,12 @@ function renderTickets(){
 }
 
 function renderThread(){
-  $("#threadSeg").innerHTML=tenants.map(function(x){
-    return '<button data-thread="'+x.id+'" class="'+(x.id===threadTenantId?'on':'')+'">'+esc(x.name.split(" ")[0])+' · '+esc(x.unit)+'</button>';
+  /* one people picker: scales to 100 tenants, never a row of name tabs */
+  var pk=$("#threadPick");
+  pk.innerHTML=tenants.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(x){
+    return '<option value="'+x.id+'"'+(x.id===threadTenantId?' selected':'')+'>'+esc(x.name)+' \u00b7 Unit '+esc(x.unit)+' \u00b7 '+esc(x.property)+'</option>';
   }).join("");
-  $$('#threadSeg [data-thread]').forEach(function(b){ b.addEventListener('click', function(){ threadTenantId=b.getAttribute('data-thread'); renderThread(); }); });
+  pk.onchange=function(){ threadTenantId=pk.value; renderThread(); };
   var x=tenantById(threadTenantId);
   $("#threadBody").innerHTML = x.messages.length ? x.messages.map(function(m){
     return '<div class="msg '+(m.from==="landlord"?"me":"them")+'"><p>'+esc(m.text)+'</p><small>'+(m.from==="landlord"?"Landlord":"Tenant")+' · '+esc(m.when)+'</small></div>';
@@ -1337,10 +1345,11 @@ function renderAnnouncements(){
 }
 
 function renderTenant(){
-  $("#tenantSeg").innerHTML=tenants.map(function(x){
-    return '<button data-tenant="'+x.id+'" class="'+(x.id===currentTenantId?'on':'')+'">'+esc(x.name)+'</button>';
+  var ts=$("#tenantSeg");
+  ts.innerHTML=tenants.slice().sort(function(a,b){ return a.name.localeCompare(b.name); }).map(function(x){
+    return '<option value="'+x.id+'"'+(x.id===currentTenantId?' selected':'')+'>'+esc(x.name)+' \u00b7 Unit '+esc(x.unit)+'</option>';
   }).join("");
-  $$('#tenantSeg [data-tenant]').forEach(function(b){ b.addEventListener('click', function(){ currentTenantId=b.getAttribute('data-tenant'); renderTenant(); renderTenantExtras(); }); });
+  ts.onchange=function(){ currentTenantId=ts.value; renderTenant(); renderTenantExtras(); };
   var x=tenantById(currentTenantId);
   $("#tenantLateBanner").innerHTML = x.status==="late"
     ? '<div class="late-banner">Your December rent of '+money(x.rent)+' is '+x.daysLate+' days past due. Please pay below, or message your landlord if you need to talk through timing.</div>' : "";
@@ -1708,6 +1717,35 @@ function openEdit(id){
     renderAll(); openRecord(x.id); toast("Record updated — "+x.name);
   });
 }
+
+/* ---------- Drill-down: every rent figure opens the rent roll behind it (issue #13, Omar 2026-12-10) ---------- */
+function openRentBreakdown(only){
+  var t=totals(), list=tenants.filter(function(x){ return !only || x.status===only; });
+  var rows=list.map(function(x){
+    return '<button type="button" class="row-item drill-row" data-open-tenant="'+x.id+'"><div><b>'+esc(x.name)+'</b><p>Unit '+esc(x.unit)+' \u00b7 '+esc(x.property)+'</p></div><div class="amt">'+money(x.rent)+'<br>'+statusPill(x.status)+'</div></button>';
+  }).join("");
+  var sum=list.reduce(function(m,x){ return m+x.rent; },0);
+  openSheet(only==="late" ? "Late on rent \u00b7 December" : "Expected December \u00b7 "+money(t.expected),
+    '<p style="color:var(--muted);margin:0 0 10px">'+(only==="late" ? list.length+" tenants, "+money(sum)+" past due. Tap a tenant to open their record." : "The rent roll that adds up to "+money(t.expected)+". Tap a tenant to open their record.")+'</p>'
+    +rows
+    +'<table class="drill-tot" style="margin-top:12px;width:100%"><tr><td>Collected</td><td>'+money(t.collected)+'</td></tr><tr><td>Pending</td><td>'+money(t.pendingAmt)+'</td></tr><tr><td>Late</td><td>'+money(t.lateAmt)+'</td></tr><tr><td><b>Expected</b></td><td><b>'+money(t.expected)+'</b></td></tr></table>');
+  $$('#sheetBody [data-open-tenant]').forEach(function(b){ b.addEventListener('click', function(){ openRecord(b.getAttribute('data-open-tenant')); }); });
+}
+(function(){
+  function drill(el, fn, label){
+    if(!el) return; el.classList.add('drill'); el.setAttribute('role','button'); el.setAttribute('tabindex','0'); el.setAttribute('aria-label', label);
+    el.addEventListener('click', fn); el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } });
+  }
+  function card(id){ var e=$(id); return e && e.closest ? e.closest('.card.stat') || e : e; }
+  drill(card('#beExpected'), function(){ openRentBreakdown(); }, 'Expected December rent, open the breakdown');
+  drill(card('#beCollected'), function(){ openRentBreakdown(); }, 'Rent collected, open the breakdown');
+  drill(card('#beLate'), function(){ openRentBreakdown('late'); }, 'Late tenants, open the list');
+  drill(card('#beTickets'), function(){ showView('tickets'); }, 'Open tickets, go to Repairs');
+  drill(card('#statCollected'), function(){ openRentBreakdown(); }, 'Rent collected, open the breakdown');
+  var kd=$('#kpiDue'); drill(kd && kd.closest ? kd.closest('.kpi') : kd, function(){ openRentBreakdown(); }, 'Monthly rent due, open the breakdown');
+  var dd=$('#donutDue'); drill(dd && dd.closest ? dd.closest('.row-item') : dd, function(){ openRentBreakdown(); }, 'Monthly rent total, open the breakdown');
+  drill($('#barExpected') && $('#barExpected').parentNode, function(){ openRentBreakdown(); }, 'Expected this month, open the breakdown');
+})();
 
 /* ---------- Run report ---------- */
 $("#runReportBtn").addEventListener("click", function(){

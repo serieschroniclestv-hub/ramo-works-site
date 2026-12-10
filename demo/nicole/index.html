@@ -99,6 +99,15 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 .askbtn:active,.askchip:active{transform:scale(.97)}
 .askchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .askchip{border:1.5px solid var(--line);background:#fffaf0;color:var(--navy);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.conbtn{display:block;width:100%;text-align:left;border:none;background:var(--navy);color:#fff;border-radius:999px;padding:10px;font-size:15px;font-weight:800;cursor:pointer;margin-top:8px;transition:transform .06s}
+.conbtn:active{transform:scale(.98)}
+.conout{display:none;background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:10px;font-size:15px}
+.helpbtn{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fffaf0;color:var(--ink);border-radius:16px;padding:13px 14px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px;transition:transform .06s}
+.helpbtn:active{transform:scale(.99)}
+.helpbtn .arr{float:right;color:var(--bronze)}
+.helpbody{background:var(--soft);border-radius:0 0 16px 16px;padding:12px 14px;font-size:15px;color:var(--ink);margin-top:-6px}
+.helpbody p{margin:0 0 8px}
+.helpbody p:last-child{margin-bottom:0}
 .askout{display:none;background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:10px;font-size:15px}
 .askout strong{color:var(--navy)}
 .reportgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
@@ -261,6 +270,38 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
     <div class="srccard"><span class="nm">Sports-Reference</span><span class="pillstatus on">Real data in · Dec 9, 2026</span><div class="ds">The public career-record standard: Basketball-Reference, Pro-Football-Reference, Baseball-Reference and FBref (soccer). The launch athletes' career tables on this page were pulled from Sports-Reference sources on December 9, 2026; a live feed for every athlete connects at launch.</div><a href="https://www.basketball-reference.com" target="_blank" rel="noopener">Basketball-Reference ↗</a> · <a href="https://www.pro-football-reference.com" target="_blank" rel="noopener">Pro-Football-Reference ↗</a> · <a href="https://www.baseball-reference.com" target="_blank" rel="noopener">Baseball-Reference ↗</a></div>
     <div class="srccard"><span class="nm">NCAA statistics</span><span class="pillstatus">Connects at launch</span><div class="ds">College stats from the NCAA's official statistics — the college half of every career arc, all sports.</div><a href="https://stats.ncaa.org" target="_blank" rel="noopener">NCAA Stats ↗</a></div>
     <div class="srccard"><span class="nm">MLB Stats API</span><span class="pillstatus">Connects at launch</span><div class="ds">Baseball's public stats API — player seasons, games played and career totals for the longevity view.</div><a href="https://statsapi.mlb.com" target="_blank" rel="noopener">MLB Stats API ↗</a></div>
+  </div>
+  <h3>Connect your accounts</h3>
+  <p class="sub" style="font-size:14px;margin-top:0">Your stat sources are in the panel above — the Sports-Reference data is already in. These cards are for <strong>your own accounts</strong>. In this demo each card shows you the connect step; the real connection switches on when your portal goes live. Nothing here pretends an account is connected before it is.</p>
+  <div class="srcgrid">
+    <div class="srccard"><span class="nm">Google / Gmail</span><span class="pillstatus">Demo · connects at launch</span><div class="ds">Sign in once with Google — the same one-tap sign-in your portal will use, plus Gmail for sending case summaries and reports.</div><button class="conbtn" type="button" data-conn="Google">Connect Google</button></div>
+    <div class="srccard"><span class="nm">Instagram</span><span class="pillstatus">Demo · connects at launch</span><div class="ds">Share reports and career charts straight from your portal to Instagram once your account is connected.</div><button class="conbtn" type="button" data-conn="Instagram">Connect Instagram</button></div>
+    <div class="srccard"><span class="nm">TikTok</span><span class="pillstatus">Demo · connects at launch</span><div class="ds">Post short career-story clips from your portal. TikTok posting switches on after TikTok's own approval — the card is built the same either way.</div><button class="conbtn" type="button" data-conn="TikTok">Connect TikTok</button></div>
+    <div class="srccard"><span class="nm">YouTube</span><span class="pillstatus">Demo · connects at launch</span><div class="ds">Publish longer report walk-throughs to your channel from inside the portal.</div><button class="conbtn" type="button" data-conn="YouTube">Connect YouTube</button></div>
+    <div class="srccard"><span class="nm">Facebook</span><span class="pillstatus">Demo · connects at launch</span><div class="ds">Share findings and reports to your Facebook page or groups from the portal.</div><button class="conbtn" type="button" data-conn="Facebook">Connect Facebook</button></div>
+  </div>
+  <div class="conout" id="connOut" aria-live="polite"></div>
+  <h3>Help &amp; how to use StatTraq</h3>
+  <p class="sub" style="font-size:14px;margin-top:0">Everything about using StatTraq, in plain words — tap any topic to open it. You can learn the whole product right here, without asking anyone.</p>
+  <div id="helpList">
+    <button class="helpbtn" type="button" aria-expanded="false">How to search an athlete <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>On the main page, type a name in the search box — suggestions appear as you type. You can also filter by sport, or by college vs. pro. Tap any athlete in the list to open their full career.</p><p>If a name isn't in StatTraq yet, the page says so plainly and shows the closest matches already in the data. New athletes arrive with the live feeds at launch.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">How to compare two careers <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>Open the Compare section, type the first athlete's name, then the second — both boxes suggest names as you type. You get both career arcs on one chart, college flowing into pro, with each player's peak marked in gold.</p><p>Good comparisons for longevity research: a long career against a short one, or two players whose careers were changed by injury.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">How to run a report <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>Open Reports and tap any of the ten built reports — Longest Careers, Most Durable, Careers Cut Short by Injury, and more. Each report gives you a headline, one clear chart, and the "why it matters" underneath, in plain words.</p><p>Every row in a report is marked REAL DATA or SAMPLE, and the Print button on the report prints just the report.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">How to type your own report <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>In the Reports section, type what you want in your own words — for example "steepest declines late career" or just an athlete's name — and tap Build my report. StatTraq builds the closest report it can from the data on the page.</p><p>If the data can't support what you asked for, it says so in one plain line and offers the nearest built report instead. It never makes up numbers.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">What REAL DATA and SAMPLE mean <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p><strong>REAL DATA</strong> athletes are real people. Their season-by-season numbers were pulled from public sources — named on each athlete's page — on December 9, 2026.</p><p><strong>SAMPLE</strong> athletes are invented, so you can see how comparisons, injury cases, and reports work before every real career is loaded. Sample numbers are never mixed into a real athlete's record.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">Where the numbers come from <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>Real career tables come from the Sports-Reference family — Basketball-Reference, Pro-Football-Reference, Baseball-Reference, and FBref for soccer — cross-checked against league and NCAA sources. Each athlete's career view names its source.</p><p>The Stat sources &amp; connections panel in this portal shows which sources are already in and which connect as live feeds at launch.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">FAQ: How current is the data? <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>The real athletes on this page carry their career numbers as pulled on December 9, 2026, including their most recently completed seasons. This demo does not update itself day to day.</p><p>At launch, the connected league feeds keep the numbers current automatically, and each athlete's page will show when it was last updated.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">FAQ: What happens at launch? <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>At launch your portal gets its real back end: your own sign-in, a database that saves your work, live stat feeds for every athlete, and the account connections shown in Connect your accounts above.</p><p>Nothing about how the front of the product looks or works changes — it just starts remembering, updating, and connecting for real.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">FAQ: Who sees my notes? <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>In this demo, case notes are saved only in this session, on this device — nobody else can see them, and they clear when the session ends.</p><p>At launch, your notes save privately to your own portal account. You choose who on your team can see them; Ramo Works never shares your research.</p></div>
   </div>
   <button class="bigbtn ghost" id="signOut">Sign out</button>
 </section>
@@ -464,6 +505,15 @@ document.getElementById('siBtn').onclick=function(){
  renderNotes();
  document.getElementById('portalCard').scrollIntoView({behavior:'smooth'});
 };
+document.querySelectorAll('.conbtn').forEach(function(b){b.onclick=function(){
+ var out=document.getElementById('connOut');var svc=b.getAttribute('data-conn');
+ out.innerHTML='<strong>'+svc+' — this is the demo connect step.</strong> When your portal goes live, you tap Connect here and sign in with '+svc+' once, on '+svc+'\u2019s own sign-in page. Your portal never sees or stores your '+svc+' password. In this demo, no account is connected.';
+ out.style.display='block';out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}});
+document.querySelectorAll('.helpbtn').forEach(function(b){b.onclick=function(){
+ var body=b.nextElementSibling;var open=body.classList.toggle('hidden');
+ b.setAttribute('aria-expanded',String(!open));b.querySelector('.arr').textContent=open?'\u25be':'\u25b4';
+}});
 document.getElementById('signOut').onclick=function(){
  document.getElementById('portalCard').classList.add('hidden');
  document.getElementById('signinCard').classList.remove('hidden');

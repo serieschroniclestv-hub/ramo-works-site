@@ -32,9 +32,9 @@
     rules: {
       timezone: "America/New_York",
       tzLabel: "ET",
-      days: [0, 1, 2, 3, 4, 5, 6],   // Omar takes calls any day, 24/7 ET (requests only - he approves each one).
-      startHour: 0,                // Omar's window: 24/7 (set by Omar 2026-12-07)
-      endHour: 24,
+      days: [0, 1, 2, 3, 4, 5, 6],   // Omar takes calls any day, 8 AM-10 PM ET (requests only - he approves each one).
+      startHour: 8,                // Omar's window: 8 AM-10 PM ET (set by Omar 2026-12-09)
+      endHour: 22,
       slotMinutes: 60,
       mode: "request"              // request-to-book: owner accepts or declines
     },

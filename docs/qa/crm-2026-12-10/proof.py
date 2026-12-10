@@ -1,0 +1,153 @@
+# CRM module proof: 390x844, touch, dark. Run from repo root with a static server on :8765.
+# Usage: python3 proof.py [base_url] [chrome_path]
+import sys, os, json
+from playwright.sync_api import sync_playwright
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765"
+CHROME = sys.argv[2] if len(sys.argv) > 2 else None
+OUT = os.path.dirname(os.path.abspath(__file__))
+P = F = 0; LOG = []
+def check(name, ok, info=""):
+    global P, F
+    P += bool(ok); F += (not ok)
+    line = ("PASS " if ok else "FAIL ") + name + (("  " + str(info)) if info != "" else "")
+    print(line); LOG.append(line)
+with sync_playwright() as pw:
+    b = pw.chromium.launch(**({"executable_path": CHROME, "args": ["--no-sandbox"]} if CHROME else {}))
+    ctx = b.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, color_scheme="dark")
+    pg = ctx.new_page(); errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)))
+    U = BASE + "/demo/crm/"
+    pg.goto(U, wait_until="networkidle"); pg.wait_for_timeout(600)
+    data = json.load(open("demo/crm/people.json"))
+    N = len(data["people"])
+    ev = pg.evaluate
+    check("loads all people from the data file", ev("CRM.people.length") == N, N)
+    check("strip sits at the top", ev("document.querySelector('.strip').getBoundingClientRect().top") == 0)
+    check("strip says Ray Support · Mo Sales", "Ray Support · Mo Sales" in pg.locator("#stripToggle").inner_text())
+    check("no face images (initials only)", ev("document.querySelectorAll('.strip img').length") == 0)
+    check("footer has the real Ramo Works logo image", ev("(function(i){return !!i&&i.complete&&i.naturalWidth>0})(document.querySelector('footer .lockup img'))"))
+    body = pg.locator("body").inner_text()
+    check("no demo wording on the page", not any(w in body.lower() for w in ["demo", "sample", "test record", "fake"]), [w for w in ["demo","sample","test record","fake"] if w in body.lower()])
+    check("opens at the top", ev("scrollY") == 0)
+    check("analytics tracker on the page", ev("!!document.querySelector('script[src*=\"rw-analytics\"][data-product=crm]')"))
+    check("og card tag", ev("document.querySelector('meta[property=\"og:image\"]').content").endswith("/demo/crm/og.jpg"))
+    pg.screenshot(path=f"{OUT}/01-home.png")
+    # home stats match data
+    fu = sum(1 for p in data["people"] if p["status"] == "Follow up")
+    check("home People tile = data", pg.locator("#homeStats .stat").nth(0).locator(".big").inner_text() == str(N))
+    check("home Follow ups tile = data", pg.locator("#homeStats .stat").nth(1).locator(".big").inner_text() == str(fu), fu)
+    total_marks = sum(len(p["marks"]) for p in data["people"])
+    check("home Touches tile = data", pg.locator("#homeStats .stat").nth(5).locator(".big").inner_text() == str(total_marks), total_marks)
+    check("every home tile is a button", ev("[].every.call(document.querySelectorAll('#homeStats .stat'),function(e){return e.tagName=='BUTTON'})"))
+    pg.locator("#homeStats .stat").nth(1).tap(); pg.wait_for_timeout(300)
+    check("Follow ups tile opens People filtered", ev("document.querySelector('#view-people').classList.contains('on')") and pg.locator("#peopleCount").inner_text().startswith(f"{fu} of {N}"), pg.locator("#peopleCount").inner_text())
+    # menu
+    pg.locator("#menuBtn").tap(); pg.wait_for_timeout(300)
+    check("side menu opens", ev("document.querySelector('#rail').classList.contains('open')"))
+    pg.screenshot(path=f"{OUT}/02-menu.png")
+    pg.locator('.nav-item[data-view="people"]').tap(); pg.wait_for_timeout(300)
+    check("menu item lands and closes menu", not ev("document.querySelector('#rail').classList.contains('open')"))
+    ev("document.querySelector('#pkStatus').click()"); pg.wait_for_timeout(200); pg.locator('#pkList .pk-opt').first.tap(); pg.wait_for_timeout(200)
+    check("status back to All", pg.locator("#pkStatus .val").inner_text() == "All")
+    check("people list shows 25 at a time", pg.locator("#peopleList .row").count() == 25)
+    check("layout same at 100: list page size fixed, Show more present", pg.locator("#peopleMore").is_visible())
+    pg.locator("#peopleMore").tap(); pg.wait_for_timeout(200)
+    check("Show more adds 25", pg.locator("#peopleList .row").count() == 50)
+    # picker
+    pg.locator("#pkPerson").tap(); pg.wait_for_timeout(300)
+    check("person picker opens as designed sheet", ev("document.querySelector('#pkWrap').classList.contains('open')"))
+    check("picker lists everyone", pg.locator("#pkList .pk-opt").count() == N, pg.locator("#pkList .pk-opt").count())
+    check("no native select anywhere", ev("document.querySelectorAll('select').length") == 0)
+    target = sorted(data["people"], key=lambda p: p["name"])[37]
+    pg.locator("#pkSearch").fill(target["name"].split()[1][:4]); pg.wait_for_timeout(200)
+    check("picker search narrows the list", 0 < pg.locator("#pkList .pk-opt").count() < N, pg.locator("#pkList .pk-opt").count())
+    pg.locator("#pkSearch").fill(target["phone"][-4:]); pg.wait_for_timeout(200)
+    check("picker finds by phone digits", pg.locator("#pkList .pk-opt").count() >= 1)
+    pg.screenshot(path=f"{OUT}/03-picker-search.png")
+    pg.locator("#pkSearch").fill(target["name"]); pg.wait_for_timeout(200)
+    pg.locator("#pkList .pk-opt").first.tap(); pg.wait_for_timeout(400)
+    check("picking opens that person's record", pg.locator("#recName").inner_text() == target["name"], pg.locator("#recName").inner_text())
+    check("record shows full timeline", pg.locator("#recBody .tl li").count() == max(1, len(target["marks"])))
+    check("tag buttons use the dark look", ev("[].every.call(document.querySelectorAll('#recBody [data-rtag]'),function(e){return getComputedStyle(e).backgroundColor!=='rgb(255, 255, 255)'&&getComputedStyle(e).backgroundColor!=='rgb(239, 239, 239)'})"))
+    check("call and email links", ev("!!document.querySelector('#recBody a[href^=\"tel:\"]')&&!!document.querySelector('#recBody a[href^=\"mailto:\"]')"))
+    check("taps are 44px+", ev("[].every.call(document.querySelectorAll('#recBody button,#recBody a,.pk-trigger,.nav-item,.stat,.x-btn'),function(e){var r=e.getBoundingClientRect();return !r.height||r.height>=44})"))
+    pg.screenshot(path=f"{OUT}/04-record.png")
+    # add a note with markup: must render as text
+    nm = len(target["marks"])
+    pg.locator("#noteText").fill('<img src=x onerror="window.__x=1">Wants a quote by Friday')
+    pg.locator("#noteForm button[type=submit]").tap(); pg.wait_for_timeout(400)
+    check("note saved to the timeline", pg.locator("#recBody .tl li").count() == nm + 1)
+    check("note markup shows as text, not code", ev("!window.__x && !document.querySelector('#recBody .tl img')") and "<img" in pg.locator("#recBody .tl li").first.inner_text())
+    check("activity log gains the note", ev("document.querySelector('#navActivity').textContent") == str(total_marks + 1))
+    # any stat as a report
+    pg.locator('#recBody .fact[data-rep="status"] .go').tap(); pg.wait_for_timeout(400)
+    check("status stat runs a report", ev("!document.querySelector('#printArea').classList.contains('hidden')") and "People by status" in pg.locator("#printArea").inner_text())
+    check("report highlights this person's value", pg.locator("#printArea .bar.hi .nm").inner_text() == target["status"])
+    check("report has headline + chart + why + print", ev("!!document.querySelector('#printArea .headline')&&document.querySelectorAll('#printArea .bar').length>0&&!!document.querySelector('#printArea .why')&&!!document.querySelector('#printRep')"))
+    bars_total = ev("[].reduce.call(document.querySelectorAll('#printArea .bar .n'),function(s,e){return s+(+e.textContent)},0)")
+    check("status report bars add up to everyone", bars_total == N, bars_total)
+    check("chart bars are drawn (fill has width)", ev("[].every.call(document.querySelectorAll('#printArea .bar .fl'),function(e){return e.getBoundingClientRect().width>2})"))
+    pg.screenshot(path=f"{OUT}/05-report-status.png")
+    for rid in ["status","tag","owner","city","actmonth","kind","by","top","added","month","quiet"]:
+        ev(f"CRM.runReport('{rid}')"); pg.wait_for_timeout(120)
+        check(f"report {rid} renders", pg.locator("#printArea .bar").count() > 0 and len(pg.locator("#printArea .headline").inner_text()) > 5)
+    ev(f"CRM.runReport('person','{target['id']}')"); pg.wait_for_timeout(150)
+    check("person report: touches by month add to their total", ev("[].reduce.call(document.querySelectorAll('#printArea .bar .n'),function(s,e){return s+(+e.textContent)},0)") == nm + 1)
+    # reports page layers + type your own
+    ev("CRM.showView('reports')"); pg.wait_for_timeout(200)
+    check("report groups start collapsed", ev("[].every.call(document.querySelectorAll('#reportsBody .layer-body'),function(e){return e.hidden})"))
+    pg.locator("#reportsBody .layer-head").first.tap(); pg.wait_for_timeout(150)
+    check("tap opens one layer", ev("document.querySelectorAll('#reportsBody .layer.open').length") == 1)
+    pg.locator("#ownInput").fill("by city"); pg.locator("#ownForm button").tap(); pg.wait_for_timeout(300)
+    check("type your own: by city", "People by city" in pg.locator("#printArea").inner_text())
+    # search
+    ev("CRM.showView('search')"); pg.wait_for_timeout(200)
+    pg.locator("#searchInput").fill(target["name"].split()[0].lower()); pg.wait_for_timeout(200)
+    check("search shows Are you looking for", "Are you looking for" in pg.locator("#searchResults").inner_text())
+    typo = target["name"].split()[1]; typo = typo[:-1] + ("x" if typo[-1] != "x" else "y")
+    pg.locator("#searchInput").fill(typo); pg.wait_for_timeout(200)
+    check("typo still suggests the person", target["name"] in pg.locator("#searchResults").inner_text(), typo)
+    pg.screenshot(path=f"{OUT}/06-search-typo.png")
+    pg.locator("#searchInput").fill("zzqqxx"); pg.wait_for_timeout(200)
+    check("no match says what to try", "Try part of a name" in pg.locator("#searchResults").inner_text())
+    pg.locator("#searchInput").fill("follow up"); pg.wait_for_timeout(200)
+    check("search finds a status and notes", pg.locator("#searchResults .sr").count() > 0)
+    # inline status change from the list
+    ev("CRM.showView('people')"); pg.wait_for_timeout(200)
+    first = pg.locator("#peopleList .row").first
+    pid = first.get_attribute("data-person"); before = ev(f"CRM.people.filter(function(p){{return p.id=='{pid}'}})[0].status")
+    first.locator("[data-status]").tap(); pg.wait_for_timeout(250)
+    newv = "Inactive" if before != "Inactive" else "Active"
+    pg.locator(f'#pkList .pk-opt[data-v="{newv}"]').tap(); pg.wait_for_timeout(250)
+    check("status changes right in the list", pg.locator(f'#peopleList [data-status="{pid}"]').inner_text() == newv)
+    # activity filter by person
+    ev("CRM.showView('activity')"); pg.wait_for_timeout(200)
+    pg.locator("#pkActPerson").tap(); pg.wait_for_timeout(200); pg.locator("#pkSearch").fill(target["name"]); pg.wait_for_timeout(150)
+    pg.locator("#pkList .pk-opt").first.tap(); pg.wait_for_timeout(250)
+    check("activity narrows to one person", ev("document.querySelectorAll('#actList .row').length") == nm + 1, ev("document.querySelectorAll('#actList .row').length"))
+    # plan + locks
+    ev("CRM.showView('plan')"); pg.wait_for_timeout(200)
+    check("plan lists tools with On / Locked", "Locked" in pg.locator("#toolsList").inner_text() and "On" in pg.locator("#toolsList").inner_text())
+    check("no sideways scroll", not ev("document.documentElement.scrollWidth>innerWidth"))
+    # feature lock from the data file
+    pg.route("**/demo/crm/people.json", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(dict(data, features={"crm":True,"reports":False,"search":False,"addNotes":False,"export":True}))))
+    pg.goto(U, wait_until="networkidle"); pg.wait_for_timeout(500)
+    check("reports lock from the data file", "Reports are locked" in ev("document.querySelector('#reportsBody').innerText"))
+    check("search lock from the data file", "Search is locked" in ev("document.querySelector('#searchBody').innerText"))
+    ev(f"CRM.openRecord('{target['id']}')"); pg.wait_for_timeout(200)
+    check("notes lock hides the note form", ev("!document.querySelector('#noteForm')") and "Adding notes is locked" in pg.locator("#recBody").inner_text())
+    check("export unlock shows the download", ev("!!document.querySelector('#exportBtn')"))
+    # same layout at 25 records
+    small = dict(data, people=data["people"][:25])
+    pg.unroute("**/demo/crm/people.json")
+    pg.route("**/demo/crm/people.json", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(small)))
+    pg.goto(U, wait_until="networkidle"); pg.wait_for_timeout(500)
+    ev("CRM.showView('people')"); pg.wait_for_timeout(200)
+    check("25 records: same picker box and filters", ev("!!document.querySelector('#pkPerson')&&!!document.querySelector('#pkStatus')&&!!document.querySelector('#pkTag')&&!!document.querySelector('#pkOwner')"))
+    check("25 records: list shows all 25, no Show more", pg.locator("#peopleList .row").count() == 25 and not pg.locator("#peopleMore").is_visible())
+    pg.locator("#pkPerson").tap(); pg.wait_for_timeout(200)
+    check("25 records: picker lists 25 with search", pg.locator("#pkList .pk-opt").count() == 25 and pg.locator("#pkSearch").is_visible())
+    check("no page errors", not errs, errs)
+    print(f"\n{P} pass, {F} fail")
+    json.dump({"pass":P,"fail":F,"log":LOG}, open(f"{OUT}/results.json","w"), indent=1)
+    b.close()

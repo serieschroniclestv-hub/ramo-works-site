@@ -1,0 +1,3934 @@
+{
+ "_about": "Internal test records for proofing the CRM module. Replace this whole file with a customer's real contacts; the page reads it as is.",
+ "org": "Book of Business",
+ "today": "2026-12-10",
+ "features": {
+  "crm": true,
+  "reports": true,
+  "search": true,
+  "addNotes": true,
+  "export": false
+ },
+ "people": [
+  {
+   "id": "p001",
+   "name": "Desiree Ford",
+   "email": "desiree.ford@example.com",
+   "phone": "(202) 555-0100",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Lead",
+    "Press",
+    "Sponsor"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-05-04",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-10-26",
+     "n": "Video meeting with their team",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-01",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-07-06",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-06-10",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p002",
+   "name": "Fatima Hart",
+   "email": "fatima.hart@example.com",
+   "phone": "(202) 555-0101",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Customer",
+    "Sponsor"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2026-06-17",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-10-04",
+     "n": "They texted back with a new date",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-30",
+     "n": "They texted back with a new date",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-23",
+     "n": "Sent pricing and two dates",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-07",
+     "n": "Video meeting with their team",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-08-27",
+     "n": "Talked through the proposal, positive",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p003",
+   "name": "Caleb Greer",
+   "email": "caleb.greer@example.com",
+   "phone": "(202) 555-0102",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Customer",
+    "Partner"
+   ],
+   "status": "Inactive",
+   "owner": "Ray",
+   "created": "2025-12-10",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-08-19",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-02-21",
+     "n": "Talked through the proposal, positive",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p004",
+   "name": "Quinn Coleman",
+   "email": "quinn.coleman@example.com",
+   "phone": "(202) 555-0103",
+   "city": "Falls Church, VA",
+   "tags": [
+    "Press"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-07-18",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-09-18",
+     "n": "Sent pricing and two dates",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p005",
+   "name": "Xavier Holloway",
+   "email": "xavier.holloway@example.com",
+   "phone": "(202) 555-0104",
+   "city": "Alexandria, VA",
+   "tags": [
+    "VIP",
+    "Partner"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2025-12-03",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-11-24",
+     "n": "They texted back with a new date",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-11-04",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p006",
+   "name": "Andre Sims",
+   "email": "andre.sims@example.com",
+   "phone": "(202) 555-0105",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Partner",
+    "Sponsor",
+    "Vendor"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2026-09-04",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-09-25",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-24",
+     "n": "Call about renewal timing",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-16",
+     "n": "Talked through the proposal, positive",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p007",
+   "name": "Reggie Bishop",
+   "email": "reggie.bishop@example.com",
+   "phone": "(202) 555-0106",
+   "city": "Falls Church, VA",
+   "tags": [
+    "Vendor"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-01-29",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-09-14",
+     "n": "Call about renewal timing",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-08-24",
+     "n": "Met at the event, exchanged cards",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-07-10",
+     "n": "Call about renewal timing",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-06-21",
+     "n": "Referred by an existing customer",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-03-07",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p008",
+   "name": "Malik Ramirez",
+   "email": "malik.ramirez@example.com",
+   "phone": "(202) 555-0107",
+   "city": "Arlington, VA",
+   "tags": [
+    "Customer"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2025-12-08",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-05-07",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p009",
+   "name": "Jalen Ramirez",
+   "email": "jalen.ramirez@example.com",
+   "phone": "(202) 555-0108",
+   "city": "Falls Church, VA",
+   "tags": [
+    "Press",
+    "Vendor",
+    "Lead"
+   ],
+   "status": "New lead",
+   "owner": "Omar",
+   "created": "2025-12-22",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-12-03",
+     "n": "Decision maker is their partner",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-11-23",
+     "n": "Video meeting with their team",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-10",
+     "n": "They texted back with a new date",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-06-07",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-05-09",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-03-10",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-02-06",
+     "n": "Talked through the proposal, positive",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p010",
+   "name": "Paula Rhodes",
+   "email": "paula.rhodes@example.com",
+   "phone": "(202) 555-0109",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Press"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2025-12-03",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-06-03",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2025-12-11",
+     "n": "Quick text check-in",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p011",
+   "name": "Priya Langston",
+   "email": "priya.langston@example.com",
+   "phone": "(202) 555-0110",
+   "city": "Washington, DC",
+   "tags": [
+    "Sponsor"
+   ],
+   "status": "New lead",
+   "owner": "Mo",
+   "created": "2026-08-18",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-11-08",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-05",
+     "n": "Sent the one-page overview",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-08-30",
+     "n": "Sent pricing and two dates",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-08-27",
+     "n": "Met at the event, exchanged cards",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p012",
+   "name": "Clara Greer",
+   "email": "clara.greer@example.com",
+   "phone": "(202) 555-0111",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "VIP"
+   ],
+   "status": "Waiting on them",
+   "owner": "Ray",
+   "created": "2026-09-01",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-11-04",
+     "n": "Referred by an existing customer",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-14",
+     "n": "Sent the one-page overview",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-05",
+     "n": "Followed up on the open question",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p013",
+   "name": "Corey Osei",
+   "email": "corey.osei@example.com",
+   "phone": "(202) 555-0112",
+   "city": "Washington, DC",
+   "tags": [
+    "Vendor"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2025-12-04",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-07-28",
+     "n": "Talked through the proposal, positive",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-05-23",
+     "n": "Video meeting with their team",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-03-23",
+     "n": "Texted the link, they opened it",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-02-06",
+     "n": "Followed up on the open question",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-01-28",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2025-12-21",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p014",
+   "name": "Curtis Abbott",
+   "email": "curtis.abbott@example.com",
+   "phone": "(202) 555-0113",
+   "city": "Arlington, VA",
+   "tags": [
+    "Partner",
+    "VIP"
+   ],
+   "status": "Follow up",
+   "owner": "Omar",
+   "created": "2026-10-12",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-12-03",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-11-28",
+     "n": "Replied with the signed form",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-11-13",
+     "n": "Budget opens in the new year",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-11-02",
+     "n": "Site visit, took notes on needs",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-25",
+     "n": "Talked through the proposal, positive",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-23",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-18",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p015",
+   "name": "Yusuf Calloway",
+   "email": "yusuf.calloway@example.com",
+   "phone": "(202) 555-0114",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Customer"
+   ],
+   "status": "Follow up",
+   "owner": "Mo",
+   "created": "2026-01-27",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-08-06",
+     "n": "Decision maker is their partner",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-07-31",
+     "n": "Replied with the signed form",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-06-06",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-05-27",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-02-27",
+     "n": "Replied with the signed form",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p016",
+   "name": "Kendrick Lowell",
+   "email": "kendrick.lowell@example.com",
+   "phone": "(202) 555-0115",
+   "city": "Bowie, MD",
+   "tags": [
+    "VIP",
+    "Vendor",
+    "Partner"
+   ],
+   "status": "Waiting on them",
+   "owner": "Ray",
+   "created": "2026-07-01",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-09-25",
+     "n": "Returned their call, all set for now",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-05",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-08-07",
+     "n": "Quick text check-in",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-08-01",
+     "n": "Sent the one-page overview",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p017",
+   "name": "Desiree Nolan",
+   "email": "desiree.nolan@example.com",
+   "phone": "(202) 555-0116",
+   "city": "Arlington, VA",
+   "tags": [
+    "VIP",
+    "Volunteer"
+   ],
+   "status": "Follow up",
+   "owner": "Omar",
+   "created": "2026-05-18",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-10-14",
+     "n": "Budget opens in the new year",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-07",
+     "n": "Returned their call, all set for now",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-07-11",
+     "n": "Quick text check-in",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p018",
+   "name": "Andre Irving",
+   "email": "andre.irving@example.com",
+   "phone": "(202) 555-0117",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Lead",
+    "Sponsor"
+   ],
+   "status": "Follow up",
+   "owner": "Omar",
+   "created": "2026-05-23",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-11-11",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-18",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-07-23",
+     "n": "Talked through the proposal, positive",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-07-08",
+     "n": "Texted a reminder for Thursday",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-06-09",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-05-23",
+     "n": "Quick text check-in",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p019",
+   "name": "Quinn Navarro",
+   "email": "quinn.navarro@example.com",
+   "phone": "(202) 555-0118",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Vendor",
+    "Partner"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-07-09",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-12-02",
+     "n": "Sent the one-page overview",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-11-19",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-11-04",
+     "n": "Replied with the signed form",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-29",
+     "n": "Talked through the proposal, positive",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-25",
+     "n": "Replied with the signed form",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-02",
+     "n": "They texted back with a new date",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-08-23",
+     "n": "Replied with the signed form",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p020",
+   "name": "Victor Hart",
+   "email": "victor.hart@example.com",
+   "phone": "(202) 555-0119",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Customer"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2026-03-03",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-10-09",
+     "n": "Followed up on the open question",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-05",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-12",
+     "n": "Referred by an existing customer",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p021",
+   "name": "Brooke Rhodes",
+   "email": "brooke.rhodes@example.com",
+   "phone": "(202) 555-0120",
+   "city": "Arlington, VA",
+   "tags": [
+    "Volunteer",
+    "Sponsor"
+   ],
+   "status": "Waiting on them",
+   "owner": "Omar",
+   "created": "2026-05-19",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-10-03",
+     "n": "Talked through the proposal, positive",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-15",
+     "n": "Referred by an existing customer",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-08-26",
+     "n": "Site visit, took notes on needs",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-08-16",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-06-18",
+     "n": "They texted back with a new date",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p022",
+   "name": "Bianca Langston",
+   "email": "bianca.langston@example.com",
+   "phone": "(202) 555-0121",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Vendor"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-01-09",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-04-16",
+     "n": "Site visit, took notes on needs",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p023",
+   "name": "Talia Zamora",
+   "email": "talia.zamora@example.com",
+   "phone": "(202) 555-0122",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Volunteer"
+   ],
+   "status": "New lead",
+   "owner": "Omar",
+   "created": "2026-02-16",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-11-30",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-11-12",
+     "n": "Decision maker is their partner",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-07-03",
+     "n": "Sent the one-page overview",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-03-18",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p024",
+   "name": "Andre Delgado",
+   "email": "andre.delgado@example.com",
+   "phone": "(202) 555-0123",
+   "city": "Falls Church, VA",
+   "tags": [
+    "VIP"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-09-07",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-12-06",
+     "n": "Texted a reminder for Thursday",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p025",
+   "name": "Fatima Coleman",
+   "email": "fatima.coleman@example.com",
+   "phone": "(202) 555-0124",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-10-02",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-10-24",
+     "n": "Decision maker is their partner",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p026",
+   "name": "Priya Jacobs",
+   "email": "priya.jacobs@example.com",
+   "phone": "(202) 555-0125",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "VIP"
+   ],
+   "status": "Waiting on them",
+   "owner": "Mo",
+   "created": "2026-07-06",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-10-27",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-26",
+     "n": "Decision maker is their partner",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-10",
+     "n": "Call about renewal timing",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-01",
+     "n": "Met at the event, exchanged cards",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-07-29",
+     "n": "Replied with the signed form",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-07-20",
+     "n": "Met at the event, exchanged cards",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-07",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p027",
+   "name": "Simone Ford",
+   "email": "simone.ford@example.com",
+   "phone": "(202) 555-0126",
+   "city": "Washington, DC",
+   "tags": [
+    "Customer"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2026-05-11",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-11-28",
+     "n": "Texted a reminder for Thursday",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-29",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-01",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-06-24",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p028",
+   "name": "Andre Nair",
+   "email": "andre.nair@example.com",
+   "phone": "(202) 555-0127",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Volunteer"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2026-03-30",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-11-27",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-27",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-07-22",
+     "n": "Returned their call, all set for now",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-06",
+     "n": "Referred by an existing customer",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p029",
+   "name": "Elena Zamora",
+   "email": "elena.zamora@example.com",
+   "phone": "(202) 555-0128",
+   "city": "Bowie, MD",
+   "tags": [
+    "Customer",
+    "Lead",
+    "VIP"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-07-11",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-10-18",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-02",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p030",
+   "name": "Paula Okafor",
+   "email": "paula.okafor@example.com",
+   "phone": "(202) 555-0129",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Volunteer",
+    "Partner",
+    "Press"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2026-07-26",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-11-24",
+     "n": "Met at the event, exchanged cards",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-11-09",
+     "n": "Decision maker is their partner",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-10-02",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-22",
+     "n": "Decision maker is their partner",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p031",
+   "name": "Dion Kessler",
+   "email": "dion.kessler@example.com",
+   "phone": "(202) 555-0130",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Lead",
+    "Volunteer"
+   ],
+   "status": "Waiting on them",
+   "owner": "Ray",
+   "created": "2026-03-08",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-12-02",
+     "n": "Followed up on the open question",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-06-09",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p032",
+   "name": "Fatima Lowell",
+   "email": "fatima.lowell@example.com",
+   "phone": "(202) 555-0131",
+   "city": "Arlington, VA",
+   "tags": [
+    "Lead",
+    "Vendor",
+    "Sponsor"
+   ],
+   "status": "Inactive",
+   "owner": "Ray",
+   "created": "2026-07-24",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-12-03",
+     "n": "Video meeting with their team",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-24",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p033",
+   "name": "Xavier Thompson",
+   "email": "xavier.thompson@example.com",
+   "phone": "(202) 555-0132",
+   "city": "Washington, DC",
+   "tags": [
+    "Lead",
+    "Press"
+   ],
+   "status": "Waiting on them",
+   "owner": "Mo",
+   "created": "2026-04-22",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-11-15",
+     "n": "Video meeting with their team",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-29",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-26",
+     "n": "Followed up on the open question",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-05-27",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-05-24",
+     "n": "Site visit, took notes on needs",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-04-22",
+     "n": "Prefers texts over email",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-04-22",
+     "n": "Met at the event, exchanged cards",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p034",
+   "name": "Priya Yates",
+   "email": "priya.yates@example.com",
+   "phone": "(202) 555-0133",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Lead",
+    "VIP"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2026-09-20",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-09-28",
+     "n": "Budget opens in the new year",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p035",
+   "name": "Andre Lowell",
+   "email": "andre.lowell@example.com",
+   "phone": "(202) 555-0134",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Vendor",
+    "Sponsor"
+   ],
+   "status": "Inactive",
+   "owner": "Ray",
+   "created": "2026-03-12",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-12-05",
+     "n": "Decision maker is their partner",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-12-02",
+     "n": "Followed up on the open question",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-29",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-30",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-14",
+     "n": "They texted back with a new date",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-13",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-06-10",
+     "n": "Sent the one-page overview",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p036",
+   "name": "Avery Thornton",
+   "email": "avery.thornton@example.com",
+   "phone": "(202) 555-0135",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Lead",
+    "Press"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2026-04-30",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-12-09",
+     "n": "Texted a reminder for Thursday",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-12-07",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-24",
+     "n": "Talked through the proposal, positive",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-14",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-14",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-04",
+     "n": "Met at the event, exchanged cards",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-05-13",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p037",
+   "name": "Noah Greer",
+   "email": "noah.greer@example.com",
+   "phone": "(202) 555-0136",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Customer",
+    "VIP"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2026-03-03",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-09-15",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-08-07",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-05-05",
+     "n": "Site visit, took notes on needs",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-04-22",
+     "n": "Talked through the proposal, positive",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p038",
+   "name": "Priya Tate",
+   "email": "priya.tate@example.com",
+   "phone": "(202) 555-0137",
+   "city": "Washington, DC",
+   "tags": [
+    "Partner",
+    "Vendor"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2025-12-20",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-10-05",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-07-26",
+     "n": "Followed up on the open question",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-06-24",
+     "n": "Referred by an existing customer",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-05-30",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-03-29",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-01-11",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p039",
+   "name": "Elena Lowell",
+   "email": "elena.lowell@example.com",
+   "phone": "(202) 555-0138",
+   "city": "Falls Church, VA",
+   "tags": [
+    "Sponsor",
+    "Lead"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-08-12",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-11-11",
+     "n": "Texted the link, they opened it",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-28",
+     "n": "Sent the one-page overview",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-20",
+     "n": "Texted a reminder for Thursday",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-11",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-06",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-14",
+     "n": "Budget opens in the new year",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p040",
+   "name": "Hugo Quarles",
+   "email": "hugo.quarles@example.com",
+   "phone": "(202) 555-0139",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Press"
+   ],
+   "status": "New lead",
+   "owner": "Omar",
+   "created": "2026-08-25",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-11-26",
+     "n": "Texted the link, they opened it",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-11-02",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-11",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-05",
+     "n": "Quick text check-in",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p041",
+   "name": "Jalen Mercer",
+   "email": "jalen.mercer@example.com",
+   "phone": "(202) 555-0140",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Vendor",
+    "VIP"
+   ],
+   "status": "Follow up",
+   "owner": "Mo",
+   "created": "2026-05-21",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-07-08",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p042",
+   "name": "Ayesha Hart",
+   "email": "ayesha.hart@example.com",
+   "phone": "(202) 555-0141",
+   "city": "Arlington, VA",
+   "tags": [
+    "Partner",
+    "Sponsor",
+    "Volunteer"
+   ],
+   "status": "New lead",
+   "owner": "Mo",
+   "created": "2025-12-04",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-10-26",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-24",
+     "n": "Quick text check-in",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-10",
+     "n": "Talked through the proposal, positive",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-02-06",
+     "n": "Texted the link, they opened it",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-01-11",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2025-12-13",
+     "n": "Referred by an existing customer",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p043",
+   "name": "Owen Maddox",
+   "email": "owen.maddox@example.com",
+   "phone": "(202) 555-0142",
+   "city": "Bowie, MD",
+   "tags": [
+    "Partner",
+    "Volunteer"
+   ],
+   "status": "Inactive",
+   "owner": "Mo",
+   "created": "2026-05-19",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-11-25",
+     "n": "Replied with the signed form",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-22",
+     "n": "Texted the link, they opened it",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-16",
+     "n": "Followed up on the open question",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-09",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-08-27",
+     "n": "Returned their call, all set for now",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-06",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p044",
+   "name": "Grant Rhodes",
+   "email": "grant.rhodes@example.com",
+   "phone": "(202) 555-0143",
+   "city": "Washington, DC",
+   "tags": [
+    "Sponsor",
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-06-18",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-11-13",
+     "n": "Returned their call, all set for now",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-28",
+     "n": "They texted back with a new date",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-11",
+     "n": "Video meeting with their team",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-08-12",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p045",
+   "name": "Isaac Carter",
+   "email": "isaac.carter@example.com",
+   "phone": "(202) 555-0144",
+   "city": "Washington, DC",
+   "tags": [
+    "Customer"
+   ],
+   "status": "Inactive",
+   "owner": "Ray",
+   "created": "2026-08-09",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-09-27",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-06",
+     "n": "Quick text check-in",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-24",
+     "n": "Decision maker is their partner",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-14",
+     "n": "Referred by an existing customer",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-08-10",
+     "n": "Met at the event, exchanged cards",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p046",
+   "name": "Renee Ellis",
+   "email": "renee.ellis@example.com",
+   "phone": "(202) 555-0145",
+   "city": "Arlington, VA",
+   "tags": [
+    "VIP",
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-07-03",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-08-04",
+     "n": "Sent pricing and two dates",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p047",
+   "name": "Leon Sims",
+   "email": "leon.sims@example.com",
+   "phone": "(202) 555-0146",
+   "city": "Washington, DC",
+   "tags": [
+    "Sponsor",
+    "Press"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2026-09-01",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-12-09",
+     "n": "Followed up on the open question",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-11-17",
+     "n": "Sent the one-page overview",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-11-09",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-15",
+     "n": "Sent the one-page overview",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-25",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-08",
+     "n": "Prefers texts over email",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-03",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p048",
+   "name": "Ruth Jennings",
+   "email": "ruth.jennings@example.com",
+   "phone": "(202) 555-0147",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "VIP",
+    "Partner",
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-09-08",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-11-20",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-11-10",
+     "n": "Site visit, took notes on needs",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-11-03",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-20",
+     "n": "Returned their call, all set for now",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-14",
+     "n": "Followed up on the open question",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-11",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-28",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p049",
+   "name": "Keisha Eastman",
+   "email": "keisha.eastman@example.com",
+   "phone": "(202) 555-0148",
+   "city": "Arlington, VA",
+   "tags": [
+    "Partner",
+    "Press",
+    "Volunteer"
+   ],
+   "status": "Follow up",
+   "owner": "Omar",
+   "created": "2026-04-07",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-08-31",
+     "n": "Decision maker is their partner",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p050",
+   "name": "Trent Kimura",
+   "email": "trent.kimura@example.com",
+   "phone": "(202) 555-0149",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Lead"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2026-09-23",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-12-10",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-12-03",
+     "n": "Met at the event, exchanged cards",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-11-22",
+     "n": "Call about renewal timing",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-10-26",
+     "n": "Video meeting with their team",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-12",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-24",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-23",
+     "n": "Quick text check-in",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p051",
+   "name": "Andre Coleman",
+   "email": "andre.coleman@example.com",
+   "phone": "(202) 555-0150",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Press"
+   ],
+   "status": "Inactive",
+   "owner": "Ray",
+   "created": "2026-06-11",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-10-23",
+     "n": "Returned their call, all set for now",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-05",
+     "n": "Sent the one-page overview",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p052",
+   "name": "Gloria Sutton",
+   "email": "gloria.sutton@example.com",
+   "phone": "(202) 555-0151",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Customer",
+    "Press"
+   ],
+   "status": "Inactive",
+   "owner": "Mo",
+   "created": "2026-04-11",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-11-15",
+     "n": "They texted back with a new date",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-29",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p053",
+   "name": "Victor Whitfield",
+   "email": "victor.whitfield@example.com",
+   "phone": "(202) 555-0152",
+   "city": "Bowie, MD",
+   "tags": [
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-09-10",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-12-05",
+     "n": "Site visit, took notes on needs",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-11-11",
+     "n": "Prefers texts over email",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-25",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p054",
+   "name": "Hannah Whitfield",
+   "email": "hannah.whitfield@example.com",
+   "phone": "(202) 555-0153",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Customer"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2026-07-17",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-12-05",
+     "n": "Quick text check-in",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-11-26",
+     "n": "Texted a reminder for Thursday",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-11-21",
+     "n": "Quick text check-in",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-10-20",
+     "n": "Video meeting with their team",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-05",
+     "n": "Texted the link, they opened it",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-08-25",
+     "n": "Replied with the signed form",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-07",
+     "n": "Decision maker is their partner",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p055",
+   "name": "Renee Lowell",
+   "email": "renee.lowell@example.com",
+   "phone": "(202) 555-0154",
+   "city": "Bowie, MD",
+   "tags": [
+    "VIP",
+    "Customer",
+    "Sponsor"
+   ],
+   "status": "New lead",
+   "owner": "Omar",
+   "created": "2026-08-23",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-11-27",
+     "n": "Met at the event, exchanged cards",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-11-11",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-28",
+     "n": "Talked through the proposal, positive",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-11",
+     "n": "Texted the link, they opened it",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-09",
+     "n": "Decision maker is their partner",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-20",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-18",
+     "n": "Met at the event, exchanged cards",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p056",
+   "name": "Grant Calloway",
+   "email": "grant.calloway@example.com",
+   "phone": "(202) 555-0155",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-05-26",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-09-03",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-08-21",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-07-20",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-06-08",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-05-26",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p057",
+   "name": "Trent Langston",
+   "email": "trent.langston@example.com",
+   "phone": "(202) 555-0156",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Sponsor"
+   ],
+   "status": "Waiting on them",
+   "owner": "Ray",
+   "created": "2026-07-31",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-09-29",
+     "n": "Texted a reminder for Thursday",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p058",
+   "name": "Xavier Gaines",
+   "email": "xavier.gaines@example.com",
+   "phone": "(202) 555-0157",
+   "city": "Arlington, VA",
+   "tags": [
+    "Sponsor"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-06-24",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-10-29",
+     "n": "Quick text check-in",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-21",
+     "n": "Met at the event, exchanged cards",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-08",
+     "n": "Budget opens in the new year",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-08-16",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-07-18",
+     "n": "Met at the event, exchanged cards",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-07-16",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p059",
+   "name": "Felix Nolan",
+   "email": "felix.nolan@example.com",
+   "phone": "(202) 555-0158",
+   "city": "Arlington, VA",
+   "tags": [
+    "Lead",
+    "Press"
+   ],
+   "status": "Waiting on them",
+   "owner": "Ray",
+   "created": "2026-04-03",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-12-04",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-11-23",
+     "n": "Site visit, took notes on needs",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-11-07",
+     "n": "Texted a reminder for Thursday",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-06-30",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p060",
+   "name": "Leon Irving",
+   "email": "leon.irving@example.com",
+   "phone": "(202) 555-0159",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Lead",
+    "Vendor"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-09-20",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-11-30",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-24",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-16",
+     "n": "Returned their call, all set for now",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-06",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p061",
+   "name": "Bianca Nair",
+   "email": "bianca.nair@example.com",
+   "phone": "(202) 555-0160",
+   "city": "Washington, DC",
+   "tags": [
+    "Partner",
+    "Press",
+    "Vendor"
+   ],
+   "status": "Follow up",
+   "owner": "Omar",
+   "created": "2026-05-03",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-05-11",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p062",
+   "name": "Andre Rhodes",
+   "email": "andre.rhodes@example.com",
+   "phone": "(202) 555-0161",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2026-07-22",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-12-01",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-11-27",
+     "n": "They texted back with a new date",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-20",
+     "n": "Quick text check-in",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-07",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-06",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-03",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-22",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p063",
+   "name": "Ruth Kimura",
+   "email": "ruth.kimura@example.com",
+   "phone": "(202) 555-0162",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Partner",
+    "Sponsor"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2025-12-10",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-03-29",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p064",
+   "name": "Victor Ford",
+   "email": "victor.ford@example.com",
+   "phone": "(202) 555-0163",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Partner",
+    "Sponsor"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-02-16",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-10-21",
+     "n": "They texted back with a new date",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-24",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-09-12",
+     "n": "They texted back with a new date",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-08-13",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-04-17",
+     "n": "They texted back with a new date",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-03-07",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p065",
+   "name": "Reggie Quarles",
+   "email": "reggie.quarles@example.com",
+   "phone": "(202) 555-0164",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "VIP"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-05-16",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-07-25",
+     "n": "Site visit, took notes on needs",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p066",
+   "name": "Caleb Tate",
+   "email": "caleb.tate@example.com",
+   "phone": "(202) 555-0165",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Vendor",
+    "Sponsor"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2025-12-01",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-09-26",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2025-12-14",
+     "n": "Replied with the signed form",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2025-12-09",
+     "n": "Video meeting with their team",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p067",
+   "name": "Naomi Bishop",
+   "email": "naomi.bishop@example.com",
+   "phone": "(202) 555-0166",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Press",
+    "Lead"
+   ],
+   "status": "New lead",
+   "owner": "Mo",
+   "created": "2026-06-28",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-12-09",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-12-05",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-21",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-19",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-08-11",
+     "n": "Quick text check-in",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-03",
+     "n": "Prefers texts over email",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p068",
+   "name": "Yusuf Jennings",
+   "email": "yusuf.jennings@example.com",
+   "phone": "(202) 555-0167",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Customer",
+    "Vendor",
+    "Lead"
+   ],
+   "status": "Follow up",
+   "owner": "Mo",
+   "created": "2026-03-28",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-12-07",
+     "n": "Video meeting with their team",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-11-29",
+     "n": "They texted back with a new date",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-11-10",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-09-18",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-09",
+     "n": "Referred by an existing customer",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-04-02",
+     "n": "Quick text check-in",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p069",
+   "name": "Priya Nair",
+   "email": "priya.nair@example.com",
+   "phone": "(202) 555-0168",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Vendor",
+    "VIP"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-06-21",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-12-10",
+     "n": "Video meeting with their team",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-22",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-21",
+     "n": "Returned their call, all set for now",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p070",
+   "name": "Yusuf Thompson",
+   "email": "yusuf.thompson@example.com",
+   "phone": "(202) 555-0169",
+   "city": "Bowie, MD",
+   "tags": [
+    "VIP"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2026-10-14",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-11-17",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-11-15",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-11-04",
+     "n": "Texted the link, they opened it",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-30",
+     "n": "Followed up on the open question",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-17",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p071",
+   "name": "Lena Fairbanks",
+   "email": "lena.fairbanks@example.com",
+   "phone": "(202) 555-0170",
+   "city": "Falls Church, VA",
+   "tags": [
+    "Vendor",
+    "Customer"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-10-19",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-12-08",
+     "n": "Decision maker is their partner",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-12-07",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-11-24",
+     "n": "Referred by an existing customer",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-11-21",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-11-12",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-25",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p072",
+   "name": "Tessa Hollis",
+   "email": "tessa.hollis@example.com",
+   "phone": "(202) 555-0171",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Sponsor",
+    "Lead"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2026-02-17",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-10-14",
+     "n": "Budget opens in the new year",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-18",
+     "n": "Replied with the signed form",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-06-29",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-06-04",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-06-01",
+     "n": "Returned their call, all set for now",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p073",
+   "name": "Desiree Bishop",
+   "email": "desiree.bishop@example.com",
+   "phone": "(202) 555-0172",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Sponsor",
+    "Vendor"
+   ],
+   "status": "Waiting on them",
+   "owner": "Omar",
+   "created": "2026-09-24",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-12-07",
+     "n": "Quick text check-in",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-24",
+     "n": "Call about renewal timing",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-13",
+     "n": "Budget opens in the new year",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p074",
+   "name": "Wren Irving",
+   "email": "wren.irving@example.com",
+   "phone": "(202) 555-0173",
+   "city": "Arlington, VA",
+   "tags": [
+    "Lead"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2025-12-10",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-08-16",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-06-16",
+     "n": "Quick text check-in",
+     "by": "Ray"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-06-14",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p075",
+   "name": "Erin Bishop",
+   "email": "erin.bishop@example.com",
+   "phone": "(202) 555-0174",
+   "city": "Arlington, VA",
+   "tags": [
+    "Lead"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-01-24",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-11-11",
+     "n": "Referred by an existing customer",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-17",
+     "n": "Replied with the signed form",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-17",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p076",
+   "name": "Quinn Kimura",
+   "email": "quinn.kimura@example.com",
+   "phone": "(202) 555-0175",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "VIP"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2025-12-19",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-11-22",
+     "n": "Texted a reminder for Thursday",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-11-22",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-12",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-08-27",
+     "n": "Quick text check-in",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-07-23",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-01",
+     "n": "Budget opens in the new year",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-06-11",
+     "n": "Sent the one-page overview",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p077",
+   "name": "Marcus Gaines",
+   "email": "marcus.gaines@example.com",
+   "phone": "(202) 555-0176",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Partner"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-08-21",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-11-24",
+     "n": "Video meeting with their team",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-11-22",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-28",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-26",
+     "n": "Budget opens in the new year",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-26",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p078",
+   "name": "Celeste Ford",
+   "email": "celeste.ford@example.com",
+   "phone": "(202) 555-0177",
+   "city": "Falls Church, VA",
+   "tags": [
+    "VIP"
+   ],
+   "status": "New lead",
+   "owner": "Ray",
+   "created": "2025-12-08",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-08-03",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-07-10",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    },
+    {
+     "t": "Email",
+     "d": "2026-05-06",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p079",
+   "name": "Lena Kimura",
+   "email": "lena.kimura@example.com",
+   "phone": "(202) 555-0178",
+   "city": "Falls Church, VA",
+   "tags": [
+    "Vendor",
+    "Partner"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2026-03-31",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-06-05",
+     "n": "Replied with the signed form",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p080",
+   "name": "Imani Hart",
+   "email": "imani.hart@example.com",
+   "phone": "(202) 555-0179",
+   "city": "Falls Church, VA",
+   "tags": [
+    "Press",
+    "Partner"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2026-02-17",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-10-05",
+     "n": "Site visit, took notes on needs",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-24",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-03-02",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p081",
+   "name": "Brooke Thornton",
+   "email": "brooke.thornton@example.com",
+   "phone": "(202) 555-0180",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Partner",
+    "VIP"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-02-06",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-11-04",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-20",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-06-10",
+     "n": "Texted the link, they opened it",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-03-15",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p082",
+   "name": "Keisha Holloway",
+   "email": "keisha.holloway@example.com",
+   "phone": "(202) 555-0181",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Press",
+    "Volunteer",
+    "Partner"
+   ],
+   "status": "Follow up",
+   "owner": "Omar",
+   "created": "2026-01-27",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-09-30",
+     "n": "Replied with the signed form",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-07-03",
+     "n": "Site visit, took notes on needs",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p083",
+   "name": "Gloria Ellis",
+   "email": "gloria.ellis@example.com",
+   "phone": "(202) 555-0182",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Vendor",
+    "Press"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-05-18",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-09-29",
+     "n": "Site visit, took notes on needs",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-08",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-08-28",
+     "n": "Site visit, took notes on needs",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p084",
+   "name": "Noah Coleman",
+   "email": "noah.coleman@example.com",
+   "phone": "(202) 555-0183",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Vendor",
+    "Volunteer"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2026-09-02",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-12-10",
+     "n": "Sent pricing and two dates",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-30",
+     "n": "Texted a reminder for Thursday",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-04",
+     "n": "Decision maker is their partner",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-09-14",
+     "n": "Prefers texts over email",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p085",
+   "name": "Trent Nolan",
+   "email": "trent.nolan@example.com",
+   "phone": "(202) 555-0184",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Customer",
+    "Sponsor"
+   ],
+   "status": "Waiting on them",
+   "owner": "Ray",
+   "created": "2025-12-12",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-08-22",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-01-28",
+     "n": "Sent the invoice copy they asked for",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p086",
+   "name": "Sofia Gaines",
+   "email": "sofia.gaines@example.com",
+   "phone": "(202) 555-0185",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Partner"
+   ],
+   "status": "Follow up",
+   "owner": "Omar",
+   "created": "2026-01-31",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-12-02",
+     "n": "Sent the one-page overview",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-12",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p087",
+   "name": "Noah Gaines",
+   "email": "noah.gaines@example.com",
+   "phone": "(202) 555-0186",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "VIP"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-07-23",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-11-21",
+     "n": "Call about renewal timing",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-10-31",
+     "n": "Followed up on the open question",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p088",
+   "name": "Monique Hollis",
+   "email": "monique.hollis@example.com",
+   "phone": "(202) 555-0187",
+   "city": "Alexandria, VA",
+   "tags": [
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Omar",
+   "created": "2026-01-11",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-12-01",
+     "n": "Decision maker is their partner",
+     "by": "Omar"
+    },
+    {
+     "t": "Note",
+     "d": "2026-07-27",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-07-13",
+     "n": "Quick text check-in",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-05-04",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p089",
+   "name": "Monique Mercer",
+   "email": "monique.mercer@example.com",
+   "phone": "(202) 555-0188",
+   "city": "Bowie, MD",
+   "tags": [
+    "Press",
+    "Vendor"
+   ],
+   "status": "Waiting on them",
+   "owner": "Ray",
+   "created": "2026-03-11",
+   "marks": [
+    {
+     "t": "Email",
+     "d": "2026-11-06",
+     "n": "Followed up on the open question",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-08-25",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-05-14",
+     "n": "Quick text check-in",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-04-04",
+     "n": "Met at the event, exchanged cards",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p090",
+   "name": "Talia Okafor",
+   "email": "talia.okafor@example.com",
+   "phone": "(202) 555-0189",
+   "city": "Bowie, MD",
+   "tags": [
+    "Volunteer"
+   ],
+   "status": "Active",
+   "owner": "Mo",
+   "created": "2026-06-14",
+   "marks": [
+    {
+     "t": "Call",
+     "d": "2026-12-09",
+     "n": "Call about renewal timing",
+     "by": "Omar"
+    },
+    {
+     "t": "Email",
+     "d": "2026-11-17",
+     "n": "Sent the one-page overview",
+     "by": "Ray"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-07",
+     "n": "Texted a reminder for Thursday",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-01",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-07-04",
+     "n": "Called about next steps, left a voicemail",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-07-02",
+     "n": "Talked through the proposal, positive",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p091",
+   "name": "Erin Calloway",
+   "email": "erin.calloway@example.com",
+   "phone": "(202) 555-0190",
+   "city": "Arlington, VA",
+   "tags": [
+    "Sponsor"
+   ],
+   "status": "Inactive",
+   "owner": "Mo",
+   "created": "2026-03-07",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-09-06",
+     "n": "Asked to be contacted after the 15th",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-06-06",
+     "n": "Texted the link, they opened it",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p092",
+   "name": "Jalen Tate",
+   "email": "jalen.tate@example.com",
+   "phone": "(202) 555-0191",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Volunteer",
+    "Customer"
+   ],
+   "status": "New lead",
+   "owner": "Omar",
+   "created": "2026-06-02",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-12-06",
+     "n": "Met at the event, exchanged cards",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-10-05",
+     "n": "Call about renewal timing",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-06",
+     "n": "Talked through the proposal, positive",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-08-17",
+     "n": "Sent pricing and two dates",
+     "by": "Mo"
+    },
+    {
+     "t": "Call",
+     "d": "2026-07-10",
+     "n": "Returned their call, all set for now",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p093",
+   "name": "Felix Yates",
+   "email": "felix.yates@example.com",
+   "phone": "(202) 555-0192",
+   "city": "Arlington, VA",
+   "tags": [
+    "Lead",
+    "Volunteer",
+    "Sponsor"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-06-12",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-10-05",
+     "n": "Video meeting with their team",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-14",
+     "n": "Returned their call, all set for now",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-08-13",
+     "n": "Returned their call, all set for now",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-07-26",
+     "n": "They texted back with a new date",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-07-24",
+     "n": "Texted the link, they opened it",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-07-12",
+     "n": "Video meeting with their team",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-07-05",
+     "n": "Video meeting with their team",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p094",
+   "name": "Desiree Ramirez",
+   "email": "desiree.ramirez@example.com",
+   "phone": "(202) 555-0193",
+   "city": "Falls Church, VA",
+   "tags": [
+    "Lead"
+   ],
+   "status": "Inactive",
+   "owner": "Mo",
+   "created": "2026-10-15",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-10-24",
+     "n": "Texted the link, they opened it",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-20",
+     "n": "Referred by an existing customer",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p095",
+   "name": "Andre Okafor",
+   "email": "andre.okafor@example.com",
+   "phone": "(202) 555-0194",
+   "city": "Takoma Park, MD",
+   "tags": [
+    "Vendor"
+   ],
+   "status": "Inactive",
+   "owner": "Omar",
+   "created": "2026-08-01",
+   "marks": [
+    {
+     "t": "Text",
+     "d": "2026-08-14",
+     "n": "Quick text check-in",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p096",
+   "name": "Desiree Quarles",
+   "email": "desiree.quarles@example.com",
+   "phone": "(202) 555-0195",
+   "city": "Hyattsville, MD",
+   "tags": [
+    "Vendor",
+    "Press"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2025-12-16",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-10-13",
+     "n": "Decision maker is their partner",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-25",
+     "n": "Decision maker is their partner",
+     "by": "Mo"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-08-10",
+     "n": "Video meeting with their team",
+     "by": "Mo"
+    },
+    {
+     "t": "Text",
+     "d": "2026-08-02",
+     "n": "They texted back with a new date",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-02-22",
+     "n": "Met at the event, exchanged cards",
+     "by": "Omar"
+    },
+    {
+     "t": "Call",
+     "d": "2026-01-05",
+     "n": "Quick call, wants pricing in writing",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p097",
+   "name": "Celeste Kimura",
+   "email": "celeste.kimura@example.com",
+   "phone": "(202) 555-0196",
+   "city": "Washington, DC",
+   "tags": [
+    "Volunteer",
+    "Vendor"
+   ],
+   "status": "New lead",
+   "owner": "Ray",
+   "created": "2026-07-31",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-10-01",
+     "n": "Prefers texts over email",
+     "by": "Mo"
+    }
+   ]
+  },
+  {
+   "id": "p098",
+   "name": "Caleb Kimura",
+   "email": "caleb.kimura@example.com",
+   "phone": "(202) 555-0197",
+   "city": "Silver Spring, MD",
+   "tags": [
+    "Sponsor"
+   ],
+   "status": "Waiting on them",
+   "owner": "Omar",
+   "created": "2026-09-04",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-12-05",
+     "n": "Video meeting with their team",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-10-30",
+     "n": "Met at the event, exchanged cards",
+     "by": "Omar"
+    },
+    {
+     "t": "Text",
+     "d": "2026-10-23",
+     "n": "Texted a reminder for Thursday",
+     "by": "Omar"
+    },
+    {
+     "t": "Meeting",
+     "d": "2026-10-22",
+     "n": "Site visit, took notes on needs",
+     "by": "Ray"
+    },
+    {
+     "t": "Note",
+     "d": "2026-10-19",
+     "n": "Decision maker is their partner",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-09-27",
+     "n": "Returned their call, all set for now",
+     "by": "Mo"
+    },
+    {
+     "t": "Email",
+     "d": "2026-09-04",
+     "n": "Sent pricing and two dates",
+     "by": "Ray"
+    }
+   ]
+  },
+  {
+   "id": "p099",
+   "name": "Gloria Pruitt",
+   "email": "gloria.pruitt@example.com",
+   "phone": "(202) 555-0198",
+   "city": "Washington, DC",
+   "tags": [
+    "Vendor",
+    "Lead"
+   ],
+   "status": "Active",
+   "owner": "Ray",
+   "created": "2026-07-09",
+   "marks": [
+    {
+     "t": "Meeting",
+     "d": "2026-09-10",
+     "n": "Coffee meeting, wants a walkthrough",
+     "by": "Mo"
+    },
+    {
+     "t": "Note",
+     "d": "2026-08-01",
+     "n": "Prefers texts over email",
+     "by": "Omar"
+    }
+   ]
+  },
+  {
+   "id": "p100",
+   "name": "Avery Ingram",
+   "email": "avery.ingram@example.com",
+   "phone": "(202) 555-0199",
+   "city": "Bowie, MD",
+   "tags": [
+    "Customer",
+    "Lead"
+   ],
+   "status": "Follow up",
+   "owner": "Ray",
+   "created": "2026-06-22",
+   "marks": [
+    {
+     "t": "Note",
+     "d": "2026-10-09",
+     "n": "Budget opens in the new year",
+     "by": "Ray"
+    },
+    {
+     "t": "Call",
+     "d": "2026-07-22",
+     "n": "Returned their call, all set for now",
+     "by": "Omar"
+    }
+   ]
+  }
+ ]
+}

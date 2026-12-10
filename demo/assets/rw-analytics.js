@@ -10,6 +10,7 @@
    Omar's rule for demos (issue #13, 2026-12-05 22:40Z): automatic, no consent banner.
    Updated 2026-12-07 (Omar): the disclosure does NOT print on the page — this script
    adds one small footer LINK ("Demo analytics") to /demo/analytics.html instead.
+   A page can rename that link with data-notice="..." (real pages with no demo wording, 2026-12-10).
 
    ENDPOINT: the collector URL (see services/rw-analytics). Empty = nothing leaves the
    browser; events are kept in RWA.log for testing. Swap this constant, never the snippet.
@@ -74,7 +75,7 @@
   function notice() {
     if (document.getElementById("rwa-notice")) return;
     var p = document.createElement("p"); p.id = "rwa-notice";
-    var a = document.createElement("a"); a.href = "/demo/analytics.html"; a.textContent = "Demo analytics";
+    var a = document.createElement("a"); a.href = "/demo/analytics.html"; a.textContent = (ds.notice || "Demo analytics").slice(0, 40);
     a.style.cssText = "color:inherit;text-decoration:underline";
     p.appendChild(a);
     p.style.cssText = "font:12px/1.4 Inter,system-ui,sans-serif;opacity:.6;text-align:center;margin:10px 12px 16px";

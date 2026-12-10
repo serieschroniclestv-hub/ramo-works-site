@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1220" />
+<meta name="robots" content="noindex" />
+<title>Book of Business · CRM by Ramo Works</title>
+<meta name="description" content="Every contact, note and follow up in one place. CRM by Ramo Works." />
+<meta property="og:title" content="Book of Business · CRM by Ramo Works" />
+<meta property="og:description" content="Every contact, note and follow up in one place. No app. Just a link." />
+<meta property="og:image" content="https://ramoworks.com/demo/crm/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ramoworks.com/demo/crm/og.jpg" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22%232b3a67%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%228%22%20fill%3D%22%23e9b949%22/%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2226%22%20r%3D%226.5%22%20fill%3D%22%23b07d3c%22/%3E%3Cpath%20d%3D%22M10%2048c1-9%207-14%2014-14s13%205%2014%2014z%22%20fill%3D%22%23e9b949%22/%3E%3Cpath%20d%3D%22M34%2048c1-7%205-11%208-11s9%204%2011%2011z%22%20fill%3D%22%23b07d3c%22/%3E%3C/svg%3E" />
+<script src="/demo/assets/rw-analytics.js" data-product="crm" data-notice="Visit analytics" async></script>
+<style>
+:root{
+  --bg:#0d1220; --surface:#182238; --surface-2:#1e2a47; --surface-3:#26355a;
+  --ink:#f2f5fc; --ink-2:#cdd7ea; --muted:#9fb0d0; --line:#2b3a5e; --line-soft:#223052;
+  --navy:#9db7ff; --gold:#e9b949; --bronze:#b07d3c; --gold-soft:rgba(233,185,73,.12);
+  --green:#5fd39a; --green-soft:rgba(95,211,154,.14); --red:#ef6b63; --red-soft:rgba(239,107,99,.14);
+  --amber:#f0c25a; --amber-soft:rgba(240,194,90,.13); --blue-soft:rgba(157,183,255,.14);
+  --rail:#0f1628; --shadow:0 10px 28px rgba(0,0,0,.32),0 2px 8px rgba(0,0,0,.22);
+  --r-lg:22px; --r-md:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--navy)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+
+/* strip: Ray Support / Mo Sales, top of every page, initials only */
+.strip{position:sticky;top:0;z-index:60;background:var(--rail);border-bottom:1px solid var(--line)}
+.strip-bar{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:8px 16px;font-size:14px;font-weight:600;min-height:44px}
+.faces{display:flex}
+.face{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--rail);flex:none;color:#fff}
+.face.ray{background:#2c4a8a}.face.mo{background:#8a6420}.face+.face{margin-left:-8px}
+.strip-bar .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+.strip.open .chev{transform:rotate(180deg)}
+.strip-body{display:none;padding:4px 16px 14px;gap:12px;flex-wrap:wrap}
+.strip.open .strip-body{display:flex}
+.strip-card{flex:1 1 260px;display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px}
+.strip-card .face{width:36px;height:36px;font-size:14px}
+.strip-card b{display:block;margin-bottom:4px}.strip-card p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.sbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--gold);color:#1a1408;font-weight:700;text-decoration:none;margin:0 6px 6px 0;font-size:14px}
+.sbtn.alt{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+
+/* top bar + left menu */
+.top{position:sticky;top:44px;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(13,18,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.menu-btn{width:44px;height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;padding:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:40px;height:40px;border-radius:12px;overflow:hidden;flex:none}.mark svg{width:100%;height:100%;display:block}
+.brand b{display:block;font-size:17px}.brand span{display:block;font-size:12.5px;color:var(--muted)}
+.top .grow{flex:1}
+.icon-btn{width:44px;height:44px;border-radius:12px;background:none;border:1px solid var(--line);display:grid;place-items:center;padding:0}
+.layout{display:flex}
+.rail{position:fixed;z-index:300;top:0;left:0;bottom:0;width:min(300px,84vw);background:var(--rail);border-right:1px solid var(--line);padding:14px 12px calc(16px + env(safe-area-inset-bottom));transform:translateX(-102%);transition:transform .22s ease;overflow-y:auto}
+.rail.open{transform:none}
+.rail-scrim{position:fixed;inset:0;z-index:290;background:rgba(4,7,15,.6);border:0;padding:0;display:none}
+.rail-scrim.open{display:block}
+.rail-head{display:flex;align-items:center;gap:10px;margin:2px 4px 14px}.rail-head b{flex:1;font-size:17px}
+.nav-label{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 10px 6px;font-weight:700}
+.nav-item{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:12px;padding:0 12px;min-height:48px;color:var(--ink-2);font-weight:600;text-align:left}
+.nav-item.on{background:var(--surface-2);color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}
+.nav-item .cnt{margin-left:auto;background:var(--surface-3);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px}
+main{flex:1;min-width:0;max-width:980px;margin:0 auto;padding:18px 16px 30px}
+@media(min-width:1000px){
+  .rail{transform:none;top:0;position:sticky;height:100dvh;width:260px}
+  .rail-scrim,.rail .menu-close{display:none!important}
+  .top .menu-btn{display:none}
+}
+
+/* cards, stats, rows */
+.view{display:none}.view.on{display:block}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin:0 0 6px}
+.h1{font-size:28px;font-weight:800;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;width:100%}
+.stat .big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.stat .lbl{font-size:13px;color:var(--muted);font-weight:600}
+.stat .go{font-size:12.5px;color:var(--navy);font-weight:700}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 2px 10px}
+.section-head h2{font-size:19px}.section-head .hint{font-size:13px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line-soft);padding:12px 2px;text-align:left;min-height:64px}
+.row:last-child{border-bottom:0}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#0d1220;flex:none}
+.row .main{flex:1;min-width:0}
+.row .main b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .main small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.pill.s-Active{background:var(--green-soft);color:var(--green)}
+.pill.s-Follow{background:var(--amber-soft);color:var(--amber)}
+.pill.s-New{background:var(--blue-soft);color:var(--navy)}
+.pill.s-Waiting{background:var(--gold-soft);color:var(--gold)}
+.pill.s-Inactive{background:var(--surface-3);color:var(--muted)}
+button.pill{min-height:44px;padding:0 12px}
+.tag{display:inline-flex;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--ink-2);margin:2px 4px 2px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--gold);color:#1a1408;font-weight:800}
+.btn.ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.btn.small{min-height:44px;padding:0 14px;font-size:14px}
+.more{width:100%;margin-top:10px}
+.countline{color:var(--muted);font-size:14px;margin:4px 2px 8px}
+.empty{color:var(--muted);padding:14px 2px;margin:0}
+
+/* designed pickers (one box, opens a searchable sheet) */
+.pick-row{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+@media(min-width:700px){.pick-row{grid-template-columns:2fr 1fr 1fr 1fr}}
+.pick-row.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:699px){.pick-row .filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}}
+@media(min-width:700px){.pick-row .filters{display:contents}}
+.pk-trigger{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;text-align:left}
+.pk-trigger .lbl{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pk-trigger .val{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-trigger .tx{flex:1;min-width:0}
+.pk-trigger.main{border-color:rgba(233,185,73,.55)}
+.pk-wrap{position:fixed;inset:0;z-index:400;display:none}.pk-wrap.open{display:block}
+.pk-scrim{position:absolute;inset:0;background:rgba(4,7,15,.66);border:0;padding:0;width:100%}
+.pk-sheet{position:absolute;left:0;right:0;bottom:0;max-height:84vh;display:flex;flex-direction:column;background:#141d33;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:var(--shadow);padding:8px 14px calc(14px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.pk-sheet{left:50%;top:50%;bottom:auto;right:auto;width:min(520px,92vw);transform:translate(-50%,-50%);border-radius:24px;border-bottom:1px solid var(--line)}}
+.pk-grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.pk-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}.pk-head b{flex:1;font-size:19px}
+.x-btn{width:44px;height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;padding:0;flex:none}
+.pk-search{width:100%;background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;margin-bottom:10px}
+.pk-search:focus,.field:focus{border-color:var(--gold);outline:none}
+.pk-list{overflow-y:auto;overscroll-behavior:contain}
+.pk-opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:0;border-radius:16px;padding:10px;min-height:64px}
+.pk-opt:focus-visible,.pk-opt:hover{background:var(--surface-2);outline:none}
+.pk-opt.sel{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--gold)}
+.pk-opt .main{flex:1;min-width:0}.pk-opt b{display:block}.pk-opt small{display:block;color:var(--muted);font-size:13px}
+.pk-dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#0d1220;flex:none}
+
+/* record sheet */
+.sheet-wrap{position:fixed;inset:0;z-index:350;display:none}.sheet-wrap.open{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:6vh;background:#141d33;border:1px solid var(--line);border-radius:24px 24px 0 0;display:flex;flex-direction:column}
+@media(min-width:760px){.sheet{left:auto;top:0;width:520px;border-radius:0;border-width:0 0 0 1px}}
+.sheet-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet-head .main{flex:1;min-width:0}.sheet-head b{display:block;font-size:20px}.sheet-head small{color:var(--muted)}
+.sheet-body{overflow-y:auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;width:100%}
+.fact .lbl{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.fact .v{font-weight:800;font-size:16px;margin:3px 0 4px;word-break:break-word}
+.fact .go{font-size:12.5px;color:var(--navy);font-weight:700}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 26px}
+.tl li:before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.tl li:after{content:"";position:absolute;left:10.5px;top:18px;bottom:0;width:1px;background:var(--line)}
+.tl li:last-child:after{display:none}
+.tl b{font-size:14px}.tl p{margin:2px 0 0;color:var(--ink-2);font-size:14.5px;word-break:break-word}.tl small{color:var(--muted);font-size:12.5px}
+.field{width:100%;background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
+textarea.field{min-height:84px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0}
+
+/* search */
+.search-box{display:flex;gap:10px}
+.search-box .field{flex:1}
+.sr{display:flex;align-items:center;gap:12px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;text-align:left;min-height:56px}
+.sr .area{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);min-width:64px}
+.sr b{display:block}.sr small{display:block;color:var(--muted);font-size:13px}
+
+/* reports */
+.layer{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);margin-bottom:10px;overflow:hidden}
+.layer-head{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0 16px;min-height:56px;text-align:left;font-weight:800;font-size:16px}
+.layer-head small{font-weight:600;color:var(--muted);font-size:13px;margin-left:auto}
+.layer-head .chev{transition:transform .2s;color:var(--muted)}
+.layer.open .layer-head .chev{transform:rotate(180deg)}
+.layer-body{padding:0 10px 10px}
+.rep-btn{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;margin-top:8px;font-weight:700;text-align:left}
+.report{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-top:14px}
+.report .headline{font-size:20px;font-weight:800;margin:4px 0 12px}
+.bars{display:flex;flex-direction:column;gap:9px;margin:6px 0 12px}
+.bar{display:grid;grid-template-columns:minmax(84px,32%) 1fr auto;align-items:center;gap:10px;font-size:14px}
+.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.bar .tr{display:block;height:14px;background:var(--surface-3);border-radius:8px;overflow:hidden}
+.bar .fl{display:block;height:100%;background:var(--navy);border-radius:8px}
+.bar.hi .fl{background:var(--gold)}.bar.hi .nm{color:var(--ink);font-weight:800}
+.bar .n{font-weight:800;font-variant-numeric:tabular-nums;min-width:28px;text-align:right}
+.why{background:var(--gold-soft);border:1px solid rgba(233,185,73,.3);border-radius:14px;padding:12px;color:var(--ink-2);font-size:14.5px;margin:0 0 12px}
+.why b{color:var(--gold)}
+.lock{border:1px dashed var(--line);border-radius:var(--r-md);padding:14px;color:var(--muted)}
+.lock b{color:var(--ink)}
+
+footer{max-width:980px;margin:10px auto 0;padding:20px 16px calc(28px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.lockup{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:5px 9px;line-height:0}
+.lockup img{height:28px;width:auto}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--surface-3);border:1px solid var(--line);border-radius:999px;padding:12px 18px;font-weight:700;z-index:500;display:none;max-width:90vw}
+.toast.show{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{position:absolute;left:0;top:0;width:100%;color:#111;background:#fff;border:0}
+  #printArea .bar .tr{background:#ddd}#printArea .bar .fl{background:#1d3557}#printArea .why{background:#f6f0dd;color:#222}
+  #printArea .no-print{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="strip" id="supportStrip">
+  <button class="strip-bar" id="stripToggle" type="button" aria-expanded="false" aria-controls="stripBody">
+    <span class="faces"><span class="face ray">R</span><span class="face mo">M</span></span>
+    Ray Support · Mo Sales
+    <svg class="ic chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="strip-body" id="stripBody">
+    <div class="strip-card"><span class="face ray">R</span><div><b>Ray Support</b><p>Stuck on anything here? Ray walks you through people, notes and reports.</p><a class="sbtn" href="https://wa.me/19133431249" target="_blank" rel="noopener">Text Omar on WhatsApp</a><a class="sbtn alt" href="https://ramoworks.com" target="_blank" rel="noopener">ramoworks.com</a></div></div>
+    <div class="strip-card"><span class="face mo">M</span><div><b>Mo Sales</b><p>Want a tool your plan doesn't have yet? Mo unlocks features for your account.</p><a class="sbtn" href="/demo/racal-ramoworks/" target="_blank" rel="noopener">Book a time with Mo</a></div></div>
+  </div>
+</div>
+
+<header class="top">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="rail"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="brand"><span class="mark" id="brandMark"></span><div><b id="orgName">Book of Business</b><span>CRM · signed in as <span id="whoAmI">Omar</span></span></div></div>
+  <span class="grow"></span>
+  <button class="icon-btn" id="topSearch" type="button" aria-label="Search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+</header>
+
+<div class="layout">
+  <button class="rail-scrim" id="railScrim" type="button" aria-label="Close menu" tabindex="-1"></button>
+  <nav class="rail" id="rail" aria-label="Sections">
+    <div class="rail-head"><span class="mark" id="railMark"></span><b>Menu</b><button class="x-btn menu-close" id="menuClose" type="button" aria-label="Close menu"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="nav-label">Quick</div>
+    <button class="nav-item" type="button" data-quick="follow"><svg class="ic" viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>Follow ups due<span class="cnt" id="navFollow">0</span></button>
+    <button class="nav-item" type="button" data-quick="pick"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Find a person</button>
+    <div class="nav-label">Sections</div>
+    <button class="nav-item on" type="button" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+    <button class="nav-item" type="button" data-view="people"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.8.1 4.8 1.8 5.5 4.9"/></svg>People<span class="cnt" id="navPeople">0</span></button>
+    <button class="nav-item" type="button" data-view="activity"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity<span class="cnt" id="navActivity">0</span></button>
+    <button class="nav-item" type="button" data-view="reports"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</button>
+    <button class="nav-item" type="button" data-view="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button>
+    <button class="nav-item" type="button" data-view="plan"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Plan &amp; tools</button>
+  </nav>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="view on" id="view-home">
+      <p class="kicker">Book of business</p>
+      <h1 class="h1" id="greet">Good morning.</h1>
+      <p class="sub" id="todayLine"></p>
+      <div class="grid" id="homeStats"></div>
+      <div class="card">
+        <div class="section-head" style="margin-top:0"><h2>Needs you</h2><span class="hint">Follow ups, oldest contact first</span></div>
+        <div id="needsList"></div>
+        <button class="btn ghost small more" type="button" id="needsAll">See all follow ups</button>
+      </div>
+      <div class="card">
+        <div class="section-head" style="margin-top:0"><h2>Latest activity</h2><span class="hint">Across everyone</span></div>
+        <div id="homeActivity"></div>
+        <button class="btn ghost small more" type="button" data-go="activity">Open the activity log</button>
+      </div>
+    </section>
+
+    <!-- PEOPLE -->
+    <section class="view" id="view-people">
+      <p class="kicker">People</p>
+      <h1 class="h1">Everyone in your book</h1>
+      <p class="sub">Pick a person, or narrow the list. Tap a status to change it right here.</p>
+      <div class="pick-row">
+        <button class="pk-trigger main" type="button" id="pkPerson"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tx"><span class="lbl">Person</span><span class="val">Pick a person</span></span></button>
+        <div class="filters">
+          <button class="pk-trigger" type="button" id="pkStatus"><span class="tx"><span class="lbl">Status</span><span class="val">All</span></span></button>
+          <button class="pk-trigger" type="button" id="pkTag"><span class="tx"><span class="lbl">Tag</span><span class="val">All</span></span></button>
+          <button class="pk-trigger" type="button" id="pkOwner"><span class="tx"><span class="lbl">Owner</span><span class="val">All</span></span></button>
+        </div>
+      </div>
+      <p class="countline" id="peopleCount"></p>
+      <div class="card" style="padding:6px 14px"><div id="peopleList"></div></div>
+      <button class="btn ghost more" type="button" id="peopleMore">Show 25 more</button>
+      <div id="exportBox" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="view" id="view-activity">
+      <p class="kicker">Activity log</p>
+      <h1 class="h1">Every call, email and note</h1>
+      <p class="sub">Newest first. Narrow it to one person or one kind of contact.</p>
+      <div class="pick-row three" style="grid-template-columns:1fr 1fr">
+        <button class="pk-trigger" type="button" id="pkActPerson"><span class="tx"><span class="lbl">Person</span><span class="val">Everyone</span></span></button>
+        <button class="pk-trigger" type="button" id="pkActKind"><span class="tx"><span class="lbl">Kind</span><span class="val">All kinds</span></span></button>
+      </div>
+      <p class="countline" id="actCount"></p>
+      <div class="card" style="padding:6px 14px"><div id="actList"></div></div>
+      <button class="btn ghost more" type="button" id="actMore">Show 25 more</button>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="view" id="view-reports">
+      <p class="kicker">Reports</p>
+      <h1 class="h1">Run any number as a report</h1>
+      <p class="sub">Tap a group to open it. Every report shows the headline, the chart and why it matters, and prints.</p>
+      <div id="reportsBody"></div>
+      <div id="printArea" class="report hidden" aria-live="polite"></div>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="view" id="view-search">
+      <p class="kicker">Search</p>
+      <h1 class="h1">Find anything</h1>
+      <p class="sub">People, phone numbers, emails, notes, tags, reports and pages.</p>
+      <div id="searchBody">
+        <form class="search-box" id="searchForm"><input class="field" id="searchInput" type="search" placeholder="Type a name, tag, note or report" aria-label="Search" autocomplete="off" /><button class="btn small" type="submit">Search</button></form>
+        <div id="searchResults"></div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="view" id="view-plan">
+      <p class="kicker">Plan &amp; tools</p>
+      <h1 class="h1">What's on in your plan</h1>
+      <p class="sub">Locked tools stay visible so you know they exist. Mo Sales unlocks them.</p>
+      <div class="card" style="padding:6px 14px"><div id="toolsList"></div></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <a class="lockup" href="https://ramoworks.com" target="_blank" rel="noopener" aria-label="Ramo Works"><img src="ramo-works-logo.png" alt="Ramo Works" width="86" height="28" /></a>
+  <span>by Ramo Works · It really works. · No app. Just a link.</span>
+</footer>
+
+<!-- record sheet -->
+<div class="sheet-wrap" id="recordWrap" aria-hidden="true">
+  <button class="pk-scrim" type="button" id="recordScrim" aria-label="Close" tabindex="-1"></button>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="recName">
+    <div class="sheet-head"><span class="av" id="recAv"></span><div class="main"><b id="recName"></b><small id="recSub"></small></div><button class="x-btn" type="button" id="recClose" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="sheet-body" id="recBody"></div>
+  </div>
+</div>
+
+<!-- picker -->
+<div class="pk-wrap" id="pkWrap" aria-hidden="true">
+  <button class="pk-scrim" type="button" id="pkScrim" aria-label="Close" tabindex="-1"></button>
+  <div class="pk-sheet" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <div class="pk-grab"></div>
+    <div class="pk-head"><b id="pkTitle">Pick</b><button class="x-btn" type="button" id="pkClose" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <input class="pk-search" id="pkSearch" type="search" placeholder="Search" aria-label="Search the list" autocomplete="off" />
+    <div class="pk-list" id="pkList" role="listbox"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- config: feature locks per plan. The data file's "features" overrides these. ---------- */
+var FEATURES={crm:true,reports:true,search:true,addNotes:true,export:false};
+var TOOL_LABELS=[["crm","People & timelines","Every contact with their history"],["addNotes","Add notes","Log calls, emails, texts and meetings"],["search","Search","Find anyone or anything, with suggestions"],["reports","Reports","Any number as a report, with print"],["export","Export","Download your book as a spreadsheet"]];
+var MARK='<svg viewBox="0 0 64 64" role="img" aria-label="Book of Business"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2b3a67"/><circle cx="24" cy="24" r="8" fill="#e9b949"/><circle cx="42" cy="26" r="6.5" fill="#b07d3c"/><path d="M10 48c1-9 7-14 14-14s13 5 14 14z" fill="#e9b949"/><path d="M34 48c1-7 5-11 8-11s9 4 11 11z" fill="#b07d3c"/></svg>';
+var STATUSES=["Active","Follow up","New lead","Waiting on them","Inactive"];
+var KINDS=["Call","Email","Text","Meeting","Note"];
+var COLORS=["#e9b949","#9db7ff","#5fd39a","#f29a7a","#c7a6ff","#6fd3e0","#f0c25a","#ff9fc4"];
+var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+var people=[], TODAY=new Date(), ME="Omar";
+var st={view:"home",status:"",tag:"",owner:"",shown:25,actPerson:"",actKind:"",actShown:25,openId:null};
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function initials(n){return String(n).split(/\s+/).filter(Boolean).map(function(w){return w.charAt(0)}).join("").slice(0,2).toUpperCase()}
+function colorFor(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return COLORS[h%COLORS.length]}
+function pd(s){var p=String(s).split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function fmtDate(s){var d=pd(s);return MONTHS[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()}
+function monthKey(s){return String(s).slice(0,7)}
+function monthLabel(k){var p=k.split("-");return MONTHS[+p[1]-1]+" "+p[0]}
+function daysSince(s){return Math.round((TODAY-pd(s))/864e5)}
+function lastContact(p){return p.marks.length?p.marks[0].d:p.created}
+function statusCls(s){return "s-"+String(s).split(" ")[0]}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove("show")},2400)}
+function track(name,props){try{if(window.RWA&&RWA.track)RWA.track(name,props?JSON.stringify(props):"")}catch(e){}}
+function byId(id){for(var i=0;i<people.length;i++)if(people[i].id===id)return people[i];return null}
+function sortMarks(p){p.marks.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0})}
+function allTags(){var s={};people.forEach(function(p){p.tags.forEach(function(t){s[t]=1})});return Object.keys(s).sort()}
+function allOwners(){var s={};people.forEach(function(p){s[p.owner]=1});return Object.keys(s).sort()}
+function allMarks(){var out=[];people.forEach(function(p){p.marks.forEach(function(m){out.push({p:p,m:m})})});out.sort(function(a,b){return a.m.d<b.m.d?1:a.m.d>b.m.d?-1:0});return out}
+function needsFollow(){return people.filter(function(p){return p.status==="Follow up"}).sort(function(a,b){return lastContact(a)<lastContact(b)?-1:1})}
+function avatar(p,size){return '<span class="av" style="background:'+colorFor(p.id)+(size?';width:'+size+'px;height:'+size+'px':'')+'">'+esc(initials(p.name))+'</span>'}
+
+/* ---------- shell: strip, menu, views ---------- */
+$("#brandMark").innerHTML=MARK;$("#railMark").innerHTML=MARK;
+$("#stripToggle").addEventListener("click",function(){var s=$("#supportStrip"),o=s.classList.toggle("open");this.setAttribute("aria-expanded",o)});
+function openMenu(o){$("#rail").classList.toggle("open",o);$("#railScrim").classList.toggle("open",o);$("#menuBtn").setAttribute("aria-expanded",o)}
+$("#menuBtn").addEventListener("click",function(){openMenu(true)});
+$("#menuClose").addEventListener("click",function(){openMenu(false)});
+$("#railScrim").addEventListener("click",function(){openMenu(false)});
+function showView(v){
+  st.view=v;$$(".view").forEach(function(s){s.classList.toggle("on",s.id==="view-"+v)});
+  $$(".nav-item[data-view]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-view")===v)});
+  openMenu(false);window.scrollTo(0,0);track("crm_view",{view:v});
+  if(v==="search")setTimeout(function(){var i=$("#searchInput");if(i&&FEATURES.search)i.focus()},50);
+}
+$$(".nav-item[data-view]").forEach(function(b){b.addEventListener("click",function(){showView(b.getAttribute("data-view"))})});
+$$("[data-go]").forEach(function(b){b.addEventListener("click",function(){showView(b.getAttribute("data-go"))})});
+$("#topSearch").addEventListener("click",function(){showView("search")});
+$$(".nav-item[data-quick]").forEach(function(b){b.addEventListener("click",function(){
+  var q=b.getAttribute("data-quick");
+  if(q==="follow"){setFilters({status:"Follow up"});showView("people")}
+  else{openMenu(false);pickPerson()}
+})});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if($("#pkWrap").classList.contains("open"))closePicker();else if($("#recordWrap").classList.contains("open"))closeRecord();else openMenu(false)});
+
+/* ---------- designed picker (one component for every choice) ---------- */
+var pk={opts:[],onPick:null,trigger:null,sel:null};
+function openPicker(title,opts,sel,onPick,trigger,searchable){
+  pk.opts=opts;pk.onPick=onPick;pk.trigger=trigger||document.activeElement;pk.sel=sel;
+  $("#pkTitle").textContent=title;var s=$("#pkSearch");s.value="";s.classList.toggle("hidden",searchable===false);
+  s.placeholder=title.indexOf("person")>-1?"Search by name, email, phone or city":"Search";
+  renderPicker("");$("#pkWrap").classList.add("open");$("#pkWrap").setAttribute("aria-hidden","false");
+  setTimeout(function(){(searchable===false?$("#pkList .pk-opt"):s).focus()},40);
+}
+function renderPicker(q){
+  q=(q||"").trim().toLowerCase();
+  var list=pk.opts.filter(function(o){return !q||(o.label+" "+(o.sub||"")+" "+(o.find||"")).toLowerCase().indexOf(q)>-1});
+  var box=$("#pkList");
+  if(!list.length){box.innerHTML='<p class="empty">No match for &ldquo;'+esc(q)+'&rdquo;. Try part of a name, a city or a phone number.</p>';return}
+  box.innerHTML=list.map(function(o){
+    return '<button class="pk-opt'+(o.value===pk.sel?' sel':'')+'" type="button" role="option" aria-selected="'+(o.value===pk.sel)+'" data-v="'+esc(o.value)+'">'
+      +(o.dot?'<span class="pk-dot" style="background:'+o.color+'">'+esc(o.dot)+'</span>':'')
+      +'<span class="main"><b>'+esc(o.label)+'</b>'+(o.sub?'<small>'+esc(o.sub)+'</small>':'')+'</span>'
+      +(o.value===pk.sel?'<svg class="ic" viewBox="0 0 24 24" style="color:var(--gold)"><path d="m5 12 5 5 9-10"/></svg>':'')+'</button>';
+  }).join("");
+  $$("#pkList .pk-opt").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-v"),fn=pk.onPick;closePicker();fn(v)})});
+}
+function closePicker(){$("#pkWrap").classList.remove("open");$("#pkWrap").setAttribute("aria-hidden","true");if(pk.trigger&&pk.trigger.focus)try{pk.trigger.focus()}catch(e){}}
+$("#pkSearch").addEventListener("input",function(){renderPicker(this.value)});
+$("#pkClose").addEventListener("click",closePicker);$("#pkScrim").addEventListener("click",closePicker);
+$("#pkList").addEventListener("keydown",function(e){
+  if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;e.preventDefault();
+  var o=$$("#pkList .pk-opt"),i=o.indexOf(document.activeElement);i=e.key==="ArrowDown"?Math.min(o.length-1,i+1):Math.max(0,i-1);if(o[i])o[i].focus();
+});
+function personOpts(withEveryone){
+  var o=people.slice().sort(function(a,b){return a.name<b.name?-1:1}).map(function(p){return{value:p.id,label:p.name,sub:p.status+" · "+p.city,find:p.email+" "+p.phone+" "+p.tags.join(" "),dot:initials(p.name),color:colorFor(p.id)}});
+  if(withEveryone)o.unshift({value:"",label:"Everyone",sub:people.length+" people"});
+  return o;
+}
+function pickPerson(){openPicker("Pick a person",personOpts(false),st.openId,function(id){openRecord(id)},$("#pkPerson"))}
+$("#pkPerson").addEventListener("click",pickPerson);
+
+/* ---------- people list ---------- */
+function setFilters(f){
+  if("status" in f)st.status=f.status;if("tag" in f)st.tag=f.tag;if("owner" in f)st.owner=f.owner;st.shown=25;
+  $("#pkStatus .val").textContent=st.status||"All";$("#pkTag .val").textContent=st.tag||"All";$("#pkOwner .val").textContent=st.owner||"All";
+  renderPeople();
+}
+function filtered(){return people.filter(function(p){return(!st.status||p.status===st.status)&&(!st.tag||p.tags.indexOf(st.tag)>-1)&&(!st.owner||p.owner===st.owner)}).sort(function(a,b){return a.name<b.name?-1:1})}
+function countOpts(list,key,all){var c={};people.forEach(function(p){(key==="tags"?p.tags:[p[key]]).forEach(function(v){c[v]=(c[v]||0)+1})});
+  return [{value:"",label:all,sub:people.length+" people"}].concat(list.map(function(v){return{value:v,label:v,sub:(c[v]||0)+" people"}}))}
+$("#pkStatus").addEventListener("click",function(){openPicker("Pick a status",countOpts(STATUSES,"status","All statuses"),st.status,function(v){setFilters({status:v})},this,false)});
+$("#pkTag").addEventListener("click",function(){openPicker("Pick a tag",countOpts(allTags(),"tags","All tags"),st.tag,function(v){setFilters({tag:v})},this,false)});
+$("#pkOwner").addEventListener("click",function(){openPicker("Pick an owner",countOpts(allOwners(),"owner","All owners"),st.owner,function(v){setFilters({owner:v})},this,false)});
+function personRow(p,withStatusBtn){
+  var lc=lastContact(p);
+  return '<div class="row" data-person="'+p.id+'" role="button" tabindex="0" aria-label="Open '+esc(p.name)+'">'+avatar(p)
+    +'<span class="main"><b>'+esc(p.name)+'</b><small>'+esc(p.city)+' · '+esc(p.tags.join(", "))+'</small><small>Last contact '+fmtDate(lc)+' · '+daysSince(lc)+' days ago</small></span>'
+    +(withStatusBtn?'<button class="pill '+statusCls(p.status)+'" type="button" data-status="'+p.id+'" aria-label="Status: '+esc(p.status)+'. Tap to change">'+esc(p.status)+'</button>':'<span class="pill '+statusCls(p.status)+'">'+esc(p.status)+'</span>')
+    +'</div>';
+}
+function wireRows(box){
+  $$("[data-person]",box).forEach(function(r){
+    r.addEventListener("click",function(e){if(e.target.closest("[data-status]"))return;openRecord(r.getAttribute("data-person"))});
+    r.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target===r){e.preventDefault();openRecord(r.getAttribute("data-person"))}});
+  });
+  $$("[data-status]",box).forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();changeStatus(b.getAttribute("data-status"),b)})});
+}
+function changeStatus(id,trigger){
+  var p=byId(id);if(!p)return;
+  openPicker("Status for "+p.name,STATUSES.map(function(s){return{value:s,label:s}}),p.status,function(v){
+    if(v===p.status)return;var was=p.status;p.status=v;
+    addMark(p,{t:"Note",d:todayKey(),n:"Status changed from "+was+" to "+v,by:ME});
+    toast(p.name+": "+v);track("crm_status",{to:v});refreshAll();
+  },trigger,false);
+}
+function renderPeople(){
+  var list=filtered(),shown=list.slice(0,st.shown),box=$("#peopleList");
+  var f=[st.status,st.tag,st.owner].filter(Boolean);
+  $("#peopleCount").textContent=list.length+" of "+people.length+" people"+(f.length?" · "+f.join(" · "):"")+(list.length>st.shown?" · showing "+shown.length:"");
+  box.innerHTML=shown.length?shown.map(function(p){return personRow(p,true)}).join(""):'<p class="empty">Nobody matches these filters. Set one back to All.</p>';
+  wireRows(box);$("#peopleMore").classList.toggle("hidden",list.length<=st.shown);
+  $("#peopleMore").textContent="Show "+Math.min(25,list.length-st.shown)+" more";
+}
+$("#peopleMore").addEventListener("click",function(){st.shown+=25;renderPeople()});
+
+/* ---------- record (drill-down) ---------- */
+function todayKey(){var d=TODAY;return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addMark(p,m){p.marks.unshift(m);sortMarks(p)}
+function openRecord(id){
+  var p=byId(id);if(!p)return;st.openId=id;
+  $("#recAv").outerHTML=avatar(p).replace('class="av"','class="av" id="recAv"');
+  $("#recName").textContent=p.name;$("#recSub").textContent=p.status+" · "+p.city;
+  var lc=lastContact(p),byMonth={};p.marks.forEach(function(m){byMonth[monthKey(m.d)]=1});
+  var h='<div class="contact"><a href="tel:'+esc(p.phone.replace(/[^\d+]/g,""))+'"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a><a href="mailto:'+esc(p.email)+'"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></div>'
+   +'<p class="muted" style="margin:0 0 12px;font-size:14px">'+esc(p.phone)+' · '+esc(p.email)+'</p>'
+   +'<div class="facts">'
+   +fact("Status",'<button class="pill '+statusCls(p.status)+'" type="button" id="recStatus">'+esc(p.status)+'</button>',"status",p.status)
+   +fact("Owner",esc(p.owner),"owner",p.owner)
+   +fact("Last contact",fmtDate(lc)+'<br><span class="muted" style="font-weight:600;font-size:13px">'+daysSince(lc)+' days ago</span>',"month",monthKey(lc))
+   +fact("Touches",p.marks.length+" in "+Object.keys(byMonth).length+" month"+(Object.keys(byMonth).length===1?"":"s"),"person",p.id)
+   +fact("City",esc(p.city),"city",p.city)
+   +fact("Added",fmtDate(p.created),"added",monthKey(p.created))
+   +'</div>'
+   +'<div class="fact" style="margin-bottom:12px"><div class="lbl">Tags</div><div style="margin-top:6px">'+p.tags.map(function(t){return '<button class="tag" type="button" data-rtag="'+esc(t)+'" style="min-height:44px;padding:0 12px">'+esc(t)+' · report</button>'}).join("")+'</div></div>';
+  if(FEATURES.addNotes){
+    h+='<div class="card" style="padding:14px"><b>Add to the timeline</b><form id="noteForm" class="form-row">'
+     +'<button class="pk-trigger" type="button" id="noteKind"><span class="tx"><span class="lbl">Kind</span><span class="val">Call</span></span></button>'
+     +'<textarea class="field" id="noteText" maxlength="500" placeholder="What happened? For example: called, wants pricing by Friday"></textarea>'
+     +'<button class="btn" type="submit">Save to timeline</button></form></div>';
+  } else h+='<div class="lock" style="margin-bottom:12px"><b>Adding notes is locked.</b> Not in your plan. Ask Mo Sales to unlock.</div>';
+  h+='<div class="section-head"><h2>Timeline</h2><span class="hint">'+p.marks.length+' entries</span></div><ul class="tl">'
+   +(p.marks.length?p.marks.map(function(m){return '<li><b>'+esc(m.t)+'</b> <small>· '+fmtDate(m.d)+' · '+esc(m.by)+'</small><p>'+esc(m.n)+'</p></li>'}).join(""):'<li><p>No contact logged yet.</p></li>')+'</ul>';
+  $("#recBody").innerHTML=h;
+  $("#recStatus").addEventListener("click",function(e){e.stopPropagation();changeStatus(p.id,this)});
+  $$("#recBody [data-rep]").forEach(function(b){b.addEventListener("click",function(e){if(e.target.closest("#recStatus"))return;closeRecord();runReport(b.getAttribute("data-rep"),b.getAttribute("data-hi"))})});
+  $$("#recBody [data-rtag]").forEach(function(b){b.addEventListener("click",function(){closeRecord();runReport("tag",b.getAttribute("data-rtag"))})});
+  if(FEATURES.addNotes){
+    var kind="Call";
+    $("#noteKind").addEventListener("click",function(){var t=this;openPicker("Kind of contact",KINDS.map(function(k){return{value:k,label:k}}),kind,function(v){kind=v;t.querySelector(".val").textContent=v},t,false)});
+    $("#noteForm").addEventListener("submit",function(e){e.preventDefault();var tx=$("#noteText").value.trim();
+      if(!tx){$("#noteText").focus();toast("Type what happened first");return}
+      addMark(p,{t:kind,d:todayKey(),n:tx,by:ME});toast("Saved to "+p.name+"'s timeline");track("crm_note",{kind:kind});refreshAll();openRecord(p.id)});
+  }
+  $("#recordWrap").classList.add("open");$("#recordWrap").setAttribute("aria-hidden","false");$("#recBody").scrollTop=0;
+  setTimeout(function(){$("#recClose").focus()},40);track("crm_open_person",{});
+}
+function fact(lbl,v,rep,hi){
+  var can=FEATURES.reports;
+  return '<div class="fact"'+(can?' data-rep="'+rep+'" data-hi="'+esc(hi)+'" role="button" tabindex="0"':'')+'><div class="lbl">'+lbl+'</div><div class="v">'+v+'</div>'+(can?'<span class="go">Run as a report ›</span>':'')+'</div>';
+}
+function closeRecord(){$("#recordWrap").classList.remove("open");$("#recordWrap").setAttribute("aria-hidden","true")}
+$("#recClose").addEventListener("click",closeRecord);$("#recordScrim").addEventListener("click",closeRecord);
+
+/* ---------- activity ---------- */
+function renderActivity(){
+  var list=allMarks().filter(function(x){return(!st.actPerson||x.p.id===st.actPerson)&&(!st.actKind||x.m.t===st.actKind)});
+  var shown=list.slice(0,st.actShown);
+  $("#actCount").textContent=list.length+" entries"+(st.actPerson?" · "+byId(st.actPerson).name:"")+(st.actKind?" · "+st.actKind:"")+(list.length>st.actShown?" · showing "+shown.length:"");
+  $("#actList").innerHTML=shown.length?shown.map(actRow).join(""):'<p class="empty">Nothing logged for this filter yet.</p>';
+  wireRows($("#actList"));$("#actMore").classList.toggle("hidden",list.length<=st.actShown);
+  $("#actMore").textContent="Show "+Math.min(25,list.length-st.actShown)+" more";
+}
+function actRow(x){return '<div class="row" data-person="'+x.p.id+'" role="button" tabindex="0">'+avatar(x.p)+'<span class="main"><b>'+esc(x.p.name)+' · '+esc(x.m.t)+'</b><small style="white-space:normal">'+esc(x.m.n)+'</small><small>'+fmtDate(x.m.d)+' · by '+esc(x.m.by)+'</small></span></div>'}
+$("#actMore").addEventListener("click",function(){st.actShown+=25;renderActivity()});
+$("#pkActPerson").addEventListener("click",function(){openPicker("Pick a person",personOpts(true),st.actPerson,function(v){st.actPerson=v;st.actShown=25;$("#pkActPerson .val").textContent=v?byId(v).name:"Everyone";renderActivity()},this)});
+$("#pkActKind").addEventListener("click",function(){openPicker("Kind of contact",[{value:"",label:"All kinds"}].concat(KINDS.map(function(k){return{value:k,label:k}})),st.actKind,function(v){st.actKind=v;st.actShown=25;$("#pkActKind .val").textContent=v||"All kinds";renderActivity()},this,false)});
+
+/* ---------- home ---------- */
+function renderHome(){
+  var h=TODAY.getHours();$("#greet").textContent=(h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", "+ME+".";
+  var fu=needsFollow(),month=todayKey().slice(0,7),marks=allMarks();
+  var touchedMonth={};marks.forEach(function(x){if(monthKey(x.m.d)===month)touchedMonth[x.p.id]=1});
+  var quiet=people.filter(function(p){return p.status!=="Inactive"&&daysSince(lastContact(p))>60});
+  var leads=people.filter(function(p){return p.status==="New lead"});
+  $("#todayLine").textContent=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][TODAY.getDay()]+", "+fmtDate(todayKey())+" · "+people.length+" people in your book.";
+  var stats=[
+    ["People",people.length,"Open everyone",function(){setFilters({status:"",tag:"",owner:""});showView("people")}],
+    ["Follow ups due",fu.length,"Open the list",function(){setFilters({status:"Follow up",tag:"",owner:""});showView("people")}],
+    ["New leads",leads.length,"Open the list",function(){setFilters({status:"New lead",tag:"",owner:""});showView("people")}],
+    ["Gone quiet 60+ days",quiet.length,"Run the report",function(){runReport("quiet")}],
+    ["Contacted this month",Object.keys(touchedMonth).length,"Run the report",function(){runReport("actmonth",month)}],
+    ["Touches logged",marks.length,"Open the activity log",function(){showView("activity")}]
+  ];
+  $("#homeStats").innerHTML=stats.map(function(s,i){return '<button class="stat" type="button" data-hs="'+i+'"><span class="lbl">'+s[0]+'</span><span class="big">'+s[1]+'</span><span class="go">'+s[2]+' ›</span></button>'}).join("");
+  $$("#homeStats [data-hs]").forEach(function(b){b.addEventListener("click",function(){stats[+b.getAttribute("data-hs")][3]()})});
+  $("#needsList").innerHTML=fu.length?fu.slice(0,5).map(function(p){return personRow(p,true)}).join(""):'<p class="empty">No follow ups due. Nice.</p>';wireRows($("#needsList"));
+  $("#homeActivity").innerHTML=marks.slice(0,4).map(actRow).join("");wireRows($("#homeActivity"));
+  $("#navFollow").textContent=fu.length;$("#navPeople").textContent=people.length;$("#navActivity").textContent=marks.length;
+}
+$("#needsAll").addEventListener("click",function(){setFilters({status:"Follow up",tag:"",owner:""});showView("people")});
+
+/* ---------- reports: every stat on a record can be run ---------- */
+var REPORTS=[
+  {g:"People",id:"status",t:"People by status"},{g:"People",id:"tag",t:"People by tag"},{g:"People",id:"owner",t:"People by owner"},{g:"People",id:"city",t:"People by city"},
+  {g:"Activity",id:"actmonth",t:"Touches by month"},{g:"Activity",id:"kind",t:"Touches by kind"},{g:"Activity",id:"by",t:"Touches by team member"},{g:"Activity",id:"top",t:"Most contacted people"},
+  {g:"Pipeline",id:"added",t:"People added by month"},{g:"Pipeline",id:"month",t:"Last contact by month"},{g:"Pipeline",id:"quiet",t:"Gone quiet 60+ days"}
+];
+function tally(arr){var c={};arr.forEach(function(v){c[v]=(c[v]||0)+1});return c}
+function rows(c,order){var k=order||Object.keys(c).sort(function(a,b){return c[b]-c[a]||(a<b?-1:1)});return k.filter(function(x){return c[x]}).map(function(x){return[x,c[x]]})}
+function monthOrder(c){return Object.keys(c).sort()}
+function build(id,hi){
+  var marks=allMarks(),r={};
+  if(id==="status"){var c=tally(people.map(function(p){return p.status}));r={title:"People by status",rows:rows(c,STATUSES),unit:"people"}}
+  else if(id==="tag"){var c=tally([].concat.apply([],people.map(function(p){return p.tags})));r={title:"People by tag",rows:rows(c),unit:"people",note:"A person can carry more than one tag, so the bars add up to more than "+people.length+"."}}
+  else if(id==="owner"){var c=tally(people.map(function(p){return p.owner}));r={title:"People by owner",rows:rows(c),unit:"people"}}
+  else if(id==="city"){var c=tally(people.map(function(p){return p.city}));r={title:"People by city",rows:rows(c),unit:"people"}}
+  else if(id==="actmonth"){var c=tally(marks.map(function(x){return monthKey(x.m.d)}));r={title:"Touches by month",rows:rows(c,monthOrder(c)).map(function(x){return[monthLabel(x[0]),x[1],x[0]]}),unit:"touches"}}
+  else if(id==="kind"){var c=tally(marks.map(function(x){return x.m.t}));r={title:"Touches by kind",rows:rows(c),unit:"touches"}}
+  else if(id==="by"){var c=tally(marks.map(function(x){return x.m.by}));r={title:"Touches by team member",rows:rows(c),unit:"touches"}}
+  else if(id==="top"){var c={};people.forEach(function(p){c[p.name]=p.marks.length});r={title:"Most contacted people",rows:rows(c).slice(0,10),unit:"touches",note:"Top 10 of "+people.length+"."}}
+  else if(id==="added"){var c=tally(people.map(function(p){return monthKey(p.created)}));r={title:"People added by month",rows:rows(c,monthOrder(c)).map(function(x){return[monthLabel(x[0]),x[1],x[0]]}),unit:"people"}}
+  else if(id==="month"){var c=tally(people.map(function(p){return monthKey(lastContact(p))}));r={title:"Last contact by month",rows:rows(c,monthOrder(c)).map(function(x){return[monthLabel(x[0]),x[1],x[0]]}),unit:"people"}}
+  else if(id==="quiet"){var q=people.filter(function(p){return p.status!=="Inactive"&&daysSince(lastContact(p))>60}),c=tally(q.map(function(p){return p.status}));r={title:"Gone quiet 60+ days",rows:rows(c,STATUSES),unit:"people",quiet:q}}
+  else if(id==="person"){var p=byId(hi),c=tally(p.marks.map(function(m){return monthKey(m.d)}));r={title:p.name+": touches by month",rows:rows(c,monthOrder(c)).map(function(x){return[monthLabel(x[0]),x[1],x[0]]}),unit:"touches",person:p}}
+  r.id=id;r.hi=hi;r.total=r.rows.reduce(function(s,x){return s+x[1]},0);return r;
+}
+function headline(r){
+  var top=r.rows.slice().sort(function(a,b){return b[1]-a[1]})[0];if(!top)return "Nothing to count yet.";
+  var hiRow=r.hi&&r.rows.filter(function(x){return x[0]===r.hi||x[2]===r.hi})[0];
+  if(r.id==="person")return r.person.name+" has "+r.total+" touches; the busiest month was "+top[0]+" with "+top[1]+".";
+  if(r.id==="quiet")return r.quiet.length+" active people haven't heard from you in over 60 days.";
+  if(hiRow)return hiRow[0]+": "+hiRow[1]+" "+r.unit+" of "+(r.id==="tag"?people.length+" people":r.total)+" ("+Math.round(hiRow[1]/(r.id==="tag"?people.length:r.total)*100)+"%).";
+  return top[0]+" leads with "+top[1]+" "+r.unit+" of "+r.total+".";
+}
+function why(r){
+  var W={status:"Status is your pipeline at a glance. A big Follow up bar means people are waiting on you; a big Inactive bar is a win back list.",
+    tag:"Tags show who your book is made of. Lean on the biggest groups and grow the small ones you care about.",
+    owner:"Shows how the book is split across the team, so nobody is carrying too much.",
+    city:"Where your people are. Useful for planning visits and local events.",
+    actmonth:"Your outreach rhythm. Dips are months where follow ups slipped.",
+    kind:"How you reach people. If calls work best for you, this shows whether you're making enough of them.",
+    by:"Who on the team is doing the outreach.",
+    top:"Your most worked relationships. Check that the effort matches the value.",
+    added:"How fast your book is growing month to month.",
+    month:"When each person last heard from you. Old months are people slipping away.",
+    quiet:"These people aren't inactive, but nobody has contacted them in 60+ days. A short check in now keeps them warm.",
+    person:"This person's history at a glance: when you were in touch and when it went quiet."};
+  return W[r.id];
+}
+function runReport(id,hi){
+  if(!FEATURES.reports){showView("plan");toast("Reports are locked in your plan");return}
+  var r=build(id,hi);showView("reports");
+  var max=Math.max.apply(null,r.rows.map(function(x){return x[1]}).concat([1]));
+  var h='<p class="kicker">Report</p><h2 style="font-size:22px">'+esc(r.title)+'</h2><p class="headline">'+esc(headline(r))+'</p>'
+   +'<div class="bars" role="img" aria-label="'+esc(r.title)+' chart">'+r.rows.map(function(x){var on=r.hi&&(x[0]===r.hi||x[2]===r.hi);return '<div class="bar'+(on?' hi':'')+'"><span class="nm" title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="tr"><span class="fl" style="width:'+(x[1]/max*100).toFixed(1)+'%"></span></span><span class="n">'+x[1]+'</span></div>'}).join("")+'</div>'
+   +'<p class="why"><b>Why it matters.</b> '+esc(why(r))+(r.note?' '+esc(r.note):'')+'</p>';
+  if(r.quiet)h+='<div class="no-print">'+r.quiet.sort(function(a,b){return lastContact(a)<lastContact(b)?-1:1}).slice(0,10).map(function(p){return personRow(p,false)}).join("")+(r.quiet.length>10?'<p class="muted">and '+(r.quiet.length-10)+' more</p>':'')+'</div>';
+  h+='<p class="muted" style="font-size:13px">Generated '+fmtDate(todayKey())+' from '+people.length+' people and '+allMarks().length+' touches.</p>'
+   +'<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn small" type="button" id="printRep">Print</button><button class="btn ghost small" type="button" id="closeRep">Close report</button></div>';
+  var pa=$("#printArea");pa.innerHTML=h;pa.classList.remove("hidden");wireRows(pa);
+  $("#printRep").addEventListener("click",function(){track("crm_print",{report:id});window.print()});
+  $("#closeRep").addEventListener("click",function(){pa.classList.add("hidden");window.scrollTo(0,0)});
+  setTimeout(function(){pa.scrollIntoView({block:"start"})},30);track("crm_report",{report:id});
+}
+function renderReports(){
+  var box=$("#reportsBody");
+  if(!FEATURES.reports){box.innerHTML='<div class="lock"><b>Reports are locked.</b> Not in your plan. Ask Mo Sales to unlock.</div>';return}
+  var groups={};REPORTS.forEach(function(r){(groups[r.g]=groups[r.g]||[]).push(r)});
+  box.innerHTML=Object.keys(groups).map(function(g){return '<div class="layer"><button class="layer-head" type="button" aria-expanded="false">'+g+'<small>'+groups[g].length+' reports</small><svg class="ic chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="layer-body" hidden>'+groups[g].map(function(r){return '<button class="rep-btn" type="button" data-run="'+r.id+'">'+r.t+'<span>›</span></button>'}).join("")+'</div></div>'}).join("")
+   +'<div class="card" style="margin-top:14px"><b>Type your own</b><p class="muted" style="margin:4px 0 10px;font-size:14px">For example: by city, touches per month, who went quiet, Avery Hart.</p><form class="search-box" id="ownForm"><input class="field" id="ownInput" placeholder="What do you want to count?" aria-label="Type your own report" autocomplete="off" /><button class="btn small" type="submit">Run</button></form><div id="ownMsg"></div></div>';
+  $$("#reportsBody .layer-head").forEach(function(h){h.addEventListener("click",function(){var L=h.parentElement,o=L.classList.toggle("open");L.querySelector(".layer-body").hidden=!o;h.setAttribute("aria-expanded",o)})});
+  $$("#reportsBody [data-run]").forEach(function(b){b.addEventListener("click",function(){runReport(b.getAttribute("data-run"))})});
+  $("#ownForm").addEventListener("submit",function(e){e.preventDefault();var q=$("#ownInput").value.trim().toLowerCase(),m=$("#ownMsg");
+    if(!q){m.innerHTML='<p class="muted">Type what you want to count first.</p>';return}
+    var p=people.filter(function(x){return x.name.toLowerCase()===q||x.name.toLowerCase().indexOf(q)>-1})[0];
+    var map=[["quiet","quiet"],["went quiet","quiet"],["status","status"],["tag","tag"],["owner","owner"],["team","by"],["who did","by"],["city","city"],["where","city"],["kind","kind"],["call","kind"],["email","kind"],["month","actmonth"],["touch","actmonth"],["added","added"],["new people","added"],["grow","added"],["most","top"],["top","top"],["last contact","month"]];
+    var hit=map.filter(function(x){return q.indexOf(x[0])>-1})[0];
+    if(hit)runReport(hit[1]);else if(p)runReport("person",p.id);
+    else m.innerHTML='<p class="muted">I can count by status, tag, owner, city, kind of contact, month, who went quiet, or any one person. Try &ldquo;by city&rdquo;.</p>';
+  });
+}
+
+/* ---------- search with "Are you looking for...?" ---------- */
+function lev(a,b){var m=[],i,j;for(i=0;i<=b.length;i++)m[i]=[i];for(j=0;j<=a.length;j++)m[0][j]=j;for(i=1;i<=b.length;i++)for(j=1;j<=a.length;j++)m[i][j]=b.charAt(i-1)===a.charAt(j-1)?m[i-1][j-1]:Math.min(m[i-1][j-1]+1,m[i][j-1]+1,m[i-1][j]+1);return m[b.length][a.length]}
+var PAGES=[["Home","home"],["People","people"],["Activity log","activity"],["Reports","reports"],["Plan & tools","plan"]];
+function doSearch(q){
+  var box=$("#searchResults");q=(q||"").trim();var ql=q.toLowerCase();
+  if(!ql){box.innerHTML="";return}
+  var out=[],digits=ql.replace(/\D/g,"");
+  people.forEach(function(p){var hay=(p.name+" "+p.email+" "+p.city+" "+p.tags.join(" ")+" "+p.status).toLowerCase();
+    if(hay.indexOf(ql)>-1||(digits.length>=3&&p.phone.replace(/\D/g,"").indexOf(digits)>-1))out.push({a:"Person",l:p.name,s:p.status+" · "+p.city+" · "+p.phone,go:function(){openRecord(p.id)}})});
+  allMarks().forEach(function(x){if(x.m.n.toLowerCase().indexOf(ql)>-1)out.push({a:"Note",l:x.p.name+" · "+x.m.t,s:x.m.n+" · "+fmtDate(x.m.d),go:function(){openRecord(x.p.id)}})});
+  allTags().forEach(function(t){if(t.toLowerCase().indexOf(ql)>-1)out.push({a:"Tag",l:t,s:"People tagged "+t,go:function(){setFilters({tag:t,status:"",owner:""});showView("people")}})});
+  if(FEATURES.reports)REPORTS.forEach(function(r){if(r.t.toLowerCase().indexOf(ql)>-1)out.push({a:"Report",l:r.t,s:"Reports · "+r.g,go:function(){runReport(r.id)}})});
+  PAGES.forEach(function(p){if(p[0].toLowerCase().indexOf(ql)>-1)out.push({a:"Page",l:p[0],s:"Go to this page",go:function(){showView(p[1])}})});
+  var total=out.length,shown=out.slice(0,12),html;
+  if(total){html='<p class="muted" style="margin:12px 0 0">Are you looking for…? <span style="font-size:13px">'+total+' match'+(total===1?'':'es')+(total>12?', top 12 shown':'')+'</span></p>'}
+  else{
+    var near=people.map(function(p){var best=Math.min.apply(null,p.name.toLowerCase().split(" ").concat([p.name.toLowerCase()]).map(function(w){return lev(ql,w)}));return{p:p,d:best}}).filter(function(x){return x.d<=Math.max(2,Math.floor(ql.length/3))}).sort(function(a,b){return a.d-b.d}).slice(0,4);
+    near.forEach(function(x){shown.push({a:"Person",l:x.p.name,s:x.p.status+" · "+x.p.city,go:function(){openRecord(x.p.id)}})});
+    html=near.length?'<p class="muted" style="margin:12px 0 0">Nothing matches &ldquo;'+esc(q)+'&rdquo; exactly. Are you looking for…?</p>':'<p class="muted" style="margin:12px 0 0">Nothing matches &ldquo;'+esc(q)+'&rdquo;. Try part of a name, a phone number, a tag or a word from a note.</p>';
+  }
+  box.innerHTML=html+shown.map(function(r,i){return '<button class="sr" type="button" data-sr="'+i+'"><span class="area">'+r.a+'</span><span><b>'+esc(r.l)+'</b><small>'+esc(r.s)+'</small></span></button>'}).join("");
+  $$("#searchResults [data-sr]").forEach(function(b){b.addEventListener("click",function(){shown[+b.getAttribute("data-sr")].go()})});
+}
+$("#searchInput").addEventListener("input",function(){doSearch(this.value)});
+$("#searchForm").addEventListener("submit",function(e){e.preventDefault();var v=$("#searchInput").value;if(!v.trim()){$("#searchResults").innerHTML='<p class="muted" style="margin:12px 0 0">Type a name, phone number, tag or note to search.</p>';return}doSearch(v);track("crm_search",{})});
+
+/* ---------- plan, locks, export ---------- */
+function renderPlan(){
+  $("#toolsList").innerHTML=TOOL_LABELS.map(function(t){var on=FEATURES[t[0]];return '<div class="row" style="min-height:64px"><span class="main"><b>'+t[1]+'</b><small style="white-space:normal">'+t[2]+'</small></span>'+(on?'<span class="pill s-Active">On</span>':'<span class="pill s-Waiting">Locked</span>')+'</div>'}).join("")
+   +'<p class="muted" style="font-size:14px;margin:10px 2px">Locked tools are not in your plan. <a href="/demo/racal-ramoworks/" target="_blank" rel="noopener">Ask Mo Sales to unlock</a>.</p>';
+  if(!FEATURES.search)$("#searchBody").innerHTML='<div class="lock"><b>Search is locked.</b> Not in your plan. Ask Mo Sales to unlock.</div>';
+  $("#exportBox").innerHTML=FEATURES.export?'<button class="btn ghost" type="button" id="exportBtn">Download as a spreadsheet (CSV)</button>':'<div class="lock"><b>Export is locked.</b> Not in your plan. Ask Mo Sales to unlock.</div>';
+  var eb=$("#exportBtn");if(eb)eb.addEventListener("click",function(){var lines=[["Name","Email","Phone","City","Status","Owner","Tags","Last contact"]].concat(filtered().map(function(p){return[p.name,p.email,p.phone,p.city,p.status,p.owner,p.tags.join("; "),lastContact(p)]}));
+    var csv=lines.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="book-of-business.csv";a.click()});
+}
+function refreshAll(){renderHome();renderPeople();renderActivity()}
+
+/* ---------- load the drop-in data file ---------- */
+function start(d){
+  people=(d.people||[]).filter(function(p){return p&&p.id&&p.name}).map(function(p){p.tags=p.tags||[];p.marks=p.marks||[];p.created=p.created||(p.marks.length?p.marks[p.marks.length-1].d:"2026-01-01");sortMarks(p);return p});
+  if(d.features)Object.keys(d.features).forEach(function(k){FEATURES[k]=!!d.features[k]});
+  if(d.today)TODAY=pd(d.today);if(d.org)$("#orgName").textContent=d.org;if(d.me){ME=d.me;$("#whoAmI").textContent=ME}
+  if(!FEATURES.crm){$("#main").innerHTML='<div class="lock" style="margin-top:20px"><b>The CRM is locked.</b> Not in your plan. Ask Mo Sales to unlock.</div>';return}
+  renderPlan();renderReports();refreshAll();window.CRM={people:people,features:FEATURES,runReport:runReport,openRecord:openRecord,showView:showView};
+}
+fetch("people.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(start).catch(function(){$("#main").innerHTML='<div class="lock" style="margin-top:20px"><b>Your contacts didn\'t load.</b> Check your connection and refresh. If it keeps happening, tap Ray Support at the top.</div>'});
+})();
+</script>
+</body>
+</html>

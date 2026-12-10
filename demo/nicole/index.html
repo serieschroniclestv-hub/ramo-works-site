@@ -50,6 +50,7 @@ textarea{min-height:64px;resize:vertical}
 .athlete .meta{color:var(--muted);font-size:14px}
 .tag{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:var(--navy)}
 .tag.sample{background:#fdf3e0;color:#7a5a22}
+.tag.real{background:#e7f4ea;color:var(--green)}
 .tag.inj{background:#fbe7e5;color:var(--red)}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .stat{background:var(--soft);border-radius:16px;padding:12px}
@@ -84,6 +85,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 .srccard .ds{color:var(--muted);font-size:14px;margin-top:2px}
 .srccard a{color:var(--navy);font-weight:700;font-size:14px}
 .pillstatus{display:inline-block;background:#fdf3e0;color:#7a5a22;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px}
+.pillstatus.on{background:#e7f4ea;color:var(--green)}
 </style>
 </head>
 <body>
@@ -107,13 +109,13 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
   <div class="kicker">StatTraq · Career Longevity Research</div>
   <h1>How long did <span class="accent">the numbers</span> last?</h1>
   <p class="sub">Check the stats of professional and college athletes — every sport — and see the longevity of their stats throughout their career: season by season, college through the pros. Built for researching the case scenarios that happen to players.</p>
-  <div class="sample-note"><strong>Demo data:</strong> every athlete and stat on this page is invented <strong>SAMPLE</strong> data, so Necole can see exactly how the research works. Real athlete data connects in the live version.</div>
-  <p class="sub" style="font-size:13px;margin-top:10px">Status: <strong style="color:var(--green)">● Live</strong> · Updated December 9, 2026 · Latest update: multi-sport launch — basketball, football, baseball, and soccer, pro and college, on one career timeline.</p>
+  <div class="sample-note"><strong>Real + sample data:</strong> this page now carries <strong>REAL DATA</strong> athletes — real career stats pulled from public sources on December 9, 2026, each marked REAL DATA with its source — alongside invented <strong>SAMPLE</strong> athletes that show how the research works for any player. The two are never mixed without a label.</div>
+  <p class="sub" style="font-size:13px;margin-top:10px">Status: <strong style="color:var(--green)">● Live</strong> · Updated December 9, 2026 · Latest update: real data connected — 6 real athletes with verified career stats from public sources, alongside the sample set.</p>
 </header>
 
 <section class="card" id="lookupCard">
   <h2>Find an athlete</h2>
-  <input type="text" id="search" placeholder="Search sample athletes…">
+  <input type="text" id="search" placeholder="Search athletes — try Curry, Brady, Clark…">
   <div class="pillrow" id="levelPills">
     <button class="pill on" data-level="all">All</button>
     <button class="pill" data-level="pro">Professional</button>
@@ -136,7 +138,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
   <div class="statgrid" id="cStats"></div>
   <h3 id="cChartTitle"></h3>
   <div class="chart" id="cChart"></div>
-  <div class="legend"><span><i style="background:#a8b6d8"></i>College</span><span><i style="background:#2b3a67"></i>Pro</span><span><i style="background:#e9b949"></i>Peak season</span><span><i style="background:#c0453e"></i>Injury-shortened (sample)</span></div>
+  <div class="legend"><span><i style="background:#a8b6d8"></i>College</span><span><i style="background:#2b3a67"></i>Pro</span><span><i style="background:#e9b949"></i>Peak season</span><span><i style="background:#c0453e"></i>Injury-shortened season</span></div>
   <h3>Season by season</h3>
   <div style="overflow-x:auto"><table id="cTable"></table></div>
   <p class="sub" id="cNote" style="font-size:14px"></p>
@@ -175,7 +177,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
   <div class="kicker">Necole's Portal</div>
   <h2>Research dashboard</h2>
   <div class="statgrid">
-    <div class="stat"><div class="num" id="pAthletes">8</div><div class="lbl">Sample athletes tracked</div></div>
+    <div class="stat"><div class="num" id="pAthletes"></div><div class="lbl">Athletes tracked — real + sample</div></div>
     <div class="stat"><div class="num" id="pNotes">0</div><div class="lbl">Case notes this session</div></div>
     <div class="stat"><div class="num" id="pViews">0</div><div class="lbl">Career views opened</div></div>
     <div class="stat"><div class="num" id="pCompares">0</div><div class="lbl">Comparisons run</div></div>
@@ -186,23 +188,42 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
   <button class="bigbtn bronze" id="runReport">Run report</button>
   <div id="reportOut"></div>
   <h3>Stat sources &amp; connections</h3>
-  <p class="sub" style="font-size:14px;margin-top:0">StatTraq is designed to pull from these public stats sources at launch. <strong>No live feed is connected in this demo</strong> — every athlete and stat here is labeled SAMPLE. At launch, each source connects here with a connect card, the same way every Ramo Works portal connects its accounts.</p>
+  <p class="sub" style="font-size:14px;margin-top:0">Real data is already in for the launch athletes below — pulled from public sources on December 9, 2026 and marked REAL DATA wherever it appears. Full live-feed coverage of every athlete is the launch step: at launch, each source connects here with a connect card, the same way every Ramo Works portal connects its accounts.</p>
   <div class="srcgrid">
     <div class="srccard"><span class="nm">League stats feeds</span><span class="pillstatus">Connects at launch</span><div class="ds">Official league statistics — NBA Stats, NFL, MLB and pro soccer — season-by-season player numbers straight from the leagues.</div><a href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></div>
-    <div class="srccard"><span class="nm">Sports-Reference</span><span class="pillstatus">Connects at launch</span><div class="ds">The public career-record standard: Basketball-Reference, Pro-Football-Reference, Baseball-Reference and FBref (soccer) — full career tables, college through the pros.</div><a href="https://www.basketball-reference.com" target="_blank" rel="noopener">Basketball-Reference ↗</a> · <a href="https://www.pro-football-reference.com" target="_blank" rel="noopener">Pro-Football-Reference ↗</a> · <a href="https://www.baseball-reference.com" target="_blank" rel="noopener">Baseball-Reference ↗</a></div>
+    <div class="srccard"><span class="nm">Sports-Reference</span><span class="pillstatus on">Real data in · Dec 9, 2026</span><div class="ds">The public career-record standard: Basketball-Reference, Pro-Football-Reference, Baseball-Reference and FBref (soccer). The launch athletes' career tables on this page were pulled from Sports-Reference sources on December 9, 2026; a live feed for every athlete connects at launch.</div><a href="https://www.basketball-reference.com" target="_blank" rel="noopener">Basketball-Reference ↗</a> · <a href="https://www.pro-football-reference.com" target="_blank" rel="noopener">Pro-Football-Reference ↗</a> · <a href="https://www.baseball-reference.com" target="_blank" rel="noopener">Baseball-Reference ↗</a></div>
     <div class="srccard"><span class="nm">NCAA statistics</span><span class="pillstatus">Connects at launch</span><div class="ds">College stats from the NCAA's official statistics — the college half of every career arc, all sports.</div><a href="https://stats.ncaa.org" target="_blank" rel="noopener">NCAA Stats ↗</a></div>
     <div class="srccard"><span class="nm">MLB Stats API</span><span class="pillstatus">Connects at launch</span><div class="ds">Baseball's public stats API — player seasons, games played and career totals for the longevity view.</div><a href="https://statsapi.mlb.com" target="_blank" rel="noopener">MLB Stats API ↗</a></div>
   </div>
   <button class="bigbtn ghost" id="signOut">Sign out</button>
 </section>
 
-<footer>StatTraq — a Ramo Works customer demo for Necole. All athletes and stats are SAMPLE data.<br><a href="/demo/analytics.html">Demo analytics</a></footer>
+<footer>StatTraq — a Ramo Works customer demo for Necole. Real athletes are marked REAL DATA with their sources; invented athletes are marked SAMPLE.<br><a href="/demo/analytics.html">Demo analytics</a></footer>
 </div>
 <script src="/demo/assets/rw-analytics.js" data-product="nicole" defer></script>
 <script>
 var POSS={NCAA_BB:35,NBA:82,WNBA:36,NCAA_FB:13,NFL:17,NCAA_BS:56,MLB:162,NCAA_SC:22,NWSL:26};
 function S(lvl,gp,a,b,c,inj){return{lvl:lvl,gp:gp,s:[a,b,c],inj:!!inj}}
+function S(lvl,gp,a,b,c,inj){return{lvl:lvl,gp:gp,s:[a,b,c],inj:!!inj}}
+function SR(lvl,yr,gp,ps,a,b,c,inj){return{lvl:lvl,yr:yr,gp:gp,ps:ps,s:[a,b,c],inj:!!inj}}
 var ATHLETES=[
+{id:'curry',name:'Stephen Curry',sport:'Basketball',level:'pro',real:true,source:'Basketball-Reference & Sports-Reference CBB',meta:'Guard · Golden State Warriors · College: Davidson',cols:['PPG','RPG','APG'],prod:'Points per game',note:'The longevity benchmark: a 26-game ankle season in year three, a 5-game hand-injury season in 2019–20 — and a career-high 32.0 points per game at age 33.',seasons:[
+ SR('NCAA','2006–07',34,35,21.5,4.6,2.8),SR('NCAA','2007–08',36,37,25.9,4.6,2.9),SR('NCAA','2008–09',34,36,28.6,4.4,5.6),
+ SR('NBA','2009–10',80,82,17.5,4.5,5.9),SR('NBA','2010–11',74,82,18.6,3.9,5.8),SR('NBA','2011–12',26,66,14.7,3.4,5.3,true),SR('NBA','2012–13',78,82,22.9,4.0,6.9),SR('NBA','2013–14',78,82,24.0,4.3,8.5),SR('NBA','2014–15',80,82,23.8,4.3,7.7),SR('NBA','2015–16',79,82,30.1,5.4,6.7),SR('NBA','2016–17',79,82,25.3,4.5,6.6),SR('NBA','2017–18',51,82,26.4,5.1,6.1),SR('NBA','2018–19',69,82,27.3,5.3,5.2),SR('NBA','2019–20',5,65,20.8,5.2,6.6,true),SR('NBA','2020–21',63,72,32.0,5.5,5.8),SR('NBA','2021–22',64,82,25.5,5.2,6.3),SR('NBA','2022–23',56,82,29.4,6.1,6.3),SR('NBA','2023–24',74,82,26.4,4.5,5.1),SR('NBA','2024–25',70,82,24.5,4.4,6.0),SR('NBA','2025–26',43,82,26.6,3.6,4.7)]},
+{id:'lebron',name:'LeBron James',sport:'Basketball',level:'pro',real:true,source:'Basketball-Reference',meta:'Forward · Cleveland / Miami / Los Angeles · Straight to the NBA from high school — no college seasons',cols:['PPG','RPG','APG'],prod:'Points per game',note:'The straight-to-pro longevity case: 22 NBA seasons through 2024–25. Peak 31.4 points per game in season three — and still 24.4 per game in season 22.',seasons:[
+ SR('NBA','2003–04',79,82,20.9,5.5,5.9),SR('NBA','2004–05',80,82,27.2,7.4,7.2),SR('NBA','2005–06',79,82,31.4,7.0,6.6),SR('NBA','2006–07',78,82,27.3,6.7,6.0),SR('NBA','2007–08',75,82,30.0,7.9,7.2),SR('NBA','2008–09',81,82,28.4,7.6,7.2),SR('NBA','2009–10',76,82,29.7,7.3,8.6),SR('NBA','2010–11',79,82,26.7,7.5,7.0),SR('NBA','2011–12',62,66,27.1,7.9,6.2),SR('NBA','2012–13',76,82,26.8,8.0,7.3),SR('NBA','2013–14',77,82,27.1,6.9,6.3),SR('NBA','2014–15',69,82,25.3,6.0,7.4),SR('NBA','2015–16',76,82,25.3,7.4,6.8),SR('NBA','2016–17',74,82,26.4,8.6,8.7),SR('NBA','2017–18',82,82,27.5,8.6,9.1),SR('NBA','2018–19',55,82,27.4,8.5,8.3),SR('NBA','2019–20',67,71,25.3,7.8,10.2),SR('NBA','2020–21',45,72,25.0,7.7,7.8),SR('NBA','2021–22',56,82,30.3,8.2,6.2),SR('NBA','2022–23',55,82,28.9,8.3,6.8),SR('NBA','2023–24',71,82,25.7,7.3,8.3),SR('NBA','2024–25',70,82,24.4,7.8,8.2)]},
+{id:'clark',name:'Caitlin Clark',sport:'Basketball',level:'pro',real:true,source:'NCAA.com & Basketball-Reference (WNBA)',meta:'Guard · Indiana Fever · College: Iowa',cols:['PPG','RPG','APG'],prod:'Points per game',note:'The college-to-pro jump on one timeline: the NCAA scoring peak (31.6 per game as a senior), a strong rookie year — then a 13-game, injury-shortened second WNBA season.',seasons:[
+ SR('NCAA','2020–21',30,30,26.6,5.9,7.1),SR('NCAA','2021–22',32,32,27.0,8.0,8.0),SR('NCAA','2022–23',38,38,27.8,7.1,8.6),SR('NCAA','2023–24',39,39,31.6,7.4,8.9),
+ SR('WNBA','2024',40,40,19.2,5.7,8.4),SR('WNBA','2025',13,44,16.5,5.0,8.8,true),SR('WNBA','2026',40,44,22.3,4.0,8.3)]},
+{id:'taurasi',name:'Diana Taurasi',sport:'Basketball',level:'pro',real:true,source:'Basketball-Reference (WNBA) & Sports-Reference CBB',meta:'Guard · Phoenix Mercury · College: UConn',cols:['PPG','RPG','APG'],prod:'Points per game',note:'Twenty WNBA seasons — the league\u2019s all-time leading scorer. She sat out the 2015 season entirely (not shown); 2012 and 2019 were cut short by injury.',seasons:[
+ SR('NCAA','2000–01',33,35,10.9,3.2,3.3),SR('NCAA','2001–02',39,39,14.5,4.1,5.3),SR('NCAA','2002–03',37,37,17.9,6.1,4.4),SR('NCAA','2003–04',35,35,16.2,4.0,4.9),
+ SR('WNBA','2004',34,34,17.0,4.4,3.9),SR('WNBA','2005',33,34,16.0,4.2,4.5),SR('WNBA','2006',34,34,25.3,3.6,4.1),SR('WNBA','2007',32,34,19.2,4.2,4.3),SR('WNBA','2008',34,34,24.1,5.1,3.6),SR('WNBA','2009',31,34,20.4,5.7,3.5),SR('WNBA','2010',31,34,22.6,4.3,4.7),SR('WNBA','2011',32,34,21.6,3.2,3.6),SR('WNBA','2012',8,34,14.0,1.6,2.3,true),SR('WNBA','2013',32,34,20.3,4.2,6.2),SR('WNBA','2014',33,34,16.2,3.8,5.6),SR('WNBA','2016',33,34,17.8,3.0,3.9),SR('WNBA','2017',31,34,17.9,3.0,2.7),SR('WNBA','2018',33,34,20.7,3.5,5.3),SR('WNBA','2019',6,34,4.3,3.2,5.3,true),SR('WNBA','2020',19,22,18.7,4.2,4.5),SR('WNBA','2021',16,32,15.2,4.4,4.9),SR('WNBA','2022',31,36,16.7,3.4,3.9),SR('WNBA','2023',26,40,16.0,3.6,4.6),SR('WNBA','2024',36,40,14.9,3.8,3.4)]},
+{id:'mahomes',name:'Patrick Mahomes',sport:'Football',level:'pro',real:true,source:'Pro-Football-Reference & Sports-Reference CFB',meta:'Quarterback · Kansas City Chiefs · College: Texas Tech',cols:['Pass Yds','TD','INT'],prod:'Passing yards',note:'Three college seasons — a partial first year behind an incumbent starter — then the 5,097-yard, 50-touchdown breakout in his second NFL season.',seasons:[
+ SR('NCAA','2014',7,13,1547,16,4),SR('NCAA','2015',13,13,4653,36,15),SR('NCAA','2016',12,12,5052,41,10),
+ SR('NFL','2017',1,16,284,0,1),SR('NFL','2018',16,16,5097,50,12),SR('NFL','2019',14,16,4031,26,5),SR('NFL','2020',15,16,4740,38,6),SR('NFL','2021',17,17,4839,37,13),SR('NFL','2022',17,17,5250,41,12),SR('NFL','2023',16,17,4183,27,14),SR('NFL','2024',16,17,3928,26,11),SR('NFL','2025',14,17,3587,22,11)]},
+{id:'brady',name:'Tom Brady',sport:'Football',level:'pro',real:true,source:'Pro-Football-Reference & Sports-Reference CFB',meta:'Quarterback · New England / Tampa Bay · College: Michigan',cols:['Pass Yds','TD','INT'],prod:'Passing yards',note:'The longest arc on this page: 23 NFL seasons — a 1-game rookie year, a 1-game knee-injury season in 2008, and a 5,316-yard season at age 44.',seasons:[
+ SR('NCAA','1998',13,13,2427,14,10),SR('NCAA','1999',12,12,2217,16,6),
+ SR('NFL','2000',1,16,6,0,0),SR('NFL','2001',15,16,2843,18,12),SR('NFL','2002',16,16,3764,28,14),SR('NFL','2003',16,16,3620,23,12),SR('NFL','2004',16,16,3692,28,14),SR('NFL','2005',16,16,4110,26,14),SR('NFL','2006',16,16,3529,24,12),SR('NFL','2007',16,16,4806,50,8),SR('NFL','2008',1,16,76,0,0,true),SR('NFL','2009',16,16,4398,28,13),SR('NFL','2010',16,16,3900,36,4),SR('NFL','2011',16,16,5235,39,12),SR('NFL','2012',16,16,4827,34,8),SR('NFL','2013',16,16,4343,25,11),SR('NFL','2014',16,16,4109,33,9),SR('NFL','2015',16,16,4770,36,7),SR('NFL','2016',12,16,3554,28,2),SR('NFL','2017',16,16,4577,32,8),SR('NFL','2018',16,16,4355,29,11),SR('NFL','2019',16,16,4057,24,8),SR('NFL','2020',16,16,4633,40,12),SR('NFL','2021',17,17,5316,43,12),SR('NFL','2022',17,17,4694,25,9)]},
 {id:'delaney',name:'Marcus Delaney',sport:'Basketball',level:'pro',meta:'Guard · NBA (sample) · College: State University',cols:['PPG','RPG','APG'],prod:'Points per game',seasons:[
  S('NCAA',30,9.8,3.1,4.2),S('NCAA',34,14.6,3.8,5.1),S('NCAA',35,19.2,4.4,6.0),S('NCAA',33,22.5,5.0,6.8),
  S('NBA',74,12.4,3.0,5.5),S('NBA',80,17.8,3.6,6.4),S('NBA',79,21.3,4.1,7.2),S('NBA',82,24.9,4.6,7.8),S('NBA',77,26.4,4.9,8.1),S('NBA',81,25.7,4.7,7.6),S('NBA',75,23.8,4.5,7.0),S('NBA',72,21.9,4.2,6.5),S('NBA',78,20.4,4.0,6.1),S('NBA',70,18.7,3.8,5.7),S('NBA',74,17.2,3.6,5.3),S('NBA',66,15.1,3.3,4.8),S('NBA',61,12.9,3.0,4.2),S('NBA',58,10.6,2.7,3.6)]},
@@ -230,8 +251,8 @@ var ATHLETES=[
 ];
 var state={level:'all',sport:'all',q:'',current:null,notes:[],views:0,compares:0};
 function possKey(lvl){return lvl==='NCAA'?'NCAA_BB':lvl}
-function possFor(a,s){if(a.sport==='Football')return s.lvl==='NCAA'?13:17;if(a.sport==='Baseball')return s.lvl==='NCAA'?56:162;if(a.sport==='Soccer')return s.lvl==='NCAA'?22:26;if(s.lvl==='WNBA')return 36;if(s.lvl==='NBA')return 82;return 35}
-function totals(a){var gp=0,poss=0,peak=0;a.seasons.forEach(function(s){gp+=s.gp;poss+=possFor(a,s);if(s.s[0]>peak)peak=s.s[0]});var peakYrs=a.seasons.filter(function(s){return s.s[0]>=peak*0.9}).length;return{gp:gp,poss:poss,peak:peak,peakYrs:peakYrs,dur:Math.round(gp/poss*100),seasons:a.seasons.length}}
+function possFor(a,s){if(s.ps)return s.ps;if(a.sport==='Football')return s.lvl==='NCAA'?13:17;if(a.sport==='Baseball')return s.lvl==='NCAA'?56:162;if(a.sport==='Soccer')return s.lvl==='NCAA'?22:26;if(s.lvl==='WNBA')return 36;if(s.lvl==='NBA')return 82;return 35}
+function totals(a){var gp=0,poss=0,peak=0;a.seasons.forEach(function(s){gp+=s.gp;poss+=possFor(a,s);if(s.s[0]>peak)peak=s.s[0]});var peakYrs=a.seasons.filter(function(s){return s.s[0]>=peak*0.9}).length;return{gp:gp,poss:poss,peak:peak,peakYrs:peakYrs,dur:Math.min(100,Math.round(gp/poss*100)),seasons:a.seasons.length}}
 function fmt(n){return n>=1000?Math.round(n).toLocaleString('en-US'):n}
 function renderList(){
  var el=document.getElementById('athleteList');el.innerHTML='';
@@ -241,17 +262,17 @@ function renderList(){
    if(state.q&&a.name.toLowerCase().indexOf(state.q)<0)return false;return true;
  }).forEach(function(a){
    var t=totals(a);var b=document.createElement('button');b.className='athlete';
-   b.innerHTML='<span class="avatar">'+a.name.split(' ').map(function(w){return w[0]}).join('')+'</span><span><strong>'+a.name+'</strong> <span class="tag sample">SAMPLE</span><br><span class="meta">'+a.meta+'<br>'+t.seasons+' seasons · '+fmt(t.gp)+' games · peak '+a.cols[0]+' '+fmt(t.peak)+'</span></span>';
+   b.innerHTML='<span class="avatar">'+a.name.split(' ').map(function(w){return w[0]}).join('')+'</span><span><strong>'+a.name+'</strong> '+(a.real?'<span class="tag real">REAL DATA</span>':'<span class="tag sample">SAMPLE</span>')+'<br><span class="meta">'+a.meta+'<br>'+t.seasons+' seasons · '+fmt(t.gp)+' games · peak '+a.cols[0]+' '+fmt(t.peak)+'</span></span>';
    b.onclick=function(){openCareer(a)};el.appendChild(b);
  });
- if(!el.children.length)el.innerHTML='<p class="sub" style="margin-top:12px">No sample athletes match. Try another filter.</p>';
+ if(!el.children.length)el.innerHTML='<p class="sub" style="margin-top:12px">No athletes match. Try another filter.</p>';
 }
 function openCareer(a){
  state.current=a;state.views++;
  var t=totals(a);
  document.getElementById('careerCard').classList.remove('hidden');
  document.getElementById('notesCard').classList.remove('hidden');
- document.getElementById('cName').innerHTML=a.name+' <span class="tag sample">SAMPLE</span>';
+ document.getElementById('cName').innerHTML=a.name+' '+(a.real?'<span class="tag real">REAL DATA</span>':'<span class="tag sample">SAMPLE</span>');
  document.getElementById('cMeta').textContent=a.meta;
  document.getElementById('cStats').innerHTML=
   '<div class="stat"><div class="num">'+t.seasons+'</div><div class="lbl">Career seasons</div></div>'+
@@ -259,7 +280,7 @@ function openCareer(a){
   '<div class="stat"><div class="num">'+t.dur+'%</div><div class="lbl">Durability — share of possible games played</div></div>'+
   '<div class="stat"><div class="num">'+t.peakYrs+'</div><div class="lbl">Seasons at peak production (within 10% of peak)</div></div>'+
   '<div class="stat"><div class="num">'+fmt(t.peak)+'</div><div class="lbl">Peak '+a.cols[0]+'</div></div>'+
-  '<div class="stat"><div class="num">'+(a.seasons.filter(function(s){return s.inj}).length?'1':'0')+'</div><div class="lbl">Injury-shortened seasons (sample)</div></div>';
+  '<div class="stat"><div class="num">'+(a.seasons.filter(function(s){return s.inj}).length)+'</div><div class="lbl">Injury-shortened seasons'+(a.real?'':' (sample)')+'</div></div>';
  document.getElementById('cChartTitle').textContent='Career arc — '+a.prod+' per season';
  var ch=document.getElementById('cChart');ch.innerHTML='';
  a.seasons.forEach(function(s){
@@ -270,10 +291,10 @@ function openCareer(a){
  var tb=document.getElementById('cTable');
  var html='<tr><th>Season</th><th>Level</th><th>Games</th><th>'+a.cols[0]+'</th><th>'+a.cols[1]+'</th><th>'+a.cols[2]+'</th></tr>';
  a.seasons.forEach(function(s,i){
-   html+='<tr class="'+(s.s[0]===t.peak?'peakrow':'')+(s.inj?' injrow':'')+'"><td>'+(i+1)+'</td><td>'+s.lvl+(s.inj?' <span class="tag inj">INJURY · SAMPLE</span>':'')+(s.s[0]===t.peak?' <span class="tag">PEAK</span>':'')+'</td><td>'+s.gp+'</td><td>'+fmt(s.s[0])+'</td><td>'+fmt(s.s[1])+'</td><td>'+fmt(s.s[2])+'</td></tr>';
+   html+='<tr class="'+(s.s[0]===t.peak?'peakrow':'')+(s.inj?' injrow':'')+'"><td>'+(s.yr||(i+1))+'</td><td>'+s.lvl+(s.inj?' <span class="tag inj">'+(a.real?'INJURY':'INJURY · SAMPLE')+'</span>':'')+(s.s[0]===t.peak?' <span class="tag">PEAK</span>':'')+'</td><td>'+s.gp+'</td><td>'+fmt(s.s[0])+'</td><td>'+fmt(s.s[1])+'</td><td>'+fmt(s.s[2])+'</td></tr>';
  });
  tb.innerHTML=html;
- document.getElementById('cNote').textContent=a.note||'';
+ document.getElementById('cNote').textContent=(a.note||'')+(a.real?' Source: '+a.source+' — data pulled December 9, 2026.':'');
  renderNotes();
  document.getElementById('careerCard').scrollIntoView({behavior:'smooth'});
 }
@@ -306,7 +327,7 @@ document.getElementById('runCompare').onclick=function(){
  function arc(a){var t=totals(a);var h='<div style="display:flex;align-items:flex-end;gap:2px;height:90px;border-bottom:2px solid var(--line);margin-top:8px">';
   a.seasons.forEach(function(s){h+='<div style="flex:1;min-width:10px;border-radius:4px 4px 0 0;background:'+(s.inj?'var(--red)':(s.s[0]===t.peak?'var(--gold)':'var(--navy)'))+';height:'+Math.max(5,Math.round(s.s[0]/t.peak*100))+'%"></div>'});
   return h+'</div>'}
- function col(a){var t=totals(a);return '<div style="flex:1;min-width:200px"><h3 style="margin-top:0">'+a.name+' <span class="tag sample">SAMPLE</span></h3><p class="sub" style="font-size:13px;margin:0">'+a.sport+' · '+a.prod+'</p>'+arc(a)+'<table><tr><td>Seasons</td><td><strong>'+t.seasons+'</strong></td></tr><tr><td>Games</td><td><strong>'+fmt(t.gp)+'</strong></td></tr><tr><td>Durability</td><td><strong>'+t.dur+'%</strong></td></tr><tr><td>Peak '+a.cols[0]+'</td><td><strong>'+fmt(t.peak)+'</strong></td></tr><tr><td>Seasons at peak</td><td><strong>'+t.peakYrs+'</strong></td></tr></table></div>'}
+ function col(a){var t=totals(a);return '<div style="flex:1;min-width:200px"><h3 style="margin-top:0">'+a.name+' '+(a.real?'<span class="tag real">REAL DATA</span>':'<span class="tag sample">SAMPLE</span>')+'</h3><p class="sub" style="font-size:13px;margin:0">'+a.sport+' · '+a.prod+'</p>'+arc(a)+'<table><tr><td>Seasons</td><td><strong>'+t.seasons+'</strong></td></tr><tr><td>Games</td><td><strong>'+fmt(t.gp)+'</strong></td></tr><tr><td>Durability</td><td><strong>'+t.dur+'%</strong></td></tr><tr><td>Peak '+a.cols[0]+'</td><td><strong>'+fmt(t.peak)+'</strong></td></tr><tr><td>Seasons at peak</td><td><strong>'+t.peakYrs+'</strong></td></tr></table></div>'}
  document.getElementById('compareOut').innerHTML='<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">'+col(A)+col(B)+'</div>';
 };
 document.getElementById('search').oninput=function(e){state.q=e.target.value.toLowerCase();renderList()};
@@ -331,9 +352,10 @@ document.getElementById('signOut').onclick=function(){
 };
 document.getElementById('runReport').onclick=function(){
  document.getElementById('pViews').textContent=state.views;
- document.getElementById('reportOut').innerHTML='<div class="noteitem"><strong>StatTraq session report (sample):</strong> '+state.views+' career views opened · '+state.compares+' comparisons run · '+state.notes.length+' case notes added · 8 sample athletes across 4 sports (basketball, football, baseball, soccer), pro and college. Longest sample career: Marcus Delaney, 18 seasons. Injury case on file: Jerome Calloway, season 6 (sample).</div>';
+ document.getElementById('reportOut').innerHTML='<div class="noteitem"><strong>StatTraq session report:</strong> '+state.views+' career views opened · '+state.compares+' comparisons run · '+state.notes.length+' case notes added · '+ATHLETES.filter(function(a){return a.real}).length+' real athletes with verified stats (pulled December 9, 2026) + '+ATHLETES.filter(function(a){return !a.real}).length+' sample athletes across 4 sports (basketball, football, baseball, soccer), pro and college. Longest real career on file: Tom Brady, 25 seasons (2 college + 23 NFL). Longest sample career: Marcus Delaney, 18 seasons.</div>';
 };
-renderList();fillCompare();openCareer(ATHLETES[1]);
+document.getElementById('pAthletes').textContent=ATHLETES.length;
+renderList();fillCompare();openCareer(ATHLETES[0]);
 </script>
 </body>
 </html>

@@ -31,7 +31,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-button,[role="button"],select,summary,input,textarea,a.btn{min-height:2.5rem}
+button,[role="button"],select,summary,input,textarea,a.btn{min-height:2.75rem}
 button{font:inherit;cursor:pointer}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
 a{color:var(--navy)}
@@ -40,7 +40,7 @@ svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-wid
 
 /* ---------- support strip ---------- */
 .strip{position:sticky;top:0;z-index:60;background:var(--rail);color:var(--rail-ink);border-bottom:1px solid rgba(60,48,28,.14)}
-.strip-bar{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:8px 16px;font-size:14px;font-weight:600;min-height:2.5rem}
+.strip-bar{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:8px 16px;font-size:14px;font-weight:600;min-height:2.75rem}
 .strip-bar .faces{display:flex}
 .face{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--rail);flex:none}
 .face.ray{background:#274a75;color:#fff}
@@ -138,7 +138,7 @@ table.tbl tr:last-child td{border-bottom:0}
 .bar-row .v{text-align:right;font-weight:600}
 
 .seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
-.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);min-height:2.25rem}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);min-height:2.75rem}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 
 .guide{background:var(--bronze-soft);border:1px dashed var(--bronze);border-radius:var(--r-md);padding:14px 18px;font-size:14px;margin-bottom:20px}
@@ -176,7 +176,7 @@ table.tbl tr:last-child td{border-bottom:0}
 .ask-form{display:flex;gap:10px}
 .ask-form input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font:inherit;font-size:15.5px;background:var(--surface);color:var(--ink);min-width:0}
 .ask-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
-.ask-chips button{flex:none;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink-2);min-height:2.3rem;box-shadow:0 3px 10px rgba(60,48,28,.06);transition:transform .12s ease, background .12s ease}
+.ask-chips button{flex:none;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;color:var(--ink-2);min-height:2.75rem;box-shadow:0 3px 10px rgba(60,48,28,.06);transition:transform .12s ease, background .12s ease}
 .ask-chips button:active{transform:scale(.96);background:var(--bronze-soft)}
 
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:110px;z-index:80;background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
@@ -717,14 +717,13 @@ body.entry .shell{grid-template-columns:1fr}
       <div class="form-msg" id="tSubmitMsg">Give the issue a short title first — the first box is empty.</div>
     </div>
 
-    <div class="section-head"><h2>Ask a question</h2><span class="hint">If I can't answer, I leave a message for Garrett</span></div>
-    <div class="card ask-card">
+    <div class="section-head"><h2>Ask a question</h2><span class="hint">About your rent, repairs and lease. If I can't answer, I leave a message for Garrett</span></div>
+    <div class="card ask-card" data-scope="tenant">
       <div class="ask-reply"></div>
       <div class="ask-chips">
-        <button data-chip="late">Who's late on rent?</button>
-        <button data-chip="tickets">Open tickets?</button>
-        <button data-chip="collected">Rent collected?</button>
-        <button data-chip="leases">Leases ending soon?</button>
+        <button data-chip="myrent">When is my rent due?</button>
+        <button data-chip="mytickets">My open tickets?</button>
+        <button data-chip="mylease">When does my lease end?</button>
       </div>
       <form class="ask-form">
         <input class="askInput" type="text" placeholder="Ask about your rent, repairs, or lease…" aria-label="Ask a question" />
@@ -1741,6 +1740,12 @@ function aiAnswer(q){
     if(who) return "<b>"+esc(who.name)+"'s record</b> — open their record from your book of business below (or the roster) and choose <b>Edit record</b>. The change shows across your portal right away, and your records save to your account when your portal is live.";
     return "<b>Changing a record</b> — open the tenant in your book of business below and choose <b>Edit record</b>. The change shows across your portal right away.";
   }
+  if(/vacan|occupan|empty|available|units? (are |is )?(open|rented|free)|how many units/.test(q)){
+    var tot=0, occ=0;
+    var per=properties.map(function(p){ var n=tenants.filter(function(x){ return x.property===p.name; }).length; tot+=p.units.length; occ+=Math.min(n,p.units.length); return esc(p.name)+" "+Math.min(n,p.units.length)+" of "+p.units.length; });
+    var vac=tot-occ;
+    return "<b>Occupancy: "+occ+" of "+tot+" units rented ("+Math.round(occ/tot*100)+"%).</b> "+(vac ? vac+" vacant." : "No vacant units.")+" "+per.join(" \u00b7 ")+".";
+  }
   if(q.indexOf("propert")>-1 || q.indexOf("site")>-1 || q.indexOf("building")>-1){
     return "<b>On your site:</b> "+properties.map(function(p){ var n=tenants.filter(function(x){ return x.property===p.name; }).length; return "<b>"+esc(p.name)+"</b> — "+esc(p.addr)+" · "+p.units.length+" units, "+n+" tenants"; }).join(" · ")
       +". Plus your rent roll, ticket queue, reports, book of business, and account connections — all in this portal.";
@@ -1763,6 +1768,25 @@ function aiAnswer(q){
   }
   return null;
 }
+/* Tenant Ask: answers only about the signed-in tenant. Never another tenant's rent, tickets or lease. */
+function tenantAnswer(q, me){
+  q=(q||"").toLowerCase();
+  var other=tenants.some(function(x){ return x.id!==me.id && q.indexOf(x.name.split(" ")[0].toLowerCase())>-1; });
+  if(other || /\bwho\b|everyone|other tenant|tenants|neighbo|all units|rent roll|collected|occupan|vacan/.test(q))
+    return "<b>I can only answer about your own home.</b> Your rent, your repair tickets and your lease. Other tenants' information stays private.";
+  if(/rent|due|pay|owe|late|balance/.test(q)){
+    if(me.status==="paid") return "<b>Your December rent is paid.</b> "+money(me.rent)+", thank you. January rent is due Jan 1, 2027.";
+    if(me.status==="late") return "<b>Your December rent of "+money(me.rent)+" is "+me.daysLate+" days past due.</b> It was due "+esc(me.due)+". You can pay it above, or message Garrett if you need to talk through timing.";
+    return "<b>Your December rent of "+money(me.rent)+" was due "+esc(me.due)+".</b> Your payment is pending. It shows as paid once it clears.";
+  }
+  if(/ticket|repair|fix|broken|maint/.test(q)){
+    var mine=tickets.filter(function(k){ return k.tenantId===me.id && k.status!=="Done"; });
+    if(!mine.length) return "<b>You have no open tickets.</b> Submit one above if something needs fixing.";
+    return "<b>Your open tickets:</b> "+mine.map(function(k){ return esc(k.issue)+" ("+esc(k.status)+")"; }).join(" \u00b7 ")+".";
+  }
+  if(/lease|renew|move out|end/.test(q)) return "<b>Your lease:</b> "+esc(me.lease)+". Garrett will reach out about renewal before it ends.";
+  return null;
+}
 function maintTopic(q){
   return /(maint|fix|broken|leak|heat|plumb|electric|appliance|hvac|sink|toilet|faucet|door|lock|window|stove|fridge|water heater|noisy|noise)/.test(q);
 }
@@ -1780,25 +1804,30 @@ function renderQuestions(){
 }
 function showAi(card, q){
   var box=card.querySelector(".ask-reply");
-  var ans=aiAnswer(q);
+  var isTenant=card.getAttribute("data-scope")==="tenant";
+  var ans=isTenant ? tenantAnswer(q, tenantById(currentTenantId)) : aiAnswer(q);
   if(ans){ box.innerHTML=ans; box.classList.add("show"); return; }
   var target=maintTopic(q.toLowerCase()) ? "maintenance" : "owner";
   askedQuestions.unshift({ text:q, target:target });
   if(card.closest && card.closest('#view-tenant')){ tenantById(currentTenantId).marks.unshift({d:"Dec 9, 2026", k:"question", t:"Asked a question — left for Garrett"}); renderTenantExtras(); }
   renderQuestions();
-  box.innerHTML = target==="maintenance"
+  box.innerHTML = !isTenant
+    ? "<b>I don't have that answer in your portal data yet.</b> I saved the question to your Inbox under Unanswered questions so it doesn't get lost."
+    : target==="maintenance"
     ? "<b>Sorry, I can't answer that</b> \u2014 I've left a message for <b>maintenance</b>, and Garrett can see it in his Inbox too."
     : "<b>Sorry, I can't answer that</b> \u2014 I've left a message for <b>Garrett</b>, and he'll see it in his Inbox.";
   box.classList.add("show");
-  toast(target==="maintenance" ? "Message left for maintenance" : "Message left for Garrett");
+  toast(!isTenant ? "Saved to your Inbox" : target==="maintenance" ? "Message left for maintenance" : "Message left for Garrett");
 }
 $$('.ask-card').forEach(function(card){
   card.querySelectorAll('.ask-chips [data-chip]').forEach(function(b){ b.addEventListener("click", function(){
-    showAi(card, {late:"who is late", tickets:"open tickets", collected:"rent collected", leases:"leases ending", properties:"what is on my site"}[b.getAttribute("data-chip")]);
+    showAi(card, {late:"who is late", tickets:"open tickets", collected:"rent collected", leases:"leases ending", properties:"what is on my site", myrent:"when is my rent due", mytickets:"my open tickets", mylease:"when does my lease end"}[b.getAttribute("data-chip")]);
   });});
   card.querySelector(".ask-form").addEventListener("submit", function(e){
     e.preventDefault();
-    var v=card.querySelector(".askInput").value.trim(); if(v) showAi(card, v);
+    var v=card.querySelector(".askInput").value.trim();
+    if(v){ showAi(card, v); return; }
+    var bx=card.querySelector(".ask-reply"); bx.innerHTML="<b>Type a question first</b>, or tap one of the suggestions above."; bx.classList.add("show"); card.querySelector(".askInput").focus();
   });
 });
 renderQuestions();
@@ -1968,7 +1997,9 @@ function portalSearch(q){
 }
 (function(){ var inp=$("#portalSearch"); if(!inp) return;
   inp.addEventListener("input", function(){ portalSearch(inp.value); });
-  $("#searchForm").addEventListener("submit", function(e){ e.preventDefault(); portalSearch(inp.value); });
+  $("#searchForm").addEventListener("submit", function(e){ e.preventDefault();
+    if(!inp.value.trim()){ $("#searchResults").innerHTML='<p style="color:var(--muted);margin:10px 0 0">Type a tenant name, a ticket or a report name to search.</p>'; inp.focus(); return; }
+    portalSearch(inp.value); });
 })();
 
 /* ---------- Add-on sign-ups (DeckTraq / RaCaL) — interest only, Mo Sales follows up ---------- */
@@ -2017,7 +2048,8 @@ $$('[data-try]').forEach(function(b){ b.addEventListener('click', function(){ ai
 renderTools(); applyFeatureLocks();
 $("#reportForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var v=$("#reportInput").value.trim().toLowerCase(); if(!v) return;
+  var v=$("#reportInput").value.trim().toLowerCase();
+  if(!v){ toast("Type the report you want first, like \u201ccompare my properties\u201d."); $("#reportInput").focus(); return; }
   var kind=null;
   if(v.indexOf("compar")>-1 || v.indexOf("side by side")>-1 || v.indexOf(" vs ")>-1) kind="compare";
   else if(v.indexOf("occup")>-1) kind="occupancy";

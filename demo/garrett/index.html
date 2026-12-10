@@ -199,6 +199,16 @@ table.tbl tr:last-child td{border-bottom:0}
 .bar-row .bf{height:100%;border-radius:999px}
 .bar-row .bv{flex:0 0 74px;text-align:right;font-weight:700}
 .crm-row{cursor:pointer}
+.layer{border-top:1px solid var(--line-soft)}
+.layer:first-of-type{border-top:0}
+.layer-head{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;padding:13px 2px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer;min-height:2.75rem}
+.layer-head .chev{color:var(--muted);transition:transform .15s ease}
+.layer.open .layer-head .chev{transform:rotate(180deg)}
+.layer-body{padding:2px 0 14px}
+.search-results{margin-top:10px}
+.search-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.search-row small{color:var(--muted);display:block;font-size:13px}
+.faq-body{padding:2px 0 12px;color:var(--muted);font-size:14.5px}
 @media print{ body>*{display:none!important} #printArea{display:block!important} }
 .report tr:last-child td{border-bottom:0}
 
@@ -723,6 +733,15 @@ body.entry .shell{grid-template-columns:1fr}
 
     <div id="backendBody">
 
+      <div class="card" style="margin-bottom:16px">
+        <div class="section-head" style="margin-top:0"><h2>Search your portal</h2><span class="hint">Tenants, tickets, reports, pages</span></div>
+        <form class="ask-form" id="searchForm">
+          <input id="portalSearch" type="text" placeholder="Search — try a name, a ticket, a report…" aria-label="Search your portal" autocomplete="off" />
+          <button class="btn navy" type="submit">Search</button>
+        </form>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
       <div class="grid-4">
         <div class="card stat"><div class="lbl">Expected · Dec</div><div class="big" id="beExpected">$9,100</div><div class="delta">6 tenants</div></div>
         <div class="card stat"><div class="lbl">Collected</div><div class="big" id="beCollected">$2,945</div><div class="delta up" id="beCollectedPct">32%</div></div>
@@ -763,14 +782,43 @@ body.entry .shell{grid-template-columns:1fr}
 
       <div class="section-head"><h2>Reports</h2><span class="hint">Built from your live numbers</span></div>
       <div class="card" id="reportsCard">
-        <div class="btn-row" style="margin-top:0">
-          <button class="btn soft" data-report="rent" type="button">Rent — collected vs outstanding</button>
-          <button class="btn soft" data-report="occupancy" type="button">Occupancy by property</button>
-          <button class="btn soft" data-report="tickets" type="button">Tickets by status</button>
-          <button class="btn soft" data-report="ontime" type="button">On-time vs late</button>
-          <button class="btn soft" data-report="compare" type="button">Compare my properties</button>
-          <button class="btn soft" data-report="maint" type="button">Maintenance by priority</button>
-          <button class="btn soft" data-report="activity" type="button">Activity — visits &amp; people</button>
+        <p style="margin:0 0 6px;color:var(--muted);font-size:14.5px">Tap a layer to open just that report.</p>
+        <div class="layer" data-layer="rentmoney">
+          <button class="layer-head" type="button">Rent &amp; money <span class="chev">▾</span></button>
+          <div class="layer-body" hidden>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn soft" data-report="rent" type="button">Rent — collected vs outstanding</button>
+              <button class="btn soft" data-report="ontime" type="button">On-time vs late</button>
+            </div>
+          </div>
+        </div>
+        <div class="layer" data-layer="occupancy">
+          <button class="layer-head" type="button">Occupancy &amp; properties <span class="chev">▾</span></button>
+          <div class="layer-body" hidden>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn soft" data-report="occupancy" type="button">Occupancy by property</button>
+              <button class="btn soft" data-report="compare" type="button">Compare my properties</button>
+            </div>
+          </div>
+        </div>
+        <div class="layer" data-layer="ticketsmaint">
+          <button class="layer-head" type="button">Tickets &amp; maintenance <span class="chev">▾</span></button>
+          <div class="layer-body" hidden>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn soft" data-report="tickets" type="button">Tickets by status</button>
+              <button class="btn soft" data-report="maint" type="button">Maintenance by priority</button>
+            </div>
+          </div>
+        </div>
+        <div class="layer" data-layer="activity">
+          <button class="layer-head" type="button">Activity — visits &amp; people <span class="chev">▾</span></button>
+          <div class="layer-body" hidden>
+            <div class="field" style="margin-bottom:10px"><label for="activityFilter">Show activity for</label>
+              <select id="activityFilter"><option value="">Everyone</option></select></div>
+            <div class="btn-row" style="margin-top:0">
+              <button class="btn soft" data-report="activity" type="button">Activity — visits &amp; people</button>
+            </div>
+          </div>
         </div>
         <form class="ask-form" id="reportForm" style="margin-top:14px">
           <input id="reportInput" type="text" placeholder="Or type the report you want — e.g. compare my properties" aria-label="Type the report you want" />
@@ -794,6 +842,15 @@ body.entry .shell{grid-template-columns:1fr}
 
       <div class="section-head"><h2>Your tools</h2><span class="hint">Your plan — tools switch on and off here</span></div>
       <div class="card"><div id="toolsList"></div></div>
+
+      <div class="section-head"><h2>Help &amp; FAQ</h2><span class="hint">The short answers</span></div>
+      <div class="card">
+        <div class="layer"><button class="layer-head" type="button">How do I run a report? <span class="chev">▾</span></button><div class="layer-body faq-body" hidden>Open <b>Reports</b> above, tap a layer — Rent &amp; money, Occupancy, Tickets, Activity — and tap the report you want. Or type what you want in the report box and it builds it. Every report has a Print button.</div></div>
+        <div class="layer"><button class="layer-head" type="button">How do I unlock a tool? <span class="chev">▾</span></button><div class="layer-body faq-body" hidden>Tools are switched on by plan — see <b>Your tools</b> above. A locked tool says so right on it. Ask <b>Mo Sales</b> (in the Support strip at the top) to unlock it, and it switches on here.</div></div>
+        <div class="layer"><button class="layer-head" type="button">How does Job Pass work? <span class="chev">▾</span></button><div class="layer-body faq-body" hidden>When you assign a repair job, your maintenance worker gets a one-time Job Pass for that job only. The entry code stays hidden until they tap <b>Activate Job Pass</b> on site; the pass runs 60 minutes and expires the moment the job is marked Done. No standing keys, no shared codes.</div></div>
+        <div class="layer"><button class="layer-head" type="button">How do I edit a tenant? <span class="chev">▾</span></button><div class="layer-body faq-body" hidden>Open the tenant from <b>Your book of business</b> (or the roster), choose <b>Edit record</b>, and change rent, status, lease, phone, or credit balance. The change shows everywhere in your portal right away.</div></div>
+        <div class="layer"><button class="layer-head" type="button">Who can see what? <span class="chev">▾</span></button><div class="layer-body faq-body" hidden>Each person sees only their part: tenants see their own rent, lease, and tickets; maintenance sees only the jobs assigned to them — never rent or lease details; you see everything.</div></div>
+      </div>
     </div>
     <p class="foot-note">UnitTraq · by Ramo Works · It really works. · No app. Just a link.</p>
   </section>
@@ -1750,10 +1807,12 @@ function buildReport(kind){
       why:"Why it matters: Short Hills Court carries most of the rent roll. Compare the collected bar to the expected bar at each property to see where December is lagging." };
   }
   if(kind==="activity"){
-    var byWho={}; activityLog.forEach(function(a){ byWho[a.who]=(byWho[a.who]||0)+1; });
+    var afEl=$("#activityFilter"), afVal=afEl? afEl.value : "";
+    var alog=afVal? activityLog.filter(function(a){ return a.who===afVal; }) : activityLog;
+    var byWho={}; alog.forEach(function(a){ byWho[a.who]=(byWho[a.who]||0)+1; });
     var arows=Object.keys(byWho).map(function(k){ return { label:k, v:byWho[k], display:byWho[k]+" actions", color:REP_COLORS.navy }; });
-    var recent=activityLog.slice(0,3).map(function(a){ return esc(a.who)+" — "+esc(a.what); }).join(" · ");
-    return { head:"Activity — "+activityLog.length+" actions across your portal", chart:barsHTML(arows),
+    var recent=alog.slice(0,3).map(function(a){ return esc(a.who)+" — "+esc(a.what); }).join(" · ");
+    return { head:"Activity — "+alog.length+" actions"+(afVal? " by "+afVal : " across your portal"), chart:barsHTML(arows),
       why:"Why it matters: you see who is actually using your portal and what they did — sign-ins, payments, tickets, Job Passes. Latest: "+recent+". Visits to your site itself are counted automatically by your site tracker, the same count your analytics runs on." };
   }
   var open=tickets.filter(function(k){ return k.status!=="Done"; });
@@ -1804,6 +1863,51 @@ function applyFeatureLocks(){
   var map={ askPortal:"#askPortalCard", reports:"#reportsCard", crm:"#crmCard", connectCards:"#connectCard" };
   Object.keys(map).forEach(function(k){ if(!FEATURES[k]){ var el=$(map[k]); if(el) el.innerHTML='<p style="margin:0;color:var(--muted)"><b style="color:var(--ink)">Locked.</b> Not in your plan — ask Mo Sales to unlock.</p>'; } });
 }
+/* ---------- Layered sections — tap a row, open just that layer ---------- */
+$$('.layer-head').forEach(function(h){ h.addEventListener('click', function(){
+  var L=h.parentElement, body=L.querySelector('.layer-body');
+  var open=L.classList.toggle('open'); if(body) body.hidden=!open;
+});});
+function openLayerFor(kind){
+  var map={ rent:"rentmoney", ontime:"rentmoney", occupancy:"occupancy", compare:"occupancy", tickets:"ticketsmaint", maint:"ticketsmaint", activity:"activity" };
+  var L=document.querySelector('.layer[data-layer="'+map[kind]+'"]');
+  if(L){ L.classList.add('open'); var b=L.querySelector('.layer-body'); if(b) b.hidden=false; }
+}
+
+/* ---------- Activity filter ---------- */
+(function(){ var af=$("#activityFilter"); if(!af) return;
+  ["Garrett","Maintenance","Tenant view"].concat(tenants.map(function(x){ return x.name; })).forEach(function(n){
+    var o=document.createElement("option"); o.value=n; o.textContent=n; af.appendChild(o); });
+})();
+
+/* ---------- Search your portal — guided suggestions from the real data ---------- */
+var REPORT_INDEX=[["Rent — collected vs outstanding","rent","Rent & money"],["On-time vs late","ontime","Rent & money"],["Occupancy by property","occupancy","Occupancy & properties"],["Compare my properties","compare","Occupancy & properties"],["Tickets by status","tickets","Tickets & maintenance"],["Maintenance by priority","maint","Tickets & maintenance"],["Activity — visits & people","activity","Activity"]];
+var PAGE_INDEX=[["Home","home"],["Buildings","properties"],["Rents & Payments","rent"],["Repairs","tickets"],["Inbox","inbox"],["Notices","notices"],["Finances","backend"]];
+function portalSearch(q){
+  q=(q||"").trim().toLowerCase(); var box=$("#searchResults"); if(!box) return;
+  if(!q){ box.innerHTML=""; return; }
+  var out=[];
+  tenants.forEach(function(x){ if((x.name+" unit "+x.unit+" "+x.property).toLowerCase().indexOf(q)>-1) out.push({area:"Tenant", label:x.name, sub:x.property+" · Unit "+x.unit, act:"tenant", id:x.id}); });
+  tickets.forEach(function(k){ if(k.issue.toLowerCase().indexOf(q)>-1) out.push({area:"Ticket", label:k.issue, sub:k.unit+" · "+k.status, act:"view", id:"tickets"}); });
+  REPORT_INDEX.forEach(function(r){ if(r[0].toLowerCase().indexOf(q)>-1) out.push({area:"Report", label:r[0], sub:"Reports · "+r[2], act:"report", id:r[1]}); });
+  PAGE_INDEX.forEach(function(p){ if(p[0].toLowerCase().indexOf(q)>-1) out.push({area:"Page", label:p[0], sub:"Go to this page", act:"view", id:p[1]}); });
+  properties.forEach(function(p){ if(p.name.toLowerCase().indexOf(q)>-1) out.push({area:"Page", label:p.name, sub:p.addr, act:"view", id:"properties"}); });
+  if(!out.length){ box.innerHTML='<p style="color:var(--muted);margin:10px 0 0">Nothing matches &ldquo;'+esc(q)+'&rdquo; — try a tenant name, a ticket, or a report name.</p>'; return; }
+  out=out.slice(0,8);
+  box.innerHTML='<p style="color:var(--muted);margin:10px 0 0;font-size:14px">Are you looking for…?</p>'+out.map(function(r,i){
+    return '<button class="search-row" type="button" data-sr="'+i+'"><span class="tag navy">'+r.area+'</span><span><b>'+esc(r.label)+'</b><small>'+esc(r.sub)+'</small></span></button>'; }).join("");
+  $$('#searchResults [data-sr]').forEach(function(b){ b.addEventListener('click', function(){
+    var r=out[+b.getAttribute('data-sr')];
+    if(r.act==="tenant") openRecord(r.id);
+    else if(r.act==="report"){ openLayerFor(r.id); showReport(r.id); var vr=$("#visualReport"); if(vr) vr.scrollIntoView({ block:"center" }); }
+    else showView(r.id);
+  });});
+}
+(function(){ var inp=$("#portalSearch"); if(!inp) return;
+  inp.addEventListener("input", function(){ portalSearch(inp.value); });
+  $("#searchForm").addEventListener("submit", function(e){ e.preventDefault(); portalSearch(inp.value); });
+})();
+
 renderTools(); applyFeatureLocks();
 $("#reportForm").addEventListener("submit", function(e){
   e.preventDefault();

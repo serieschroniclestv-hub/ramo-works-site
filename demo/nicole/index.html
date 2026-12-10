@@ -129,6 +129,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 .ivbar.inj{background:var(--red)}.ivbar.low{background:var(--gold)}.ivbar.college{background:#a8b6d8}
 .ivends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
 .ivtable td:nth-child(-n+2){white-space:nowrap}
+.tag.proj{background:#efe7fb;color:#5b3a8c}
+.prbar{flex:1 1 0;min-width:0;border-radius:4px 4px 0 0;background:var(--navy);position:relative}
+.prbar.proj{background:repeating-linear-gradient(45deg,#b9a6d9,#b9a6d9 4px,#d9cdee 4px,#d9cdee 8px)}
+.prbar .rng{position:absolute;left:50%;width:2px;margin-left:-1px;background:#5b3a8c}
 .guard{background:#eef1f8;border:1px solid #cfd6ea;border-radius:14px;padding:10px 12px;font-size:14px;color:#33406a;margin-top:12px}
 select{min-height:44px}
 @media print{.labelbar,.topbar,.strip,header.hero,footer{display:none!important}section.card{display:none!important}#reportsCard{display:block!important;box-shadow:none;border:none}#reportsCard .repcontrols{display:none!important}}
@@ -221,6 +225,14 @@ select{min-height:44px}
   <div id="ivOut"></div>
 </section>
 
+<section class="card" id="projCard">
+  <div class="kicker">Career projections</div>
+  <h2>Where the career could go</h2>
+  <p class="sub" style="font-size:14px;margin-top:0">A scenario range built from the real careers in StatTraq that already passed this point. Labeled PROJECTION everywhere: it is a comparison, not a prediction.</p>
+  <select id="prPick" aria-label="Choose an athlete for career projections" style="margin-top:10px"></select>
+  <div id="prOut"></div>
+</section>
+
 <section class="card" id="reportsCard">
   <h2>Reports</h2>
   <p class="sub" style="font-size:14px;margin-top:0">Ten built reports, run live from the athlete data on this page. Or type the report you want.</p>
@@ -264,6 +276,7 @@ select{min-height:44px}
       <button class="askchip" type="button" data-q="Show me Curry's career arc">Curry's career arc</button>
       <button class="askchip" type="button" data-q="Compare Brady and Mahomes">Compare Brady &amp; Mahomes</button>
       <button class="askchip" type="button" data-q="Show Curry's injury history">Curry's injury history</button>
+      <button class="askchip" type="button" data-q="Project Caitlin Clark's next 3 seasons">Project Clark's next 3 seasons</button>
       <button class="askchip" type="button" data-q="How many real athletes are in here?">How many real athletes?</button>
       <button class="askchip" type="button" data-q="Add a case note on Taurasi: Review the seasons missed or shortened by injury.">Add a Taurasi case note</button>
     </div>
@@ -340,21 +353,21 @@ var ATHLETES=[
 {id:'clark',name:'Caitlin Clark',sport:'Basketball',level:'pro',real:true,source:'NCAA.com & Basketball-Reference (WNBA)',meta:'Guard · Indiana Fever · College: Iowa',cols:['PPG','RPG','APG'],prod:'Points per game',note:'The college-to-pro jump on one timeline: the NCAA scoring peak (31.6 per game as a senior), a strong rookie year — then a 13-game, injury-shortened second WNBA season.',seasons:[
  SR('NCAA','2020–21',30,30,26.6,5.9,7.1),SR('NCAA','2021–22',32,32,27.0,8.0,8.0),SR('NCAA','2022–23',38,38,27.8,7.1,8.6),SR('NCAA','2023–24',39,39,31.6,7.4,8.9),
  SR('WNBA','2024',40,40,19.2,5.7,8.4),SR('WNBA','2025',13,44,16.5,5.0,8.8,true),SR('WNBA','2026',40,44,22.3,4.0,8.3)]},
-{id:'taurasi',name:'Diana Taurasi',sport:'Basketball',level:'pro',real:true,source:'Basketball-Reference (WNBA) & Sports-Reference CBB',meta:'Guard · Phoenix Mercury · College: UConn',cols:['PPG','RPG','APG'],prod:'Points per game',note:'Twenty WNBA seasons — the league\u2019s all-time leading scorer. She sat out the 2015 season entirely (not shown); 2012 and 2019 were cut short by injury.',seasons:[
+{id:'taurasi',retired:true,name:'Diana Taurasi',sport:'Basketball',level:'pro',real:true,source:'Basketball-Reference (WNBA) & Sports-Reference CBB',meta:'Guard · Phoenix Mercury · College: UConn',cols:['PPG','RPG','APG'],prod:'Points per game',note:'Twenty WNBA seasons — the league\u2019s all-time leading scorer. She sat out the 2015 season entirely (not shown); 2012 and 2019 were cut short by injury.',seasons:[
  SR('NCAA','2000–01',33,35,10.9,3.2,3.3),SR('NCAA','2001–02',39,39,14.5,4.1,5.3),SR('NCAA','2002–03',37,37,17.9,6.1,4.4),SR('NCAA','2003–04',35,35,16.2,4.0,4.9),
  SR('WNBA','2004',34,34,17.0,4.4,3.9),SR('WNBA','2005',33,34,16.0,4.2,4.5),SR('WNBA','2006',34,34,25.3,3.6,4.1),SR('WNBA','2007',32,34,19.2,4.2,4.3),SR('WNBA','2008',34,34,24.1,5.1,3.6),SR('WNBA','2009',31,34,20.4,5.7,3.5),SR('WNBA','2010',31,34,22.6,4.3,4.7),SR('WNBA','2011',32,34,21.6,3.2,3.6),SR('WNBA','2012',8,34,14.0,1.6,2.3,true),SR('WNBA','2013',32,34,20.3,4.2,6.2),SR('WNBA','2014',33,34,16.2,3.8,5.6),SR('WNBA','2016',33,34,17.8,3.0,3.9),SR('WNBA','2017',31,34,17.9,3.0,2.7),SR('WNBA','2018',33,34,20.7,3.5,5.3),SR('WNBA','2019',6,34,4.3,3.2,5.3,true),SR('WNBA','2020',19,22,18.7,4.2,4.5),SR('WNBA','2021',16,32,15.2,4.4,4.9),SR('WNBA','2022',31,36,16.7,3.4,3.9),SR('WNBA','2023',26,40,16.0,3.6,4.6),SR('WNBA','2024',36,40,14.9,3.8,3.4)]},
 {id:'mahomes',name:'Patrick Mahomes',sport:'Football',level:'pro',real:true,source:'Pro-Football-Reference & Sports-Reference CFB',meta:'Quarterback · Kansas City Chiefs · College: Texas Tech',cols:['Pass Yds','TD','INT'],prod:'Passing yards',note:'Three college seasons — a partial first year behind an incumbent starter — then the 5,097-yard, 50-touchdown breakout in his second NFL season.',seasons:[
  SR('NCAA','2014',7,13,1547,16,4),SR('NCAA','2015',13,13,4653,36,15),SR('NCAA','2016',12,12,5052,41,10),
  SR('NFL','2017',1,16,284,0,1),SR('NFL','2018',16,16,5097,50,12),SR('NFL','2019',14,16,4031,26,5),SR('NFL','2020',15,16,4740,38,6),SR('NFL','2021',17,17,4839,37,13),SR('NFL','2022',17,17,5250,41,12),SR('NFL','2023',16,17,4183,27,14),SR('NFL','2024',16,17,3928,26,11),SR('NFL','2025',14,17,3587,22,11)]},
-{id:'brady',name:'Tom Brady',sport:'Football',level:'pro',real:true,source:'Pro-Football-Reference & Sports-Reference CFB',meta:'Quarterback · New England / Tampa Bay · College: Michigan',cols:['Pass Yds','TD','INT'],prod:'Passing yards',note:'The longest arc on this page: 23 NFL seasons — a 1-game rookie year, a 1-game knee-injury season in 2008, and a 5,316-yard season at age 44.',seasons:[
+{id:'brady',retired:true,name:'Tom Brady',sport:'Football',level:'pro',real:true,source:'Pro-Football-Reference & Sports-Reference CFB',meta:'Quarterback · New England / Tampa Bay · College: Michigan',cols:['Pass Yds','TD','INT'],prod:'Passing yards',note:'The longest arc on this page: 23 NFL seasons — a 1-game rookie year, a 1-game knee-injury season in 2008, and a 5,316-yard season at age 44.',seasons:[
  SR('NCAA','1998',13,13,2427,14,10),SR('NCAA','1999',12,12,2217,16,6),
  SR('NFL','2000',1,16,6,0,0),SR('NFL','2001',15,16,2843,18,12),SR('NFL','2002',16,16,3764,28,14),SR('NFL','2003',16,16,3620,23,12),SR('NFL','2004',16,16,3692,28,14),SR('NFL','2005',16,16,4110,26,14),SR('NFL','2006',16,16,3529,24,12),SR('NFL','2007',16,16,4806,50,8),SR('NFL','2008',1,16,76,0,0,true),SR('NFL','2009',16,16,4398,28,13),SR('NFL','2010',16,16,3900,36,4),SR('NFL','2011',16,16,5235,39,12),SR('NFL','2012',16,16,4827,34,8),SR('NFL','2013',16,16,4343,25,11),SR('NFL','2014',16,16,4109,33,9),SR('NFL','2015',16,16,4770,36,7),SR('NFL','2016',12,16,3554,28,2),SR('NFL','2017',16,16,4577,32,8),SR('NFL','2018',16,16,4355,29,11),SR('NFL','2019',16,16,4057,24,8),SR('NFL','2020',16,16,4633,40,12),SR('NFL','2021',17,17,5316,43,12),SR('NFL','2022',17,17,4694,25,9)]},
-{id:'kareem',name:'Kareem Abdul-Jabbar',sport:'Basketball',level:'pro',real:true,source:'Basketball-Reference & Sports-Reference CBB',meta:'Center \u00b7 Milwaukee / Los Angeles Lakers \u00b7 College: UCLA',cols:['PPG','RPG','FG%'],prod:'Points per game',note:'The longevity standard: three UCLA titles, then 20 NBA seasons \u2014 an NBA-record 1,560 games, and still 23.4 points a game in his 17th season.',seasons:[
+{id:'kareem',retired:true,name:'Kareem Abdul-Jabbar',sport:'Basketball',level:'pro',real:true,source:'Basketball-Reference & Sports-Reference CBB',meta:'Center \u00b7 Milwaukee / Los Angeles Lakers \u00b7 College: UCLA',cols:['PPG','RPG','FG%'],prod:'Points per game',note:'The longevity standard: three UCLA titles, then 20 NBA seasons \u2014 an NBA-record 1,560 games, and still 23.4 points a game in his 17th season.',seasons:[
  SR('NCAA','1966\u201367',30,30,29.0,15.5,.667),SR('NCAA','1967\u201368',28,30,26.2,16.5,.613,true),SR('NCAA','1968\u201369',30,30,24.0,14.7,.635),
  SR('NBA','1969\u201370',82,82,28.8,14.5,.518),SR('NBA','1970\u201371',82,82,31.7,16.0,.577),SR('NBA','1971\u201372',81,82,34.8,16.6,.574),SR('NBA','1972\u201373',76,82,30.2,16.1,.554),SR('NBA','1973\u201374',81,82,27.0,14.5,.539),SR('NBA','1974\u201375',65,82,30.0,14.0,.513,true),SR('NBA','1975\u201376',82,82,27.7,16.9,.529),SR('NBA','1976\u201377',82,82,26.2,13.3,.579),SR('NBA','1977\u201378',62,82,25.8,12.9,.550,true),SR('NBA','1978\u201379',80,82,23.8,12.8,.577),SR('NBA','1979\u201380',82,82,24.8,10.8,.604),SR('NBA','1980\u201381',80,82,26.2,10.3,.574),SR('NBA','1981\u201382',76,82,23.9,8.7,.579),SR('NBA','1982\u201383',79,82,21.8,7.5,.588),SR('NBA','1983\u201384',80,82,21.5,7.3,.578),SR('NBA','1984\u201385',79,82,22.0,7.9,.599),SR('NBA','1985\u201386',79,82,23.4,6.1,.564),SR('NBA','1986\u201387',78,82,17.5,6.7,.564),SR('NBA','1987\u201388',80,82,14.6,6.0,.532),SR('NBA','1988\u201389',74,82,10.1,4.5,.475)]},
-{id:'ichiro',name:'Ichiro Suzuki',sport:'Baseball',level:'pro',real:true,source:'Baseball-Reference',meta:'Right fielder \u00b7 Seattle / New York Yankees / Miami \u00b7 Came to MLB from Japan\u2019s Orix BlueWave \u2014 no U.S. college stop',cols:['AVG','HR','RBI'],prod:'Batting average',note:'3,089 MLB hits after nine seasons in Japan: ten straight 200-hit seasons to open his MLB career and the single-season record 262 hits in 2004.',seasons:[
+{id:'ichiro',retired:true,name:'Ichiro Suzuki',sport:'Baseball',level:'pro',real:true,source:'Baseball-Reference',meta:'Right fielder \u00b7 Seattle / New York Yankees / Miami \u00b7 Came to MLB from Japan\u2019s Orix BlueWave \u2014 no U.S. college stop',cols:['AVG','HR','RBI'],prod:'Batting average',note:'3,089 MLB hits after nine seasons in Japan: ten straight 200-hit seasons to open his MLB career and the single-season record 262 hits in 2004.',seasons:[
  SR('MLB','2001',157,162,.350,8,69),SR('MLB','2002',157,162,.321,8,51),SR('MLB','2003',159,162,.312,13,62),SR('MLB','2004',161,162,.372,8,60),SR('MLB','2005',162,162,.303,15,68),SR('MLB','2006',161,162,.322,9,49),SR('MLB','2007',161,162,.351,6,68),SR('MLB','2008',162,162,.310,6,42),SR('MLB','2009',146,162,.352,11,46),SR('MLB','2010',162,162,.315,6,43),SR('MLB','2011',161,162,.272,5,47),SR('MLB','2012',162,162,.283,9,55),SR('MLB','2013',150,162,.262,7,35),SR('MLB','2014',143,162,.284,1,22),SR('MLB','2015',153,162,.229,1,21),SR('MLB','2016',143,162,.291,1,22),SR('MLB','2017',136,162,.255,3,20),SR('MLB','2018',15,162,.205,0,0),SR('MLB','2019',2,162,.000,0,0)]},
-{id:'ripken',name:'Cal Ripken Jr.',sport:'Baseball',level:'pro',real:true,source:'Baseball-Reference',meta:'Shortstop \u00b7 Baltimore Orioles \u00b7 Drafted straight out of high school \u2014 no college stop',cols:['AVG','HR','RBI'],prod:'Batting average',note:'The Iron Man: 2,632 consecutive games \u2014 he did not miss a game from 1982 to 1998. Back injuries finally cut his 1999 and 2000 seasons short.',seasons:[
+{id:'ripken',retired:true,name:'Cal Ripken Jr.',sport:'Baseball',level:'pro',real:true,source:'Baseball-Reference',meta:'Shortstop \u00b7 Baltimore Orioles \u00b7 Drafted straight out of high school \u2014 no college stop',cols:['AVG','HR','RBI'],prod:'Batting average',note:'The Iron Man: 2,632 consecutive games \u2014 he did not miss a game from 1982 to 1998. Back injuries finally cut his 1999 and 2000 seasons short.',seasons:[
  SR('MLB','1981',23,105,.128,0,0),SR('MLB','1982',160,162,.264,28,93),SR('MLB','1983',162,162,.318,27,102),SR('MLB','1984',162,162,.304,27,86),SR('MLB','1985',161,162,.282,26,110),SR('MLB','1986',162,162,.282,25,81),SR('MLB','1987',162,162,.252,27,98),SR('MLB','1988',161,162,.264,23,81),SR('MLB','1989',162,162,.257,21,93),SR('MLB','1990',161,162,.250,21,84),SR('MLB','1991',162,162,.323,34,114),SR('MLB','1992',162,162,.251,14,72),SR('MLB','1993',162,162,.257,24,90),SR('MLB','1994',112,112,.315,13,75),SR('MLB','1995',144,144,.262,17,88),SR('MLB','1996',163,163,.278,26,102),SR('MLB','1997',162,162,.270,17,84),SR('MLB','1998',161,162,.271,14,61),SR('MLB','1999',86,162,.340,18,57,true),SR('MLB','2000',83,162,.256,15,56,true),SR('MLB','2001',128,162,.239,14,68)]},
 {id:'messi',name:'Lionel Messi',sport:'Soccer',level:'pro',real:true,source:'FBref (Sports Reference)',meta:'Forward \u00b7 Barcelona / Paris Saint-Germain / Inter Miami \u00b7 No college stop \u2014 Barcelona academy',cols:['Goals','Assists','Shots on target'],prod:'Goals per season',note:'The soccer longevity case: 50 league goals in 2011\u201312 \u2014 and still 26 league goals in MLS at 38. League matches only; cups and internationals are not counted here.',seasons:[
  SR('La Liga','2004\u201305',7,38,1,0,4),SR('La Liga','2005\u201306',17,38,6,3,23),SR('La Liga','2006\u201307',26,38,14,3,32,true),SR('La Liga','2007\u201308',27,38,10,12,33),SR('La Liga','2008\u201309',31,38,23,11,55),SR('La Liga','2009\u201310',35,38,34,9,104),SR('La Liga','2010\u201311',33,38,31,19,76),SR('La Liga','2011\u201312',37,38,50,16,114),SR('La Liga','2012\u201313',32,38,46,11,90),SR('La Liga','2013\u201314',31,38,28,11,79,true),SR('La Liga','2014\u201315',38,38,43,18,104),SR('La Liga','2015\u201316',33,38,26,14,75),SR('La Liga','2016\u201317',34,38,37,9,77),SR('La Liga','2017\u201318',36,38,34,12,96),SR('La Liga','2018\u201319',34,38,36,13,87),SR('La Liga','2019\u201320',33,38,25,21,71),SR('La Liga','2020\u201321',35,38,30,9,91),SR('Ligue 1','2021\u201322',26,38,6,14,29),SR('Ligue 1','2022\u201323',32,38,16,16,57),SR('MLS','2023',6,34,1,2,7),SR('MLS','2024',19,34,20,11,41),SR('MLS','2025',28,34,29,16,71),SR('MLS','2026',31,34,26,13,74)]},
@@ -445,6 +458,7 @@ function openCareer(a){
  document.getElementById('cNote').textContent=(a.note||'')+(a.real?' Source: '+a.source+' — data pulled December 9, 2026.':'');
  renderNotes();
  if(typeof openInjury==='function')openInjury(a,false);
+ if(typeof openProjection==='function')openProjection(a,false);
  document.getElementById('careerCard').scrollIntoView({behavior:'smooth'});
 }
 function renderNotes(){
@@ -611,6 +625,15 @@ function askPortal(){
    showAsk('<strong>Case note saved on '+athlete.name+'.</strong> It is now in Saved research below. Notes stay in this demo session only.');
    return;
  }
+ if((low.indexOf('project')>=0||low.indexOf('forecast')>=0||low.indexOf('how long will')>=0||low.indexOf('next season')>=0)&&matches.length){
+   var pa=matches[0];openProjection(pa,true);var pj=projection(pa);
+   var ans='<strong>'+pa.name+' — career projection:</strong> ';
+   if(pj.done)ans+='career complete, so there is nothing to project; it serves as a comp for active athletes.';
+   else if(pj.none)ans+=pj.none;
+   else ans+='next season '+pa.cols[0]+' '+pf(pa,pj.base*pj.steps[0].q.mid)+' (range '+pf(pa,pj.base*pj.steps[0].q.lo)+'–'+pf(pa,pj.base*pj.steps[0].q.hi)+') from '+pj.steps[0].r.length+' real comp'+(pj.steps[0].r.length===1?'':'s')+(pj.cross?' across sports':'')+'; confidence '+confLabel(pj.steps[0].r.length).toLowerCase()+'.'+(pj.leftQ?' Finished comps played a median '+pj.leftQ.mid+' more pro seasons from here.':'');
+   showAsk(ans+' PROJECTION, not a prediction. The method and comps are in “Where the career could go”.');
+   return;
+ }
  if((low.indexOf('injur')>=0||low.indexOf('availab')>=0||low.indexOf('games missed')>=0)&&matches.length){
    openInjury(matches[0],true);
    var ip=injuryProfile(matches[0]);
@@ -773,6 +796,61 @@ function renderInjury(a){
 }
 function openInjury(a,scroll){var sel=document.getElementById('ivPick');sel.value=a.id;renderInjury(a);if(scroll)document.getElementById('injuryCard').scrollIntoView({behavior:'smooth'})}
 (function(){var sel=document.getElementById('ivPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+(a.real?' — REAL DATA':' — SAMPLE');sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderInjury(a)}})();
+// ===== Capability 4: career projections from historical comps =====
+// Method, shown on the page: take the athlete's recent level (average of the last 3 pro seasons with
+// half the games or more and no injury flag), find REAL careers in StatTraq that went past the same pro season count, and apply how
+// each comp's production moved in the 1-3 seasons after that point. Same sport when 3+ comps exist,
+// otherwise every real sport (labeled). Career length uses only finished (retired) careers.
+function proSeasons(a){return a.seasons.filter(function(s){return s.lvl.indexOf('NCAA')!==0})}
+function baseLevel(a,P,n){var v=[];for(var i=n-1;i>=0&&v.length<3;i--){if(!P[i].inj&&P[i].s[0]>0&&P[i].gp>=possFor(a,P[i])*0.5)v.push(P[i].s[0])}return v.length?v.reduce(function(m,x){return m+x},0)/v.length:null}
+function q3(arr){var s=arr.slice().sort(function(x,y){return x-y});var m=s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2;return{lo:s[0],mid:m,hi:s[s.length-1]}}
+function confLabel(n){return n>=6?'Moderate':(n>=3?'Limited':'Low')}
+function projection(a){
+ var P=proSeasons(a),n=P.length;
+ if(!n)return{none:'No pro seasons in the data, so there is no pro career to project from yet.'};
+ if(a.retired)return{done:true,n:n};
+ var base=baseLevel(a,P,n);if(!base)return{none:'No recent full season to project from.'};
+ function pool(filter){var real=ATHLETES.filter(function(c){return c.real&&c.id!==a.id&&filter(c)});var same=real.filter(function(c){return c.sport===a.sport});return same.length>=3?{list:same,cross:false}:{list:real,cross:true}}
+ var nextPool=pool(function(c){return proSeasons(c).length>n});
+ if(!nextPool.list.length)return{none:'No real athlete in StatTraq has played past '+n+' pro seasons, so there are no comps for this point in the career. As the roster grows, this fills in.'};
+ var steps=[1,2,3].map(function(k){var r=[];nextPool.list.forEach(function(c){var Q=proSeasons(c);var cb=baseLevel(c,Q,n);if(cb&&Q[n-1+k])r.push({c:c,ratio:Q[n-1+k].s[0]/cb})});return{k:k,r:r,q:r.length?q3(r.map(function(x){return x.ratio})):null}});
+ var lenPool=pool(function(c){return c.retired&&proSeasons(c).length>=n});
+ var left=lenPool.list.map(function(c){return{c:c,left:proSeasons(c).length-n}});
+ return{base:base,n:n,last:P[n-1],steps:steps,comps:nextPool.list,cross:nextPool.cross,left:left,leftQ:left.length?q3(left.map(function(x){return x.left})):null,leftCross:lenPool.cross};
+}
+function renderProjection(a){
+ var pr=projection(a);var P=proSeasons(a);
+ var html='<h3 style="margin-top:14px">'+a.name+' '+tagOf(a)+' <span class="tag proj">PROJECTION</span></h3>';
+ if(pr.done){
+   var t=totals(a);
+   html+='<div class="noteitem">Career complete: '+pr.n+' pro seasons, last in '+(P[P.length-1].yr||'the data')+'. There is nothing to project, so StatTraq uses this finished career as a comp for active athletes.</div>';
+   document.getElementById('prOut').innerHTML=html;return;
+ }
+ if(pr.none){html+='<div class="noteitem">'+pr.none+'</div>';document.getElementById('prOut').innerHTML=html;return}
+ var lastYr=pr.last.yr||('pro season '+pr.n);
+ html+='<p class="sub" style="font-size:14px">Starting point: '+a.cols[0]+' '+pf(a,pr.base)+' (average of the last 3 pro seasons with at least half the games played and no injury flag, through '+lastYr+'), after '+pr.n+' pro seasons.</p>';
+ html+='<div class="statgrid">';
+ pr.steps.forEach(function(st){
+   html+='<div class="stat"><div class="num">'+(st.q?pf(a,pr.base*st.q.mid):'—')+'</div><div class="lbl">'+a.cols[0]+', '+st.k+' season'+(st.k>1?'s':'')+' after '+lastYr+(st.q?' · range '+pf(a,pr.base*st.q.lo)+'–'+pf(a,pr.base*st.q.hi)+' · '+st.r.length+' comp'+(st.r.length===1?'':'s'):' · no comp went that far')+'</div></div>';
+ });
+ html+='<div class="stat"><div class="num">'+(pr.leftQ?(pr.leftQ.mid%1?pr.leftQ.mid.toFixed(1):pr.leftQ.mid):'—')+'</div><div class="lbl">'+(pr.leftQ?'More pro seasons, median of '+pr.left.length+' finished career'+(pr.left.length===1?'':'s')+' · range '+pr.leftQ.lo+'–'+pr.leftQ.hi+(pr.leftCross?' · cross-sport':''):'Seasons left: no finished career in StatTraq reached this point')+'</div></div>';
+ html+='</div>';
+ // chart: last 6 actual pro seasons + 3 projected with range lines
+ var act=P.slice(-6);var proj=pr.steps.filter(function(s){return s.q});
+ var max=Math.max.apply(null,act.map(function(s){return s.s[0]}).concat(proj.map(function(s){return pr.base*s.q.hi})))||1;
+ html+='<h3>'+a.prod.replace(/ per season$/,'')+': recent seasons, then the projection</h3><div class="ivchart" role="img" aria-label="Recent seasons and projected range">';
+ act.forEach(function(s){html+='<div class="prbar'+(s.inj?' inj':'')+'" style="height:'+Math.max(4,Math.round(s.s[0]/max*100))+'%;'+(s.inj?'background:var(--red)':'')+'" title="'+(s.yr||'')+': '+pf(a,s.s[0])+'"></div>'});
+ proj.forEach(function(s){var mid=pr.base*s.q.mid,lo=pr.base*s.q.lo,hi=pr.base*s.q.hi;var h=Math.max(4,Math.round(mid/max*100));html+='<div class="prbar proj" style="height:'+h+'%" title="+'+s.k+': '+pf(a,mid)+' (range '+pf(a,lo)+'–'+pf(a,hi)+')"><span class="rng" style="bottom:'+Math.round(lo/mid*100)+'%;height:'+Math.round((hi-lo)/mid*100)+'%"></span></div>'});
+ html+='</div><div class="ivends"><span>'+(act[0].yr||'')+'</span><span>+'+proj.length+' projected</span></div>';
+ html+='<div class="legend"><span><i style="background:#2b3a67"></i>Actual</span><span><i style="background:#b9a6d9"></i>Projected (median)</span><span><i style="background:#5b3a8c;width:3px"></i>Range across comps</span></div>';
+ var conf=confLabel(pr.steps[0].r.length);
+ html+='<h3>The comps behind it</h3><p class="sub" style="font-size:14px;margin-top:0">'+(pr.cross?'Fewer than 3 real '+a.sport.toLowerCase()+' careers went this far, so this uses every real sport, compared as a share of each athlete’s own level. ':'Same sport: '+a.sport+'. ')+'Confidence: <strong>'+conf+'</strong> ('+pr.steps[0].r.length+' comp'+(pr.steps[0].r.length===1?'':'s')+' for the next season).</p>';
+ pr.steps[0].r.forEach(function(x){html+='<div class="noteitem"><strong>'+x.c.name+'</strong> '+tagOf(x.c)+' — the season after their pro season '+pr.n+': '+Math.round(x.ratio*100)+'% of their level at that point.</div>'});
+ html+='<div class="guard"><strong>Read this as a scenario, not a forecast.</strong> Every real comp in StatTraq today is a long-career star, so these ranges lean long and high; an average player’s odds are shorter. The projection ignores age, position change, contracts and health records, and it moves as real athletes are added.'+(a.real?'':' This athlete is an invented SAMPLE career.')+'</div>';
+ document.getElementById('prOut').innerHTML=html;
+}
+function openProjection(a,scroll){document.getElementById('prPick').value=a.id;renderProjection(a);if(scroll)document.getElementById('projCard').scrollIntoView({behavior:'smooth'})}
+(function(){var sel=document.getElementById('prPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+(a.real?' — REAL DATA':' — SAMPLE')+(a.retired?' (retired)':'');sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderProjection(a)}})();
 document.getElementById('pAthletes').textContent=ATHLETES.length;
 renderList();fillCompare();openCareer(ATHLETES[0]);
 </script>

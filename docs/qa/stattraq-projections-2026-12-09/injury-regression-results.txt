@@ -1,0 +1,22 @@
+PASS  no script errors on load  
+PASS  no sideways scroll at 390px  scrollWidth=390
+PASS  Curry shows in injury view on load  
+PASS  Curry 2011–12 listed 26 of 66, 40 missed  
+PASS  Curry 2019–20 listed 5 of 65, 60 missed  
+PASS  Curry 2017–18 (51 of 82) shown as cause not recorded  
+PASS  Curry 2025–26 (43 of 82) shown as cause not recorded  
+PASS  Curry recovery line for 2019–20 -> 2020–21  
+PASS  guardrail text present  
+PASS  availability timeline fits phone width (all seasons visible)  
+PASS  Curry timeline has 20 season bars  bars=20
+PASS  Brady 25 seasons fit with no hidden seasons  
+PASS  Brady 2000 backup year is NOT called an injury  
+PASS  Brady 2008 flagged injury  
+PASS  Sample athlete labeled SAMPLE + INJURY · SAMPLE  
+PASS  Opening Taurasi career syncs injury view  
+PASS  athlete picker at least 44px tall  48px
+PASS  Portal chip 'Curry's injury history' answers  Stephen Curry — injury intelligence: 286 games missed of 1,459 possible · 2 seasons marked injury-shortened · 4 other seasons missing 20%+ (cause not recorded). REAL DATA — Basketball-Reference & Spor
+PASS  Portal opened injury view on Curry  
+PASS  no script errors after all taps  
+
+20 pass, 0 fail

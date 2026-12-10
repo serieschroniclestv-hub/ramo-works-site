@@ -1,0 +1,50 @@
+PASS  no script errors on load  
+PASS  no sideways scroll at 390px  
+PASS  Curry projection loads by default with PROJECTION label  
+PASS  Curry base 25.8 through 2025–26  
+PASS  Curry next season median 23.7, range 20.3–24.2, 3 comps  Stephen Curry REAL DATA PROJECTION
+
+Starting point: PPG 25.8 (average of the last 3 pro seasons with at least half the games played and no injury flag, through 2025–26), after 17 pro seasons.
+
+23.7
+PPG, 1 season after 2025–26 · range 20.3–24.2 · 3 comps
+22.7
+PPG, 2 seasons after 2025–26 · range 16.9–29.3 · 3 comps
+21.1
+PPG, 3 seasons after 2025–26 · range 11.7–27.9 · 3 comps
+3
+More pro seasons, me
+PASS  Curry comps are same-sport (LeBron, Taurasi, Kareem)  
+PASS  Curry seasons left: only 2 finished hoops careers reached 17, so 5 cross-sport finished careers, median 3, range 2–6, labeled  
+PASS  confidence shown as Limited (3 comps)  
+PASS  scenario guardrail present  
+PASS  projection chart fits the phone  
+PASS  chart shows 6 actual + 3 projected bars  
+PASS  Mahomes falls back to cross-sport comps and says so  
+PASS  Mahomes next season median 3,715 yards  Patrick Mahomes REAL DATA PROJECTION
+
+Starting point: Pass Yds 3,899 (average of the last 3 pro seasons with at least half the games played and no injury flag, through 2025), after 9 pro seasons.
+
+3,715
+Pass Yds, 1 season after 2025 · range 2,579–4,134 · 8 comps
+3,626
+Pass Yds, 2 seasons after 2025 
+PASS  Messi: no comps past 23 seasons, says so (no made-up number)  
+PASS  Retired Brady: career complete, used as a comp  
+PASS  College-only sample: no pro seasons message  
+PASS  Sample athlete projection labeled SAMPLE  
+PASS  Opening Clark's career syncs projections  
+PASS  Clark next season median 20.9 from 4 basketball comps  Caitlin Clark REAL DATA PROJECTION
+
+Starting point: PPG 20.8 (average of the last 3 pro seasons with at least half the games played and no injury flag, through 2026), after 3 pro seasons.
+
+20.9
+PPG, 1 season after 2026 · range 19.7–26.3 · 4 comps
+24.6
+PPG, 2 seasons after 2026 · range 17.6–27.6 · 4 
+PASS  picker at least 44px tall  48px
+PASS  Portal chip answers Clark projection  Caitlin Clark — career projection: next season PPG 20.9 (range 19.7–26.3) from 4 real comps; confidence limited. Finished comps played a median 17 more pro seasons from here. PROJECTION, not a prediction. The method and comps are in “Where the career
+PASS  Portal typed 'Forecast LeBron' answers with low confidence across sports  LeBron James — career projection: next season PPG 29 (range 26.5–31.6) from 2 real comps across sports; confidence low. Finished comps played a median 1 more pro seasons from here. PROJECTION, not a prediction. The method and comps are in “Where the 
+PASS  no script errors after all taps  
+
+23 pass, 0 fail

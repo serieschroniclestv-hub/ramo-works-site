@@ -93,6 +93,22 @@
   .status{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
   .status.off{color:#ff9db3}
   .status.on{color:var(--lime)}
+
+  .hero-flex{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  .hero-text{flex:1 1 330px;min-width:0}
+  .hero-photo{flex:0 1 290px;margin:6px 0 0}
+  .hero-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 0 0 1px rgba(34,230,255,.12),0 18px 44px rgba(255,61,240,.16),var(--shadow)}
+  .hero-photo figcaption{color:var(--muted);font-size:14px;margin-top:9px}
+  @media(max-width:700px){.hero-photo{flex:1 1 100%}}
+  .card img.cover{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:14px;border:1px solid var(--line);margin:0 0 14px}
+  .photo-tile.sq img{aspect-ratio:1/1}
+  .photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:820px){.photo-grid{grid-template-columns:repeat(3,1fr)}}
+  .photo-tile{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .photo-tile figure{margin:0}
+  .photo-tile img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#0a0e26}
+  .photo-tile figcaption{padding:11px 13px 13px;font-size:15px;color:var(--muted);line-height:1.35}
+  .photo-tile figcaption strong{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
   footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 18px;text-align:center;color:var(--muted);font-size:15px}
 </style>
 </head>
@@ -114,6 +130,8 @@
 
 <main id="top">
   <div class="hero">
+    <div class="hero-flex">
+    <div class="hero-text">
     <svg class="sigil" width="86" height="64" viewBox="0 0 34 26" aria-hidden="true"><defs><linearGradient id="lg-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22e6ff"/><stop offset="1" stop-color="#ff3df0"/></linearGradient></defs><path d="M5 1 L14 1 L8 25 L0 25 Z" fill="url(#lg-hero)"/><path d="M16.5 1 L24 1 L18.5 25 L11 25 Z" fill="url(#lg-hero)" opacity=".72"/><path d="M26.5 1 L32.5 1 L28 25 L22 25 Z" fill="url(#lg-hero)" opacity=".45"/></svg>
     <p class="kicker">Official site</p>
     <h1>BUGODY</h1>
@@ -123,6 +141,12 @@
       <a class="btn" href="https://music.apple.com/us/artist/bugody/1691171421" target="_blank" rel="noopener">Listen on Apple Music</a>
       <a class="btn pink" href="#videos">Watch the videos</a>
       <a class="btn" href="https://www.tiktok.com/@bugody" target="_blank" rel="noopener">Follow on TikTok</a>
+    </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="img/cover-hi-af.jpg" alt="Hi Af album cover art — an illustrated portrait of Bugody with long dreads, purple skulls and a cosmic night sky" />
+      <figcaption>His own album art — the <em>Hi Af</em> cover (2023), illustrated in the style he's known for. <a href="https://music.apple.com/us/album/hi-af/1677010144?uo=4" target="_blank" rel="noopener">Hear the album</a></figcaption>
+    </figure>
     </div>
   </div>
 
@@ -138,30 +162,35 @@
       </div>
       <div class="card">
         <span class="tag">Verified · YouTube</span>
+        <img class="cover" src="img/cover-hello-kitty.jpg" alt="Hello Kitty single cover art — colorful illustrated characters in a candy world" loading="lazy" decoding="async" />
         <h3>Hello Kitty</h3>
         <p>The single everybody's talking about — out now on YouTube &amp; streaming on all platforms.</p>
         <a class="btn primary" href="https://youtu.be/UP-vYE6sRKY" target="_blank" rel="noopener">Watch / Listen</a> <a class="btn" href="https://music.apple.com/us/album/hello-kitty/1895185132?i=6763149068" target="_blank" rel="noopener">Apple Music</a>
       </div>
       <div class="card">
         <span class="tag">Verified · Shazam</span>
+        <img class="cover" src="img/cover-real-spill.jpg" alt="Real Spill single cover art — a purple cartoon heart with bat wings over a splashing cup" loading="lazy" decoding="async" />
         <h3>Real Spill (feat. PACKSOSA)</h3>
         <p>Bugody · released Dec 4, 2023 · VI11AINS.</p>
         <a class="btn" href="https://www.shazam.com/song/1719349515/real-spill-feat-packsosa" target="_blank" rel="noopener">Stream on Shazam</a> <a class="btn" href="https://music.apple.com/us/album/real-spill-feat-packsosa/1719349514?i=1719349515" target="_blank" rel="noopener">Apple Music</a>
       </div>
       <div class="card">
         <span class="tag">Verified · Shazam</span>
+        <img class="cover" src="img/cover-hi-af.jpg" alt="Hi Af album cover art — illustrated portrait of Bugody under a cosmic night sky" loading="lazy" decoding="async" />
         <h3>Vegas</h3>
         <p>From the album <em>Hi Af</em> · released Mar 19, 2023.</p>
         <a class="btn" href="https://www.shazam.com/song/1677010546/vegas" target="_blank" rel="noopener">Stream on Shazam</a> <a class="btn" href="https://music.apple.com/us/album/vegas/1677010144?i=1677010546" target="_blank" rel="noopener">Apple Music</a>
       </div>
       <div class="card">
         <span class="tag">Verified · Shazam</span>
+        <img class="cover" src="img/cover-hi-af.jpg" alt="Hi Af album cover art — illustrated portrait of Bugody under a cosmic night sky" loading="lazy" decoding="async" />
         <h3>Za Morant</h3>
         <p>From the album <em>Hi Af</em> · released Mar 19, 2023.</p>
         <a class="btn" href="https://www.shazam.com/song/1677010153/za-morant" target="_blank" rel="noopener">Stream on Shazam</a> <a class="btn" href="https://music.apple.com/us/album/za-morant/1677010144?i=1677010153" target="_blank" rel="noopener">Apple Music</a>
       </div>
       <div class="card">
         <span class="tag">Verified · UnitedMasters</span>
+        <img class="cover" src="img/cover-chase.jpg" alt="Chase single cover art — illustrated Bugody driving a pink sports car through DC at dusk, winged figures overhead" loading="lazy" decoding="async" />
         <h3>Chase</h3>
         <p>Bugody on UnitedMasters — get the latest drops first. Also a single on Apple Music, released Jul 13, 2025.</p>
         <a class="btn" href="https://unitedmasters.com/m/chase-94" target="_blank" rel="noopener">Open UnitedMasters</a> <a class="btn" href="https://music.apple.com/us/album/chase/1826152091?i=1826152092" target="_blank" rel="noopener">Apple Music</a>
@@ -202,44 +231,104 @@
 
   <section id="photos">
     <h2>Photos <span class="accent">// The look</span></h2>
-    <p class="sub">Straight from <strong>@bugody</strong> on Instagram — his real posts. Tap any card to see the full post on Instagram.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">Instagram · Photo set</span>
-        <h3>Birthday fit check</h3>
-        <p>Three-photo set from @bugody · Nov 2026 · 49 likes, 24 comments.</p>
-        <a class="btn primary" href="https://www.instagram.com/p/Df8lqTaJVJT/" target="_blank" rel="noopener">See the photos</a>
-      </div>
-      <div class="card">
-        <span class="tag">Instagram · Photo set</span>
-        <h3>Photo set — Feb 2026</h3>
-        <p>From @bugody on Instagram · 30 likes.</p>
-        <a class="btn primary" href="https://www.instagram.com/p/DUllF1AkYZP/" target="_blank" rel="noopener">See the photos</a>
-      </div>
-      <div class="card">
-        <span class="tag">Instagram · Top reel</span>
-        <h3>Most-loved reel</h3>
-        <p>From @bugody on Instagram · 169 likes, 61 comments — his most-loved post.</p>
-        <a class="btn" href="https://www.instagram.com/reel/CwnJlrBrfmb/" target="_blank" rel="noopener">Watch on Instagram</a>
-      </div>
-      <div class="card">
-        <span class="tag">Instagram · Reel</span>
-        <h3>Reel — 149 likes</h3>
-        <p>From @bugody on Instagram · 149 likes, 49 comments.</p>
-        <a class="btn" href="https://www.instagram.com/reel/DZ5jFfWuDKt/" target="_blank" rel="noopener">Watch on Instagram</a>
-      </div>
-      <div class="card">
-        <span class="tag">Instagram · Reel</span>
-        <h3>Reel — 63 likes</h3>
-        <p>From @bugody on Instagram · 63 likes, 12 comments.</p>
-        <a class="btn" href="https://www.instagram.com/reel/DZBZ4VdtMhZ/" target="_blank" rel="noopener">Watch on Instagram</a>
-      </div>
-      <div class="card">
-        <span class="tag">Instagram · Reel</span>
-        <h3>Reel — 57 likes</h3>
-        <p>From @bugody on Instagram · 57 likes, 25 comments.</p>
-        <a class="btn" href="https://www.instagram.com/reel/DZ76_aXBWpF/" target="_blank" rel="noopener">Watch on Instagram</a>
-      </div>
+    <p class="sub">The art leads — his album &amp; single covers first, then his real pictures from <strong>@bugody</strong> on Instagram. Tap any tile to open it.</p>
+    <div class="photo-grid">
+      <a class="photo-tile sq" href="https://music.apple.com/us/album/hi-af/1677010144?uo=4" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/cover-hi-af.jpg" alt="Hi Af album cover art — illustrated portrait of Bugody with purple skulls and a cosmic night sky — Bugody on Apple Music" loading="lazy" decoding="async" />
+          <figcaption><strong>Hi Af — album art</strong>The 2023 album · tap to hear it on Apple Music</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile sq" href="https://music.apple.com/us/album/chase-single/1826152091?uo=4" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/cover-chase.jpg" alt="Chase single cover art — illustrated Bugody driving a pink sports car through DC — Bugody on Apple Music" loading="lazy" decoding="async" />
+          <figcaption><strong>Chase — single art</strong>2025 single · tap to hear it on Apple Music</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile sq" href="https://music.apple.com/us/album/hello-kitty-single/1895185132?uo=4" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/cover-hello-kitty.jpg" alt="Hello Kitty single cover art — colorful illustrated characters in a candy world — Bugody on Apple Music" loading="lazy" decoding="async" />
+          <figcaption><strong>Hello Kitty — single art</strong>The single · tap to hear it on Apple Music</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile sq" href="https://music.apple.com/us/album/hi-af-na-fr/1693751998?uo=4" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/cover-hi-af-na-fr.jpg" alt="Hi Af Na Fr album cover art — illustrated portrait of Bugody under a bright blue sky — Bugody on Apple Music" loading="lazy" decoding="async" />
+          <figcaption><strong>Hi Af Na Fr — album art</strong>The 2023 follow-up · tap to hear it on Apple Music</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile sq" href="https://music.apple.com/us/album/vi11ains-single/6805924060?uo=4" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/cover-vi11ains.jpg" alt="vi11ains single cover art — a masked face with glowing pink eyes over bold pink type — Bugody on Apple Music" loading="lazy" decoding="async" />
+          <figcaption><strong>vi11ains — single art</strong>Tap to hear it on Apple Music</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile sq" href="https://music.apple.com/us/album/pretty-ugly-single-feat-tay-majesty-single/1721938911?uo=4" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/cover-pretty-ugly.jpg" alt="Pretty Ugly single cover art — a line-drawn masked head with heart-shaped eyes — Bugody on Apple Music" loading="lazy" decoding="async" />
+          <figcaption><strong>Pretty Ugly — single art</strong>feat. Tay Majesty · tap to hear it on Apple Music</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile sq" href="https://music.apple.com/us/album/temz-single/6788517579?uo=4" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/cover-temz.jpg" alt="Temz single cover art — a woman in a patterned headscarf wearing sunglasses that read Crash and Bugody — Bugody on Apple Music" loading="lazy" decoding="async" />
+          <figcaption><strong>Temz — single art</strong>The single · tap to hear it on Apple Music</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile sq" href="https://music.apple.com/us/album/wizard-feat-bugody-single/6768035891?uo=4" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/cover-wizard.jpg" alt="Wizard single cover art — PACKSOSA and Bugody in a gold, flame-framed collage — Bugody on Apple Music" loading="lazy" decoding="async" />
+          <figcaption><strong>Wizard — single art</strong>PACKSOSA feat. Bugody · tap to hear it on Apple Music</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile" href="https://www.instagram.com/p/Df8lqTaJVJT/" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/gta-day.jpg" alt="Bugody at night in a skull-graphic tee and trucker hat, phone to his ear — @bugody on Instagram" loading="lazy" decoding="async" />
+          <figcaption><strong>Birthday fit check</strong>Nov 2026 · 49 likes, 24 comments · tap for the full post</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile" href="https://www.instagram.com/p/DUllF1AkYZP/" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/carousel2.jpg" alt="Bugody in a black hoodie and skeleton-print pants, standing outdoors — @bugody on Instagram" loading="lazy" decoding="async" />
+          <figcaption><strong>Photo set — Feb 2026</strong>From @bugody · 30 likes · tap for the full post</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile" href="https://www.instagram.com/reel/DZ_MpmDtKSs/" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/hello-kitty2.jpg" alt="Bugody performing in a field under a pink Hello Kitty out now banner — @bugody on Instagram" loading="lazy" decoding="async" />
+          <figcaption><strong>Hello Kitty — out now</strong>The video drop, from his reel · tap for the full post</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile" href="https://www.instagram.com/reel/DeuxG6ZB9mB/" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/change-of-heart.jpg" alt="Change of Heart card artwork with angel and demon wings — @bugody on Instagram" loading="lazy" decoding="async" />
+          <figcaption><strong>Change of Heart</strong>Preview cover art, from his reel · tap for the full post</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile" href="https://www.instagram.com/reel/DgVq3wlSXWC/" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/gta-vi.jpg" alt="Cover frame from Bugody's GTA VI freestyle reel — @bugody on Instagram" loading="lazy" decoding="async" />
+          <figcaption><strong>GTA VI freestyle</strong>Reel cover, from @bugody · tap for the full post</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile" href="https://www.instagram.com/reel/DeuxrwjhTUd/" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/sept-oct.jpg" alt="Cover frame from Bugody's Sept to Oct reel — @bugody on Instagram" loading="lazy" decoding="async" />
+          <figcaption><strong>Sept–Oct run</strong>Reel cover, from @bugody · tap for the full post</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile" href="https://www.instagram.com/reel/DaHzKFQhy6O/" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/hello-kitty.jpg" alt="Cover frame from Bugody's Hello Kitty video reel — @bugody on Instagram" loading="lazy" decoding="async" />
+          <figcaption><strong>Hello Kitty video</strong>Reel cover, from @bugody · tap for the full post</figcaption>
+        </figure>
+      </a>
+      <a class="photo-tile" href="https://www.instagram.com/reel/CwnJlrBrfmb/" target="_blank" rel="noopener">
+        <figure>
+          <img src="img/futurama.jpg" alt="Cover frame from Bugody's Futurama music video reel — @bugody on Instagram" loading="lazy" decoding="async" />
+          <figcaption><strong>Futurama video</strong>His most-loved post · 169 likes, 61 comments · tap for the full post</figcaption>
+        </figure>
+      </a>
     </div>
   </section>
 

@@ -258,9 +258,31 @@ button:active{transform:scale(.97)}
 .tabbar button:active{transform:scale(.94)}
 .pick:active{transform:scale(.98)}
 input,select,textarea{border-radius:16px}
+
+/* ---------- entry screen (the portal's front door) ---------- */
+.entry-head{display:flex;gap:14px;align-items:center;margin:12px 0 4px}
+.entry-head .brand-mark{width:58px;height:58px;border-radius:18px;font-size:25px}
+.entry-head h1{font-size:30px;margin:0;line-height:1.15}
+.entry-head p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.entry-line{color:var(--ink-2);font-size:16.5px;margin:16px 0 2px}
+.entry-picks{grid-template-columns:1fr;max-width:580px;margin-top:14px}
+.entry-picks .pick{padding:18px 20px}
+.entry-picks .pick b{font-size:18px}
+body.entry .rail{display:none}
+body.entry .shell{grid-template-columns:1fr}
+@media (max-width:860px){
+  body.entry .tabbar{display:none}
+  body.entry main{padding-bottom:36px}
+}
+/* ---------- switch view ---------- */
+.switch-btn{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--bronze-soft);border:1.5px solid var(--bronze);color:var(--ink);padding:10px 12px;border-radius:12px;font-size:14.5px;font-weight:700;margin-bottom:12px;cursor:pointer}
+.switch-btn .ic{color:var(--bronze)}
+@media (max-width:860px){
+  .switch-btn{width:auto;margin:0 0 0 auto;padding:8px 13px;white-space:nowrap;flex:none}
+}
 </style>
 </head>
-<body>
+<body class="entry">
 
 <div class="labelbar">Ramo Works Customer Demo — Garrett · No app. Just a link.</div>
 
@@ -294,6 +316,7 @@ input,select,textarea{border-radius:16px}
       <div class="brand-mark">G</div>
       <div><b>Garrett's Portal</b><span>TenantTraq — Landlord &amp; Tenant</span></div>
     </div>
+    <button class="switch-btn" id="switchViewBtn" type="button"><svg class="ic" viewBox="0 0 24 24"><path d="M7 8h11l-3-3m2 11H6l3 3"/></svg>Switch view</button>
     <button class="nav-item on" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
     <button class="nav-item" data-view="properties"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h.01M14 11h.01M14 15h.01"/></svg>Buildings</button>
     <button class="nav-item" data-view="rent"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m3-9.5c-.6-1-1.7-1.5-3-1.5-1.9 0-3.2 1-3.2 2.4 0 3.4 6.4 1.9 6.4 5 0 1.4-1.4 2.4-3.2 2.4-1.4 0-2.6-.6-3.2-1.6"/></svg>Rents &amp; Payments<span class="cnt" id="railLateCount">2</span></button>
@@ -307,21 +330,28 @@ input,select,textarea{border-radius:16px}
   </nav>
 
   <main>
-  <!-- ===== HOME / DAILY ACTION CENTER ===== -->
-  <section class="view on" id="view-home">
-    <h1 class="greet">Good afternoon, Garrett.</h1>
-    <p class="sub">Wednesday, December 9 · Here's what needs you today, across your properties.</p>
-
-    <div class="card" style="border:1.5px solid var(--bronze);background:linear-gradient(160deg,#fff,var(--bronze-soft))">
-      <h2 style="font-size:21px">Sign in — pick your view</h2>
-      <p style="color:var(--muted);margin:4px 0 0;font-size:14.5px">One link, three views. Tap a view and you're in — no hunting, no tabs to find.</p>
-      <div class="pick-grid" style="margin-bottom:0">
-        <button class="pick" data-pick="owner"><span class="who">Owner</span><b>Garrett — Owner view</b><span>Buildings, rents, repairs, finances — the whole portal</span></button>
-        <button class="pick" data-pick="tenant"><span class="who">Tenant</span><b>Tenant view</b><span>See exactly what a tenant sees in their link</span></button>
-        <button class="pick" data-pick="maintenance"><span class="who">Services</span><b>Maintenance view</b><span>The worker's view — assigned jobs and the Job Pass only</span></button>
+  <!-- ===== ENTRY — PICK YOUR VIEW (the front door) ===== -->
+  <section class="view on" id="view-entry">
+    <div class="entry-head">
+      <div class="brand-mark">G</div>
+      <div>
+        <h1>Garrett's Portal</h1>
+        <p>TenantTraq — Landlord &amp; Tenant</p>
       </div>
     </div>
+    <p class="entry-line">One link, three views. Tap a view and you're in — no hunting, no tabs to find.</p>
+    <div class="pick-grid entry-picks">
+      <button class="pick" data-pick="owner"><span class="who">Owner</span><b>Garrett — Owner view</b><span>Buildings, rents, repairs, finances — the whole portal</span></button>
+      <button class="pick" data-pick="tenant"><span class="who">Tenant</span><b>Tenant view</b><span>See exactly what a tenant sees in their link</span></button>
+      <button class="pick" data-pick="maintenance"><span class="who">Services</span><b>Maintenance view</b><span>The worker's view — assigned jobs and the Job Pass only</span></button>
+    </div>
+    <p class="foot-note">Ramo Works customer demo — sample data only. Nothing here is a real person or a real property.</p>
+  </section>
 
+  <!-- ===== HOME / DAILY ACTION CENTER ===== -->
+  <section class="view" id="view-home">
+    <h1 class="greet">Good afternoon, Garrett.</h1>
+    <p class="sub">Wednesday, December 9 · Here's what needs you today, across your properties.</p>
 
     <div class="card ask-card">
       <div class="section-head" style="margin-top:0"><h2>Ask about your properties</h2><span class="hint">Answers from the demo data</span></div>
@@ -339,7 +369,7 @@ input,select,textarea{border-radius:16px}
       </form>
     </div>
 
-    <div class="guide"><b>Demo guide —</b> This is a Ramo Works customer demo with <b>sample data only</b>. Working in this demo: switching sections with the bottom tabs, the three sign-in views above, asking a question in the Ask box (one it can't answer lands in the Inbox), sending a late-rent notice from Notices (it lands in the tenant's view), replying to repair tickets and moving their status, posting announcements, paying rent from the Tenant View, and the Run report in Finances — every number updates live. Placeholder: real text and email delivery — that is the backend step that connects when TenantTraq goes live for your properties.</div>
+    <div class="guide"><b>Demo guide —</b> This is a Ramo Works customer demo with <b>sample data only</b>. Working in this demo: switching sections with the bottom tabs, the three views on the entry screen (tap <b>Switch view</b> at the top of the portal any time to go back and pick another), asking a question in the Ask box (one it can't answer lands in the Inbox), sending a late-rent notice from Notices (it lands in the tenant's view), replying to repair tickets and moving their status, posting announcements, paying rent from the Tenant View, and the Run report in Finances — every number updates live. Placeholder: real text and email delivery — that is the backend step that connects when TenantTraq goes live for your properties.</div>
 
     <div class="card briefing">
       <h3>Your daily briefing <span class="sample">Sample</span></h3>
@@ -834,6 +864,7 @@ function toast(msg){
 
 /* ---------- navigation (Julie shell pattern) ---------- */
 function showView(name){
+  document.body.classList.toggle('entry', name === 'entry');
   $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'view-' + name); });
   var hl = name === 'property' ? 'properties' : name;
   $$('.nav-item').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-view') === hl); });
@@ -850,6 +881,7 @@ $$('[data-pick]').forEach(function(b){ b.addEventListener('click', function(){
   else { showView('backend'); toast('Owner view — sign in as Garrett below'); }
 });});
 $$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
+$("#switchViewBtn").addEventListener("click", function(){ showView('entry'); });
 
 /* ---------- support strip ---------- */
 $("#stripToggle").addEventListener("click", function(){

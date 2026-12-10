@@ -65,13 +65,19 @@
   .social-row{display:flex;gap:12px;flex-wrap:wrap}
   .social-chip{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 20px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:18px}
   .social-chip.dim{color:var(--muted);font-weight:600}
-  .support{max-width:1060px;margin:26px auto 0;padding:0 18px}
-  .support details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
-  .support summary{cursor:pointer;font-weight:700;padding:10px 0;list-style:none}
-  .support .faces{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:8px 0 14px}
-  .support .face{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
-  .support .face h3{margin:0 0 6px;font-size:19px}
-  .support .face p{margin:0;color:var(--muted);font-size:15px}
+  .strip{max-width:1060px;margin:26px auto 0;padding:0 18px}
+  .strip-box{background:var(--card);border:1px solid var(--line);border-radius:16px}
+  .strip-head{width:100%;background:none;border:none;display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;font-size:15px;font-weight:700;color:var(--ink);font:inherit;text-align:left}
+  .strip .faces{display:flex}
+  .strip .face{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;border:2px solid #0a0d24}
+  .strip .face.r{background:var(--neon);color:#031018}
+  .strip .face.m{background:var(--pink);margin-left:-7px}
+  .strip-body{display:none;padding:2px 12px 12px;gap:10px;flex-wrap:wrap}
+  .strip.open .strip-body{display:flex}
+  .strip-body a{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:700;padding:11px;border-radius:999px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .btn-wa{background:rgba(61,220,120,.12);color:#5eeaa0;border:1px solid #1f5c38}
+  .btn-book{background:linear-gradient(90deg,var(--neon),#4d7cff);color:#031018}
+  .btn-home{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
   .portal-wrap{max-width:1060px;margin:0 auto;padding:0 18px}
   .field{margin-bottom:14px}
   .field label{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
@@ -359,20 +365,18 @@
   </section>
 </main>
 
-<div class="support">
-  <details>
-    <summary>Support — Ray Support &amp; Mo Sales</summary>
-    <div class="faces">
-      <div class="face">
-        <h3>Ray Support</h3>
-        <p>Ray Support: in the live version, this opens a chat with Ray right inside your link. In this demo, everything runs on sample portal data so you can see every screen first.</p>
-      </div>
-      <div class="face">
-        <h3>Mo Sales</h3>
-        <p>Mo Sales: want a page like this for your own music? This is a Ramo Works customer demo — one link, your music, your videos, your portal behind it.</p>
-      </div>
+<div class="strip" id="strip">
+  <div class="strip-box">
+    <button class="strip-head" id="stripHead" aria-expanded="false">
+      <span class="faces"><span class="face r">R</span><span class="face m">M</span></span>
+      <span>Ray Support · Mo Sales</span><span style="margin-left:auto">▾</span>
+    </button>
+    <div class="strip-body">
+      <a class="btn-wa" href="https://wa.me/19133431249?text=Hi%20Ray%20Support%2C%20I%20need%20help%20with%20Bugody%27s%20page" target="_blank" rel="noopener">Ray Support — text Omar</a>
+      <a class="btn-book" href="https://ramoworks.com/demo/racal-ramoworks/" target="_blank" rel="noopener">Mo Sales — book a call</a>
+      <a class="btn-home" href="https://ramoworks.com/" target="_blank" rel="noopener">Ramo Works — home</a>
     </div>
-  </details>
+  </div>
 </div>
 
 <section id="portal" class="portal-wrap" style="padding-top:34px">
@@ -539,6 +543,8 @@
   if(sl){ sl.addEventListener('click', function(){ document.getElementById('links-msg').classList.add('show'); }); }
   var sd = document.getElementById('save-drop');
   if(sd){ sd.addEventListener('click', function(){ var n=document.getElementById('drop-name').value; var pr=document.getElementById('drop-price').value.trim(); document.getElementById('drop-status').textContent = n + (pr ? ' — $'+pr : ' — price to be set') + '. Ready to flip live — the list hears it first.'; document.getElementById('drop-msg').classList.add('show'); }); }
+  var sh = document.getElementById('stripHead');
+  if(sh){ sh.onclick=function(){var s=document.getElementById('strip');s.classList.toggle('open');this.setAttribute('aria-expanded',s.classList.contains('open'))}; }
 })();
 </script>
 </body>

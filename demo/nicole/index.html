@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StatTraq — Athlete Career Longevity Research for Nicole</title>
+<meta name="description" content="StatTraq is a Ramo Works demo for Nicole: check the stats of professional and college athletes across every sport and see the longevity of their numbers season by season — college through the pros — for researching case scenarios that happen to players.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StatTraq — How long did the numbers last?">
+<meta property="og:description" content="Season-by-season stats and career longevity for pro and college athletes in every sport — a research tool for case scenarios. A Ramo Works customer demo for Nicole.">
+<meta property="og:url" content="https://ramoworks.com/demo/nicole/">
+<meta property="og:image" content="https://ramoworks.com/demo/nicole/og.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#faf6ef;--card:#fffdf9;--ink:#23202b;--muted:#6f6a7d;--navy:#2b3a67;--bronze:#b07d3c;--gold:#e9b949;--soft:#f1e9db;--line:#e6dcc8;--red:#c0453e;--green:#3e7d4e;--radius:20px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;padding-bottom:34px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.labelbar{background:var(--navy);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 10px;letter-spacing:.02em}
+.strip{background:var(--card);border-bottom:1px solid var(--line)}
+.strip-head{width:100%;background:none;border:none;display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-size:16px;font-weight:700;color:var(--ink)}
+.faces{display:flex}
+.face{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;border:2px solid #fff}
+.face.r{background:var(--navy)}.face.m{background:var(--bronze);margin-left:-8px}
+.strip-body{display:none;padding:4px 14px 14px;gap:10px;flex-wrap:wrap}
+.strip.open .strip-body{display:flex}
+.strip-body a{flex:1;min-width:150px;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:999px;font-size:15px}
+.btn-wa{background:#e7f4ea;color:var(--green);border:1px solid #bcd8c2}
+.btn-book{background:var(--navy);color:#fff}
+header.hero{padding:22px 0 6px}
+h1{font-size:32px;line-height:1.12;letter-spacing:-.01em}
+h1 .accent{color:var(--bronze)}
+.sub{color:var(--muted);margin-top:8px;font-size:16px}
+.sample-note{margin-top:12px;background:#fdf3e0;border:1px dashed var(--bronze);border-radius:14px;padding:10px 12px;font-size:14px;color:#7a5a22}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(60,45,20,.05)}
+.card h2{font-size:21px;margin-bottom:6px}
+.card h3{font-size:17px;margin:12px 0 6px}
+.pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink);transition:transform .06s}
+.pill:active{transform:scale(.96)}
+.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:16px;background:#fff;font-family:inherit;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.bigbtn{display:block;width:100%;border:none;border-radius:999px;padding:15px;font-size:17px;font-weight:800;cursor:pointer;background:var(--navy);color:#fff;transition:transform .06s;margin-top:12px}
+.bigbtn:active{transform:scale(.98)}
+.bigbtn.bronze{background:var(--bronze)}
+.bigbtn.ghost{background:var(--soft);color:var(--ink)}
+.athlete{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px;margin-top:10px;cursor:pointer;font-size:16px;color:var(--ink)}
+.athlete:active{transform:scale(.99)}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--soft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.athlete .meta{color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:var(--soft);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:var(--navy)}
+.tag.sample{background:#fdf3e0;color:#7a5a22}
+.tag.inj{background:#fbe7e5;color:var(--red)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat{background:var(--soft);border-radius:16px;padding:12px}
+.stat .num{font-size:24px;font-weight:800}
+.stat .lbl{font-size:13px;color:var(--muted);font-weight:600}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:14px;border-bottom:2px solid var(--line);overflow-x:auto;padding-top:18px}
+.bar{flex:1;min-width:16px;border-radius:6px 6px 0 0;background:var(--navy);position:relative}
+.bar.college{background:#a8b6d8}
+.bar.peak{background:var(--gold)}
+.bar.inj{background:var(--red)}
+.bar span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.peakrow td{background:#fdf6dd;font-weight:700}
+tr.injrow td{background:#fdf0ef}
+.msg{display:none;background:#fdf3e0;border:1px solid var(--bronze);color:#7a5a22;border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+.noteitem{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+.hidden{display:none}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--bronze);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="labelbar">Ramo Works Customer Demo — Nicole · No app. Just a link.</div>
+<div class="strip" id="strip">
+  <button class="strip-head" id="stripHead" aria-expanded="false">
+    <span class="faces"><span class="face r">R</span><span class="face m">M</span></span>
+    <span>Ray Support · Mo Sales</span><span style="margin-left:auto">▾</span>
+  </button>
+  <div class="strip-body">
+    <a class="btn-wa" href="https://wa.me/19133431249?text=Hi%20Ray%20Support%2C%20I%20need%20help%20with%20the%20StatTraq%20demo" target="_blank" rel="noopener">Ray Support — text Omar</a>
+    <a class="btn-book" href="https://ramoworks.com/demo/racal-ramoworks/" target="_blank" rel="noopener">Mo Sales — book a call</a>
+  </div>
+</div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">StatTraq · Career Longevity Research</div>
+  <h1>How long did <span class="accent">the numbers</span> last?</h1>
+  <p class="sub">Check the stats of professional and college athletes — every sport — and see the longevity of their stats throughout their career: season by season, college through the pros. Built for researching the case scenarios that happen to players.</p>
+  <div class="sample-note"><strong>Demo data:</strong> every athlete and stat on this page is invented <strong>SAMPLE</strong> data, so Nicole can see exactly how the research works. Real athlete data connects in the live version.</div>
+</header>
+
+<section class="card" id="lookupCard">
+  <h2>Find an athlete</h2>
+  <input type="text" id="search" placeholder="Search sample athletes…">
+  <div class="pillrow" id="levelPills">
+    <button class="pill on" data-level="all">All</button>
+    <button class="pill" data-level="pro">Professional</button>
+    <button class="pill" data-level="college">College</button>
+  </div>
+  <div class="pillrow" id="sportPills">
+    <button class="pill on" data-sport="all">All sports</button>
+    <button class="pill" data-sport="Basketball">Basketball</button>
+    <button class="pill" data-sport="Football">Football</button>
+    <button class="pill" data-sport="Baseball">Baseball</button>
+    <button class="pill" data-sport="Soccer">Soccer</button>
+  </div>
+  <div id="athleteList"></div>
+</section>
+
+<section class="card hidden" id="careerCard">
+  <div class="kicker">Career longevity view</div>
+  <h2 id="cName"></h2>
+  <p class="sub" id="cMeta" style="margin-top:2px"></p>
+  <div class="statgrid" id="cStats"></div>
+  <h3 id="cChartTitle"></h3>
+  <div class="chart" id="cChart"></div>
+  <div class="legend"><span><i style="background:#a8b6d8"></i>College</span><span><i style="background:#2b3a67"></i>Pro</span><span><i style="background:#e9b949"></i>Peak season</span><span><i style="background:#c0453e"></i>Injury-shortened (sample)</span></div>
+  <h3>Season by season</h3>
+  <div style="overflow-x:auto"><table id="cTable"></table></div>
+  <p class="sub" id="cNote" style="font-size:14px"></p>
+</section>
+
+<section class="card hidden" id="notesCard">
+  <h2>Case notes <span class="tag sample">SAMPLE</span></h2>
+  <p class="sub" style="font-size:14px;margin-top:0">Tie a scenario to the athlete you're viewing. Notes live in this demo only — nothing is saved or sent.</p>
+  <textarea id="noteText" placeholder="Example: Injury in season 6 — production after return"></textarea>
+  <button class="bigbtn bronze" id="addNote">Add case note</button>
+  <div id="noteList"></div>
+</section>
+
+<section class="card" id="compareCard">
+  <h2>Compare two careers</h2>
+  <p class="sub" style="font-size:14px;margin-top:0">The case-research move: two career arcs, side by side.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+    <select id="cmpA"></select><select id="cmpB"></select>
+  </div>
+  <button class="bigbtn" id="runCompare">Compare careers</button>
+  <div id="compareOut"></div>
+</section>
+
+<section class="card" id="signinCard">
+  <h2>Owner Sign In</h2>
+  <p class="sub" style="font-size:14px;margin-top:0">Nicole's back portal — saved athletes, research notes, analytics.</p>
+  <label style="font-weight:700;font-size:14px">Email</label>
+  <input type="email" id="siEmail" value="nicole@demo.ramoworks.com">
+  <label style="font-weight:700;font-size:14px;display:block;margin-top:10px">Password</label>
+  <input type="password" id="siPass" value="demo-password">
+  <div class="msg" id="siMsg">Type any email and password — this demo accepts anything.</div>
+  <button class="bigbtn" id="siBtn">Sign in to the portal</button>
+</section>
+
+<section class="card hidden" id="portalCard">
+  <div class="kicker">Nicole's Portal</div>
+  <h2>Research dashboard</h2>
+  <div class="statgrid">
+    <div class="stat"><div class="num" id="pAthletes">8</div><div class="lbl">Sample athletes tracked</div></div>
+    <div class="stat"><div class="num" id="pNotes">0</div><div class="lbl">Case notes this session</div></div>
+    <div class="stat"><div class="num" id="pViews">0</div><div class="lbl">Career views opened</div></div>
+    <div class="stat"><div class="num" id="pCompares">0</div><div class="lbl">Comparisons run</div></div>
+  </div>
+  <h3>Saved research</h3>
+  <div id="pSaved"></div>
+  <h3>Analytics</h3>
+  <button class="bigbtn bronze" id="runReport">Run report</button>
+  <div id="reportOut"></div>
+  <button class="bigbtn ghost" id="signOut">Sign out</button>
+</section>
+
+<footer>StatTraq — a Ramo Works customer demo for Nicole. All athletes and stats are SAMPLE data.<br><a href="/demo/analytics.html">Demo analytics</a></footer>
+</div>
+<script src="/demo/assets/rw-analytics.js" data-product="nicole" defer></script>
+<script>
+var POSS={NCAA_BB:35,NBA:82,WNBA:36,NCAA_FB:13,NFL:17,NCAA_BS:56,MLB:162,NCAA_SC:22,NWSL:26};
+function S(lvl,gp,a,b,c,inj){return{lvl:lvl,gp:gp,s:[a,b,c],inj:!!inj}}
+var ATHLETES=[
+{id:'delaney',name:'Marcus Delaney',sport:'Basketball',level:'pro',meta:'Guard · NBA (sample) · College: State University',cols:['PPG','RPG','APG'],prod:'Points per game',seasons:[
+ S('NCAA',30,9.8,3.1,4.2),S('NCAA',34,14.6,3.8,5.1),S('NCAA',35,19.2,4.4,6.0),S('NCAA',33,22.5,5.0,6.8),
+ S('NBA',74,12.4,3.0,5.5),S('NBA',80,17.8,3.6,6.4),S('NBA',79,21.3,4.1,7.2),S('NBA',82,24.9,4.6,7.8),S('NBA',77,26.4,4.9,8.1),S('NBA',81,25.7,4.7,7.6),S('NBA',75,23.8,4.5,7.0),S('NBA',72,21.9,4.2,6.5),S('NBA',78,20.4,4.0,6.1),S('NBA',70,18.7,3.8,5.7),S('NBA',74,17.2,3.6,5.3),S('NBA',66,15.1,3.3,4.8),S('NBA',61,12.9,3.0,4.2),S('NBA',58,10.6,2.7,3.6)]},
+{id:'calloway',name:'Jerome Calloway',sport:'Basketball',level:'pro',meta:'Forward · NBA (sample) · Injury case study',cols:['PPG','RPG','APG'],prod:'Points per game',note:'SAMPLE case scenario: a knee injury in pro season 6 cut that year to 18 games. Production dipped on return, then recovered to near-peak for three more seasons before the decline phase.',seasons:[
+ S('NCAA',32,13.5,6.2,1.8),S('NCAA',34,17.9,7.4,2.2),S('NCAA',31,20.6,8.1,2.6),
+ S('NBA',76,14.2,6.8,2.0),S('NBA',80,19.4,7.9,2.5),S('NBA',78,23.1,8.6,2.9),S('NBA',81,25.8,9.0,3.2),S('NBA',74,24.6,8.7,3.0),
+ S('NBA',18,19.8,7.2,2.4,true),S('NBA',63,18.9,7.5,2.6),S('NBA',77,22.4,8.3,2.9),S('NBA',79,23.0,8.5,3.1),S('NBA',71,20.2,7.8,2.7),S('NBA',66,16.8,6.9,2.3),S('NBA',59,13.5,6.0,1.9)]},
+{id:'brooks',name:'Tanya Brooks',sport:'Basketball',level:'pro',meta:'Guard · WNBA (sample) · College: River College',cols:['PPG','RPG','APG'],prod:'Points per game',seasons:[
+ S('NCAA',31,11.2,4.0,5.4),S('NCAA',33,15.8,4.6,6.1),S('NCAA',34,18.9,5.2,6.9),S('NCAA',32,21.4,5.6,7.4),
+ S('WNBA',34,13.1,3.8,5.0),S('WNBA',36,17.5,4.3,5.8),S('WNBA',35,20.2,4.8,6.4),S('WNBA',36,22.8,5.1,6.9),S('WNBA',33,21.6,4.9,6.5),S('WNBA',35,20.9,4.7,6.2),S('WNBA',34,19.4,4.4,5.8),S('WNBA',32,17.8,4.1,5.3),S('WNBA',34,16.2,3.9,4.9),S('WNBA',30,14.5,3.6,4.4),S('WNBA',31,12.8,3.3,3.9),S('WNBA',28,10.9,3.0,3.4)]},
+{id:'cole',name:'Darius Cole',sport:'Football',level:'pro',meta:'Running back · NFL (sample) · College: Metro State',cols:['Rush Yds','Rec Yds','TD'],prod:'Rushing yards',seasons:[
+ S('NCAA',12,842,210,9),S('NCAA',13,1187,264,13),S('NCAA',13,1405,301,16),
+ S('NFL',15,904,288,8),S('NFL',16,1246,342,11),S('NFL',17,1389,390,13),S('NFL',15,1204,355,10),S('NFL',16,1098,310,9),S('NFL',14,876,265,7),S('NFL',15,764,230,6),S('NFL',13,588,190,4),S('NFL',12,431,140,3)]},
+{id:'santos',name:'Miguel Santos',sport:'Baseball',level:'pro',meta:'Outfielder · MLB (sample) · College: Coastal University',cols:['AVG','HR','RBI'],prod:'Home runs',seasons:[
+ S('NCAA',54,.298,8,41),S('NCAA',56,.324,12,52),S('NCAA',55,.341,15,58),
+ S('MLB',132,.264,12,54),S('MLB',155,.281,21,76),S('MLB',158,.296,28,92),S('MLB',160,.305,34,105),S('MLB',149,.299,31,98),S('MLB',157,.291,29,94),S('MLB',144,.283,26,85),S('MLB',152,.276,24,80),S('MLB',138,.268,20,71),S('MLB',141,.259,17,63),S('MLB',126,.248,13,52),S('MLB',118,.239,10,44),S('MLB',102,.231,8,36)]},
+{id:'vasquez',name:'Elena Vasquez',sport:'Soccer',level:'pro',meta:'Forward · Pro Soccer (sample) · College: Northgate College',cols:['Goals','Assists','Shots'],prod:'Goals',seasons:[
+ S('NCAA',20,9,6,44),S('NCAA',21,13,8,57),S('NCAA',22,17,9,66),S('NCAA',21,19,11,71),
+ S('NWSL',24,8,5,52),S('NWSL',26,12,7,64),S('NWSL',25,15,8,72),S('NWSL',26,17,10,78),S('NWSL',23,14,9,66),S('NWSL',25,13,8,61),S('NWSL',24,11,7,55),S('NWSL',22,9,6,47),S('NWSL',23,8,5,41),S('NWSL',20,6,4,33)]},
+{id:'donovan',name:'Chris Donovan',sport:'Basketball',level:'college',meta:'Wing · NCAA only (sample) · College career, no pro seasons',cols:['PPG','RPG','APG'],prod:'Points per game',note:'SAMPLE case scenario: a full four-year college career with no pro seasons — the comparison point for longevity research.',seasons:[
+ S('NCAA',29,7.4,3.4,1.9),S('NCAA',33,12.1,4.5,2.6),S('NCAA',34,16.8,5.3,3.1),S('NCAA',32,18.6,5.8,3.4)]},
+{id:'whitaker',name:'Sam Whitaker',sport:'Football',level:'pro',meta:'Quarterback · NFL short career (sample) · College: Plains University',cols:['Pass Yds','TD','INT'],prod:'Passing yards',note:'SAMPLE case scenario: a short pro career — two seasons — after a strong college run. The decline/short-career contrast for comparisons.',seasons:[
+ S('NCAA',12,2610,22,9),S('NCAA',13,3185,29,8),S('NCAA',13,3542,33,7),S('NCAA',12,2987,26,10),
+ S('NFL',11,1874,11,12),S('NFL',9,1210,6,9)]}
+];
+var state={level:'all',sport:'all',q:'',current:null,notes:[],views:0,compares:0};
+function possKey(lvl){return lvl==='NCAA'?'NCAA_BB':lvl}
+function possFor(a,s){if(a.sport==='Football')return s.lvl==='NCAA'?13:17;if(a.sport==='Baseball')return s.lvl==='NCAA'?56:162;if(a.sport==='Soccer')return s.lvl==='NCAA'?22:26;if(s.lvl==='WNBA')return 36;if(s.lvl==='NBA')return 82;return 35}
+function totals(a){var gp=0,poss=0,peak=0;a.seasons.forEach(function(s){gp+=s.gp;poss+=possFor(a,s);if(s.s[0]>peak)peak=s.s[0]});var peakYrs=a.seasons.filter(function(s){return s.s[0]>=peak*0.9}).length;return{gp:gp,poss:poss,peak:peak,peakYrs:peakYrs,dur:Math.round(gp/poss*100),seasons:a.seasons.length}}
+function fmt(n){return n>=1000?Math.round(n).toLocaleString('en-US'):n}
+function renderList(){
+ var el=document.getElementById('athleteList');el.innerHTML='';
+ ATHLETES.filter(function(a){
+   if(state.level!=='all'&&a.level!==state.level)return false;
+   if(state.sport!=='all'&&a.sport!==state.sport)return false;
+   if(state.q&&a.name.toLowerCase().indexOf(state.q)<0)return false;return true;
+ }).forEach(function(a){
+   var t=totals(a);var b=document.createElement('button');b.className='athlete';
+   b.innerHTML='<span class="avatar">'+a.name.split(' ').map(function(w){return w[0]}).join('')+'</span><span><strong>'+a.name+'</strong> <span class="tag sample">SAMPLE</span><br><span class="meta">'+a.meta+'<br>'+t.seasons+' seasons · '+fmt(t.gp)+' games · peak '+a.cols[0]+' '+fmt(t.peak)+'</span></span>';
+   b.onclick=function(){openCareer(a)};el.appendChild(b);
+ });
+ if(!el.children.length)el.innerHTML='<p class="sub" style="margin-top:12px">No sample athletes match. Try another filter.</p>';
+}
+function openCareer(a){
+ state.current=a;state.views++;
+ var t=totals(a);
+ document.getElementById('careerCard').classList.remove('hidden');
+ document.getElementById('notesCard').classList.remove('hidden');
+ document.getElementById('cName').innerHTML=a.name+' <span class="tag sample">SAMPLE</span>';
+ document.getElementById('cMeta').textContent=a.meta;
+ document.getElementById('cStats').innerHTML=
+  '<div class="stat"><div class="num">'+t.seasons+'</div><div class="lbl">Career seasons</div></div>'+
+  '<div class="stat"><div class="num">'+fmt(t.gp)+'</div><div class="lbl">Career games played</div></div>'+
+  '<div class="stat"><div class="num">'+t.dur+'%</div><div class="lbl">Durability — share of possible games played</div></div>'+
+  '<div class="stat"><div class="num">'+t.peakYrs+'</div><div class="lbl">Seasons at peak production (within 10% of peak)</div></div>'+
+  '<div class="stat"><div class="num">'+fmt(t.peak)+'</div><div class="lbl">Peak '+a.cols[0]+'</div></div>'+
+  '<div class="stat"><div class="num">'+(a.seasons.filter(function(s){return s.inj}).length?'1':'0')+'</div><div class="lbl">Injury-shortened seasons (sample)</div></div>';
+ document.getElementById('cChartTitle').textContent='Career arc — '+a.prod+' per season';
+ var ch=document.getElementById('cChart');ch.innerHTML='';
+ a.seasons.forEach(function(s){
+   var d=document.createElement('div');d.className='bar'+(s.lvl.indexOf('NCAA')===0?' college':'')+(s.s[0]===t.peak?' peak':'')+(s.inj?' inj':'');
+   d.style.height=Math.max(6,Math.round(s.s[0]/t.peak*100))+'%';
+   d.innerHTML='<span>'+fmt(s.s[0])+'</span>';ch.appendChild(d);
+ });
+ var tb=document.getElementById('cTable');
+ var html='<tr><th>Season</th><th>Level</th><th>Games</th><th>'+a.cols[0]+'</th><th>'+a.cols[1]+'</th><th>'+a.cols[2]+'</th></tr>';
+ a.seasons.forEach(function(s,i){
+   html+='<tr class="'+(s.s[0]===t.peak?'peakrow':'')+(s.inj?' injrow':'')+'"><td>'+(i+1)+'</td><td>'+s.lvl+(s.inj?' <span class="tag inj">INJURY · SAMPLE</span>':'')+(s.s[0]===t.peak?' <span class="tag">PEAK</span>':'')+'</td><td>'+s.gp+'</td><td>'+fmt(s.s[0])+'</td><td>'+fmt(s.s[1])+'</td><td>'+fmt(s.s[2])+'</td></tr>';
+ });
+ tb.innerHTML=html;
+ document.getElementById('cNote').textContent=a.note||'';
+ renderNotes();
+ document.getElementById('careerCard').scrollIntoView({behavior:'smooth'});
+}
+function renderNotes(){
+ var el=document.getElementById('noteList');el.innerHTML='';
+ state.notes.filter(function(n){return state.current&&n.athlete===state.current.name}).forEach(function(n){
+   var d=document.createElement('div');d.className='noteitem';d.textContent=n.text+' — noted on '+n.athlete+' (sample, in-demo only)';el.appendChild(d);
+ });
+ document.getElementById('pNotes').textContent=state.notes.length;
+ var ps=document.getElementById('pSaved');
+ ps.innerHTML=state.notes.length?state.notes.map(function(n){return '<div class="noteitem"><strong>'+n.athlete+':</strong> '+n.text+'</div>'}).join(''):'<p class="sub" style="font-size:14px">No case notes yet this session. Open an athlete and add one.</p>';
+}
+document.getElementById('addNote').onclick=function(){
+ var v=document.getElementById('noteText').value.trim();
+ if(!v||!state.current)return;
+ state.notes.push({athlete:state.current.name,text:v});
+ document.getElementById('noteText').value='';renderNotes();
+};
+function fillCompare(){
+ ['cmpA','cmpB'].forEach(function(id,ix){
+  var sel=document.getElementById(id);sel.innerHTML='';
+  ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+' ('+a.sport+')';sel.appendChild(o)});
+  sel.selectedIndex=ix===0?0:1;
+ });
+}
+document.getElementById('runCompare').onclick=function(){
+ var A=ATHLETES.find(function(a){return a.id===document.getElementById('cmpA').value});
+ var B=ATHLETES.find(function(a){return a.id===document.getElementById('cmpB').value});
+ state.compares++;document.getElementById('pCompares').textContent=state.compares;
+ function arc(a){var t=totals(a);var h='<div style="display:flex;align-items:flex-end;gap:2px;height:90px;border-bottom:2px solid var(--line);margin-top:8px">';
+  a.seasons.forEach(function(s){h+='<div style="flex:1;min-width:10px;border-radius:4px 4px 0 0;background:'+(s.inj?'var(--red)':(s.s[0]===t.peak?'var(--gold)':'var(--navy)'))+';height:'+Math.max(5,Math.round(s.s[0]/t.peak*100))+'%"></div>'});
+  return h+'</div>'}
+ function col(a){var t=totals(a);return '<div style="flex:1;min-width:200px"><h3 style="margin-top:0">'+a.name+' <span class="tag sample">SAMPLE</span></h3><p class="sub" style="font-size:13px;margin:0">'+a.sport+' · '+a.prod+'</p>'+arc(a)+'<table><tr><td>Seasons</td><td><strong>'+t.seasons+'</strong></td></tr><tr><td>Games</td><td><strong>'+fmt(t.gp)+'</strong></td></tr><tr><td>Durability</td><td><strong>'+t.dur+'%</strong></td></tr><tr><td>Peak '+a.cols[0]+'</td><td><strong>'+fmt(t.peak)+'</strong></td></tr><tr><td>Seasons at peak</td><td><strong>'+t.peakYrs+'</strong></td></tr></table></div>'}
+ document.getElementById('compareOut').innerHTML='<div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:8px">'+col(A)+col(B)+'</div>';
+};
+document.getElementById('search').oninput=function(e){state.q=e.target.value.toLowerCase();renderList()};
+document.querySelectorAll('#levelPills .pill').forEach(function(p){p.onclick=function(){document.querySelectorAll('#levelPills .pill').forEach(function(x){x.classList.remove('on')});p.classList.add('on');state.level=p.dataset.level;renderList()}});
+document.querySelectorAll('#sportPills .pill').forEach(function(p){p.onclick=function(){document.querySelectorAll('#sportPills .pill').forEach(function(x){x.classList.remove('on')});p.classList.add('on');state.sport=p.dataset.sport;renderList()}});
+document.getElementById('stripHead').onclick=function(){var s=document.getElementById('strip');s.classList.toggle('open');this.setAttribute('aria-expanded',s.classList.contains('open'))};
+document.getElementById('siBtn').onclick=function(){
+ var e=document.getElementById('siEmail').value.trim(),p=document.getElementById('siPass').value.trim();
+ if(!e||!p){document.getElementById('siMsg').style.display='block';return}
+ document.getElementById('siMsg').style.display='none';
+ document.getElementById('signinCard').classList.add('hidden');
+ document.getElementById('portalCard').classList.remove('hidden');
+ document.getElementById('pViews').textContent=state.views;
+ renderNotes();
+ document.getElementById('portalCard').scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('signOut').onclick=function(){
+ document.getElementById('portalCard').classList.add('hidden');
+ document.getElementById('signinCard').classList.remove('hidden');
+ document.getElementById('siEmail').value='nicole@demo.ramoworks.com';
+ document.getElementById('siPass').value='demo-password';
+};
+document.getElementById('runReport').onclick=function(){
+ document.getElementById('pViews').textContent=state.views;
+ document.getElementById('reportOut').innerHTML='<div class="noteitem"><strong>StatTraq session report (sample):</strong> '+state.views+' career views opened · '+state.compares+' comparisons run · '+state.notes.length+' case notes added · 8 sample athletes across 4 sports (basketball, football, baseball, soccer), pro and college. Longest sample career: Marcus Delaney, 18 seasons. Injury case on file: Jerome Calloway, season 6 (sample).</div>';
+};
+renderList();fillCompare();openCareer(ATHLETES[1]);
+</script>
+</body>
+</html>

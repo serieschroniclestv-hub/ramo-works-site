@@ -18,16 +18,15 @@
 <script src="/demo/assets/rw-analytics.js" data-product="garrett" defer></script>
 <style>
 :root{
-  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f4f0e9; --surface-3:#efe9df;
-  --ink:#211d18; --ink-2:#4a443c; --muted:#7d766c; --line:#e7e0d4; --line-soft:#efe9de;
+  --bg:#f7efe0; --surface:#fffdf7; --surface-2:#f7ecda; --surface-3:#f0e2c6;
+  --ink:#211d18; --ink-2:#4a443c; --muted:#7d766c; --line:#eadabd; --line-soft:#f3e9d2;
   --navy:#1d3557; --navy-2:#274a75; --bronze:#b97a3c; --bronze-soft:#f7ead9;
   --green:#177a4b; --green-soft:#e3f2e9; --red:#b3402e; --red-soft:#f9e8e4;
   --amber:#9a6a12; --amber-soft:#fbf0d3;
-  --rail:#f6ecdb; --rail-2:#efe1c6; --rail-ink:#2b2118; --rail-muted:#7d6a52;
-  --shadow:0 12px 32px rgba(60,48,28,.06), 0 3px 10px rgba(60,48,28,.04);
-  --shadow-lg:0 22px 48px rgba(60,48,28,.09), 0 6px 16px rgba(60,48,28,.05);
+  --rail:#f8eeda; --rail-2:#f1e3c4; --rail-ink:#2b2118; --rail-muted:#7d6a52;
+  --shadow:0 12px 32px rgba(101,74,35,.08), 0 3px 10px rgba(101,74,35,.05);
+  --shadow-lg:0 22px 48px rgba(101,74,35,.11), 0 6px 16px rgba(101,74,35,.06);
   --r-lg:26px; --r-md:20px; --r-sm:14px;
-}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -86,7 +85,7 @@ body{overflow-x:hidden}
 .section-head h2{font-size:22px}
 .section-head .hint{color:var(--muted);font-size:13.5px}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px}
+.card{background:linear-gradient(180deg,#fffefa,#fdf4e3);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -112,6 +111,7 @@ body{overflow-x:hidden}
 .row-item .amt small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;box-shadow:0 4px 14px rgba(60,48,28,.08);transition:transform .12s ease, box-shadow .12s ease, background .12s ease;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;font-weight:600;font-size:14.5px;text-decoration:none}
+.btn:active{transform:scale(.97);box-shadow:0 2px 8px rgba(101,74,35,.12)}
 .btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.soft{background:var(--surface-2)}
 .btn.green{background:var(--green);border-color:var(--green);color:#fff}
@@ -214,7 +214,7 @@ table.tbl tr:last-child td{border-bottom:0}
 /* ---------- bottom tab bar (UnitTraq-style, phone) ---------- */
 .tabbar{display:none}
 @media (max-width:860px){
-  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(60,48,28,.08)}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:linear-gradient(180deg,#fffdf7,#faf0dd);border-top:1px solid var(--line);padding:6px 2px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(60,48,28,.08)}
   .tabbar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--muted);padding:5px 0 2px;min-height:3rem;position:relative}
   .tabbar button.on{color:var(--bronze)}
   .tabbar button .cnt{position:absolute;top:0;right:calc(50% - 21px);background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:999px;padding:0 6px;line-height:1.5}

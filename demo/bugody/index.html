@@ -91,10 +91,11 @@
   .stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px}
   .stat .num{font-size:32px;font-weight:900;color:var(--neon)}
   .stat .lbl{color:var(--muted);font-size:15px}
-  .connect-card{display:flex;align-items:center;gap:14px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px}
-  .connect-card .grow{flex:1}
+  .connect-card{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .connect-card .grow{flex:1 1 100%;min-width:0}
   .connect-card h3{margin:0;font-size:19px}
-  .connect-card p{margin:2px 0 0;color:var(--muted);font-size:15px}
+  .connect-card p{margin:2px 0 0;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+  .connect-card .btn{margin-left:auto}
   .status{font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
   .status.off{color:#ff9db3}
   .status.on{color:var(--lime)}

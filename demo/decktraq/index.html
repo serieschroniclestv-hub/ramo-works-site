@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DeckTraq — Ramo Works Customer Demo</title>
+<title>DeckTraq by Ramo Works</title>
 <meta name="description" content="DeckTraq by Ramo Works: no PowerPoint. One link holds the whole presentation, your phone is the mic, and the screen follows what you say.">
 <meta property="og:title" content="DeckTraq — Present With Your Voice">
-<meta property="og:description" content="One link. Your phone is the mic. The screen follows what you say. A Ramo Works demo.">
+<meta property="og:description" content="One link. Your phone is the mic. The screen follows what you say.">
 <meta property="og:image" content="https://ramoworks.com/demo/decktraq/decktraq-card.jpg">
 <meta property="og:url" content="https://ramoworks.com/demo/decktraq/">
 <meta name="theme-color" content="#0b1f3a">
@@ -20,8 +20,6 @@
   html,body{margin:0;padding:0;background:var(--navy);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
   button{font-family:inherit; cursor:pointer}
-  .demo-label{background:var(--orange);color:#1a1005;text-align:center;font-weight:700;
-    font-size:13px;letter-spacing:.04em;padding:7px 10px}
   /* Support strip */
   .support{border-bottom:1px solid var(--line);background:var(--navy2)}
   .support summary{list-style:none;display:flex;align-items:center;gap:10px;
@@ -207,13 +205,11 @@
 </style>
 </head>
 <body>
-<div class="demo-label">Ramo Works Customer Demo — DeckTraq</div>
-
 <details class="support">
   <summary><span class="face ray">R</span><span class="face mo">M</span> Support — Ray Support &amp; Mo Sales</summary>
   <div class="panel">
     <p><b>Ray Support:</b> having trouble? The screen and the phone just need the same room code. Presenter talks, the screen follows — that's the whole trick.</p>
-    <p><b>Mo Sales:</b> want DeckTraq for your school, business, or practice? This demo is the pitch — it runs itself while you talk.</p>
+    <p><b>Mo Sales:</b> want DeckTraq for your school, business, or practice? It runs itself while you talk.</p>
   </div>
 </details>
 
@@ -255,10 +251,7 @@
     </ol>
     <p class="callnote"><b>On a phone call? Read this first.</b> If this phone is on any call — a regular call or a call inside an app — the call is holding the microphone, and voice control can't hear you. The deck will look broken, but it isn't. <b>Hang up the call, then tap Start Talking.</b> Need to talk and present at the same time? The Next and Back buttons always work during a call — or open "I'm presenting" on a second device and let that one listen.</p>
   </div>
-  <footer>
-    DeckTraq demo by Ramo Works. This demo tracks anonymous usage (pages opened, buttons tapped) so we can make it better — never who you are.<br>
-    Built by Ramo Works • Washington, DC
-  </footer>
+  <footer>by Ramo Works · It really works. · No app. Just a link.</footer>
 </div>
 
 <!-- AUDIENCE JOIN -->
@@ -354,10 +347,10 @@
   <div class="card">
     <h2>Which slides?</h2>
     <div class="decksel">
-      <button class="pill on" id="deckDemo">DeckTraq demo deck</button>
+      <button class="pill on" id="deckDemo">Built-in deck</button>
       <button class="pill" id="deckMine">My slides</button>
     </div>
-    <p class="status" id="deckStatus" style="margin-top:10px">Presenting the built-in demo deck.</p>
+    <p class="status" id="deckStatus" style="margin-top:10px">Presenting the built-in deck.</p>
   </div>
 
   <div class="card">
@@ -383,14 +376,14 @@
     <p style="margin-bottom:12px">Each slide lists its tags. Talk about those words and the slide pulls itself up.</p>
     <div class="slidelist" id="slideList"></div>
   </div>
-  <footer>DeckTraq demo • Built by Ramo Works</footer>
+  <footer>by Ramo Works · It really works. · No app. Just a link.</footer>
 </div>
 
 <!-- MY SLIDES: upload + arrange -->
 <div id="myDeckView">
   <button class="btn ghost" id="btnBackMyDeck" style="margin:0 0 12px">← Back</button>
   <h1 class="big" style="font-size:30px;margin-bottom:6px">My slides</h1>
-  <p class="mdhint" style="margin:0 2px 12px">Demo: your deck is saved in this browser only. Your slides travel to the room screen and audience phones only while you present.</p>
+  <p class="mdhint" style="margin:0 2px 12px">Your deck is saved in this browser only. Your slides travel to the room screen and audience phones only while you present.</p>
   <div class="spacerow">
     <select id="mdSpace" aria-label="Deck space"></select>
     <button class="btn ghost" id="mdNewSpace" style="padding:11px 14px;font-size:15px">+ New</button>
@@ -664,7 +657,7 @@ async function chooseDeck(mine){
     $("deckStatus").textContent = "Presenting “" + window.MyDeck.spaceName() + "” — " + deck.length + " slide" + (deck.length===1?"":"s") + ". Your slides go to the screen when you connect.";
   } else {
     SLIDES = DEMO_SLIDES; usingMine = false; myDeckId = null;
-    $("deckStatus").textContent = "Presenting the built-in demo deck.";
+    $("deckStatus").textContent = "Presenting the built-in deck.";
   }
   $("deckMine").classList.toggle("on", mine); $("deckDemo").classList.toggle("on", !mine);
   cur = 0; docShown = null; buildSlideList(); sendDeck();

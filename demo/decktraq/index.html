@@ -971,5 +971,6 @@ $("btnFx").onclick = ()=> send({type:"fireworks"});
 $("btnHl").onclick = ()=>{ hlOn=!hlOn; hlLine=-1; lastHlCmd = hlOn?"highlight":"unhighlight"; hlLockUntil=Date.now()+2500; sendHl({type: hlOn?"highlight":"unhighlight"}); $("btnHl").textContent = hlOn?"✨ Unhighlight":"✨ Highlight"; buildSlideList(); };
 $("autoPill").onclick = ()=>{ auto=!auto; $("autoPill").textContent = auto?"ON":"OFF"; $("autoPill").classList.toggle("on", auto); };
 </script>
+<script src="/demo/assets/rw-analytics.js" data-product="decktraq" defer></script>
 </body>
 </html>

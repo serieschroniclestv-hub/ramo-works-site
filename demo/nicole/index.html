@@ -73,6 +73,17 @@ tr.injrow td{background:#fdf0ef}
 .hidden{display:none}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 .kicker{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--bronze);text-transform:uppercase}
+
+.brandrow{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.logomark{width:52px;height:52px;flex:none}
+.brandname{font-size:24px;font-weight:800;letter-spacing:-.01em;color:var(--navy)}
+.brandtag{font-size:13px;color:var(--muted);font-weight:600}
+.srcgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.srccard{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px}
+.srccard .nm{font-weight:800;font-size:16px}
+.srccard .ds{color:var(--muted);font-size:14px;margin-top:2px}
+.srccard a{color:var(--navy);font-weight:700;font-size:14px}
+.pillstatus{display:inline-block;background:#fdf3e0;color:#7a5a22;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px}
 </style>
 </head>
 <body>
@@ -89,6 +100,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
 </div>
 <div class="wrap">
 <header class="hero">
+  <div class="brandrow">
+    <svg class="logomark" viewBox="0 0 64 64" role="img" aria-label="StatTraq logo"><rect x="2" y="2" width="60" height="60" rx="16" fill="#2b3a67"/><polyline points="12,46 24,38 34,28 44,16 52,20" fill="none" stroke="#e9b949" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="16" r="5" fill="#b07d3c" stroke="#fff" stroke-width="2"/><line x1="12" y1="52" x2="52" y2="52" stroke="#a8b6d8" stroke-width="4" stroke-linecap="round"/></svg>
+    <div><div class="brandname">StatTraq</div><div class="brandtag">by Ramo Works</div></div>
+  </div>
   <div class="kicker">StatTraq · Career Longevity Research</div>
   <h1>How long did <span class="accent">the numbers</span> last?</h1>
   <p class="sub">Check the stats of professional and college athletes — every sport — and see the longevity of their stats throughout their career: season by season, college through the pros. Built for researching the case scenarios that happen to players.</p>
@@ -170,6 +185,14 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:22px}
   <h3>Analytics</h3>
   <button class="bigbtn bronze" id="runReport">Run report</button>
   <div id="reportOut"></div>
+  <h3>Stat sources &amp; connections</h3>
+  <p class="sub" style="font-size:14px;margin-top:0">StatTraq is designed to pull from these public stats sources at launch. <strong>No live feed is connected in this demo</strong> — every athlete and stat here is labeled SAMPLE. At launch, each source connects here with a connect card, the same way every Ramo Works portal connects its accounts.</p>
+  <div class="srcgrid">
+    <div class="srccard"><span class="nm">League stats feeds</span><span class="pillstatus">Connects at launch</span><div class="ds">Official league statistics — NBA Stats, NFL, MLB and pro soccer — season-by-season player numbers straight from the leagues.</div><a href="https://www.nba.com/stats" target="_blank" rel="noopener">NBA Stats ↗</a></div>
+    <div class="srccard"><span class="nm">Sports-Reference</span><span class="pillstatus">Connects at launch</span><div class="ds">The public career-record standard: Basketball-Reference, Pro-Football-Reference, Baseball-Reference and FBref (soccer) — full career tables, college through the pros.</div><a href="https://www.basketball-reference.com" target="_blank" rel="noopener">Basketball-Reference ↗</a> · <a href="https://www.pro-football-reference.com" target="_blank" rel="noopener">Pro-Football-Reference ↗</a> · <a href="https://www.baseball-reference.com" target="_blank" rel="noopener">Baseball-Reference ↗</a></div>
+    <div class="srccard"><span class="nm">NCAA statistics</span><span class="pillstatus">Connects at launch</span><div class="ds">College stats from the NCAA's official statistics — the college half of every career arc, all sports.</div><a href="https://stats.ncaa.org" target="_blank" rel="noopener">NCAA Stats ↗</a></div>
+    <div class="srccard"><span class="nm">MLB Stats API</span><span class="pillstatus">Connects at launch</span><div class="ds">Baseball's public stats API — player seasons, games played and career totals for the longevity view.</div><a href="https://statsapi.mlb.com" target="_blank" rel="noopener">MLB Stats API ↗</a></div>
+  </div>
   <button class="bigbtn ghost" id="signOut">Sign out</button>
 </section>
 

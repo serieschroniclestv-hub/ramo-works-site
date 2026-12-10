@@ -20,7 +20,7 @@
    can never block, break, or change the page's rendering. */
 (function () {
   "use strict";
-  var ENDPOINT = "https://rw-analytics.onrender.com/collect";
+  var ENDPOINT = "https://rw-analytics.serieschroniclestv.workers.dev/collect";
   if (window.RWA && window.RWA.v) return;
   var me = document.currentScript || {};
   var ds = me.dataset || {};

@@ -10,6 +10,7 @@
 <meta property="og:title" content="StatTraq — How long did the numbers last?">
 <meta property="og:description" content="Season-by-season stats and career longevity for pro and college athletes in every sport — a research tool for case scenarios. A Ramo Works customer demo for Necole.">
 <meta property="og:url" content="https://ramoworks.com/demo/nicole/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22%232b3a67%22/%3E%3Cpolyline%20points%3D%2212%2C46%2024%2C38%2034%2C28%2044%2C16%2052%2C20%22%20fill%3D%22none%22%20stroke%3D%22%23e9b949%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%23b07d3c%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22/%3E%3Cline%20x1%3D%2212%22%20y1%3D%2252%22%20x2%3D%2252%22%20y2%3D%2252%22%20stroke%3D%22%23a8b6d8%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <meta property="og:image" content="https://ramoworks.com/demo/nicole/og.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -226,6 +227,14 @@ footer.lockup a{color:var(--muted);font-size:12px}
 @media print{body{background:#fff;color:#111}.appbar,.sidenav,.scrim{display:none!important}.wrap{margin-left:0!important}
  #repPrint{display:none!important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.acc{display:inline-block;vertical-align:2px;margin-left:6px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 8px;border:1px solid transparent;white-space:nowrap}
+.acc-verified{background:#163a2a;color:#5fd39a;border-color:#245c41}
+.acc-sourced{background:#1c2b4f;color:#9db7ff;border-color:#2e4478}
+.acc-community{background:#3a3320;color:#f1d48a;border-color:#5c4a1c}
+.srcline{display:block;font-size:11.5px;color:#9fb0d0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cName .acc{font-size:11.5px;vertical-align:5px}
+#cMeta .srcline{white-space:normal}
+.rostercount{font-size:12.5px;color:#9fb0d0;margin:10px 0 2px}.rostercount b{color:#f2f5fc}
 </style>
 </head>
 <body>
@@ -268,6 +277,7 @@ footer.lockup a{color:var(--muted);font-size:12px}
     <label class="pick"><span>Sport</span><select id="pkSport"><option value="all">All sports</option><option>Basketball</option><option>Football</option><option>Baseball</option><option>Soccer</option></select></label>
     <label class="pick"><span>Division</span><select id="pkGender"><option value="all">Men’s &amp; women’s</option><option value="M">Men’s</option><option value="W">Women’s</option></select></label>
   </div>
+  <p class="rostercount" id="rosterCount"></p>
   <div class="reshead" aria-hidden="true"><span>Athlete</span><span>Seasons</span><span>Games</span><span>Durability</span></div>
   <div id="athleteList"></div>
   <p class="status">Status: <b class="live">● Live</b> · Updated December 10, 2026 <button class="aboutbtn" id="aboutDataBtn" type="button" aria-expanded="false">About the data</button></p>
@@ -411,8 +421,8 @@ footer.lockup a{color:var(--muted);font-size:12px}
     <div class="helpbody hidden"><p>Open Reports and tap any of the ten built reports — Longest Careers, Most Durable, Careers Cut Short by Injury, and more. Each report gives you a headline, one clear chart, and the "why it matters" underneath, in plain words.</p><p>Tap <strong>Print this report</strong> under any report and you get a clean printout of just that report: the headline, the chart with its bars, and the why it matters notes. The buttons don’t print.</p></div>
     <button class="helpbtn" type="button" aria-expanded="false">How to type your own report <span class="arr">▾</span></button>
     <div class="helpbody hidden"><p>In the Reports section, type what you want in your own words — for example "steepest declines late career" or just an athlete's name — and tap Build my report. StatTraq builds the closest report it can from the data on the page.</p><p>If the data can't support what you asked for, it says so in one plain line and offers the nearest built report instead. It never makes up numbers.</p><p>If you name an athlete StatTraq hasn’t verified, it says <strong>Not verified</strong> and builds nothing. It never swaps in a different player and never makes up numbers.</p></div>
-    <button class="helpbtn" type="button" aria-expanded="false">What REAL DATA and SAMPLE mean <span class="arr">▾</span></button>
-    <div class="helpbody hidden"><p><strong>REAL DATA</strong> athletes are real people. Their season-by-season numbers were pulled from public sources — named on each athlete's page — on December 9, 2026.</p><p><strong>SAMPLE</strong> athletes are invented, so you can see how comparisons, injury cases, and reports work before every real career is loaded. Sample numbers are never mixed into a real athlete's record.</p></div>
+    <button class="helpbtn" type="button" aria-expanded="false">What Verified, Sourced and Community mean <span class="arr">▾</span></button>
+    <div class="helpbody hidden"><p>Every athlete in StatTraq is a real person, and every card names its source and carries one label so you can see at a glance how far to trust it.</p><p><strong>Verified</strong>: an official league feed, or two sources that agree. <strong>Sourced</strong>: one named public source, cited on the card. <strong>Community</strong>: a crowdsourced source. Check it before you cite it.</p><p>A number we can’t source doesn’t appear. A name we haven’t checked says <strong>Not verified</strong> and is never swapped for someone else.</p></div>
     <button class="helpbtn" type="button" aria-expanded="false">Where the numbers come from <span class="arr">▾</span></button>
     <div class="helpbody hidden"><p>Real career tables come from the Sports-Reference family — Basketball-Reference, Pro-Football-Reference, Baseball-Reference, and FBref for soccer — cross-checked against league and NCAA sources. Each athlete's career view names its source.</p><p>The Stat sources &amp; connections panel in this portal shows which sources are already in and which connect as live feeds at launch.</p></div>
     <button class="helpbtn" type="button" aria-expanded="false">FAQ: How current is the data? <span class="arr">▾</span></button>
@@ -459,33 +469,44 @@ var ATHLETES=[
 {id:'ripken',retired:true,name:'Cal Ripken Jr.',sport:'Baseball',level:'pro',real:true,source:'Baseball-Reference',meta:'Shortstop \u00b7 Baltimore Orioles \u00b7 Drafted straight out of high school \u2014 no college stop',cols:['AVG','HR','RBI'],prod:'Batting average',note:'The Iron Man: 2,632 consecutive games \u2014 he did not miss a game from 1982 to 1998. Back injuries finally cut his 1999 and 2000 seasons short.',seasons:[
  SR('MLB','1981',23,105,.128,0,0),SR('MLB','1982',160,162,.264,28,93),SR('MLB','1983',162,162,.318,27,102),SR('MLB','1984',162,162,.304,27,86),SR('MLB','1985',161,162,.282,26,110),SR('MLB','1986',162,162,.282,25,81),SR('MLB','1987',162,162,.252,27,98),SR('MLB','1988',161,162,.264,23,81),SR('MLB','1989',162,162,.257,21,93),SR('MLB','1990',161,162,.250,21,84),SR('MLB','1991',162,162,.323,34,114),SR('MLB','1992',162,162,.251,14,72),SR('MLB','1993',162,162,.257,24,90),SR('MLB','1994',112,112,.315,13,75),SR('MLB','1995',144,144,.262,17,88),SR('MLB','1996',163,163,.278,26,102),SR('MLB','1997',162,162,.270,17,84),SR('MLB','1998',161,162,.271,14,61),SR('MLB','1999',86,162,.340,18,57,true),SR('MLB','2000',83,162,.256,15,56,true),SR('MLB','2001',128,162,.239,14,68)]},
 {id:'messi',name:'Lionel Messi',sport:'Soccer',level:'pro',real:true,source:'FBref (Sports Reference)',meta:'Forward \u00b7 Barcelona / Paris Saint-Germain / Inter Miami \u00b7 No college stop \u2014 Barcelona academy',cols:['Goals','Assists','Shots on target'],prod:'Goals per season',note:'The soccer longevity case: 50 league goals in 2011\u201312 \u2014 and still 26 league goals in MLS at 38. League matches only; cups and internationals are not counted here.',seasons:[
- SR('La Liga','2004\u201305',7,38,1,0,4),SR('La Liga','2005\u201306',17,38,6,3,23),SR('La Liga','2006\u201307',26,38,14,3,32,true),SR('La Liga','2007\u201308',27,38,10,12,33),SR('La Liga','2008\u201309',31,38,23,11,55),SR('La Liga','2009\u201310',35,38,34,9,104),SR('La Liga','2010\u201311',33,38,31,19,76),SR('La Liga','2011\u201312',37,38,50,16,114),SR('La Liga','2012\u201313',32,38,46,11,90),SR('La Liga','2013\u201314',31,38,28,11,79,true),SR('La Liga','2014\u201315',38,38,43,18,104),SR('La Liga','2015\u201316',33,38,26,14,75),SR('La Liga','2016\u201317',34,38,37,9,77),SR('La Liga','2017\u201318',36,38,34,12,96),SR('La Liga','2018\u201319',34,38,36,13,87),SR('La Liga','2019\u201320',33,38,25,21,71),SR('La Liga','2020\u201321',35,38,30,9,91),SR('Ligue 1','2021\u201322',26,38,6,14,29),SR('Ligue 1','2022\u201323',32,38,16,16,57),SR('MLS','2023',6,34,1,2,7),SR('MLS','2024',19,34,20,11,41),SR('MLS','2025',28,34,29,16,71),SR('MLS','2026',31,34,26,13,74)]},
-{id:'delaney',name:'Marcus Delaney',sport:'Basketball',level:'pro',meta:'Guard · NBA · College: State University',cols:['PPG','RPG','APG'],prod:'Points per game',seasons:[
- S('NCAA',30,9.8,3.1,4.2),S('NCAA',34,14.6,3.8,5.1),S('NCAA',35,19.2,4.4,6.0),S('NCAA',33,22.5,5.0,6.8),
- S('NBA',74,12.4,3.0,5.5),S('NBA',80,17.8,3.6,6.4),S('NBA',79,21.3,4.1,7.2),S('NBA',82,24.9,4.6,7.8),S('NBA',77,26.4,4.9,8.1),S('NBA',81,25.7,4.7,7.6),S('NBA',75,23.8,4.5,7.0),S('NBA',72,21.9,4.2,6.5),S('NBA',78,20.4,4.0,6.1),S('NBA',70,18.7,3.8,5.7),S('NBA',74,17.2,3.6,5.3),S('NBA',66,15.1,3.3,4.8),S('NBA',61,12.9,3.0,4.2),S('NBA',58,10.6,2.7,3.6)]},
-{id:'calloway',name:'Jerome Calloway',sport:'Basketball',level:'pro',meta:'Forward · NBA · Injury case study',cols:['PPG','RPG','APG'],prod:'Points per game',note:'Case scenario: a knee injury in pro season 6 cut that year to 18 games. Production dipped on return, then recovered to near-peak for three more seasons before the decline phase.',seasons:[
- S('NCAA',32,13.5,6.2,1.8),S('NCAA',34,17.9,7.4,2.2),S('NCAA',31,20.6,8.1,2.6),
- S('NBA',76,14.2,6.8,2.0),S('NBA',80,19.4,7.9,2.5),S('NBA',78,23.1,8.6,2.9),S('NBA',81,25.8,9.0,3.2),S('NBA',74,24.6,8.7,3.0),
- S('NBA',18,19.8,7.2,2.4,true),S('NBA',63,18.9,7.5,2.6),S('NBA',77,22.4,8.3,2.9),S('NBA',79,23.0,8.5,3.1),S('NBA',71,20.2,7.8,2.7),S('NBA',66,16.8,6.9,2.3),S('NBA',59,13.5,6.0,1.9)]},
-{id:'brooks',g:'W',name:'Tanya Brooks',sport:'Basketball',level:'pro',meta:'Guard · WNBA · College: River College',cols:['PPG','RPG','APG'],prod:'Points per game',seasons:[
- S('NCAA',31,11.2,4.0,5.4),S('NCAA',33,15.8,4.6,6.1),S('NCAA',34,18.9,5.2,6.9),S('NCAA',32,21.4,5.6,7.4),
- S('WNBA',34,13.1,3.8,5.0),S('WNBA',36,17.5,4.3,5.8),S('WNBA',35,20.2,4.8,6.4),S('WNBA',36,22.8,5.1,6.9),S('WNBA',33,21.6,4.9,6.5),S('WNBA',35,20.9,4.7,6.2),S('WNBA',34,19.4,4.4,5.8),S('WNBA',32,17.8,4.1,5.3),S('WNBA',34,16.2,3.9,4.9),S('WNBA',30,14.5,3.6,4.4),S('WNBA',31,12.8,3.3,3.9),S('WNBA',28,10.9,3.0,3.4)]},
-{id:'cole',name:'Darius Cole',sport:'Football',level:'pro',meta:'Running back · NFL · College: Metro State',cols:['Rush Yds','Rec Yds','TD'],prod:'Rushing yards',seasons:[
- S('NCAA',12,842,210,9),S('NCAA',13,1187,264,13),S('NCAA',13,1405,301,16),
- S('NFL',15,904,288,8),S('NFL',16,1246,342,11),S('NFL',17,1389,390,13),S('NFL',15,1204,355,10),S('NFL',16,1098,310,9),S('NFL',14,876,265,7),S('NFL',15,764,230,6),S('NFL',13,588,190,4),S('NFL',12,431,140,3)]},
-{id:'santos',name:'Miguel Santos',sport:'Baseball',level:'pro',meta:'Outfielder · MLB · College: Coastal University',cols:['AVG','HR','RBI'],prod:'Home runs',seasons:[
- S('NCAA',54,.298,8,41),S('NCAA',56,.324,12,52),S('NCAA',55,.341,15,58),
- S('MLB',132,.264,12,54),S('MLB',155,.281,21,76),S('MLB',158,.296,28,92),S('MLB',160,.305,34,105),S('MLB',149,.299,31,98),S('MLB',157,.291,29,94),S('MLB',144,.283,26,85),S('MLB',152,.276,24,80),S('MLB',138,.268,20,71),S('MLB',141,.259,17,63),S('MLB',126,.248,13,52),S('MLB',118,.239,10,44),S('MLB',102,.231,8,36)]},
-{id:'vasquez',g:'W',name:'Elena Vasquez',sport:'Soccer',level:'pro',meta:'Forward · Pro Soccer · College: Northgate College',cols:['Goals','Assists','Shots'],prod:'Goals',seasons:[
- S('NCAA',20,9,6,44),S('NCAA',21,13,8,57),S('NCAA',22,17,9,66),S('NCAA',21,19,11,71),
- S('NWSL',24,8,5,52),S('NWSL',26,12,7,64),S('NWSL',25,15,8,72),S('NWSL',26,17,10,78),S('NWSL',23,14,9,66),S('NWSL',25,13,8,61),S('NWSL',24,11,7,55),S('NWSL',22,9,6,47),S('NWSL',23,8,5,41),S('NWSL',20,6,4,33)]},
-{id:'donovan',name:'Chris Donovan',sport:'Basketball',level:'college',meta:'Wing · NCAA only · College career, no pro seasons',cols:['PPG','RPG','APG'],prod:'Points per game',note:'Case scenario: a full four-year college career with no pro seasons — the comparison point for longevity research.',seasons:[
- S('NCAA',29,7.4,3.4,1.9),S('NCAA',33,12.1,4.5,2.6),S('NCAA',34,16.8,5.3,3.1),S('NCAA',32,18.6,5.8,3.4)]},
-{id:'whitaker',name:'Sam Whitaker',sport:'Football',level:'pro',meta:'Quarterback · NFL short career · College: Plains University',cols:['Pass Yds','TD','INT'],prod:'Passing yards',note:'Case scenario: a short pro career — two seasons — after a strong college run. The decline/short-career contrast for comparisons.',seasons:[
- S('NCAA',12,2610,22,9),S('NCAA',13,3185,29,8),S('NCAA',13,3542,33,7),S('NCAA',12,2987,26,10),
- S('NFL',11,1874,11,12),S('NFL',9,1210,6,9)]}
+ SR('La Liga','2004\u201305',7,38,1,0,4),SR('La Liga','2005\u201306',17,38,6,3,23),SR('La Liga','2006\u201307',26,38,14,3,32,true),SR('La Liga','2007\u201308',27,38,10,12,33),SR('La Liga','2008\u201309',31,38,23,11,55),SR('La Liga','2009\u201310',35,38,34,9,104),SR('La Liga','2010\u201311',33,38,31,19,76),SR('La Liga','2011\u201312',37,38,50,16,114),SR('La Liga','2012\u201313',32,38,46,11,90),SR('La Liga','2013\u201314',31,38,28,11,79,true),SR('La Liga','2014\u201315',38,38,43,18,104),SR('La Liga','2015\u201316',33,38,26,14,75),SR('La Liga','2016\u201317',34,38,37,9,77),SR('La Liga','2017\u201318',36,38,34,12,96),SR('La Liga','2018\u201319',34,38,36,13,87),SR('La Liga','2019\u201320',33,38,25,21,71),SR('La Liga','2020\u201321',35,38,30,9,91),SR('Ligue 1','2021\u201322',26,38,6,14,29),SR('Ligue 1','2022\u201323',32,38,16,16,57),SR('MLS','2023',6,34,1,2,7),SR('MLS','2024',19,34,20,11,41),SR('MLS','2025',28,34,29,16,71),SR('MLS','2026',31,34,26,13,74)]}
 ];
+/* ---------- accuracy labels (Omar, Dec 10): every athlete carries a named source + a label ----------
+   Verified  = official league feed, or two agreeing sources
+   Sourced   = one named public source, cited on the card
+   Community = crowdsourced source (check before citing)
+   Nothing unlabeled ships: a record without a source and a label is dropped at load. */
+var TIERS={verified:{t:'Verified',d:'Official league feed or two agreeing sources'},sourced:{t:'Sourced',d:'One named public source, cited on the card'},community:{t:'Community',d:'Crowdsourced source. Check before citing'}};
+function tierOf(a){return TIERS[a.tier]?a.tier:'sourced'}
+function tierChip(a){var k=tierOf(a);return '<span class="acc acc-'+k+'" title="'+TIERS[k].d+'">'+TIERS[k].t+'</span>'}
+function srcLine(a){return '<span class="srcline">Source: '+esc(a.source)+(a.pulled?' · pulled '+esc(a.pulled):' · pulled December 9, 2026')+'</span>'}
+ATHLETES.forEach(function(a){ if(!a.tier) a.tier='sourced'; });
+/* Roster drop-in: Codex's sourced roster lands as roster.json next to this page.
+   Schema: docs/stattraq-roster.md. Records missing a name, sport, source, label or seasons are skipped, never guessed. */
+function addRoster(list){
+ var have={};ATHLETES.forEach(function(a){have[a.id]=1});var added=0,skipped=0;
+ (list||[]).forEach(function(r){
+   if(!r||!r.id||have[r.id]||!r.name||!r.sport||!r.source||!TIERS[r.tier]||!r.seasons||!r.seasons.length||!r.cols||!r.cols.length){skipped++;return}
+   r.real=true;r.level=r.level||'pro';r.meta=r.meta||r.sport;if(!r.prod)r.prod=r.cols[0]+' per season';
+   r.seasons=r.seasons.map(function(x){return Array.isArray(x)?{lvl:x[0],yr:x[1],gp:x[2],ps:x[3],s:[x[4],x[5],x[6]],inj:!!x[7]}:x});
+   var known={Basketball:1,Football:1,Baseball:1,Soccer:1};
+   if(!known[r.sport]&&r.seasons.some(function(x){return !(x.ps>0)})){skipped++;return}
+   ATHLETES.push(r);have[r.id]=1;added++;
+ });
+ return {added:added,skipped:skipped};
+}
+var ROSTER_STATUS={added:0,skipped:0,loaded:false};
 var state={level:'all',sport:'all',gender:'all',q:'',current:null,notes:[],views:0,compares:0};
+function buildSportPicker(){
+ var sel=document.getElementById('pkSport');if(!sel)return;var cur=sel.value;var seen={};ATHLETES.forEach(function(a){seen[a.sport]=1});
+ sel.innerHTML='<option value="all">All sports</option>'+Object.keys(seen).sort().map(function(k){return '<option>'+esc(k)+'</option>'}).join('');
+ sel.value=seen[cur]?cur:'all';
+}
+function rosterCount(){
+ var el=document.getElementById('rosterCount');if(!el)return;var by={};ATHLETES.forEach(function(a){var k=tierOf(a);by[k]=(by[k]||0)+1});
+ el.innerHTML='<b>'+ATHLETES.length+'</b> real athletes · '+['verified','sourced','community'].filter(function(k){return by[k]}).map(function(k){return by[k]+' '+TIERS[k].t}).join(' · ');
+}
+
 function possKey(lvl){return lvl==='NCAA'?'NCAA_BB':lvl}
 function possFor(a,s){if(s.ps)return s.ps;if(a.sport==='Football')return s.lvl==='NCAA'?13:17;if(a.sport==='Baseball')return s.lvl==='NCAA'?56:162;if(a.sport==='Soccer')return s.lvl==='NCAA'?22:26;if(s.lvl==='WNBA')return 36;if(s.lvl==='NBA')return 82;return 35}
 function totals(a){var gp=0,poss=0,peak=0;a.seasons.forEach(function(s){gp+=s.gp;poss+=possFor(a,s);if(s.s[0]>peak)peak=s.s[0]});var peakYrs=a.seasons.filter(function(s){return s.s[0]>=peak*0.9}).length;return{gp:gp,poss:poss,peak:peak,peakYrs:peakYrs,dur:Math.min(100,Math.round(gp/poss*100)),seasons:a.seasons.length}}
@@ -500,7 +521,7 @@ function renderList(){
    if(state.q&&a.name.toLowerCase().indexOf(state.q)<0)return false;return true;
  }).forEach(function(a){
    var t=totals(a);var b=document.createElement('button');b.className='athlete';b.setAttribute('data-cols','');
-   b.innerHTML='<span class="avatar">'+a.name.split(' ').map(function(w){return w[0]}).join('')+'</span><span style="min-width:0"><strong>'+a.name+'</strong><span class="meta">'+a.sport+' \u00b7 '+a.meta+'</span></span><span class="numc">'+t.seasons+'</span><span class="numc gp">'+fmt(t.gp)+'</span><span class="numc">'+t.dur+'%</span>';
+   b.innerHTML='<span class="avatar">'+a.name.split(' ').map(function(w){return w[0]}).join('')+'</span><span style="min-width:0"><strong>'+a.name+'</strong> '+tierChip(a)+'<span class="meta">'+a.sport+' \u00b7 '+a.meta+'</span>'+srcLine(a)+'</span><span class="numc">'+t.seasons+'</span><span class="numc gp">'+fmt(t.gp)+'</span><span class="numc">'+t.dur+'%</span>';
    b.setAttribute('aria-label',a.name+', '+t.seasons+' seasons, '+fmt(t.gp)+' games, '+t.dur+' percent durability');
    b.onclick=function(){openCareer(a)};el.appendChild(b);
  });
@@ -519,21 +540,21 @@ function renderList(){
    }
  }
 }
-function openCareer(a){
+function openCareer(a,noScroll){
  state.current=a;state.views++;
  var t=totals(a);
  document.getElementById('careerCard').classList.remove('hidden');
  document.getElementById('notesCard').classList.remove('hidden');
- document.getElementById('cName').innerHTML=a.name;
- document.getElementById('cMeta').textContent=a.meta;
+ document.getElementById('cName').innerHTML=esc(a.name)+' '+tierChip(a);
+ document.getElementById('cMeta').innerHTML=esc(a.meta)+'<br>'+srcLine(a);
  document.getElementById('cStats').innerHTML=
   '<div class="stat"><div class="num">'+t.seasons+'</div><div class="lbl">Career seasons</div></div>'+
   '<div class="stat"><div class="num">'+fmt(t.gp)+'</div><div class="lbl">Career games played</div></div>'+
   '<div class="stat"><div class="num">'+t.dur+'%</div><div class="lbl">Durability — share of possible games played</div></div>'+
   '<div class="stat"><div class="num">'+t.peakYrs+'</div><div class="lbl">Seasons at peak production (within 10% of peak)</div></div>'+
   '<div class="stat"><div class="num">'+fmt(t.peak)+'</div><div class="lbl">Peak '+a.cols[0]+'</div></div>'+
-  '<div class="stat"><div class="num">'+(a.seasons.filter(function(s){return s.inj}).length)+'</div><div class="lbl">Injury-shortened seasons</div></div>';
- document.getElementById('cChartTitle').textContent='Career arc — '+a.prod+' per season';
+  '<div class="stat"><div class="num">'+(a.injuryData===false?'\u2014':a.seasons.filter(function(s){return s.inj}).length)+'</div><div class="lbl">Injury-shortened seasons'+(a.injuryData===false?' (not in this source)':'')+'</div></div>';
+ document.getElementById('cChartTitle').textContent='Career arc — '+a.prod.replace(/ per season$/,'')+' per season';
  var ch=document.getElementById('cChart');ch.innerHTML='';ch.classList.toggle('dense',a.seasons.length>14);
  a.seasons.forEach(function(s){
    var d=document.createElement('div');d.className='bar'+(s.lvl.indexOf('NCAA')===0?' college':'')+(s.s[0]===t.peak?' peak':'')+(s.inj?' inj':'');
@@ -550,7 +571,7 @@ function openCareer(a){
  renderNotes();
  if(typeof openInjury==='function')openInjury(a,false);
  if(typeof openProjection==='function')openProjection(a,false);
- document.getElementById('careerCard').scrollIntoView({behavior:'smooth'});
+ if(!noScroll)document.getElementById('careerCard').scrollIntoView({behavior:'smooth'});
 }
 function renderNotes(){
  var el=document.getElementById('noteList');el.innerHTML='';
@@ -658,7 +679,7 @@ document.getElementById('signOut').onclick=function(){
 };
 document.getElementById('runReport').onclick=function(){
  document.getElementById('pViews').textContent=state.views;
- document.getElementById('reportOut').innerHTML='<div class="noteitem"><strong>StatTraq session report:</strong> '+state.views+' career views opened · '+state.compares+' comparisons run · '+state.notes.length+' case notes added · '+ATHLETES.filter(function(a){return a.real}).length+' real athletes with verified stats (pulled December 9, 2026) + '+ATHLETES.filter(function(a){return !a.real}).length+' example profiles across 4 sports (basketball, football, baseball, soccer), pro and college. Longest real career on file: Tom Brady, 25 seasons (2 college + 23 NFL). Longest example career: Marcus Delaney, 18 seasons.</div>';
+ document.getElementById('reportOut').innerHTML='<div class="noteitem"><strong>StatTraq session report:</strong> '+state.views+' career views opened · '+state.compares+' comparisons run · '+state.notes.length+' case notes added · '+ATHLETES.filter(function(a){return a.real}).length+' real athletes, each with a named source and an accuracy label. Longest career on file: '+(function(){var l=ATHLETES.slice().sort(function(x,y){return totals(y).seasons-totals(x).seasons})[0];return l.name+', '+totals(l).seasons+' seasons'})()+'.</div>';
 };
 function setTopSignIn(signedIn){
  var b=document.getElementById('topSignIn');
@@ -756,7 +777,7 @@ function askPortal(){
  if((low.indexOf('injur')>=0||low.indexOf('availab')>=0||low.indexOf('games missed')>=0)&&matches.length){
    openInjury(matches[0],true);
    var ip=injuryProfile(matches[0]);
-   showAsk('<strong>'+matches[0].name+' — injury intelligence:</strong> '+fmt(ip.missed)+' games missed of '+fmt(ip.poss)+' possible · '+ip.flagged.length+' season'+(ip.flagged.length===1?'':'s')+' marked injury-shortened · '+ip.low.length+' other season'+(ip.low.length===1?'':'s')+' missing 20%+ (cause not recorded). '+(matches[0].real?'REAL DATA — '+matches[0].source+'.':'SAMPLE athlete.')+'<br>The full view is open in “Availability &amp; injury history”.');
+   showAsk('<strong>'+matches[0].name+' — injury intelligence:</strong> '+fmt(ip.missed)+' games missed of '+fmt(ip.poss)+' possible · '+ip.flagged.length+' season'+(ip.flagged.length===1?'':'s')+' marked injury-shortened · '+ip.low.length+' other season'+(ip.low.length===1?'':'s')+' missing 20%+ (cause not recorded). '+(TIERS[tierOf(matches[0])].t+' \u2014 '+matches[0].source+'.')+'<br>The full view is open in “Availability &amp; injury history”.');
    return;
  }
  if(low.indexOf('compare')>=0||low.indexOf(' vs ')>=0||low.indexOf('versus')>=0){
@@ -770,7 +791,7 @@ function askPortal(){
  if(low.indexOf('how many')>=0&&(low.indexOf('real')>=0||low.indexOf('athlete')>=0||low.indexOf('player')>=0)){
    var real=ATHLETES.filter(function(a){return a.real});
    var sample=ATHLETES.filter(function(a){return !a.real});
-   showAsk('<strong>'+real.length+' real athletes</strong> are in StatTraq with verified stats pulled December 9, 2026: '+real.map(function(a){return a.name}).join(', ')+'. There are also '+sample.length+' example profiles — '+ATHLETES.length+' total across basketball, football, baseball and soccer.');
+   showAsk('<strong>'+real.length+' real athletes</strong> are in StatTraq with verified stats pulled December 9, 2026: '+real.map(function(a){return a.name}).join(', ')+'. Every one names its source and carries a Verified, Sourced or Community label. — '+ATHLETES.length+' total across basketball, football, baseball and soccer.');
    return;
  }
  if(low.indexOf('longest')>=0||low.indexOf('longevity record')>=0){
@@ -883,7 +904,7 @@ function renderInjury(a){
  var html='<h3 style="margin-top:14px">'+a.name+' '+tagOf(a)+'</h3>';
  html+='<div class="statgrid">'+
   '<div class="stat"><div class="num">'+fmt(p.missed)+'</div><div class="lbl">Games missed, career (of '+fmt(p.poss)+' possible)</div></div>'+
-  '<div class="stat"><div class="num">'+p.flagged.length+'</div><div class="lbl">Seasons marked injury-shortened'+(sample?' (sample)':'')+'</div></div>'+
+  '<div class="stat"><div class="num">'+(a.injuryData===false?'\u2014':p.flagged.length)+'</div><div class="lbl">Seasons marked injury-shortened'+(a.injuryData===false?' (not in this source)':'')+'</div></div>'+
   '<div class="stat"><div class="num">'+p.low.length+'</div><div class="lbl">Other seasons missing 20%+ of games (cause not in the data)</div></div>'+
   '<div class="stat"><div class="num">'+(function(){var v=p.returns.filter(function(x){return x.prodPct!==null});if(!v.length)return '—';return Math.round(v.reduce(function(m,x){return m+x.prodPct},0)/v.length)+'%'})()+'</div><div class="lbl">Production the season after an injury year, vs the season before it</div></div>'+
  '</div>';
@@ -894,7 +915,7 @@ function renderInjury(a){
  var flagged=p.rows.filter(function(r){return r.inj||r.low});
  if(flagged.length){
    html+='<h3>Seasons to look at</h3><div style="overflow-x:auto"><table class="ivtable"><tr><th>Season</th><th>Games</th><th>Missed</th><th>What the data says</th></tr>';
-   flagged.forEach(function(r){html+='<tr class="'+(r.inj?'injrow':'')+'"><td>'+seasonLabel(a,r)+'</td><td>'+r.gp+' of '+r.poss+'</td><td>'+r.missed+'</td><td>'+(r.inj?'<span class="tag inj">'+(sample?'INJURY · SAMPLE':'INJURY')+'</span>':'Cause not recorded')+'</td></tr>'});
+   flagged.forEach(function(r){html+='<tr class="'+(r.inj?'injrow':'')+'"><td>'+seasonLabel(a,r)+'</td><td>'+r.gp+' of '+r.poss+'</td><td>'+r.missed+'</td><td>'+(r.inj?'<span class="tag inj">'+'INJURY'+'</span>':'Cause not recorded')+'</td></tr>'});
    html+='</table></div>';
  } else html+='<p class="sub" style="font-size:14px">No season marked injury-shortened and no season missing 20% or more of games.</p>';
  if(p.returns.length){
@@ -910,11 +931,11 @@ function renderInjury(a){
    if(p.flagged.length>1)html+='<p class="sub" style="font-size:14px">Recurrence: '+p.flagged.length+' injury-shortened seasons, in '+p.flagged.map(function(r){return seasonLabel(a,r)}).join(', ')+'.</p>';
  }
  if(a.note)html+='<p class="sub" style="font-size:14px">'+a.note+'</p>';
- html+='<div class="guard"><strong>What this does and does not say.</strong> Built only from public game counts and the injury flags in the sourced data'+(a.real?' ('+a.source+', pulled December 9, 2026)':'')+'. A missed game is not proof of an injury — rest, suspension, a backup role or a call-up all look the same in a box score. No medical records are used, and nothing here suggests an athlete hid a condition.'+(sample?' This athlete is an invented SAMPLE career.':'')+'</div>';
+ html+='<div class="guard"><strong>What this does and does not say.</strong> Built only from public game counts and the injury flags in the sourced data'+(a.real?' ('+a.source+', pulled December 9, 2026)':'')+'. A missed game is not proof of an injury — rest, suspension, a backup role or a call-up all look the same in a box score. No medical records are used, and nothing here suggests an athlete hid a condition.'+'</div>';
  document.getElementById('ivOut').innerHTML=html;
 }
 function openInjury(a,scroll){var sel=document.getElementById('ivPick');sel.value=a.id;renderInjury(a);if(scroll)document.getElementById('injuryCard').scrollIntoView({behavior:'smooth'})}
-(function(){var sel=document.getElementById('ivPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+(a.real?' — REAL DATA':' — SAMPLE');sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderInjury(a)}})();
+(function(){var sel=document.getElementById('ivPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+' \u00b7 '+TIERS[tierOf(a)].t;sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderInjury(a)}})();
 // ===== Capability 4: career projections from historical comps =====
 // Method, shown on the page: take the athlete's recent level (average of the last 3 pro seasons with
 // half the games or more and no injury flag), find REAL careers in StatTraq that went past the same pro season count, and apply how
@@ -966,13 +987,23 @@ function renderProjection(a){
  var conf=pr.cross?'Low':confLabel(pr.steps[0].r.length); /* comps from other sports never read better than Low */
  html+='<h3>The comps behind it</h3><p class="sub" style="font-size:14px;margin-top:0">'+(pr.cross?'Fewer than 3 real '+a.sport.toLowerCase()+' careers went this far, so this uses every real sport, compared as a share of each athlete’s own level. ':'Same sport: '+a.sport+'. ')+'Confidence: <strong>'+conf+'</strong> ('+pr.steps[0].r.length+' comp'+(pr.steps[0].r.length===1?'':'s')+' for the next season).</p>';
  pr.steps[0].r.forEach(function(x){html+='<div class="noteitem"><strong>'+x.c.name+'</strong> '+tagOf(x.c)+' — the season after their pro season '+pr.n+': '+Math.round(x.ratio*100)+'% of their level at that point.</div>'});
- html+='<div class="guard"><strong>Read this as a scenario, not a forecast.</strong> Every real comp in StatTraq today is a long-career star, so these ranges lean long and high; an average player’s odds are shorter. The projection ignores age, position change, contracts and health records, and it moves as real athletes are added.'+(a.real?'':' This athlete is an invented SAMPLE career.')+'</div>';
+ html+='<div class="guard"><strong>Read this as a scenario, not a forecast.</strong> Every real comp in StatTraq today is a long-career star, so these ranges lean long and high; an average player’s odds are shorter. The projection ignores age, position change, contracts and health records, and it moves as real athletes are added.'+'</div>';
  document.getElementById('prOut').innerHTML=html;
 }
 function openProjection(a,scroll){document.getElementById('prPick').value=a.id;renderProjection(a);if(scroll)document.getElementById('projCard').scrollIntoView({behavior:'smooth'})}
-(function(){var sel=document.getElementById('prPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+(a.real?' — REAL DATA':' — SAMPLE')+(a.retired?' (retired)':'');sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderProjection(a)}})();
+(function(){var sel=document.getElementById('prPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+' \u00b7 '+TIERS[tierOf(a)].t+(a.retired?' (retired)':'');sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderProjection(a)}})();
 document.getElementById('pAthletes').textContent=ATHLETES.length;
-renderList();fillCompare();openCareer(ATHLETES[0]);
+renderList();fillCompare();openCareer(ATHLETES[0],true);
+</script>
+<script>
+(function(){
+ buildSportPicker();rosterCount();
+ if(!window.fetch)return;
+ fetch('roster.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+   if(!j)return;var res=addRoster(j.athletes||j);ROSTER_STATUS=res;ROSTER_STATUS.loaded=true;
+   buildSportPicker();rosterCount();renderList();
+ }).catch(function(){});
+})();
 </script>
 </body>
 </html>

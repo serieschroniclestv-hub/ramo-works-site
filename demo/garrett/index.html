@@ -209,6 +209,16 @@ table.tbl tr:last-child td{border-bottom:0}
 .search-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
 .search-row small{color:var(--muted);display:block;font-size:13px}
 .faq-body{padding:2px 0 12px;color:var(--muted);font-size:14.5px}
+.addon-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.addon-card{padding:16px}
+.addon-card .addon-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.addon-card .addon-head b{font-size:16.5px}
+.addon-card p{color:var(--muted);font-size:13.5px;margin:8px 0 12px}
+.addon-card .btn{width:100%}
+.addon-form{margin-top:12px;display:grid;gap:8px}
+.addon-form[hidden]{display:none}
+.addon-form input{width:100%;box-sizing:border-box}
+@media (max-width:480px){ .addon-grid{grid-template-columns:1fr} }
 @media print{ body>*{display:none!important} #printArea{display:block!important} }
 .report tr:last-child td{border-bottom:0}
 
@@ -843,6 +853,31 @@ body.entry .shell{grid-template-columns:1fr}
       <div class="section-head"><h2>Your tools</h2><span class="hint">Your plan — tools switch on and off here</span></div>
       <div class="card"><div id="toolsList"></div></div>
 
+      <div class="addon-grid" id="addonCards">
+        <div class="card addon-card">
+          <div class="addon-head"><b>Add DeckTraq</b><span class="tag amber">Add-on</span></div>
+          <p>Presentations without building slides — you talk, DeckTraq builds and runs the deck. No more creating PowerPoints. We create the presentation for you.</p>
+          <button class="btn navy" type="button" data-addon="DeckTraq">Add DeckTraq</button>
+          <form class="addon-form" data-addon-form="DeckTraq" hidden>
+            <input type="text" value="Garrett" aria-label="Your name" />
+            <input type="email" value="garrett@demo.ramoworks.com" aria-label="Your email" />
+            <button class="btn green" type="submit">Sign me up</button>
+          </form>
+          <div class="ask-reply" data-addon-msg="DeckTraq" style="margin:10px 0 0"></div>
+        </div>
+        <div class="card addon-card">
+          <div class="addon-head"><b>Add RaCaL</b><span class="tag amber">Add-on</span></div>
+          <p>Your own booking link — share one link, people pick a time from your real availability, and requests come to you to approve or auto-book. No back-and-forth emails; reminders are handled.</p>
+          <button class="btn navy" type="button" data-addon="RaCaL">Add RaCaL</button>
+          <form class="addon-form" data-addon-form="RaCaL" hidden>
+            <input type="text" value="Garrett" aria-label="Your name" />
+            <input type="email" value="garrett@demo.ramoworks.com" aria-label="Your email" />
+            <button class="btn green" type="submit">Sign me up</button>
+          </form>
+          <div class="ask-reply" data-addon-msg="RaCaL" style="margin:10px 0 0"></div>
+        </div>
+      </div>
+
       <div class="section-head"><h2>Help &amp; FAQ</h2><span class="hint">The short answers</span></div>
       <div class="card">
         <div class="layer"><button class="layer-head" type="button">How do I run a report? <span class="chev">▾</span></button><div class="layer-body faq-body" hidden>Open <b>Reports</b> above, tap a layer — Rent &amp; money, Occupancy, Tickets, Activity — and tap the report you want. Or type what you want in the report box and it builds it. Every report has a Print button.</div></div>
@@ -884,7 +919,7 @@ function money(n){return "$"+n.toLocaleString("en-US");}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
 /* Portal tools — one config switches each tool on or off per customer plan. */
-var FEATURES = { askPortal:true, reports:true, crm:true, connectCards:true, jobPass:true, advancedComparisons:false };
+var FEATURES = { askPortal:true, reports:true, crm:true, connectCards:true, jobPass:true, advancedComparisons:false, decktraq:false, racal:false };
 var activityLog = [];
 function logActivity(who, what){ activityLog.unshift({ who:who, what:what, when:"Just now" }); }
 
@@ -1851,7 +1886,7 @@ document.addEventListener("click", function(e){
 }, true);
 
 /* ---------- Your tools — plan switches (FEATURES config) ---------- */
-var TOOL_LABELS=[["askPortal","Ask your portal","Questions answered from your own data"],["reports","Reports","Visual reports, plus type-your-own"],["crm","Book of business","Your tenants as contacts, with timelines"],["connectCards","Connect accounts","Gmail and socials — one sign-in each"],["jobPass","Job Pass","One-time entry codes for maintenance"],["advancedComparisons","Advanced comparisons","Compare across years and properties"]];
+var TOOL_LABELS=[["askPortal","Ask your portal","Questions answered from your own data"],["reports","Reports","Visual reports, plus type-your-own"],["crm","Book of business","Your tenants as contacts, with timelines"],["connectCards","Connect accounts","Gmail and socials — one sign-in each"],["jobPass","Job Pass","One-time entry codes for maintenance"],["advancedComparisons","Advanced comparisons","Compare across years and properties"],["decktraq","DeckTraq","Presentations that build themselves"],["racal","RaCaL","Your own booking link"]];
 function renderTools(){
   var box=$("#toolsList"); if(!box) return;
   box.innerHTML=TOOL_LABELS.map(function(t){
@@ -1907,6 +1942,20 @@ function portalSearch(q){
   inp.addEventListener("input", function(){ portalSearch(inp.value); });
   $("#searchForm").addEventListener("submit", function(e){ e.preventDefault(); portalSearch(inp.value); });
 })();
+
+/* ---------- Add-on sign-ups (DeckTraq / RaCaL) — interest only, Mo Sales follows up ---------- */
+$$('[data-addon]').forEach(function(b){ b.addEventListener('click', function(){
+  var f=document.querySelector('[data-addon-form="'+b.getAttribute('data-addon')+'"]');
+  if(f){ f.hidden=false; b.hidden=true; var inp=f.querySelector('input'); if(inp) inp.focus(); }
+});});
+$$('.addon-form').forEach(function(f){ f.addEventListener('submit', function(e){
+  e.preventDefault();
+  var name=f.getAttribute('data-addon-form');
+  var msg=document.querySelector('[data-addon-msg="'+name+'"]');
+  if(msg) msg.innerHTML="<b>You're on the list.</b> Mo Sales will reach out about adding "+name+" to your portal.";
+  logActivity("Garrett", name+" interest — signed up for the add-on");
+  f.hidden=true;
+});});
 
 renderTools(); applyFeatureLocks();
 $("#reportForm").addEventListener("submit", function(e){

@@ -219,6 +219,12 @@ table.tbl tr:last-child td{border-bottom:0}
 .addon-form[hidden]{display:none}
 .addon-form input{width:100%;box-sizing:border-box}
 @media (max-width:480px){ .addon-grid{grid-template-columns:1fr} }
+@media (min-width:481px){ .addon-card.wide{grid-column:span 2} }
+.try-label{font-size:13px;font-weight:700;color:var(--ink);margin:0 0 8px}
+.try-chip{display:block;width:100%;text-align:left;margin:0 0 8px;font-size:13.5px}
+.try-form{display:flex;gap:8px;margin-top:2px}
+.try-form input{flex:1;min-width:0;box-sizing:border-box}
+.try-form .btn{width:auto;flex:none}
 @media print{ body>*{display:none!important} #printArea{display:block!important} }
 .report tr:last-child td{border-bottom:0}
 
@@ -876,6 +882,26 @@ body.entry .shell{grid-template-columns:1fr}
           </form>
           <div class="ask-reply" data-addon-msg="RaCaL" style="margin:10px 0 0"></div>
         </div>
+        <div class="card addon-card wide">
+          <div class="addon-head"><b>Add the AI Portal</b><span class="tag amber">Add-on</span></div>
+          <p>Talk to your portal in plain words — it updates your website, posts to your socials, and manages your calendar, all in one place.</p>
+          <p class="try-label">Try it — give it a command:</p>
+          <button class="btn soft try-chip" type="button" data-try="Redesign my website">Redesign my website</button>
+          <button class="btn soft try-chip" type="button" data-try="Pull my emails">Pull my emails</button>
+          <button class="btn soft try-chip" type="button" data-try="Post to my Instagram">Post to my Instagram</button>
+          <form class="try-form" id="aiTryForm">
+            <input type="text" id="aiTryInput" placeholder="Or type your own command…" aria-label="Type your own command" />
+            <button class="btn soft" type="submit">Try it</button>
+          </form>
+          <div class="ask-reply" id="aiTryReply" style="margin:10px 0 0"></div>
+          <button class="btn navy" type="button" data-addon="AI Portal" style="margin-top:12px">Connect with Omar</button>
+          <form class="addon-form" data-addon-form="AI Portal" data-who="Omar" hidden>
+            <input type="text" value="Garrett" aria-label="Your name" />
+            <input type="email" value="garrett@demo.ramoworks.com" aria-label="Your email" />
+            <button class="btn green" type="submit">Sign me up</button>
+          </form>
+          <div class="ask-reply" data-addon-msg="AI Portal" style="margin:10px 0 0"></div>
+        </div>
       </div>
 
       <div class="section-head"><h2>Help &amp; FAQ</h2><span class="hint">The short answers</span></div>
@@ -919,7 +945,9 @@ function money(n){return "$"+n.toLocaleString("en-US");}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 
 /* Portal tools — one config switches each tool on or off per customer plan. */
-var FEATURES = { askPortal:true, reports:true, crm:true, connectCards:true, jobPass:true, advancedComparisons:false, decktraq:false, racal:false };
+var FEATURES = { askPortal:true, reports:true, crm:true, connectCards:true, jobPass:true, advancedComparisons:false, decktraq:false, racal:false, aiPortal:false };
+/* The AI Portal's product name lives HERE — rename it in this one place and it changes everywhere. */
+var AI_PORTAL_NAME = "Ramo Works AI Portal";
 var activityLog = [];
 function logActivity(who, what){ activityLog.unshift({ who:who, what:what, when:"Just now" }); }
 
@@ -1886,7 +1914,7 @@ document.addEventListener("click", function(e){
 }, true);
 
 /* ---------- Your tools — plan switches (FEATURES config) ---------- */
-var TOOL_LABELS=[["askPortal","Ask your portal","Questions answered from your own data"],["reports","Reports","Visual reports, plus type-your-own"],["crm","Book of business","Your tenants as contacts, with timelines"],["connectCards","Connect accounts","Gmail and socials — one sign-in each"],["jobPass","Job Pass","One-time entry codes for maintenance"],["advancedComparisons","Advanced comparisons","Compare across years and properties"],["decktraq","DeckTraq","Presentations that build themselves"],["racal","RaCaL","Your own booking link"]];
+var TOOL_LABELS=[["askPortal","Ask your portal","Questions answered from your own data"],["reports","Reports","Visual reports, plus type-your-own"],["crm","Book of business","Your tenants as contacts, with timelines"],["connectCards","Connect accounts","Gmail and socials — one sign-in each"],["jobPass","Job Pass","One-time entry codes for maintenance"],["advancedComparisons","Advanced comparisons","Compare across years and properties"],["decktraq","DeckTraq","Presentations that build themselves"],["racal","RaCaL","Your own booking link"],["aiPortal",AI_PORTAL_NAME,"Talk to it in plain words — it does the work"]];
 function renderTools(){
   var box=$("#toolsList"); if(!box) return;
   box.innerHTML=TOOL_LABELS.map(function(t){
@@ -1951,11 +1979,40 @@ $$('[data-addon]').forEach(function(b){ b.addEventListener('click', function(){
 $$('.addon-form').forEach(function(f){ f.addEventListener('submit', function(e){
   e.preventDefault();
   var name=f.getAttribute('data-addon-form');
+  var who=f.getAttribute('data-who')||"Mo Sales";
   var msg=document.querySelector('[data-addon-msg="'+name+'"]');
-  if(msg) msg.innerHTML="<b>You're on the list.</b> Mo Sales will reach out about adding "+name+" to your portal.";
+  if(msg) msg.innerHTML="<b>You're on the list.</b> "+who+" will reach out about adding "+name+" to your portal.";
   logActivity("Garrett", name+" interest — signed up for the add-on");
   f.hidden=true;
 });});
+
+/* ---------- AI Portal try-it — a taste of the conversational portal ---------- */
+function aiTry(cmd){
+  var box=$("#aiTryReply"); if(!box) return;
+  var c=(cmd||"").toLowerCase(), steps;
+  if(c.indexOf("instagram")>-1||c.indexOf("post")>-1||c.indexOf("tiktok")>-1||c.indexOf("social")>-1)
+    steps=["Opening your Instagram…","Drafting the post — your words, your photos, your voice.","Ready to post — one tap from you and it's live on Instagram and TikTok."];
+  else if(c.indexOf("email")>-1||c.indexOf("gmail")>-1||c.indexOf("inbox")>-1||c.indexOf("mail")>-1)
+    steps=["Connecting to your Gmail…","Pulling your inbox — here's what's new, sorted by what needs you.","Done — and I can write and send emails for you, right from here."];
+  else if(c.indexOf("website")>-1||c.indexOf("redesign")>-1||c.indexOf("site")>-1)
+    steps=["Reading your current website…","Drafting a fresh look — same properties, cleaner and softer.","Done — the new look is ready to preview, and it applies the moment you say the word."];
+  else if(c.indexOf("calendar")>-1||c.indexOf("reminder")>-1)
+    steps=["Opening your calendar…","Adding it — with the details attached.","Done — it's on your calendar, and I'll flag it here when it's due."];
+  else
+    steps=["On it…","Setting that up and running it for you.","Done — handled, and the result lands right here in your portal."];
+  box.innerHTML="";
+  logActivity("Garrett", "Tried the AI Portal — \u201C"+cmd+"\u201D");
+  steps.forEach(function(s,i){
+    setTimeout(function(){
+      box.innerHTML+='<div style="margin:0 0 4px">'+(i===steps.length-1? "<b>"+s+"</b>" : s)+"</div>";
+      if(i===steps.length-1) box.innerHTML+='<div style="margin-top:8px;color:var(--muted)">This is a taste. The real thing switches on when you connect.</div>';
+    }, 450*(i+1));
+  });
+}
+$$('[data-try]').forEach(function(b){ b.addEventListener('click', function(){ aiTry(b.getAttribute('data-try')); }); });
+(function(){ var f=$("#aiTryForm"); if(!f) return;
+  f.addEventListener('submit', function(e){ e.preventDefault(); var v=$("#aiTryInput").value.trim(); if(v) aiTry(v); });
+})();
 
 renderTools(); applyFeatureLocks();
 $("#reportForm").addEventListener("submit", function(e){

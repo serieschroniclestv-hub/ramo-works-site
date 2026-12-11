@@ -78,7 +78,10 @@ h2{font-size:20px;color:var(--navy2);letter-spacing:-.01em;margin-bottom:3px}
 .xclose:active{transform:scale(.94)}
 .sheet.open{display:block}
 .sheet h4{font-size:15px;color:var(--navy2);margin-bottom:8px}
-.map{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:5px;margin-bottom:11px}
+.mapwrap{margin-bottom:12px;background:#f7fafd;border:1.5px solid var(--line);border-radius:12px;padding:10px 8px 6px}
+.mapwrap svg{width:100%;height:auto;display:block}
+.mapcap{text-align:center;font-size:12.5px;color:var(--mut);font-weight:700;padding:4px 0 5px}
+.mapcap b{color:#8a3c05}
 .map .zone{border:2px solid var(--line);border-radius:9px;text-align:center;font-size:11.5px;font-weight:700;color:var(--mut);padding:9px 2px;background:#f7fafd}
 .map .zone.stage{grid-column:2;background:var(--navy2);color:#fff;border-color:var(--navy2)}
 .map .zone.sel{border-color:var(--gold);background:#fdeee0;color:#8a3c05}
@@ -354,7 +357,20 @@ footer .an{margin-top:10px}footer .an a{color:#8fb2e5;font-size:12.5px}
     empty.style.display=n?'none':'block';
   }
   var lastY=0;
-  function renderSheet(){
+  function buildMap(){
+    var cx=170,cy=64,bands=[{r:44,w:25},{r:76,w:27},{r:110,w:29}];
+    var parts='<svg viewBox="0 0 340 205" role="img" aria-label="Seat map">';
+    parts+='<rect x="105" y="14" width="130" height="30" rx="9" fill="#012145"/><text x="170" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">STAGE / FIELD</text>';
+    bands.forEach(function(b,i){
+      var rr=b.r+b.w/2;
+      var isSel=(i===selTier);
+      parts+='<path class="zone'+(isSel?' sel':'')+'" data-zone="'+i+'" d="M '+(cx-rr)+' '+cy+' A '+rr+' '+rr+' 0 0 0 '+(cx+rr)+' '+cy+'" fill="none" stroke="'+(isSel?'#d76713':'#c3d2e8')+'" stroke-width="'+b.w+'"/>';
+      parts+='<text x="'+cx+'" y="'+(cy+rr+9)+'" text-anchor="middle" font-size="11.5" font-weight="'+(isSel?'900':'700')+'" fill="'+(isSel?'#8a3c05':'#5d6f8c')+'">'+sel.tiers[i][0]+'</text>';
+    });
+    parts+='</svg>';
+    return '<div class="mapwrap">'+parts+'<div class="mapcap">Seat map \u2014 <b>'+sel.tiers[selTier][0]+'</b> highlighted</div></div>';
+  }
+  function renderSheet(toMap){
     if(!sel)return;
     var t=sel.tiers[selTier],d=dealFor(sel,t[1]),total=t[1]*qty;
     var zones=sel.tiers.map(function(tt,i){return '<div class="zone'+(i===selTier?' sel':'')+'">'+tt[0]+'</div>';}).join('');
@@ -363,14 +379,14 @@ footer .an{margin-top:10px}footer .an a{color:#8fb2e5;font-size:12.5px}
       return '<button class="tier'+(i===selTier?' sel':'')+'" data-tier="'+i+'"><span class="tn"><b>'+tt[0]+'</b><span>Instant e-ticket delivery</span></span><span class="deal '+dd[1]+'">'+dd[0]+'</span><span class="tp">$'+tt[1]+'<span>all-in</span></span></button>';
     }).join('');
     sheet.innerHTML='<button class="xclose" data-close aria-label="Close seats">&#10005;</button><h4 style="padding-right:48px">'+sel.name+'</h4><div class="meta" style="font-size:13.5px;color:var(--mut);margin-bottom:10px">'+sel.date+' &middot; '+sel.venue+', '+sel.city+'</div>'
-      +'<div class="map"><div class="zone'+(selTier===2?' sel':'')+'">'+sel.tiers[2][0]+'</div><div class="zone stage">STAGE / FIELD</div><div class="zone'+(selTier===2?' sel':'')+'">'+sel.tiers[2][0]+'</div><div class="zone'+(selTier===1?' sel':'')+'">'+sel.tiers[1][0]+'</div><div class="zone'+(selTier===0?' sel':'')+'">'+sel.tiers[0][0]+'</div><div class="zone'+(selTier===1?' sel':'')+'">'+sel.tiers[1][0]+'</div></div>'
+      +buildMap()
       +tiers
       +'<div class="qtyrow"><span style="font-weight:700;color:var(--navy2)">Tickets</span><button id="qMinus" aria-label="Fewer tickets">&minus;</button><span class="qv" id="qVal">'+qty+'</span><button id="qPlus" aria-label="More tickets">+</button></div>'
       +'<div class="total"><span>Total — all-in, nothing added later</span><span>$'+total+'</span></div>'
       +'<button class="btn full" id="toCheckout">Get these tickets</button>'
       +'<div class="alertbox"><p><b style="color:var(--navy2)">Price-drop alert:</b> tell us where to send it and we watch this event for you.</p><div class="inline"><input id="alEmail" type="email" placeholder="you@email.com" aria-label="Email for price alert"/><button class="btn blue" id="alBtn" style="padding:11px 16px">Alert me</button></div><div class="confirm" id="alConfirm"></div></div>';
     sheet.querySelector('[data-close]').addEventListener('click',function(){sheet.classList.remove('open');window.scrollTo({top:lastY,behavior:'smooth'});});
-    sheet.querySelectorAll('.tier').forEach(function(el){el.addEventListener('click',function(){selTier=parseInt(el.getAttribute('data-tier'),10);renderSheet();});});
+    sheet.querySelectorAll('.tier').forEach(function(el){el.addEventListener('click',function(){selTier=parseInt(el.getAttribute('data-tier'),10);renderSheet(true);});});
     document.getElementById('qMinus').addEventListener('click',function(){if(qty>1)qty--;renderSheet();});
     document.getElementById('qPlus').addEventListener('click',function(){if(qty<10)qty++;renderSheet();});
     document.getElementById('toCheckout').addEventListener('click',function(){
@@ -387,6 +403,7 @@ footer .an{margin-top:10px}footer .an a{color:#8fb2e5;font-size:12.5px}
       localStorage.setItem('ts_alerts',JSON.stringify(alerts));
       c.className='confirm show';c.innerHTML='<b>Alert set.</b> We will email '+em+' if prices drop for '+sel.name+'.';
     });
+    if(toMap){var y=sheet.getBoundingClientRect().top+window.scrollY-152;window.scrollTo({top:y,behavior:'smooth'});}
   }
   function openEvent(ev){lastY=window.scrollY;sel=ev;selTier=0;qty=2;renderSheet();sheet.classList.add('open');var y=sheet.getBoundingClientRect().top+window.scrollY-152;window.scrollTo({top:y,behavior:'smooth'});}
   document.querySelectorAll('#catChips .chip[data-cat]').forEach(function(ch){

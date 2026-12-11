@@ -103,6 +103,19 @@ footer img{width:120px;margin:0 auto 8px}
 footer .lock{color:#fff;font-weight:800;font-size:15px}
 footer .an{margin-top:10px}footer .an a{color:#8fb2e5;font-size:12.5px}
 .empty{display:none;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:15px;text-align:center;color:var(--mut);font-size:14.5px}
+
+.team{background:#0a1428;border-radius:16px;padding:17px;color:#e8effc}
+.team h2{color:#fff}.team .lede{color:#9db4d8}
+.team .ord{background:#12294d;border:1px solid #24497f;border-radius:12px;padding:12px 13px;font-size:14.5px}
+.team .ord b{color:#fff}
+.feed{display:flex;align-items:center;gap:9px;background:#0e2142;border:1px solid #24497f;border-radius:11px;padding:10px 12px;margin-top:8px;font-size:14.5px;opacity:.45}
+.feed.on{opacity:1}
+.feed .fn{flex:1;font-weight:700;color:#fff}.feed .fn span{display:block;font-size:12px;color:#9db4d8;font-weight:400}
+.feed .fp{font-weight:900;color:#fff}.feed .fp span{display:block;font-size:11px;color:#7ee2a0;font-weight:700}
+.feed.best{border-color:var(--gold);background:#3a2408}
+.feed .scan{color:#ffd9ae;font-size:12.5px;font-weight:700}
+.team .sum{display:none;margin-top:12px;background:#12294d;border:1px solid #24497f;border-radius:12px;padding:12px 13px;font-size:14.5px}
+.team .sum.show{display:block}.team .sum b{color:#7ee2a0}
 </style>
 </head>
 <body>
@@ -215,6 +228,19 @@ footer .an{margin-top:10px}footer .an a{color:#8fb2e5;font-size:12.5px}
     <p class="lede" style="margin-bottom:9px">Price drops and new dates for the teams and artists you follow — straight to your inbox.</p>
     <div class="inline"><input id="nlEmail" type="email" placeholder="you@email.com" aria-label="Email for event alerts"/><button class="btn" id="nlBtn" style="padding:11px 18px">Sign up</button></div>
     <div class="confirm" id="nlConfirm"></div>
+  </div>
+</section>
+
+<section id="sourcing">
+  <div class="team">
+    <h2>Sourcing Feed</h2>
+    <p class="lede">For the team — an order lands, we check every feed, we buy at the best all-in price.</p>
+    <div class="ord"><b>Incoming order — TS-6107</b><br/>Kansas City Chiefs vs. Denver Broncos &middot; Tonight<br/>Club Level &middot; 2 tickets &middot; Customer paid <b>$149 each all-in ($298)</b></div>
+    <button class="btn full" id="feedBtn">Check all feeds</button>
+    <div id="feedRows"></div>
+    <div class="sum" id="feedSum"></div>
+    <button class="btn full" id="srcBtn" style="display:none">Source these tickets</button>
+    <div class="confirm" id="srcConfirm"></div>
   </div>
 </section>
 </div>
@@ -350,6 +376,51 @@ footer .an{margin-top:10px}footer .an a{color:#8fb2e5;font-size:12.5px}
     var subs=[];try{subs=JSON.parse(localStorage.getItem('ts_news')||'[]');}catch(e){}
     subs.push({email:em,at:Date.now()});localStorage.setItem('ts_news',JSON.stringify(subs));
     c.className='confirm show';c.innerHTML='<b>You are on the list.</b> Price drops and new dates, straight to '+em+'.';
+  });
+
+  var FEEDS=[
+    {n:"StubHub",d:"E-ticket \u00b7 instant",p:158},
+    {n:"SeatGeek",d:"E-ticket \u00b7 instant",p:149},
+    {n:"Vivid Seats",d:"E-ticket",p:152},
+    {n:"Ticketmaster Resale",d:"E-ticket \u00b7 instant",p:161},
+    {n:"TickPick",d:"E-ticket \u00b7 instant",p:137},
+    {n:"TicketSmarter inventory",d:"Our own listings",p:142}
+  ];
+  var feedBusy=false;
+  document.getElementById('feedBtn').addEventListener('click',function(){
+    if(feedBusy)return;feedBusy=true;
+    var rows=document.getElementById('feedRows');rows.innerHTML='';
+    document.getElementById('feedSum').className='sum';document.getElementById('srcBtn').style.display='none';
+    document.getElementById('srcConfirm').className='confirm';
+    var els=FEEDS.map(function(f){
+      var div=document.createElement('div');div.className='feed';
+      div.innerHTML='<span class="fn">'+f.n+'<span>'+f.d+'</span></span><span class="scan">Checking\u2026</span>';
+      rows.appendChild(div);return div;
+    });
+    FEEDS.forEach(function(f,i){
+      setTimeout(function(){
+        els[i].classList.add('on');
+        var best=Math.min.apply(null,FEEDS.map(function(x){return x.p;}));
+        var isBest=f.p===best;
+        if(isBest)els[i].classList.add('best');
+        els[i].querySelector('.scan').outerHTML='<span class="fp">$'+f.p+'<span>all-in'+(isBest?' \u00b7 BEST':'')+'</span></span>';
+        if(i===FEEDS.length-1){
+          var high=Math.max.apply(null,FEEDS.map(function(x){return x.p;}));
+          var sum=document.getElementById('feedSum');sum.className='sum show';
+          sum.innerHTML='Best feed: <b>TickPick at $137 all-in</b> &middot; You save <b>$'+(high-137)+' per ticket</b> vs the highest feed ($'+high+') &middot; Margin vs customer price: <b>$'+(149-137)+' per ticket ($'+((149-137)*2)+' on this order)</b>';
+          document.getElementById('srcBtn').style.display='block';feedBusy=false;
+        }
+      }, 450*(i+1));
+    });
+  });
+  document.getElementById('srcBtn').addEventListener('click',function(){
+    var ref='SRC-'+(1000+Math.floor(Math.random()*9000));
+    var routed=[];try{routed=JSON.parse(localStorage.getItem('ts_sourcing')||'[]');}catch(e){}
+    routed.push({ref:ref,feed:'TickPick',price:137,order:'TS-6107',at:Date.now()});
+    localStorage.setItem('ts_sourcing',JSON.stringify(routed));
+    var c=document.getElementById('srcConfirm');c.className='confirm show';
+    c.innerHTML='<b>Sourced — '+ref+'</b><br/>Order TS-6107 routed to TickPick at $137 all-in per ticket. Tickets transfer to the customer from here.';
+    this.style.display='none';
   });
   render();
 })();

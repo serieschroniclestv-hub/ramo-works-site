@@ -29,7 +29,14 @@
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function rid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
   var session = ss("rwa_sid") || (ss("rwa_sid", rid()), ss("rwa_sid")) || rid();
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   var q = new URLSearchParams(location.search);
+  // Owner device (Omar, 2026-12-11): opening any tracked page once with ?owner=1 marks
+  // THIS device in localStorage; the tracker then records nothing from it, so the
+  // owner's own testing never counts as a visitor. ?owner=0 unmarks the device.
+  if (q.get("owner") === "1") ls("rw_owner", "1");
+  if (q.get("owner") === "0") ls("rw_owner", null);
+  var OWNER = ls("rw_owner") === "1";
   var tag = (q.get("ref") || q.get("to") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
   if (tag) ss("rwa_ref", tag);
   var ref = ss("rwa_ref") || tag || "";
@@ -37,6 +44,7 @@
 
   function clip(s, n) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n || 80); }
   function track(event, label, extra) {
+    if (OWNER) return null;
     var ev = { ts: new Date().toISOString(), product: PRODUCT, page: location.pathname, event: clip(event, 32), label: clip(label), ref: ref, session: session };
     if (extra && typeof extra.seconds === "number") ev.seconds = Math.max(0, Math.min(3600, Math.round(extra.seconds)));
     queue.push(ev); log.push(ev); if (log.length > 300) log.shift();

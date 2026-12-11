@@ -379,6 +379,40 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
           </div>
         </div>
       </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="section-head"><h2>Website activity</h2><span class="hint">Your website, this week</span></div>
+          <div class="card" style="margin-top:12px">
+            <div class="bar-row"><span>Visits</span><div class="bar-track"><div class="bar-fill wok" style="width:84%"></div></div><span class="v">212</span></div>
+            <div class="bar-row"><span>Products opened</span><div class="bar-track"><div class="bar-fill wok" style="width:66%"></div></div><span class="v">486</span></div>
+            <div class="bar-row"><span>Orders started</span><div class="bar-track"><div class="bar-fill wok" style="width:38%"></div></div><span class="v">37</span></div>
+            <div class="bar-row"><span>Ask bar questions</span><div class="bar-track"><div class="bar-fill wok" style="width:24%"></div></div><span class="v">19</span></div>
+            <p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Most opened: 14&Prime; Carbon Steel Wok Set, Carbon Steel Pow Wok, Bamboo Steamer. Full detail lives in Reports.</p>
+          </div>
+          <div class="section-head" style="margin-top:18px"><h2>Unanswered questions</h2><span class="hint">From your website's Ask bar</span></div>
+          <div class="card" style="margin-top:12px" id="wsInbox">
+            <div class="row-item"><div><b>&ldquo;Do you carry a 16-inch wok for outdoor burners?&rdquo;</b><p>From the website Ask bar &mdash; unanswered 6 hours</p></div><div class="amt"><span class="tag navy">Reply</span></div></div>
+            <div id="wsInboxNew"></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-head"><h2>Payments</h2><span class="hint">Your money, your account</span></div>
+          <div class="card" style="margin-top:12px">
+            <div class="row-item"><div><b>Not connected yet</b><p>When you are ready, going live on payments is two steps:</p><p style="margin-top:6px">1. Tap <b>Connect payments</b>.<br>2. Sign in and confirm with your own Stripe or Square.</p><p style="margin-top:6px">Then cards and Apple Pay work on your website, and every payment goes straight to your account. Ramo Works never holds your keys or your money.</p></div></div>
+            <div class="btn-row"><button class="btn navy" type="button">Connect payments</button></div>
+          </div>
+          <div class="section-head" style="margin-top:18px"><h2>Seasonal looks</h2><span class="hint">Switches on its own</span></div>
+          <div class="card" style="margin-top:12px">
+            <div class="row-item"><div><b>Christmas</b><p>Warm holiday look + gift bundles &mdash; in the holiday preview below</p></div><div class="amt"><span class="tag wok">Preview ready</span></div></div>
+            <div class="row-item"><div><b>Chinese New Year</b><p>Red &amp; gold, lantern accents &mdash; designed in, same shop underneath</p></div><div class="amt"><span class="tag wok">Designed in</span></div></div>
+            <div class="row-item"><div><b>Halloween</b><p>Family-friendly seasonal look, ready when you want it</p></div><div class="amt"><span class="tag">Off</span></div></div>
+            <p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">You pick the holidays and the dates once. Your site re-skins itself, then switches back &mdash; you never touch it.</p>
+            <div class="btn-row"><a class="btn soft" href="../wokshop-holiday/" target="_blank" rel="noopener">See the holiday version &mdash; coming in January</a></div>
+            <p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">The holiday version is a preview of what arrives in January &mdash; accounts, gift bundles, perks, and order tracking, all built. Your year-round shop stays exactly as it is through the holidays.</p>
+          </div>
+        </div>
+      </div>
       <div class="card">
         <h3>Posting for the shop</h3>
         <p style="color:var(--muted);margin:6px 0 0;font-size:14.5px">Plan once, post everywhere — Instagram, TikTok, YouTube, and Facebook connect right here in your portal, once, before anything is sent.</p>
@@ -834,5 +868,6 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
   });
 })();
 </script>
+<script>try{var u=JSON.parse(localStorage.getItem('ws_unanswered')||'[]');var b=document.getElementById('wsInboxNew');if(b&&u.length){b.innerHTML=u.map(function(x){return '<div class="row-item"><div><b>&ldquo;'+String(x.q).replace(/</g,'&lt;')+'&rdquo;</b><p>From the website Ask bar &mdash; '+x.when+'</p></div><div class="amt"><span class="tag navy">Reply</span></div></div>'}).join('')}}catch(e){}</script>
 </body>
 </html>

@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Julie Chan — AI Business Command Center · Ramo Works Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --surface:#ffffff; --surface-2:#f4f0e9; --surface-3:#efe9df;
+  --ink:#211d18; --ink-2:#4a443c; --muted:#7d766c; --line:#e7e0d4; --line-soft:#efe9de;
+  --navy:#1d3557; --navy-2:#274a75; --bronze:#b97a3c; --bronze-soft:#f7ead9;
+  --green:#177a4b; --green-soft:#e3f2e9; --red:#b3402e; --red-soft:#f9e8e4;
+  --amber:#9a6a12; --amber-soft:#fbf0d3;
+  --wok:#8c2f26; --wok-soft:#f8e9e4;
+  --rail:#171b28; --rail-2:#202637; --rail-ink:#eef0f7; --rail-muted:#9aa3ba;
+  --shadow:0 10px 30px rgba(60,48,28,.07), 0 2px 8px rgba(60,48,28,.05);
+  --shadow-lg:0 18px 44px rgba(60,48,28,.10), 0 4px 14px rgba(60,48,28,.06);
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141210; --surface:#1e1b17; --surface-2:#26221d; --surface-3:#2d2822;
+    --ink:#f2ede6; --ink-2:#cfc8bc; --muted:#9d968a; --line:#353029; --line-soft:#2c2822;
+    --navy:#8fb0dd; --navy-2:#a9c3e8; --bronze:#dfa05e; --bronze-soft:#3a2d1d;
+    --green:#5cc48d; --green-soft:#1d3328; --red:#e88a76; --red-soft:#3a2521;
+    --amber:#e3b959; --amber-soft:#38300f;
+    --wok:#e08a7a; --wok-soft:#38231f;
+    --shadow:0 10px 30px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.3);
+    --shadow-lg:0 18px 44px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,summary,input,textarea,a.btn{min-height:2.5rem}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid var(--bronze);outline-offset:2px;border-radius:6px}
+svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- support strip ---------- */
+.strip{position:sticky;top:0;z-index:60;background:var(--rail);color:var(--rail-ink);border-bottom:1px solid rgba(255,255,255,.08)}
+.strip-bar{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:8px 16px;font-size:14px;font-weight:600;min-height:2.5rem}
+.strip-bar .faces{display:flex}
+.strip-bar .faces img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--rail)}
+.strip-bar .faces img+img{margin-left:-8px}
+.strip-bar .chev{margin-left:auto;color:var(--rail-muted);transition:transform .2s}
+.strip.open .strip-bar .chev{transform:rotate(180deg)}
+.strip-body{display:none;padding:4px 16px 14px;gap:12px;flex-wrap:wrap}
+.strip.open .strip-body{display:flex}
+.strip-card{flex:1 1 260px;display:flex;gap:12px;align-items:flex-start;background:var(--rail-2);border-radius:var(--r-md);padding:12px 14px}
+.strip-card img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.strip-card b{display:block;font-size:15px}
+.strip-card p{margin:2px 0 0;font-size:13.5px;color:var(--rail-muted)}
+.strip-card .who{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze)}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);display:flex;flex-direction:column;position:sticky;top:41px;height:calc(100vh - 41px);padding:20px 16px 16px;z-index:30}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f3e3c8,#d9a55e);color:#3a2a12;display:grid;place-items:center;font-family:Newsreader,serif;font-weight:700;font-size:19px;flex:none}
+.brand b{display:block;font-size:15.5px;line-height:1.25}
+.brand span{font-size:12px;color:var(--rail-muted)}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--rail-muted);padding:11px 12px;border-radius:12px;font-size:15px;font-weight:500;margin-bottom:2px}
+.nav-item:hover{background:var(--rail-2);color:var(--rail-ink)}
+.nav-item.on{background:var(--rail-2);color:#fff;box-shadow:inset 3px 0 0 var(--bronze)}
+.nav-item .cnt{margin-left:auto;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:1px 8px}
+.rail-foot{margin-top:auto;padding:12px 8px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:var(--rail-muted)}
+.rail-foot b{color:var(--rail-ink)}
+
+main{padding:26px 28px 120px;max-width:1080px;width:100%;margin:0 auto}
+.view{display:none}
+.view.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.greet{font-size:32px;margin-bottom:4px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15.5px}
+.section-head{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px}
+.section-head h2{font-size:22px}
+.section-head .hint{color:var(--muted);font-size:13.5px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat .big{font-family:Newsreader,serif;font-size:34px;font-weight:700;line-height:1.05}
+.stat .lbl{color:var(--muted);font-size:13.5px;font-weight:600}
+.stat .delta{font-size:13px;margin-top:4px}
+.up{color:var(--green)} .down{color:var(--red)}
+
+.sample{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--amber);background:var(--amber-soft);border-radius:6px;padding:1px 6px;vertical-align:2px;margin-left:6px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.tag.green{color:var(--green);background:var(--green-soft)}
+.tag.red{color:var(--red);background:var(--red-soft)}
+.tag.amber{color:var(--amber);background:var(--amber-soft)}
+.tag.navy{color:var(--navy);background:var(--surface-3)}
+.tag.wok{color:var(--wok);background:var(--wok-soft)}
+
+.row-item{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.row-item:last-child{border-bottom:0;padding-bottom:2px}
+.row-item:first-child{padding-top:2px}
+.row-ic{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;color:var(--navy);flex:none}
+.row-item b{font-size:15.5px}
+.row-item p{margin:1px 0 0;color:var(--muted);font-size:13.5px}
+.row-item .amt{margin-left:auto;text-align:right;font-weight:700;white-space:nowrap}
+.row-item .amt small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;font-weight:600;font-size:14.5px;text-decoration:none}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.soft{background:var(--surface-2)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.red-o{background:var(--surface);border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+.status-pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.status-pill.wait{color:var(--amber);background:var(--amber-soft)}
+.status-pill.ok{color:var(--green);background:var(--green-soft)}
+.status-pill.no{color:var(--red);background:var(--red-soft)}
+.status-pill.auto{color:var(--navy);background:var(--surface-3)}
+
+.briefing{background:linear-gradient(150deg,var(--navy),var(--navy-2));color:#fff;border:0}
+.briefing h3{color:#fff;font-size:20px;margin-bottom:6px}
+.briefing p{color:#dbe5f3;margin:0;font-size:15px}
+.briefing .sample{background:rgba(255,255,255,.16);color:#ffd9a0}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th{text-align:left;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding:8px 8px;border-bottom:1px solid var(--line)}
+table.tbl td{padding:10px 8px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+table.tbl tr:last-child td{border-bottom:0}
+.tbl-wrap{overflow-x:auto}
+
+.bar-row{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.bar-track{height:12px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:var(--bronze)}
+.bar-fill.navy{background:var(--navy)} .bar-fill.green{background:var(--green)} .bar-fill.wok{background:var(--wok)}
+.bar-row .v{text-align:right;font-weight:600}
+
+.cf{display:flex;align-items:flex-end;gap:5px;height:110px;padding-top:8px}
+.cf .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.cf .bar{width:100%;max-width:34px;background:var(--navy);border-radius:6px 6px 2px 2px;min-height:4px}
+.cf .bar.neg{background:var(--red)}
+.cf .wk{font-size:10.5px;color:var(--muted)}
+
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--ink-2);min-height:2.25rem}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+
+.opt{display:block;width:100%;text-align:left;background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;margin-bottom:10px}
+.opt:hover{border-color:var(--bronze)}
+.opt small{display:block;font-weight:500;color:var(--muted);font-size:13.5px;margin-top:2px}
+.progress{height:8px;background:var(--surface-3);border-radius:99px;overflow:hidden;margin:14px 0 18px}
+.progress i{display:block;height:100%;background:var(--wok);border-radius:99px;transition:width .25s}
+
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prod{background:var(--surface-2);border-radius:var(--r-md);padding:16px}
+.prod .art{height:86px;border-radius:12px;display:grid;place-items:center;font-size:38px;background:var(--surface-3);margin-bottom:10px}
+.prod b{display:block;font-size:15px}
+.prod p{margin:2px 0 8px;color:var(--muted);font-size:13px}
+.prod .price{font-weight:700;color:var(--wok)}
+
+.soc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chan{background:var(--surface-2);border-radius:var(--r-md);padding:16px}
+.chan-top{display:flex;align-items:center;gap:11px}
+.chan .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:var(--surface-3);flex:none}
+.chan b{font-size:15.5px}
+.chan p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.chan .fol{margin-left:auto;text-align:right}
+.chan .fol b{font-family:Newsreader,serif;font-size:22px;line-height:1}
+.chan .fol small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.composer textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;background:var(--surface);color:var(--ink);resize:vertical;min-height:74px}
+.check-row{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:8px}
+.check-row label{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;min-height:2.5rem;cursor:pointer}
+
+.guide{background:var(--bronze-soft);border:1px dashed var(--bronze);border-radius:var(--r-md);padding:14px 18px;font-size:14px;margin-bottom:20px}
+.guide b{color:var(--bronze)}
+.foot-note{color:var(--muted);font-size:13px;margin-top:26px}
+
+/* ---------- AI assistant bar ---------- */
+.ai-bar{position:fixed;left:264px;right:0;bottom:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%, transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.ai-inner{max-width:1080px;margin:0 auto}
+.ai-reply{display:none;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14.5px;margin-bottom:10px}
+.ai-reply.show{display:block}
+.ai-reply b{color:var(--navy)}
+.ai-form{display:flex;gap:10px}
+.ai-form input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font:inherit;font-size:15.5px;background:var(--surface);color:var(--ink);min-width:0}
+.ai-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}
+.ai-chips button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--ink-2);min-height:2.1rem}
+
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:110px;z-index:80;background:var(--rail);color:#fff;padding:12px 20px;border-radius:12px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:sticky;top:41px;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px;gap:4px}
+  .brand{border:0;margin:0;padding:2px 8px 2px 2px}
+  .brand span{display:none}
+  .nav-item{width:auto;white-space:nowrap;padding:9px 11px}
+  .nav-item.on{box-shadow:inset 0 -3px 0 var(--bronze)}
+  .rail-foot{display:none}
+  main{padding:20px 16px 150px}
+  .grid-2,.grid-3,.grid-4,.prod-grid,.soc-grid{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:1fr 1fr}
+  .ai-bar{left:0}
+  .greet{font-size:27px}
+  .bar-row{grid-template-columns:110px 1fr 64px}
+}
+.face-init{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#27355a;color:#f2f5fc;font-weight:700;font-size:12px;border:2px solid var(--rail)}
+.strip-card .face-init{width:44px;height:44px;font-size:17px}
+</style>
+</head>
+<body>
+
+<!-- ===== RaSupport / MoSales strip (on every Ramo Works build) ===== -->
+<div class="strip" id="supportStrip">
+  <button class="strip-bar" id="stripToggle" aria-expanded="false" aria-controls="stripBody">
+    <span class="faces"><img src="data:image/webp;base64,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" alt="Ray, RaSupport"><span class="face-init">M</span></span>
+    Support
+    <svg class="ic chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="strip-body" id="stripBody">
+    <div class="strip-card">
+      <img src="data:image/webp;base64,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" alt="">
+      <div><span class="who">RaSupport</span><b>Ray — help when you're having trouble</b>
+      <p>Stuck on anything in your Command Center? Ray knows this portal and your businesses, and can walk you through it.</p></div>
+    </div>
+    <div class="strip-card">
+      <span class="face-init">M</span>
+      <div><span class="who">MoSales</span><b>Mo — features &amp; upgrades for your account</b>
+      <p>Want a new module — a second property portfolio, wholesale ordering for the shop? Mo can set it up for you.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+  <!-- ===== Rail ===== -->
+  <nav class="rail" aria-label="Workspaces">
+    <div class="brand">
+      <div class="brand-mark">JC</div>
+      <div><b>Julie's Command Center</b><span>UnitTraq + The Wok Shop</span></div>
+    </div>
+    <button class="nav-item on" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</button>
+    <button class="nav-item" data-view="properties"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2m4-8h.01M14 11h.01M14 15h.01"/></svg>Properties — UnitTraq<span class="cnt" id="railApprovalCount">1</span></button>
+    <button class="nav-item" data-view="wokshop"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10h16a8 8 0 0 1-16 0Z"/><path d="M2 10h20"/><path d="M9 6c1-1.5 5-1.5 6 0"/></svg>The Wok Shop</button>
+    <button class="nav-item" data-view="finance"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-8"/></svg>Financial Center</button>
+    <button class="nav-item" data-view="calendar"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Calendar &amp; Accounts</button>
+    <button class="nav-item" data-view="storefront"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7 6 3h12l2 4"/><path d="M4 7h16v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-4-3Z"/><path d="M5 13v8h14v-8"/></svg>Storefront Concept</button>
+    <div class="rail-foot">Built by <b>Ramo Works</b><br>Private demo — sample data only</div>
+  </nav>
+
+  <main>
+  <!-- ===== HOME / DAILY ACTION CENTER ===== -->
+  <section class="view on" id="view-home">
+    <h1 class="greet">Good morning, Julie.</h1>
+    <p class="sub">Saturday, December 6 · Here's what needs you today, across both businesses.</p>
+
+    <div class="guide"><b>Demo guide —</b> This is a private Ramo Works demo with <b>sample data only</b>. Working in this demo: switching workspaces, the repair approval buttons, the Find Your Perfect Wok walk-through, the finance view toggle, and the assistant bar below (sample answers). Placeholders: quick-add buttons, account connections, the Wok Shop Social &amp; Content planner (sample posts — posting works once her accounts are connected), and payments — nothing here touches a real account.</div>
+
+    <div class="card briefing">
+      <h3>Your daily briefing <span class="sample">Sample</span></h3>
+      <p>One repair needs your decision today — a $1,200 roof repair at Hayes Street is over your property manager's $300 limit. Rent collection is at 94% for December. At The Wok Shop, two orders are waiting to ship and the 12-inch cast iron wok is low on stock. Property tax installment is due in 9 days — it's already scheduled. On social: The Wok Shop has 5 posts planned this week, and Instagram isn't connected yet — one tap in The Wok Shop connects it.</p>
+    </div>
+
+    <div class="grid-4" style="margin-top:16px">
+      <div class="card stat"><div class="lbl">Pending approvals</div><div class="big" id="homeApprovalCount">1</div><div class="delta down">Needs your decision</div></div>
+      <div class="card stat"><div class="lbl">Upcoming payments · 14 days <span class="sample">Sample</span></div><div class="big">$6,840</div><div class="delta">4 payments scheduled</div></div>
+      <div class="card stat"><div class="lbl">Overdue items <span class="sample">Sample</span></div><div class="big">2</div><div class="delta down">1 rent balance · 1 invoice</div></div>
+      <div class="card stat"><div class="lbl">Rent collected · Dec <span class="sample">Sample</span></div><div class="big">94%</div><div class="delta up">▲ on track vs 91% in Nov</div></div>
+    </div>
+
+    <div class="section-head"><h2>Today's priorities</h2><span class="hint">In the order the system thinks they matter</span></div>
+    <div class="card">
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+        <div><b>Decide: $1,200 roof repair — 1847 Hayes St</b><p>Over your $300 manager limit, so it waits for you. Estimate and photos are in Properties.</p></div>
+        <div class="amt"><button class="btn navy" data-goto="properties">Review</button></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></div>
+        <div><b>Ship 2 Wok Shop orders</b><p>Orders #WS-1042 and #WS-1043 were packed yesterday and haven't shipped.</p></div>
+        <div class="amt"><button class="btn soft" data-goto="wokshop">Open</button></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><b>Unit 3B rent is 5 days late</b><p>Balance $1,150. Your property manager has sent the first reminder.</p></div>
+        <div class="amt"><span class="tag amber">Watching</span></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg></div>
+        <div><b>Property tax installment — Dec 15</b><p>$3,912 for Hayes St, autopay scheduled. Nothing for you to do.</p></div>
+        <div class="amt"><span class="tag green">Scheduled</span></div></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="section-head"><h2>Properties at a glance</h2></div>
+        <div class="card">
+          <div class="row-item"><div><b>December rent roll</b><p>11 of 12 units paid · $18,940 collected of $20,150</p></div><div class="amt">$18,940<small>of $20,150 · SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Occupancy</b><p>12 of 13 units occupied — 1 vacancy at Valencia St</p></div><div class="amt">92%<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Repairs this year</b><p>38 completed · average turnaround 3.2 days</p></div><div class="amt">$9,410<small>SAMPLE</small></div></div>
+          <div class="btn-row"><button class="btn soft" data-goto="properties">Open UnitTraq</button></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-head"><h2>The Wok Shop at a glance</h2></div>
+        <div class="card">
+          <div class="row-item"><div><b>Sales yesterday</b><p>Store $612 · Online $388 — 9 orders total</p></div><div class="amt">$1,000<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Low stock</b><p>2 items under their reorder point</p></div><div class="amt"><span class="tag wok">2 alerts</span></div></div>
+          <div class="row-item"><div><b>Unshipped orders</b><p>Oldest has waited 1 day</p></div><div class="amt">2<small>SAMPLE</small></div></div>
+          <div class="btn-row"><button class="btn soft" data-goto="wokshop">Open The Wok Shop</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Quick add</h2><span class="hint">Placeholder in this demo</span></div>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn navy" data-quickadd="Expense">+ Expense</button>
+      <button class="btn navy" data-quickadd="Receipt">+ Receipt photo</button>
+      <button class="btn navy" data-quickadd="Task">+ Task</button>
+      <button class="btn soft" data-goto="calendar">See payment calendar</button>
+    </div>
+    <p class="foot-note">Demo analytics are anonymous — page views and taps only, no identity. Demo data resets when the page reloads.</p>
+  </section>
+
+  <!-- ===== PROPERTIES — UNITTRAQ ===== -->
+  <section class="view" id="view-properties">
+    <h1 class="greet">Properties — UnitTraq</h1>
+    <p class="sub">Your San Francisco rentals, run from DC. All figures are <b>sample data</b> for this demo.</p>
+
+    <div class="section-head"><h2>Approval queue</h2><span class="hint">Your property manager can authorize up to $300 on their own — anything above waits for you</span></div>
+    <div class="grid-2">
+      <div class="card" id="approvalCard175">
+        <div class="row-item" style="border:0;padding:0">
+          <div><b>Water heater flush &amp; valve — Unit 2A</b><p>1847 Hayes St · Estimate from Bay City Plumbing · SAMPLE</p></div>
+          <div class="amt">$175<small>estimate</small></div>
+        </div>
+        <p style="margin:12px 0 0"><span class="status-pill auto">Under your $300 limit — property manager can authorize</span></p>
+        <p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">No action needed from you. It appears here for visibility, and the decision is logged in the audit history either way.</p>
+      </div>
+      <div class="card" id="approvalCard1200">
+        <div class="row-item" style="border:0;padding:0">
+          <div><b>Roof repair — rear slope leak</b><p>1847 Hayes St · Estimate from Mission Roofing · photos attached · SAMPLE</p></div>
+          <div class="amt">$1,200<small>estimate</small></div>
+        </div>
+        <p style="margin:12px 0 0"><span class="status-pill wait" id="approvalStatus1200">Waiting for your decision</span></p>
+        <div class="btn-row" id="approvalBtns1200">
+          <button class="btn green" id="approveBtn">Approve $1,200</button>
+          <button class="btn red-o" id="declineBtn">Decline</button>
+        </div>
+        <p style="color:var(--muted);font-size:13.5px;margin:8px 0 0" id="approvalNote">Approving releases the job to the contractor and logs it against Unit 4B and the common roof. Splitting an invoice to stay under a limit is blocked by the system.</p>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Your properties</h2><span class="hint">Sample portfolio — real counts confirmed at onboarding</span></div>
+    <div class="grid-3">
+      <div class="card"><h3 style="font-size:19px">1847 Hayes Street</h3><p style="color:var(--muted);margin:4px 0 10px;font-size:14px">6 units · built 1912 · SF rent-controlled <span class="sample">Sample</span></p>
+        <div class="bar-row"><span>Occupied</span><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><span class="v">6 / 6</span></div>
+        <div class="bar-row"><span>Rent collected</span><div class="bar-track"><div class="bar-fill navy" style="width:100%"></div></div><span class="v">100%</span></div>
+        <p style="font-size:14px;margin:10px 0 0">Outstanding balances: <b>$0</b></p></div>
+      <div class="card"><h3 style="font-size:19px">522 Valencia Street</h3><p style="color:var(--muted);margin:4px 0 10px;font-size:14px">5 units · built 1988 · CA AB 1482 <span class="sample">Sample</span></p>
+        <div class="bar-row"><span>Occupied</span><div class="bar-track"><div class="bar-fill green" style="width:80%"></div></div><span class="v">4 / 5</span></div>
+        <div class="bar-row"><span>Rent collected</span><div class="bar-track"><div class="bar-fill navy" style="width:86%"></div></div><span class="v">86%</span></div>
+        <p style="font-size:14px;margin:10px 0 0">Outstanding balances: <b>$1,150</b> (Unit 3B)</p></div>
+      <div class="card"><h3 style="font-size:19px">91 Norfolk Street</h3><p style="color:var(--muted);margin:4px 0 10px;font-size:14px">1 condo unit · built 2004 · likely exempt <span class="sample">Sample</span></p>
+        <div class="bar-row"><span>Occupied</span><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><span class="v">1 / 1</span></div>
+        <div class="bar-row"><span>Rent collected</span><div class="bar-track"><div class="bar-fill navy" style="width:100%"></div></div><span class="v">100%</span></div>
+        <p style="font-size:14px;margin:10px 0 0">Outstanding balances: <b>$0</b></p></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="section-head"><h2>Units &amp; balances</h2></div>
+        <div class="card tbl-wrap"><table class="tbl">
+          <tr><th>Unit</th><th>Tenant (sample)</th><th>Rent</th><th>Balance</th></tr>
+          <tr><td>Hayes 1A</td><td>M. Alvarez</td><td>$1,895</td><td><span class="tag green">Paid</span></td></tr>
+          <tr><td>Hayes 2A</td><td>J. Okafor</td><td>$1,750</td><td><span class="tag green">Paid</span></td></tr>
+          <tr><td>Hayes 4B</td><td>S. Whitfield</td><td>$2,010</td><td><span class="tag green">Paid</span></td></tr>
+          <tr><td>Valencia 3B</td><td>R. Delgado</td><td>$1,650</td><td><span class="tag red">$1,150 · 5 days late</span></td></tr>
+          <tr><td>Valencia 2C</td><td>— vacant —</td><td>$1,580</td><td><span class="tag navy">Leasing</span></td></tr>
+          <tr><td>Norfolk 1</td><td>K. Tanaka</td><td>$2,400</td><td><span class="tag green">Paid</span></td></tr>
+        </table></div>
+      </div>
+      <div>
+        <div class="section-head"><h2>Maintenance requests</h2></div>
+        <div class="card">
+          <div class="row-item"><div><b>Kitchen faucet drip — Hayes 1A</b><p>Reported Dec 4 · assigned to Bay City Plumbing</p></div><div class="amt"><span class="tag navy">In progress</span></div></div>
+          <div class="row-item"><div><b>Heater pilot out — Valencia 5A</b><p>Reported Dec 5 · handyman visit scheduled Dec 8</p></div><div class="amt"><span class="tag amber">Scheduled</span></div></div>
+          <div class="row-item"><div><b>Hallway light — Hayes common area</b><p>Reported Dec 2 · common-area expense, not billed to a unit</p></div><div class="amt"><span class="tag green">Done</span></div></div>
+          <div class="row-item"><div><b>Rehab — Valencia 2C turnover</b><p>Paint + flooring · $3,800 budget · 60% complete · SAMPLE</p></div><div class="amt"><span class="tag navy">Project</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>San Francisco rent compliance</h2><span class="hint">Sample — eligibility is verified per property before any notice is generated</span></div>
+    <div class="card">
+      <div class="row-item"><div><b>1847 Hayes Street</b><p>Classification: SF Rent Ordinance (built before June 1979). Current annual allowable increase per the SF Rent Board: 1.4% (sample figure). Last increase: Mar 2025.</p></div>
+        <div class="amt"><span class="tag navy">Next eligible</span><small>Mar 1, 2026 · SAMPLE</small></div></div>
+      <div class="row-item"><div><b>522 Valencia Street</b><p>Classification: CA AB 1482 (state cap: 5% + CPI, max 10%). SF Rent Ordinance does not apply (built 1988). Notice: 30 days required at this increase size.</p></div>
+        <div class="amt"><span class="tag navy">Next eligible</span><small>Jun 1, 2026 · SAMPLE</small></div></div>
+      <div class="row-item"><div><b>91 Norfolk Street</b><p>Classification: condo — likely exempt from both, subject to the AB 1482 exemption notice being in the lease. Flagged for verification at onboarding.</p></div>
+        <div class="amt"><span class="tag amber">Verify</span><small>SAMPLE</small></div></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:10px 0 0">Rules differ by property — the system never assumes one percentage fits all. Sources: San Francisco Rent Board (sf.gov/rentboard) and the California Attorney General's rent cap guidance (oag.ca.gov/rentcaps). Percentages above are sample figures for this demo.</p>
+    </div>
+  </section>
+
+  <!-- ===== THE WOK SHOP ===== -->
+  <section class="view" id="view-wokshop">
+    <h1 class="greet">The Wok Shop</h1>
+    <p class="sub">Your mother's shop in San Francisco Chinatown — watched from DC. All figures are <b>sample data</b>.</p>
+
+    <div class="grid-4">
+      <div class="card stat"><div class="lbl">Store sales · yesterday <span class="sample">Sample</span></div><div class="big">$612</div><div class="delta up">▲ 6% vs last Sat</div></div>
+      <div class="card stat"><div class="lbl">Online sales · yesterday <span class="sample">Sample</span></div><div class="big">$388</div><div class="delta up">▲ 12% vs last Sat</div></div>
+      <div class="card stat"><div class="lbl">Gross margin · Nov <span class="sample">Sample</span></div><div class="big">46%</div><div class="delta">After product costs</div></div>
+      <div class="card stat"><div class="lbl">Repeat customers <span class="sample">Sample</span></div><div class="big">31%</div><div class="delta">Of online orders</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="section-head"><h2>Sales by product</h2><span class="hint">November · SAMPLE</span></div>
+        <div class="card">
+          <div class="bar-row"><span>Carbon steel woks</span><div class="bar-track"><div class="bar-fill wok" style="width:92%"></div></div><span class="v">$4,610</span></div>
+          <div class="bar-row"><span>Bamboo steamers</span><div class="bar-track"><div class="bar-fill wok" style="width:58%"></div></div><span class="v">$2,905</span></div>
+          <div class="bar-row"><span>Cleavers</span><div class="bar-track"><div class="bar-fill wok" style="width:44%"></div></div><span class="v">$2,210</span></div>
+          <div class="bar-row"><span>Cast iron woks</span><div class="bar-track"><div class="bar-fill wok" style="width:36%"></div></div><span class="v">$1,795</span></div>
+          <div class="bar-row"><span>Accessories</span><div class="bar-track"><div class="bar-fill wok" style="width:28%"></div></div><span class="v">$1,390</span></div>
+          <p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Channel split: store 61% · online 39% (SAMPLE). Staff can update inventory and order status here without ever seeing margins or financials.</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-head"><h2>Needs attention</h2></div>
+        <div class="card">
+          <div class="row-item"><div><b>Low stock: 12″ cast iron wok</b><p>3 left · reorder point is 8 · supplier lead time 2 weeks</p></div><div class="amt"><span class="tag wok">Reorder</span></div></div>
+          <div class="row-item"><div><b>Low stock: bamboo steamer 10″</b><p>5 left · reorder point is 12</p></div><div class="amt"><span class="tag wok">Reorder</span></div></div>
+          <div class="row-item"><div><b>Order #WS-1042 — unshipped</b><p>1 carbon steel wok kit · packed Dec 5 · SAMPLE</p></div><div class="amt"><span class="tag amber">Ship today</span></div></div>
+          <div class="row-item"><div><b>Order #WS-1043 — unshipped</b><p>2 steamers + cleaver · packed Dec 5 · SAMPLE</p></div><div class="amt"><span class="tag amber">Ship today</span></div></div>
+          <div class="row-item"><div><b>Customer inquiry</b><p>"Do you carry a 16-inch wok for outdoor burners?" — unanswered 6 hours</p></div><div class="amt"><span class="tag navy">Reply</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>Find Your Perfect Wok</h2><span class="hint">Working demo — tap through the five questions</span></div>
+    <div class="card" id="wokFinder">
+      <div id="wokStepWrap"></div>
+      <div class="progress" aria-hidden="true"><i id="wokProgress" style="width:0%"></i></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:0">In the live shop, recommendations come only from verified inventory — the assistant never invents a product, a spec, or a stock level. The recommendation at the end of this demo is a sample.</p>
+    </div>
+
+    <div class="section-head"><h2>Social &amp; Content</h2><span class="hint">Grow the shop from your phone — plan once, post everywhere</span></div>
+    <div class="soc-grid">
+      <div class="chan">
+        <div class="chan-top"><div class="logo">📸</div><div><b>Instagram</b><p>The shop's front window — start here</p></div><div class="fol"><b>—</b><small>Followers</small></div></div>
+        <div class="btn-row"><button class="btn navy" data-connect="Instagram">Connect Instagram</button><span class="tag amber">Not connected</span></div>
+      </div>
+      <div class="chan">
+        <div class="chan-top"><div class="logo">🎵</div><div><b>TikTok</b><p>Short clips — seasoning, tips, sizzle</p></div><div class="fol"><b>—</b><small>Followers</small></div></div>
+        <div class="btn-row"><button class="btn soft" data-connect="TikTok">Connect TikTok</button><span class="tag amber">Not connected</span></div>
+      </div>
+      <div class="chan">
+        <div class="chan-top"><div class="logo">▶️</div><div><b>YouTube</b><p>Full demos, classes, and Tane's story</p></div><div class="fol"><b>—</b><small>Subscribers</small></div></div>
+        <div class="btn-row"><button class="btn soft" data-connect="YouTube">Connect YouTube</button><span class="tag amber">Not connected</span></div>
+      </div>
+      <div class="chan">
+        <div class="chan-top"><div class="logo">👍</div><div><b>Facebook</b><p>The neighborhood — longtime customers</p></div><div class="fol"><b>—</b><small>Followers</small></div></div>
+        <div class="btn-row"><button class="btn soft" data-connect="Facebook">Connect Facebook</button><span class="tag amber">Not connected</span></div>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin:10px 0 0">Connect each account once, right here in the portal — sign in once, before anything is ever sent. Follower counts stay blank until the real account is connected; they're never estimated. If a connection ever drops, the connect card comes back here instead of a post failing quietly.</p>
+
+    <div class="section-head"><h2>This week at the shop</h2><span class="hint">Content calendar · from the shop's education &amp; legacy series · SAMPLE</span></div>
+    <div class="card">
+      <div class="row-item"><div class="row-ic">🎬</div>
+        <div><b>Mon — “Season Your Wok With Us”</b><p>A 60-second seasoning tutorial: smoke, oil, swirl — the first thing every new wok owner asks about.</p></div>
+        <div class="amt"><span class="tag wok">Instagram · TikTok · YouTube</span><small>SAMPLE · Scheduled</small></div></div>
+      <div class="row-item"><div class="row-ic">🔥</div>
+        <div><b>Tue — Tuesday Wok Tip</b><p>“Get the wok smoking before the oil goes in — that's where the wok hei lives.” One tip, every Tuesday.</p></div>
+        <div class="amt"><span class="tag wok">Instagram · Facebook</span><small>SAMPLE · Scheduled</small></div></div>
+      <div class="row-item"><div class="row-ic">📸</div>
+        <div><b>Wed — Tane's Story, Part 1</b><p>How Tane Chan started the shop — the legacy series. Uses family photos only with family approval.</p></div>
+        <div class="amt"><span class="tag amber">Needs family-approved photo</span><small>SAMPLE · Instagram · Facebook</small></div></div>
+      <div class="row-item"><div class="row-ic">🍜</div>
+        <div><b>Fri — Recipe demo: Friday-night chow mein</b><p>Twelve minutes, start to finish, in the 14″ carbon steel — filmed on the shop counter.</p></div>
+        <div class="amt"><span class="tag wok">YouTube · Instagram</span><small>SAMPLE · Scheduled</small></div></div>
+      <div class="row-item"><div class="row-ic">🛍️</div>
+        <div><b>Sat — Spotlight: Beginner Wok Starter Kit</b><p>Everything in one box — wok, lid, spatula, and the seasoning guide — ready for gifting season.</p></div>
+        <div class="amt"><span class="tag wok">All channels</span><small>SAMPLE · Scheduled</small></div></div>
+    </div>
+
+    <div class="section-head"><h2>Post everywhere at once</h2><span class="hint">Write it once — it goes to every checked channel</span></div>
+    <div class="card composer">
+      <textarea id="socText" placeholder="Say it once… e.g. “Just in: the 12″ cast iron woks are back on the shelf 🔥”" aria-label="Write a post for all channels"></textarea>
+      <div class="check-row">
+        <label><input type="checkbox" class="soc-chan" value="Instagram" checked> Instagram</label>
+        <label><input type="checkbox" class="soc-chan" value="TikTok"> TikTok</label>
+        <label><input type="checkbox" class="soc-chan" value="YouTube"> YouTube</label>
+        <label><input type="checkbox" class="soc-chan" value="Facebook"> Facebook</label>
+      </div>
+      <div class="btn-row"><button class="btn navy" id="socPost">Post to checked channels</button><span class="tag amber">Connect accounts first</span></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:10px 0 0">In the live portal this button really posts — one tap, every channel, no copy-pasting between apps. In this demo it's a placeholder: nothing is sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- ===== FINANCIAL CENTER ===== -->
+  <section class="view" id="view-finance">
+    <h1 class="greet">Financial Center</h1>
+    <p class="sub">Two businesses, two sets of books — kept separate, always. All figures are <b>sample data</b>.</p>
+
+    <div class="seg" role="tablist" aria-label="Which books">
+      <button class="on" data-book="properties">Properties</button>
+      <button data-book="wokshop">The Wok Shop</button>
+      <button data-book="combined">Consolidated view</button>
+    </div>
+    <p id="bookNote" style="color:var(--muted);font-size:14px;margin:10px 0 0">Rental properties book — feeds your Schedule E.</p>
+
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card stat"><div class="lbl">Income · Nov <span class="sample">Sample</span></div><div class="big" id="finIncome">$19,840</div><div class="delta up" id="finIncomeNote">Rent roll, mostly collected</div></div>
+      <div class="card stat"><div class="lbl">Expenses · Nov <span class="sample">Sample</span></div><div class="big" id="finExpenses">$7,215</div><div class="delta" id="finExpensesNote">Incl. $2,300 rehab spend</div></div>
+      <div class="card stat"><div class="lbl">Net · Nov <span class="sample">Sample</span></div><div class="big" id="finNet">$12,625</div><div class="delta" id="finNetNote">Before mortgage interest</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="section-head"><h2 id="schedTitle">Schedule E summary — 2026 (sample)</h2></div>
+        <div class="card" id="schedCard">
+          <div class="row-item"><div><b>Rents received</b><p>All properties, year to date</p></div><div class="amt">$212,400<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Repairs &amp; maintenance</b><p>Split by unit vs common area</p></div><div class="amt">$9,410<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Utilities</b><p>Water, sewer, common electric</p></div><div class="amt">$11,860<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Insurance</b><p>Landlord policies, all properties</p></div><div class="amt">$6,240<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Management fees</b><p>Property management company</p></div><div class="amt">$15,920<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Property taxes</b><p>SF installments</p></div><div class="amt">$21,480<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Mortgage interest</b><p>Per lender statements</p></div><div class="amt">$38,150<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Professional services</b><p>Accountant + legal</p></div><div class="amt">$2,900<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Flagged for your accountant</b><p>Valencia 2C rehab — repair or capital improvement? Depreciation question attached. The system flags it; it never files anything.</p></div><div class="amt"><span class="tag amber">2 flags</span></div></div>
+          <div class="btn-row"><button class="btn soft" data-quickadd="Schedule E package">Export accountant package (placeholder)</button></div>
+        </div>
+        <div class="card" id="wokFinCard" style="display:none">
+          <div class="row-item"><div><b>Revenue · Nov</b><p>Store + online</p></div><div class="amt">$28,340<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Cost of goods</b><p>Product + packaging</p></div><div class="amt">$15,310<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Shipping</b><p>Net of what customers paid</p></div><div class="amt">$1,240<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Payment fees</b><p>Card + platform</p></div><div class="amt">$890<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Returns</b><p>3 returns in Nov</p></div><div class="amt">$212<small>SAMPLE</small></div></div>
+          <div class="row-item"><div><b>Contribution margin</b><p>After product, shipping, packaging, fees, returns — the number growth decisions use</p></div><div class="amt">38%<small>SAMPLE</small></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="section-head"><h2>13-week cash flow</h2><span class="hint">Rolling forecast · SAMPLE</span></div>
+        <div class="card">
+          <div class="cf" id="cashChart" aria-label="Sample 13 week cash flow chart"></div>
+          <p style="color:var(--muted);font-size:13.5px;margin:10px 0 0" id="cashNote">Properties book: rent lands in week 1 of each month; the dip at week 6 is the property-tax installment. The forecast uses scheduled items only — no guesses dressed up as facts.</p>
+        </div>
+        <div class="section-head"><h2>Budget vs actual · Nov</h2></div>
+        <div class="card">
+          <div class="bar-row"><span>Repairs</span><div class="bar-track"><div class="bar-fill green" style="width:62%"></div></div><span class="v">62%</span></div>
+          <div class="bar-row"><span>Utilities</span><div class="bar-track"><div class="bar-fill green" style="width:88%"></div></div><span class="v">88%</span></div>
+          <div class="bar-row"><span>Rehab project</span><div class="bar-track"><div class="bar-fill" style="width:104%;background:var(--red)"></div></div><span class="v">104%</span></div>
+          <p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">SAMPLE — the Valencia 2C rehab is 4% over budget; everything else is inside plan. Excel import/export and reconciliation live here in the full build.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALENDAR & ACCOUNTS ===== -->
+  <section class="view" id="view-calendar">
+    <h1 class="greet">Calendar &amp; Accounts</h1>
+    <p class="sub">Every deadline in one place, with reminders at 30, 7, and 1 day. All entries are <b>sample data</b>.</p>
+
+    <div class="section-head"><h2>Payment calendar</h2></div>
+    <div class="card">
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg></div>
+        <div><b>Landlord insurance — Hayes St</b><p>Due Dec 10 · $1,240 · SAMPLE</p></div>
+        <div class="amt"><span class="tag amber">7-day reminder sent</span><small><span class="status-pill wait">Unpaid</span></small></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <div><b>Property tax installment — Hayes St</b><p>Due Dec 15 · $3,912 · autopay scheduled · SAMPLE</p></div>
+        <div class="amt"><span class="tag navy">1-day reminder set</span><small><span class="status-pill auto">Scheduled</span></small></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+        <div><b>PG&amp;E — Valencia St</b><p>Due Dec 18 · ~$212 · autopay on · SAMPLE</p></div>
+        <div class="amt"><span class="tag navy">30-day reminder sent</span><small><span class="status-pill auto">Scheduled</span></small></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11Z"/></svg></div>
+        <div><b>SF Water (SFPUC) — Hayes St</b><p>Was due Dec 2 · $186 · SAMPLE</p></div>
+        <div class="amt"><span class="tag red">Overdue</span><small><span class="status-pill no">Unpaid</span></small></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><b>Insurance renewal — Valencia St policy</b><p>Renews Jan 20 · renewal review opens Dec 21 · SAMPLE</p></div>
+        <div class="amt"><span class="tag navy">30-day reminder set</span><small><span class="status-pill auto">Scheduled</span></small></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7 6 3h12l2 4"/><path d="M4 7h16v13H4z"/></svg></div>
+        <div><b>Wok Shop supplier payment — East Asia Imports</b><p>Due Dec 12 · $1,480 · SAMPLE</p></div>
+        <div class="amt"><span class="tag amber">7-day reminder sent</span><small><span class="status-pill wait">Unpaid</span></small></div></div>
+      <div class="row-item"><div class="row-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/></svg></div>
+        <div><b>Lease expiration — Hayes 4B</b><p>Lease ends Feb 28 · renewal conversation opens Jan 2 · SAMPLE</p></div>
+        <div class="amt"><span class="tag navy">On calendar</span><small><span class="status-pill auto">Scheduled</span></small></div></div>
+    </div>
+
+    <div class="section-head"><h2>Accounts directory</h2><span class="hint">Passwords never live here</span></div>
+    <div class="card">
+      <div class="row-item"><div><b>PG&amp;E</b><p>Utilities · Valencia St + Norfolk St · acct ····4471 · bills monthly on the 24th</p></div>
+        <div class="amt"><span class="tag green">Autopay on</span><small>Password: in Julie's password manager</small></div></div>
+      <div class="row-item"><div><b>SFPUC (Water &amp; Sewer)</b><p>Utilities · Hayes St · acct ····2093 · bills every 2 months</p></div>
+        <div class="amt"><span class="tag red">Autopay off</span><small>Password: in Julie's password manager</small></div></div>
+      <div class="row-item"><div><b>Harbor Mutual Insurance</b> <span class="sample">Sample provider</span><p>Landlord policies · all properties · renews Jan &amp; Jun</p></div>
+        <div class="amt"><span class="tag navy">Agent on file</span><small>Password: in Julie's password manager</small></div></div>
+      <div class="row-item"><div><b>SF Office of the Treasurer &amp; Tax Collector</b><p>Property tax · all properties · installments Dec &amp; Apr</p></div>
+        <div class="amt"><span class="tag green">Autopay on</span><small>Password: in Julie's password manager</small></div></div>
+      <div class="row-item"><div><b>East Asia Imports</b> <span class="sample">Sample provider</span><p>Wok Shop supplier · net-15 terms · orders by portal</p></div>
+        <div class="amt"><span class="tag navy">Net 15</span><small>Password: in Julie's password manager</small></div></div>
+      <p style="color:var(--muted);font-size:13.5px;margin:10px 0 0">How this works in the real build: the directory holds provider names, account references, and schedules — never passwords. Passwords stay in an encrypted password manager (open-source options exist), and the AI assistant never has unrestricted access to them.</p>
+    </div>
+  </section>
+
+  <!-- ===== STOREFRONT CONCEPT ===== -->
+  <section class="view" id="view-storefront">
+    <h1 class="greet">The Wok Shop — Storefront Concept</h1>
+    <p class="sub">A proposed new online storefront. <span class="tag wok">Concept</span> Nothing here changes the live wokshop.com — this is a concept for review, with sample products and prices.</p>
+
+    <div class="card" style="background:linear-gradient(150deg,#3a2320,#5a2e26);color:#f7ece5;border:0">
+      <p style="letter-spacing:.14em;font-size:12px;font-weight:700;color:#e8b48f;margin:0 0 8px">SAN FRANCISCO CHINATOWN · SINCE THE BEGINNING</p>
+      <h2 style="font-size:30px;color:#fff;max-width:22ch">The right wok changes everything you cook.</h2>
+      <p style="color:#ecd9cc;max-width:56ch">The Wok Shop was founded by <b>Tane Chan</b>, who believed a good wok — properly seasoned, honestly made — belongs in every kitchen. Her family still runs the shop the way she did: real advice, real cookware, nothing you don't need.</p>
+      <div class="btn-row"><button class="btn" style="background:#f3e3c8;border-color:#f3e3c8;color:#3a2a12" data-goto="wokshop">Find Your Perfect Wok</button>
+      <button class="btn" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" data-quickadd="Storefront browse">Browse the shop</button></div>
+    </div>
+
+    <div class="section-head"><h2>Sample shelves</h2><span class="hint">Concept products — live listings come from verified inventory only</span></div>
+    <div class="prod-grid">
+      <div class="prod"><div class="art">🍳</div><b>Beginner Wok Starter Kit</b><p>14″ carbon steel wok, lid, spatula + seasoning guide — the bundle concept from the growth plan.</p><span class="price">$89 · SAMPLE</span></div>
+      <div class="prod"><div class="art">🥟</div><b>Bamboo Steamer Set, 10″</b><p>Two tiers plus lid, woven the traditional way.</p><span class="price">$24 · SAMPLE</span></div>
+      <div class="prod"><div class="art">🔪</div><b>Chinese Cleaver — Carbon Steel</b><p>The shop's best-selling blade for decades.</p><span class="price">$42 · SAMPLE</span></div>
+      <div class="prod"><div class="art">🎁</div><b>Gift Set: First Apartment</b><p>Wok, steamer, and care kit in a gift box — a retention &amp; gifting concept.</p><span class="price">$110 · SAMPLE</span></div>
+      <div class="prod"><div class="art">👨‍🍳</div><b>Professional Chef Package</b><p>16″ wok, high-output accessories — the wholesale concept for restaurants and culinary schools.</p><span class="price">$165 · SAMPLE</span></div>
+      <div class="prod"><div class="art">📖</div><b>Seasoning &amp; Care Guide</b><p>Free with every wok — part of the education series: tutorials, demos, and care guides.</p><span class="price">Free · SAMPLE</span></div>
+    </div>
+    <p class="foot-note">Concept only. Before anything is proposed for the real store, the current wokshop.com is reviewed first — platform, catalog, search rankings, customer records, and order history — and nothing migrates without approval. Legacy content (Tane Chan's story, family photos and recordings) is used only with family approval.</p>
+  </section>
+  </main>
+</div>
+
+<!-- ===== AI assistant bar ===== -->
+<div class="ai-bar">
+  <div class="ai-inner">
+    <div class="ai-reply" id="aiReply" role="status"></div>
+    <div class="ai-chips" id="aiChips">
+      <button data-q="attention">What needs my attention today?</button>
+      <button data-q="approvals">Which repairs need my approval?</button>
+      <button data-q="taxes">When are property taxes due?</button>
+      <button data-q="repairs">How much did I spend on repairs this year?</button>
+      <button data-q="woksales">How much did The Wok Shop sell yesterday?</button>
+      <button data-q="lowstock">What's running low at the shop?</button>
+      <button data-q="schedulee">Prepare my Schedule E summary</button>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input id="aiInput" type="text" placeholder="Ask about your properties or The Wok Shop…" autocomplete="off" aria-label="Ask the assistant">
+      <button class="btn navy" type="submit">Ask</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ================= Pure logic (also exercised by the build's node tests) ================= */
+var CCLogic = (function(){
+  function recommendWok(a){
+    if (a.material === 'castiron')
+      return { name:'12″ Cast Iron Wok', why:'You chose cast iron: it holds heat beautifully for searing and lasts for decades. It is heavier, so it suits a cook who is comfortable lifting with two hands.' };
+    if (a.stove === 'induction')
+      return { name:'14″ Flat-Bottom Carbon Steel Wok', why:'Induction needs a flat bottom that sits flush on the glass. Carbon steel heats fast, seasons well, and this size feeds your household without crowding the pan.' };
+    if (a.stove === 'outdoor')
+      return { name:'16″ Round-Bottom Carbon Steel Wok', why:'An outdoor burner gives you real wok heat, so a round bottom is the right match — maximum flame contact, easy tossing, restaurant-style results.' };
+    if (a.size === 'big')
+      return { name:'16″ Carbon Steel Wok + Steamer Set', why:'Cooking for five or more, you need surface area. The larger wok keeps ingredients from steaming instead of searing, and the steamer tiers let you run a second dish at once.' };
+    if (a.experience === 'beginner')
+      return { name:'Beginner Wok Starter Kit — 14″ Carbon Steel', why:'The starter kit pairs the wok with a lid, spatula, and the shop\u2019s seasoning guide, so your first seasoning and first stir-fry both go right.' };
+    return { name:'14″ Carbon Steel Wok', why:'The classic all-rounder: light enough to toss with, big enough for a family meal, and the wok the shop recommends most for a home gas or electric stove.' };
+  }
+
+  function applyApproval(state, decision){
+    var next = { pending: state.pending, status: state.status };
+    if (state.status === 'waiting' && (decision === 'approved' || decision === 'declined')){
+      next.status = decision;
+      next.pending = Math.max(0, state.pending - 1);
+    }
+    return next;
+  }
+
+  var FINANCE = {
+    properties: { income:19840, expenses:7215,  net:12625,
+      incomeNote:'Rent roll, mostly collected', expensesNote:'Incl. $2,300 rehab spend', netNote:'Before mortgage interest',
+      bookNote:'Rental properties book — feeds your Schedule E.', sched:'schedule',
+      cash:[14200,1800,1600,2100,13900,1500,-2400,1900,14100,1700,1500,2050,13800],
+      cashNote:'Properties book: rent lands in week 1 of each month; the dip at week 6 is the property-tax installment. The forecast uses scheduled items only — no guesses dressed up as facts.' },
+    wokshop: { income:28340, expenses:17652, net:10688,
+      incomeNote:'Store + online combined', expensesNote:'Product, shipping, fees, returns', netNote:'38% contribution margin',
+      bookNote:'The Wok Shop book — separate from properties, always.', sched:'wok',
+      cash:[2400,2100,2600,2300,2500,2200,2700,2400,2350,2650,2500,2900,3100],
+      cashNote:'Wok Shop book: steadier weekly rhythm, rising into the holidays. Supplier payments land in weeks 4 and 9.' },
+    combined: { income:48180, expenses:24867, net:23313,
+      incomeNote:'Both businesses, for management only', expensesNote:'Books are NOT merged by this view', netNote:'Management view only — books stay separate',
+      bookNote:'Consolidated management view only — the underlying books stay separate.', sched:'schedule',
+      cash:[16600,3900,4200,4400,16400,3700,300,4300,16450,4350,4000,4950,16900],
+      cashNote:'Combined management view. The two books stay separate underneath — this view adds them up for your eyes only, and is never used for taxes or filings.' }
+  };
+
+  var ANSWERS = {
+    attention:'<b>Today, three things:</b> (1) the $1,200 Hayes St roof repair is waiting for your approval — it is over your manager\u2019s $300 limit; (2) two Wok Shop orders (#WS-1042, #WS-1043) are packed and unshipped; (3) the SF Water bill for Hayes St is overdue by 4 days. Everything else is scheduled or on track. <i>(Sample data.)</i>',
+    approvals:'<b>One repair needs you:</b> the $1,200 roof repair at 1847 Hayes St. The $175 water-heater job at the same property is under your $300 limit, so your property manager can authorize it without you. Open Properties to decide. <i>(Sample data.)</i>',
+    taxes:'<b>Property taxes:</b> the Hayes St installment of $3,912 is due <b>December 15</b> and is already on autopay. The next installment for all properties lands in April. <i>(Sample data.)</i>',
+    insurance:'<b>Insurance:</b> the Hayes St landlord policy payment of $1,240 is due December 10. The Valencia St policy renews January 20 — the renewal review opens December 21 so you can compare before it rolls over. <i>(Sample data.)</i>',
+    repairs:'<b>Repairs this year (sample):</b> $9,410 across 38 completed jobs. The highest-expense unit is Valencia 2C, driven by the turnover rehab. Unit-level detail lives in Properties, and every repair is split between the unit and common areas for your Schedule E.',
+    woksales:'<b>The Wok Shop yesterday (sample):</b> $1,000 total — $612 in the store and $388 online, across 9 orders. Online is up 12% on last Saturday.',
+    lowstock:'<b>Running low (sample):</b> the 12\u2033 cast iron wok (3 left, reorder point 8) and the 10\u2033 bamboo steamer (5 left, reorder point 12). The supplier lead time is about two weeks, so reordering this week keeps both on the shelf.',
+    unshipped:'<b>Unshipped (sample):</b> two orders — #WS-1042 (wok kit) and #WS-1043 (steamers + cleaver), both packed yesterday.',
+    schedulee:'<b>Schedule E summary is ready</b> in the Financial Center: rents received $212,400 YTD, with repairs, utilities, insurance, management fees, taxes, mortgage interest, and professional services broken out per property. Two items are flagged for your accountant — the system prepares the package; it never files. <i>(Sample data.)</i>',
+    fallback:'I can answer from your Command Center data — approvals, taxes, insurance, repair spending, Wok Shop sales, stock, shipping, and your Schedule E. Try one of the suggested questions below. In the full build I would flag anything I don\u2019t have data for, and I\u2019d ask your permission before paying, sending, or changing anything.'
+  };
+
+  function answerFor(text){
+    var t = (text || '').toLowerCase();
+    if (/approv|repair.*need|need.*approv/.test(t)) return ANSWERS.approvals;
+    if (/tax/.test(t)) return ANSWERS.taxes;
+    if (/insur/.test(t)) return ANSWERS.insurance;
+    if (/schedule\s?e/.test(t)) return ANSWERS.schedulee;
+    if (/low|stock|running out/.test(t)) return ANSWERS.lowstock;
+    if (/ship/.test(t)) return ANSWERS.unshipped;
+    if (/repair|spend|spent/.test(t)) return ANSWERS.repairs;
+    if (/wok|shop|sell|sold|sales/.test(t)) return ANSWERS.woksales;
+    if (/attention|today|need/.test(t)) return ANSWERS.attention;
+    return ANSWERS.fallback;
+  }
+
+  return { recommendWok: recommendWok, applyApproval: applyApproval, FINANCE: FINANCE, ANSWERS: ANSWERS, answerFor: answerFor };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = CCLogic;
+
+/* ================= DOM wiring ================= */
+if (typeof document !== 'undefined'){
+(function(){
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* --- support strip --- */
+  var strip = $('#supportStrip');
+  $('#stripToggle').addEventListener('click', function(){
+    var open = strip.classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* --- toast --- */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400);
+  }
+
+  /* --- view switching --- */
+  function showView(name){
+    $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'view-' + name); });
+    $$('.nav-item').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-view') === name); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $$('.nav-item').forEach(function(n){ n.addEventListener('click', function(){ showView(n.getAttribute('data-view')); }); });
+  $$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
+
+  /* --- quick add placeholders --- */
+  $$('[data-quickadd]').forEach(function(b){
+    b.addEventListener('click', function(){ toast(b.getAttribute('data-quickadd') + ' is a placeholder in this demo — nothing was saved or sent.'); });
+  });
+
+  /* --- social & content placeholders --- */
+  $$('[data-connect]').forEach(function(b){
+    b.addEventListener('click', function(){ toast('Connect ' + b.getAttribute('data-connect') + ' is a placeholder in this demo — in the live portal, Julie signs in once here and the portal can post and report for her.'); });
+  });
+  $('#socPost').addEventListener('click', function(){
+    var picked = $$('.soc-chan').filter(function(c){ return c.checked; }).map(function(c){ return c.value; });
+    if(!picked.length){ toast('Pick at least one channel first — then this button posts to all of them at once.'); return; }
+    toast('Connect accounts first — posting is a placeholder in this demo, so nothing was sent to ' + picked.join(', ') + '.');
+  });
+
+  /* --- approval queue --- */
+  var apprState = { pending: 1, status: 'waiting' };
+  function renderApproval(){
+    var pill = $('#approvalStatus1200'), btns = $('#approvalBtns1200'), note = $('#approvalNote');
+    if (apprState.status === 'approved'){
+      pill.className = 'status-pill ok'; pill.textContent = 'Approved by you — just now';
+      btns.style.display = 'none';
+      note.textContent = 'Logged in the audit history: estimate $1,200, approved by Julie, contractor notified. The actual cost is tracked against this estimate when the invoice arrives.';
+    } else if (apprState.status === 'declined'){
+      pill.className = 'status-pill no'; pill.textContent = 'Declined by you — just now';
+      btns.style.display = 'none';
+      note.textContent = 'Logged in the audit history. Your property manager has been told to hold, and the requester can resubmit with a new estimate.';
+    }
+    var label = String(apprState.pending);
+    $('#homeApprovalCount').textContent = label;
+    var rail = $('#railApprovalCount');
+    rail.textContent = label;
+    rail.style.display = apprState.pending > 0 ? '' : 'none';
+  }
+  $('#approveBtn').addEventListener('click', function(){ apprState = CCLogic.applyApproval(apprState, 'approved'); renderApproval(); toast('Roof repair approved — contractor released (demo only).'); });
+  $('#declineBtn').addEventListener('click', function(){ apprState = CCLogic.applyApproval(apprState, 'declined'); renderApproval(); toast('Roof repair declined — manager notified (demo only).'); });
+
+  /* --- Find Your Perfect Wok --- */
+  var WOK_STEPS = [
+    { key:'stove', q:'What stove will you cook on?', opts:[
+      ['gas','Gas','Classic choice — a round or flat bottom both work'],
+      ['electric','Electric / glass top','Needs a flat bottom that sits flush'],
+      ['induction','Induction','Needs a flat, magnetic base'],
+      ['outdoor','Outdoor burner','High heat — the restaurant setup']] },
+    { key:'size', q:'How many people do you usually feed?', opts:[
+      ['small','1–2 people','Smaller wok, faster heat'],
+      ['mid','3–4 people','The all-round family size'],
+      ['big','5 or more','You need surface area']] },
+    { key:'experience', q:'How would you describe your cooking?', opts:[
+      ['beginner','New to wok cooking','Guidance and a starter kit help'],
+      ['comfortable','Comfortable in the kitchen','You know your way around a pan'],
+      ['seasoned','Seasoned cook','You want performance, not training wheels']] },
+    { key:'budget', q:'What budget feels right?', opts:[
+      ['under50','Under $50','A great wok does not have to cost more'],
+      ['mid',' $50 – $100','Room for a kit or a heavier build'],
+      ['over100','Over $100','Premium materials and sets']] },
+    { key:'material', q:'Any material you prefer?', opts:[
+      ['carbon','Carbon steel','Light, responsive, seasons beautifully'],
+      ['castiron','Cast iron','Heavy, holds heat, lasts decades'],
+      ['unsure','Not sure','Let the shop recommend']] }
+  ];
+  var wokAnswers = {}, wokStep = 0;
+  var wokWrap = $('#wokStepWrap'), wokProg = $('#wokProgress');
+  function renderWok(){
+    wokProg.style.width = (wokStep / WOK_STEPS.length * 100) + '%';
+    if (wokStep >= WOK_STEPS.length){
+      var rec = CCLogic.recommendWok(wokAnswers);
+      wokProg.style.width = '100%';
+      wokWrap.innerHTML = '<p style="font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--wok);margin:0 0 6px">YOUR SAMPLE RECOMMENDATION</p>' +
+        '<h3 style="font-size:23px;margin-bottom:6px">' + rec.name + '</h3><p style="margin:0 0 6px">' + rec.why + '</p>' +
+        '<p style="color:var(--muted);font-size:13.5px">Sample recommendation for this demo. In the live shop this comes from verified inventory only.</p>' +
+        '<div class="btn-row"><button class="btn soft" id="wokRestart">Start over</button></div>';
+      $('#wokRestart').addEventListener('click', function(){ wokAnswers = {}; wokStep = 0; renderWok(); });
+      return;
+    }
+    var step = WOK_STEPS[wokStep];
+    var html = '<p style="font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:0 0 6px">QUESTION ' + (wokStep + 1) + ' OF ' + WOK_STEPS.length + '</p>' +
+      '<h3 style="font-size:21px;margin-bottom:14px">' + step.q + '</h3>';
+    step.opts.forEach(function(o){
+      html += '<button class="opt" data-wok="' + o[0] + '">' + o[1] + '<small>' + o[2] + '</small></button>';
+    });
+    if (wokStep > 0) html += '<button class="btn soft" id="wokBack">← Back</button>';
+    wokWrap.innerHTML = html;
+    $$('[data-wok]', wokWrap).forEach(function(b){
+      b.addEventListener('click', function(){
+        wokAnswers[step.key] = b.getAttribute('data-wok');
+        wokStep++; renderWok();
+      });
+    });
+    var back = $('#wokBack');
+    if (back) back.addEventListener('click', function(){ wokStep--; renderWok(); });
+  }
+  renderWok();
+
+  /* --- Financial Center --- */
+  function money(n){ return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US'); }
+  function renderCash(values){
+    var chart = $('#cashChart');
+    var max = Math.max.apply(null, values.map(Math.abs));
+    var html = '';
+    values.forEach(function(v, i){
+      var h = Math.max(4, Math.round(Math.abs(v) / max * 78));
+      html += '<div class="col"><div class="bar' + (v < 0 ? ' neg' : '') + '" style="height:' + h + 'px" title="Week ' + (i+1) + ': ' + money(v) + '"></div><span class="wk">W' + (i+1) + '</span></div>';
+    });
+    chart.innerHTML = html;
+  }
+  function showBook(name){
+    var f = CCLogic.FINANCE[name];
+    $$('.seg [data-book]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-book') === name); });
+    $('#bookNote').textContent = f.bookNote;
+    $('#finIncome').textContent = money(f.income);
+    $('#finExpenses').textContent = money(f.expenses);
+    $('#finNet').textContent = money(f.net);
+    $('#finIncomeNote').textContent = f.incomeNote;
+    $('#finExpensesNote').textContent = f.expensesNote;
+    $('#finNetNote').textContent = f.netNote;
+    $('#cashNote').textContent = f.cashNote;
+    var isWok = f.sched === 'wok';
+    $('#schedCard').style.display = isWok ? 'none' : '';
+    $('#wokFinCard').style.display = isWok ? '' : 'none';
+    $('#schedTitle').textContent = isWok ? 'Wok Shop — November detail (sample)' :
+      (name === 'combined' ? 'Schedule E summary — properties only (sample)' : 'Schedule E summary — 2026 (sample)');
+    renderCash(f.cash);
+  }
+  $$('.seg [data-book]').forEach(function(b){ b.addEventListener('click', function(){ showBook(b.getAttribute('data-book')); }); });
+  showBook('properties');
+
+  /* --- AI assistant --- */
+  var reply = $('#aiReply');
+  function ask(text){
+    reply.innerHTML = CCLogic.answerFor(text);
+    reply.classList.add('show');
+  }
+  $$('#aiChips button').forEach(function(b){
+    b.addEventListener('click', function(){ ask(b.getAttribute('data-q') === 'attention' ? 'attention' : b.textContent); });
+  });
+  $('#aiForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = $('#aiInput').value.trim();
+    if (v) ask(v);
+  });
+})();
+}
+</script>
+</body>
+</html>

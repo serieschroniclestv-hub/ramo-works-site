@@ -232,6 +232,8 @@ footer.lockup a{color:var(--muted);font-size:12px}
 .acc-sourced{background:#1c2b4f;color:#9db7ff;border-color:#2e4478}
 .acc-community{background:#3a3320;color:#f1d48a;border-color:#5c4a1c}
 .srcline{display:block;font-size:11.5px;color:#9fb0d0;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcline a,.rostercredit a{color:inherit;text-decoration:underline}
+.rostercredit{font-size:12.5px;color:#9fb0d0;margin:4px 0 8px}
 #cName .acc{font-size:11.5px;vertical-align:5px}
 #cMeta .srcline{white-space:normal}
 .rostercount{font-size:12.5px;color:#9fb0d0;margin:10px 0 2px}.rostercount b{color:#f2f5fc}
@@ -278,10 +280,12 @@ footer.lockup a{color:var(--muted);font-size:12px}
     <label class="pick"><span>Division</span><select id="pkGender"><option value="all">Men’s &amp; women’s</option><option value="M">Men’s</option><option value="W">Women’s</option></select></label>
   </div>
   <p class="rostercount" id="rosterCount"></p>
+  <p class="rostercredit hidden" id="retrosheetCredit">The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "<a href="https://www.retrosheet.org/">www.retrosheet.org</a>".</p>
+  <p class="rostercredit hidden" id="moneyPuckCredit">Hockey data by <a href="https://moneypuck.com/data.htm">MoneyPuck.com</a>.</p>
   <div class="reshead" aria-hidden="true"><span>Athlete</span><span>Seasons</span><span>Games</span><span>Durability</span></div>
   <div id="athleteList"></div>
   <p class="status">Status: <b class="live">● Live</b> · Updated December 10, 2026 <button class="aboutbtn" id="aboutDataBtn" type="button" aria-expanded="false">About the data</button></p>
-  <div class="aboutpanel hidden" id="aboutDataPanel"><p>The career stats for the featured athletes on this page come from public sources — Basketball-Reference, Pro-Football-Reference, Baseball-Reference, FBref, and Sports-Reference's college pages — pulled December 9, 2026.</p><p>A few profiles are illustrative examples, included to show how the research works for any player.</p></div>
+  <div class="aboutpanel hidden" id="aboutDataPanel"><p>Each athlete's career shows its source, confidence label and date. Coverage varies by athlete and league.</p></div>
 </section>
 
 <section class="card hidden" id="careerCard">
@@ -424,7 +428,7 @@ footer.lockup a{color:var(--muted);font-size:12px}
     <button class="helpbtn" type="button" aria-expanded="false">What Verified, Sourced and Community mean <span class="arr">▾</span></button>
     <div class="helpbody hidden"><p>Every athlete in StatTraq is a real person, and every card names its source and carries one label so you can see at a glance how far to trust it.</p><p><strong>Verified</strong>: an official league feed, or two sources that agree. <strong>Sourced</strong>: one named public source, cited on the card. <strong>Community</strong>: a crowdsourced source. Check it before you cite it.</p><p>A number we can’t source doesn’t appear. A name we haven’t checked says <strong>Not verified</strong> and is never swapped for someone else.</p></div>
     <button class="helpbtn" type="button" aria-expanded="false">Where the numbers come from <span class="arr">▾</span></button>
-    <div class="helpbody hidden"><p>Real career tables come from the Sports-Reference family — Basketball-Reference, Pro-Football-Reference, Baseball-Reference, and FBref for soccer — cross-checked against league and NCAA sources. Each athlete's career view names its source.</p><p>The Stat sources &amp; connections panel in this portal shows which sources are already in and which connect as live feeds at launch.</p></div>
+    <div class="helpbody hidden"><p>Each career view names its sources. Season tables cover the leagues and years available from those sources. Possible games are a schedule benchmark, so a missed game can have several causes.</p></div>
     <button class="helpbtn" type="button" aria-expanded="false">FAQ: How current is the data? <span class="arr">▾</span></button>
     <div class="helpbody hidden"><p>The real athletes on this page carry their career numbers as pulled on December 9, 2026, including their most recently completed seasons. This demo does not update itself day to day.</p><p>At launch, the connected league feeds keep the numbers current automatically, and each athlete's page will show when it was last updated.</p></div>
     <button class="helpbtn" type="button" aria-expanded="false">FAQ: What happens at launch? <span class="arr">▾</span></button>
@@ -479,7 +483,11 @@ var ATHLETES=[
 var TIERS={verified:{t:'Verified',d:'Official league feed or two agreeing sources'},sourced:{t:'Sourced',d:'One named public source, cited on the card'},community:{t:'Community',d:'Crowdsourced source. Check before citing'}};
 function tierOf(a){return TIERS[a.tier]?a.tier:'sourced'}
 function tierChip(a){var k=tierOf(a);return '<span class="acc acc-'+k+'" title="'+TIERS[k].d+'">'+TIERS[k].t+'</span>'}
-function srcLine(a){return '<span class="srcline">Source: '+esc(a.source)+(a.pulled?' · pulled '+esc(a.pulled):' · pulled December 9, 2026')+'</span>'}
+function srcLine(a,linkSource){
+ var source=esc(a.source);
+ if(linkSource&&/^https:\/\//i.test(a.sourceUrl||''))source='<a href="'+esc(a.sourceUrl)+'" target="_blank" rel="noopener">'+source+'</a>';
+ return '<span class="srcline">Source: '+source+(a.pulled?' · pulled '+esc(a.pulled):' · pulled December 9, 2026')+'</span>';
+}
 ATHLETES.forEach(function(a){ if(!a.tier) a.tier='sourced'; });
 /* Roster drop-in: Codex's sourced roster lands as roster.json next to this page.
    Schema: docs/stattraq-roster.md. Records missing a name, sport, source, label or seasons are skipped, never guessed. */
@@ -497,10 +505,13 @@ function addRoster(list){
 }
 var ROSTER_STATUS={added:0,skipped:0,loaded:false};
 var state={level:'all',sport:'all',gender:'all',q:'',current:null,notes:[],views:0,compares:0};
+function rosterSports(){
+ return Array.from(new Set(ATHLETES.map(function(a){return a.sport}))).sort();
+}
 function buildSportPicker(){
- var sel=document.getElementById('pkSport');if(!sel)return;var cur=sel.value;var seen={};ATHLETES.forEach(function(a){seen[a.sport]=1});
- sel.innerHTML='<option value="all">All sports</option>'+Object.keys(seen).sort().map(function(k){return '<option>'+esc(k)+'</option>'}).join('');
- sel.value=seen[cur]?cur:'all';
+ var sel=document.getElementById('pkSport'),cur=sel.value,sports=rosterSports();
+ sel.innerHTML='<option value="all">All sports</option>'+sports.map(function(k){return '<option>'+esc(k)+'</option>'}).join('');
+ sel.value=sports.includes(cur)?cur:'all';
 }
 function rosterCount(){
  var el=document.getElementById('rosterCount');if(!el)return;var by={};ATHLETES.forEach(function(a){var k=tierOf(a);by[k]=(by[k]||0)+1});
@@ -546,7 +557,7 @@ function openCareer(a,noScroll){
  document.getElementById('careerCard').classList.remove('hidden');
  document.getElementById('notesCard').classList.remove('hidden');
  document.getElementById('cName').innerHTML=esc(a.name)+' '+tierChip(a);
- document.getElementById('cMeta').innerHTML=esc(a.meta)+'<br>'+srcLine(a);
+ document.getElementById('cMeta').innerHTML=esc(a.meta)+'<br>'+srcLine(a,true);
  document.getElementById('cStats').innerHTML=
   '<div class="stat"><div class="num">'+t.seasons+'</div><div class="lbl">Career seasons</div></div>'+
   '<div class="stat"><div class="num">'+fmt(t.gp)+'</div><div class="lbl">Career games played</div></div>'+
@@ -777,7 +788,8 @@ function askPortal(){
  if((low.indexOf('injur')>=0||low.indexOf('availab')>=0||low.indexOf('games missed')>=0)&&matches.length){
    openInjury(matches[0],true);
    var ip=injuryProfile(matches[0]);
-   showAsk('<strong>'+matches[0].name+' — injury intelligence:</strong> '+fmt(ip.missed)+' games missed of '+fmt(ip.poss)+' possible · '+ip.flagged.length+' season'+(ip.flagged.length===1?'':'s')+' marked injury-shortened · '+ip.low.length+' other season'+(ip.low.length===1?'':'s')+' missing 20%+ (cause not recorded). '+(TIERS[tierOf(matches[0])].t+' \u2014 '+matches[0].source+'.')+'<br>The full view is open in “Availability &amp; injury history”.');
+   var injuryCoverage=matches[0].injuryData===false?'Injury history unavailable from this source':ip.flagged.length+' season'+(ip.flagged.length===1?'':'s')+' marked injury-shortened';
+   showAsk('<strong>'+matches[0].name+' — injury intelligence:</strong> '+fmt(ip.missed)+' games missed of '+fmt(ip.poss)+' possible · '+injuryCoverage+' · '+ip.low.length+' season'+(ip.low.length===1?'':'s')+' missing 20%+ (cause not recorded). '+(TIERS[tierOf(matches[0])].t+' \u2014 '+matches[0].source+'.')+'<br>The full view is open in “Availability &amp; injury history”.');
    return;
  }
  if(low.indexOf('compare')>=0||low.indexOf(' vs ')>=0||low.indexOf('versus')>=0){
@@ -789,9 +801,7 @@ function askPortal(){
    return;
  }
  if(low.indexOf('how many')>=0&&(low.indexOf('real')>=0||low.indexOf('athlete')>=0||low.indexOf('player')>=0)){
-   var real=ATHLETES.filter(function(a){return a.real});
-   var sample=ATHLETES.filter(function(a){return !a.real});
-   showAsk('<strong>'+real.length+' real athletes</strong> are in StatTraq with verified stats pulled December 9, 2026: '+real.map(function(a){return a.name}).join(', ')+'. Every one names its source and carries a Verified, Sourced or Community label. — '+ATHLETES.length+' total across basketball, football, baseball and soccer.');
+   showAsk('<strong>'+ATHLETES.length+' real athletes</strong> are in StatTraq across '+rosterSports().map(esc).join(', ')+'. Every athlete has a source and an accuracy label.');
    return;
  }
  if(low.indexOf('longest')>=0||low.indexOf('longevity record')>=0){
@@ -800,7 +810,7 @@ function askPortal(){
    return;
  }
  if(low.indexOf('source')>=0||low.indexOf('where')>=0&&low.indexOf('data')>=0){
-   showAsk('The real athletes’ career tables were pulled from public Sports-Reference sources on December 9, 2026; each athlete’s source is named in their career view and in Stat sources &amp; connections below.');
+   showAsk('Each athlete’s career view names the source, accuracy label and pull date.');
    return;
  }
  if(low.indexOf('live')>=0||low.indexOf('latest')>=0||low.indexOf('today')>=0||low.indexOf('current season')>=0){
@@ -832,7 +842,7 @@ var REPORTS=[
  {id:'injury',t:'Careers Cut Short by Injury',d:'Injury-shortened seasons on record',rows:function(){return ATHLETES.filter(function(a){return injCount(a)>0}).map(function(a){return{a:a,val:injCount(a),disp:injCount(a)+' injury-shortened season'+(injCount(a)>1?'s':'')+' \u00b7 '+a.seasons.length+' seasons total'}})},why:function(r){return 'Every athlete here has at least one season marked injury-shortened in the data. '+r[0].a.name+' carries the most ('+r[0].disp+') \u2014 the direct input for injury case scenarios.'}},
  {id:'jump',t:'College \u2192 Pro Jump',d:'Who got better as a pro',rows:function(){return ATHLETES.filter(function(a){return collegePeak(a)>0&&proPeak(a)>0}).map(function(a){var v=Math.round((proPeak(a)/collegePeak(a)-1)*100);return{a:a,val:v,disp:(v>=0?'+':'')+v+'% \u00b7 college peak '+fmt(collegePeak(a))+' \u2192 pro peak '+fmt(proPeak(a))+' '+a.cols[0]}})},why:function(r){return 'Same stat, two levels: '+r[0].a.name+' improved most from college peak to pro peak ('+r[0].disp+'). A negative number is not failure \u2014 college stars often peak against college defenses.'}},
  {id:'tradeoff',t:'Peak vs Longevity Tradeoff',d:'Durability-adjusted career length',rows:function(){return ATHLETES.map(function(a){var t=totals(a);var v=Math.round(t.seasons*t.dur/100*10)/10;return{a:a,val:v,disp:v+' effective seasons \u00b7 peak '+a.cols[0]+' '+fmt(t.peak)+' \u00b7 '+t.dur+'% durability'}})},why:function(r){return 'Effective seasons = seasons \u00d7 durability: the tradeoff between a high peak and a long career, in one number. '+r[0].a.name+' balances both best ('+r[0].disp+').'}},
- {id:'bysport',t:'Best Career Arc by Sport',d:'The longevity leader in each sport',all:true,rows:function(){var sports=['Basketball','Football','Baseball','Soccer'];return sports.map(function(sp){var best=null;ATHLETES.filter(function(a){return a.sport===sp}).forEach(function(a){var t=totals(a);if(!best||t.seasons>best.val||(t.seasons===best.val&&t.dur>best.dur))best={a:a,val:t.seasons,disp:t.seasons+' seasons \u00b7 '+t.dur+'% durability \u00b7 peak '+a.cols[0]+' '+fmt(t.peak),dur:t.dur}});return best})},why:function(r){return 'One leader per sport, picked on seasons first, then durability: the four arcs that define what \u201clong\u201d means in each game.'}},
+ {id:'bysport',t:'Best Career Arc by Sport',d:'The longevity leader in each sport',all:true,rows:function(){return rosterSports().map(function(sp){var best=null;ATHLETES.filter(function(a){return a.sport===sp}).forEach(function(a){var t=totals(a);if(!best||t.seasons>best.val||(t.seasons===best.val&&t.dur>best.dur))best={a:a,val:t.seasons,disp:t.seasons+' seasons \u00b7 '+t.dur+'% durability \u00b7 peak '+a.cols[0]+' '+fmt(t.peak),dur:t.dur}});return best})},why:function(r){return 'Each sport’s leader has the most seasons. Durability breaks ties.'}},
  {id:'atpeak',t:'Most Seasons at Peak',d:'Seasons within 10% of their best',rows:function(){return ATHLETES.map(function(a){var t=totals(a);return{a:a,val:t.peakYrs,disp:t.peakYrs+' seasons at peak level \u00b7 of '+t.seasons+' total'}})},why:function(r){return 'A peak is one season; a plateau is a career. '+r[0].a.name+' spent the most seasons within 10% of their best ('+r[0].disp+') \u2014 sustained excellence, not a spike.'}},
  {id:'comeback',t:'Comeback / Second-Act Careers',d:'Best season after an injury season',rows:function(){return ATHLETES.map(function(a){var t=totals(a);var seen=false;var post=0;a.seasons.forEach(function(s){if(seen&&s.s[0]>post)post=s.s[0];if(s.inj)seen=true});if(!seen||!post)return null;var v=Math.round(post/t.peak*100);return{a:a,val:v,disp:'back to '+v+'% of peak after injury \u00b7 post-injury best '+a.cols[0]+' '+fmt(post)}}).filter(Boolean)},why:function(r){return 'After an injury-shortened season, how much came back? '+r[0].a.name+' returned to '+r[0].disp+' \u2014 the comeback benchmark for return-from-injury cases.'}}
 ];
@@ -855,7 +865,7 @@ function athleteReport(a){
  var t=totals(a);var max=t.peak||1;
  var html='<h3 style="font-size:20px;color:var(--navy)">Career report \u2014 '+a.name+' '+tagOf(a)+'</h3><p class="sub" style="font-size:14px">Headline: <strong>'+t.seasons+' seasons \u00b7 '+fmt(t.gp)+' games \u00b7 peak '+a.cols[0]+' '+fmt(t.peak)+'</strong></p><h3>'+a.prod+' by season</h3><div class="chart">';
  a.seasons.forEach(function(s){html+='<div class="bar'+(s.lvl.indexOf('NCAA')===0?' college':'')+(s.s[0]===t.peak?' peak':'')+(s.inj?' inj':'')+'" style="height:'+Math.max(6,Math.round(s.s[0]/max*100))+'%"><span>'+fmt(s.s[0])+'</span></div>'});
- html+='</div><p style="margin-top:12px"><strong>Why it matters:</strong> '+(a.note||'The full season-by-season arc, college through the pros where both exist.')+' Durability: '+t.dur+'% of possible games. '+(a.real?'Source: '+a.source+' \u2014 data pulled December 9, 2026.' :'')+'</p>';
+ html+='</div><p style="margin-top:12px"><strong>Why it matters:</strong> '+(a.note||'Season-by-season results for the leagues and years covered.')+' Durability: '+t.dur+'% of possible games.</p>'+srcLine(a,true);
  document.getElementById('pubReportBody').innerHTML=html;
  document.getElementById('pubReportOut').classList.remove('hidden');
  document.getElementById('repMsg').style.display='none';
@@ -931,11 +941,10 @@ function renderInjury(a){
    if(p.flagged.length>1)html+='<p class="sub" style="font-size:14px">Recurrence: '+p.flagged.length+' injury-shortened seasons, in '+p.flagged.map(function(r){return seasonLabel(a,r)}).join(', ')+'.</p>';
  }
  if(a.note)html+='<p class="sub" style="font-size:14px">'+a.note+'</p>';
- html+='<div class="guard"><strong>What this does and does not say.</strong> Built only from public game counts and the injury flags in the sourced data'+(a.real?' ('+a.source+', pulled December 9, 2026)':'')+'. A missed game is not proof of an injury — rest, suspension, a backup role or a call-up all look the same in a box score. No medical records are used, and nothing here suggests an athlete hid a condition.'+'</div>';
+ html+='<div class="guard"><strong>How to read availability.</strong> Game counts can reflect injury, rest, suspension, roster status or other causes. Injury history is shown where the source provides it.'+srcLine(a,true)+'</div>';
  document.getElementById('ivOut').innerHTML=html;
 }
 function openInjury(a,scroll){var sel=document.getElementById('ivPick');sel.value=a.id;renderInjury(a);if(scroll)document.getElementById('injuryCard').scrollIntoView({behavior:'smooth'})}
-(function(){var sel=document.getElementById('ivPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+' \u00b7 '+TIERS[tierOf(a)].t;sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderInjury(a)}})();
 // ===== Capability 4: career projections from historical comps =====
 // Method, shown on the page: take the athlete's recent level (average of the last 3 pro seasons with
 // half the games or more and no injury flag), find REAL careers in StatTraq that went past the same pro season count, and apply how
@@ -991,17 +1000,34 @@ function renderProjection(a){
  document.getElementById('prOut').innerHTML=html;
 }
 function openProjection(a,scroll){document.getElementById('prPick').value=a.id;renderProjection(a);if(scroll)document.getElementById('projCard').scrollIntoView({behavior:'smooth'})}
-(function(){var sel=document.getElementById('prPick');ATHLETES.forEach(function(a){var o=document.createElement('option');o.value=a.id;o.textContent=a.name+' \u00b7 '+TIERS[tierOf(a)].t+(a.retired?' (retired)':'');sel.appendChild(o)});sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)renderProjection(a)}})();
-document.getElementById('pAthletes').textContent=ATHLETES.length;
-renderList();fillCompare();openCareer(ATHLETES[0],true);
+function fillCareerPicker(id,render){
+ var sel=document.getElementById(id),current=sel.value;
+ sel.replaceChildren();
+ ATHLETES.forEach(function(a){
+   var option=document.createElement('option');
+   option.value=a.id;
+   option.textContent=a.name+' \u00b7 '+TIERS[tierOf(a)].t+(id==='prPick'&&a.retired?' (retired)':'');
+   sel.appendChild(option);
+ });
+ if(current)sel.value=current;
+ sel.onchange=function(){var a=ATHLETES.find(function(x){return x.id===sel.value});if(a)render(a)};
+}
+function refreshRosterViews(){
+ buildSportPicker();rosterCount();renderList();fillCompare();
+ fillCareerPicker('ivPick',renderInjury);fillCareerPicker('prPick',renderProjection);
+ document.getElementById('pAthletes').textContent=ATHLETES.length;
+ document.getElementById('retrosheetCredit').classList.toggle('hidden',!ATHLETES.some(function(a){return a.source.startsWith('Retrosheet')}));
+ document.getElementById('moneyPuckCredit').classList.toggle('hidden',!ATHLETES.some(function(a){return a.source.startsWith('MoneyPuck')}));
+}
+refreshRosterViews();openCareer(ATHLETES[0],true);
 </script>
 <script>
 (function(){
- buildSportPicker();rosterCount();
  if(!window.fetch)return;
  fetch('roster.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
    if(!j)return;var res=addRoster(j.athletes||j);ROSTER_STATUS=res;ROSTER_STATUS.loaded=true;
-   buildSportPicker();rosterCount();renderList();
+   refreshRosterViews();
+   document.getElementById('prPick').onchange();
  }).catch(function(){});
 })();
 </script>

@@ -55,3 +55,19 @@ Each season row is `[level, year, games played, possible games (or null), stat 1
 - StatsBomb's terms ask for attribution with their logo on public use. The source line names them; their logo is not on the page yet. Omar's call before Necole sells it.
 - Build script: `docs/stattraq-roster-build.py` (rerun it against a StatsBomb checkout to regenerate).
 - Still for Codex: NBA, WNBA, MLB, NHL feeds (not reachable from this session), and tennis once Omar defines tennis durability.
+
+## Retrosheet roster expansion (December 11, 2026)
+
+The roster drop-in adds 125 MLB batting profiles and 868 season rows through 2025. It selects the leaders by 2025 plate appearances from [Retrosheet's annual CSV releases](https://www.retrosheet.org/downloads/csvdownloads.html). Each season uses distinct regular-season game IDs for appearances, hits divided by at-bats rounded to three decimal places, home runs and RBIs. The denominator is the club's games in the same game log. For multi-club seasons it is the highest team-game count in the league. This benchmark measures schedule coverage. It carries no conclusion about player eligibility or injuries. The import leaves out players with source gaps or appearances above the benchmark.
+
+| Sport | Sourced | Verified | Total |
+| --- | ---: | ---: | ---: |
+| Baseball | 127 | 0 | 127 |
+| Basketball | 5 | 3 | 8 |
+| Football | 2 | 0 | 2 |
+| Soccer | 149 | 3 | 152 |
+| Total | 283 | 6 | 289 |
+
+The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at "www.retrosheet.org".
+
+Retrosheet allows reuse with its [required attribution](https://www.retrosheet.org/notice.txt), which appears above the athlete list. The MoneyPuck.com hockey dataset is licensed for noncommercial use and requires clear attribution. A commercial release would need separate rights for that dataset or a replacement source. Tennis still needs a defined games-possible benchmark. [MoneyPuck data and terms](https://moneypuck.com/data.htm)

@@ -12,17 +12,17 @@ export const api = {
   connections: () => Object.entries(profile.connections).map(([id,name]) => ({id,name,status:'Needs connecting',requested:data.requests.includes(id)})),
   request(id) { if (Object.hasOwn(profile.connections,id) && !data.requests.includes(id)) {data.requests.push(id);save()} },
   thread: () => data.thread,
-  message(who,body,actions=[]) { data.thread.push({who,body,actions});save() },
+  message(who,body,actions=[],attachment) { data.thread.push({who,body,actions,attachment});save() },
   drafts: kind => data.drafts.filter(d => d.kind===kind),
   draft(kind,body) {data.drafts.push({kind,body});save()}
 };
 
 // Same-origin model route: /api/guide-chat on the Vercel preview, /guide/chat on the local preview.mjs server.
 const route = location.hostname === '127.0.0.1' ? './guide/chat' : '/api/guide-chat';
-export async function askModel(messages) {
+export async function askModel(messages, attachment) {
   const response = await fetch(route, {
     method:'POST', headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({messages}), signal:AbortSignal.timeout(45000)
+    body:JSON.stringify({messages,attachment}), signal:AbortSignal.timeout(45000)
   });
   if (!response.ok) throw new Error('Guide unavailable');
   const {reply} = await response.json();

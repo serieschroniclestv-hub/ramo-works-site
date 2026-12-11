@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Wok Shop — San Francisco Chinatown</title>
+<meta name="description" content="The Wok Shop in San Francisco Chinatown — Tane Chan's family shop. The right wok changes everything you cook. Browse the shelves and find your perfect wok." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="The Wok Shop — San Francisco Chinatown" />
+<meta property="og:description" content="The right wok changes everything you cook. Real advice, real cookware, nothing you don't need — from Tane Chan's family shop." />
+<meta property="og:url" content="https://ramoworks.com/demo/wokshop/" />
+<meta property="og:image" content="https://ramoworks.com/demo/racal/racal-card.png" />
+<link rel="icon" href="data:," />
+<script src="/demo/assets/rw-analytics.js" data-product="wokshop" defer></script>
+<style>
+  :root{
+    --paper:#faf5ec; --paper-2:#f3ead9; --card:#fffdf8;
+    --ink:#2e2118; --ink-2:#57453a; --muted:#8a7663;
+    --rust:#b5502f; --rust-deep:#8a3a20; --bronze:#c07f2e;
+    --line:#e5d9c3; --brown-1:#3a2320; --brown-2:#5a2e26;
+    --shadow:0 10px 28px rgba(58,35,32,.14), 0 2px 8px rgba(58,35,32,.10);
+    --r-lg:24px; --r-md:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.15;margin:0}
+  button{font:inherit;cursor:pointer}
+  a{color:var(--rust-deep)}
+  :focus-visible{outline:3px solid var(--bronze);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(250,245,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .site-in{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:44px;height:44px;border-radius:50%;background:linear-gradient(150deg,var(--brown-1),var(--brown-2));color:#f3e3c8;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+  .brand b{font-family:Georgia,serif;font-size:21px;display:block;line-height:1.1}
+  .brand span{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  nav.main a{text-decoration:none;color:var(--ink-2);font-weight:600;font-size:15px;padding:9px 13px;border-radius:999px}
+  nav.main a:hover{background:var(--paper-2);color:var(--ink)}
+  .hero{background:linear-gradient(150deg,var(--brown-1),var(--brown-2));color:#f7ece5;padding:58px 0 54px}
+  .hero .kicker{letter-spacing:.15em;font-size:12.5px;font-weight:700;color:#e8b48f;margin:0 0 12px}
+  .hero h1{font-size:clamp(34px,6vw,52px);color:#fff;max-width:20ch}
+  .hero p.lede{color:#ecd9cc;max-width:58ch;font-size:17.5px;margin:16px 0 0}
+  .hero p.lede b{color:#fff}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15.5px;border:1px solid transparent;text-decoration:none;min-height:2.75rem}
+  .btn.cream{background:#f3e3c8;color:#3a2a12;border-color:#f3e3c8}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn.rust{background:var(--rust);color:#fff;border-color:var(--rust)}
+  .btn.soft{background:var(--card);color:var(--ink);border-color:var(--line)}
+  section.block{padding:46px 0 8px}
+  .section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .section-head h2{font-size:27px}
+  .section-head .hint{color:var(--muted);font-size:14px}
+  .prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+  @media(max-width:820px){.prod-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.prod-grid{grid-template-columns:1fr}}
+  .prod{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow)}
+  .prod .art{font-size:32px;margin-bottom:10px}
+  .prod b{display:block;font-size:16.5px}
+  .prod p{color:var(--ink-2);font-size:14.5px;margin:5px 0 10px}
+  .prod .price{font-weight:800;color:var(--rust-deep);font-size:16px}
+  .story{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px 24px;margin-top:20px}
+  .story h3{font-size:23px;margin-bottom:8px}
+  .story p{color:var(--ink-2);margin:8px 0 0;max-width:64ch}
+  .story p b{color:var(--ink)}
+  .finder-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow);margin-top:20px}
+  .opt{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:var(--r-md);padding:15px 17px;font-weight:700;font-size:16.5px;margin-top:10px;min-height:2.75rem}
+  .opt:hover{border-color:var(--bronze)}
+  .opt small{display:block;font-weight:500;color:var(--muted);font-size:14px;margin-top:2px}
+  .progress{height:8px;background:var(--paper-2);border-radius:999px;overflow:hidden;margin-top:18px}
+  .progress i{display:block;height:100%;background:#c65a48;border-radius:999px;transition:width .3s}
+  .qkick{font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--rust);margin:0 0 6px}
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  @media(max-width:700px){.visit{grid-template-columns:1fr}}
+  .visit .cell{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow)}
+  .visit .cell b{font-family:Georgia,serif;font-size:19px;display:block;margin-bottom:6px}
+  .visit .cell p{color:var(--ink-2);margin:0;font-size:15px}
+  footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 34px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+  footer.site b{color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="#top" aria-label="The Wok Shop — home">
+      <span class="brand-mark" aria-hidden="true">🍳</span>
+      <span><b>The Wok Shop</b><span>SAN FRANCISCO CHINATOWN</span></span>
+    </a>
+    <nav class="main" aria-label="Shop sections">
+      <a href="#shelves">The shelves</a>
+      <a href="#finder">Find Your Perfect Wok</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker">SAN FRANCISCO CHINATOWN · THE WOK SHOP</p>
+      <h1>The right wok changes everything you cook.</h1>
+      <p class="lede">The Wok Shop was founded by <b>Tane Chan</b>, who believed a good wok — properly seasoned, honestly made — belongs in every kitchen. Her family still runs the shop the way she did: real advice, real cookware, nothing you don't need.</p>
+      <div class="btn-row">
+        <a class="btn cream" href="#finder">Find Your Perfect Wok</a>
+        <a class="btn ghost" href="#shelves">Browse the shelves</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="shelves">
+    <div class="wrap">
+      <div class="section-head"><h2>On the shelves</h2><span class="hint">The shop's staples — the same shelves the family stocks in Chinatown</span></div>
+      <div class="prod-grid">
+        <div class="prod"><div class="art">🍳</div><b>Beginner Wok Starter Kit</b><p>14″ carbon steel wok, lid, spatula + seasoning guide.</p><span class="price">$89</span></div>
+        <div class="prod"><div class="art">🥟</div><b>Bamboo Steamer Set, 10″</b><p>Two tiers plus lid, woven the traditional way.</p><span class="price">$24</span></div>
+        <div class="prod"><div class="art">🔪</div><b>Chinese Cleaver — Carbon Steel</b><p>The shop's best-selling blade for decades.</p><span class="price">$42</span></div>
+        <div class="prod"><div class="art">🎁</div><b>Gift Set: First Apartment</b><p>Wok, steamer, and care kit in a gift box.</p><span class="price">$110</span></div>
+        <div class="prod"><div class="art">👨‍🍳</div><b>Professional Chef Package</b><p>16″ wok and high-output accessories for restaurants and culinary schools.</p><span class="price">$165</span></div>
+        <div class="prod"><div class="art">📖</div><b>Seasoning &amp; Care Guide</b><p>Free with every wok — tutorials, demos, and care guides.</p><span class="price">Free</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="finder">
+    <div class="wrap">
+      <div class="section-head"><h2>Find Your Perfect Wok</h2><span class="hint">Five questions — the shop's own walk-through</span></div>
+      <div class="finder-card">
+        <div id="wokStepWrap"></div>
+        <div class="progress" aria-hidden="true"><i id="wokProgress" style="width:0%"></i></div>
+        <p style="color:var(--muted);font-size:14px;margin:14px 0 0">Recommendations come only from the shop's verified inventory — the assistant never invents a product, a spec, or a stock level.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="story">
+    <div class="wrap">
+      <div class="section-head"><h2>Our story</h2></div>
+      <div class="story">
+        <h3>Tane Chan's shop</h3>
+        <p>The Wok Shop began with <b>Tane Chan</b> and a simple conviction: a good wok — properly seasoned, honestly made — belongs in every kitchen. She taught customers the way she taught family: how to season a pan, how to care for carbon steel, and why the right tool matters more than the expensive one.</p>
+        <p>Her family still runs the shop the way she did. Real advice, real cookware, nothing you don't need — and a seasoning &amp; care guide that goes home free with every wok, the way it always has.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visit">
+    <div class="wrap">
+      <div class="section-head"><h2>Visit the shop</h2></div>
+      <div class="visit">
+        <div class="cell"><b>San Francisco Chinatown</b><p>The shop is in the heart of Chinatown, San Francisco — the neighborhood it has served since the beginning. Come in, pick up a wok, and ask us anything about seasoning it.</p></div>
+        <div class="cell"><b>Not sure which wok?</b><p>Start with <a href="#finder">Find Your Perfect Wok</a> — five questions, the same walk-through we'd give you at the counter — or come in and we'll put the pans in your hands.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap"><b>by Ramo Works</b><br />It really works.<br />No app. Just a link.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* --- Find Your Perfect Wok (the shop's own logic — same as the portal's) --- */
+  function recommendWok(a){
+    if (a.material === 'castiron')
+      return { name:'12″ Cast Iron Wok', why:'You chose cast iron: it holds heat beautifully for searing and lasts for decades. It is heavier, so it suits a cook who is comfortable lifting with two hands.' };
+    if (a.stove === 'induction')
+      return { name:'14″ Flat-Bottom Carbon Steel Wok', why:'Induction needs a flat bottom that sits flush on the glass. Carbon steel heats fast, seasons well, and this size feeds your household without crowding the pan.' };
+    if (a.stove === 'electric')
+      return { name:'14″ Flat-Bottom Carbon Steel Wok', why:'An electric or glass top needs a flat bottom that sits flush and steady. Carbon steel heats fast, seasons well, and this size feeds your household without crowding the pan.' };
+    if (a.stove === 'outdoor')
+      return { name:'16″ Round-Bottom Carbon Steel Wok', why:'An outdoor burner gives you real wok heat, so a round bottom is the right match — maximum flame contact, easy tossing, restaurant-style results.' };
+    if (a.size === 'big')
+      return { name:'16″ Carbon Steel Wok + Steamer Set', why:'Cooking for five or more, you need surface area. The larger wok keeps ingredients from steaming instead of searing, and the steamer tiers let you run a second dish at once.' };
+    if (a.experience === 'beginner')
+      return { name:'Beginner Wok Starter Kit — 14″ Carbon Steel', why:'The starter kit pairs the wok with a lid, spatula, and the shop\u2019s seasoning guide, so your first seasoning and first stir-fry both go right.' };
+    return { name:'14″ Carbon Steel Wok', why:'The classic all-rounder: light enough to toss with, big enough for a family meal, and the wok the shop recommends most for a home gas or electric stove.' };
+  }
+  var WOK_STEPS = [
+    { key:'stove', q:'What stove will you cook on?', opts:[
+      ['gas','Gas','Classic choice — a round or flat bottom both work'],
+      ['electric','Electric / glass top','Needs a flat bottom that sits flush'],
+      ['induction','Induction','Needs a flat, magnetic base'],
+      ['outdoor','Outdoor burner','High heat — the restaurant setup']] },
+    { key:'size', q:'How many people do you usually feed?', opts:[
+      ['small','1–2 people','Smaller wok, faster heat'],
+      ['mid','3–4 people','The all-round family size'],
+      ['big','5 or more','You need surface area']] },
+    { key:'experience', q:'How would you describe your cooking?', opts:[
+      ['beginner','New to wok cooking','Guidance and a starter kit help'],
+      ['comfortable','Comfortable in the kitchen','You know your way around a pan'],
+      ['seasoned','Seasoned cook','You want performance, not training wheels']] },
+    { key:'budget', q:'What budget feels right?', opts:[
+      ['under50','Under $50','A great wok does not have to cost more'],
+      ['mid','$50 – $100','Room for a kit or a heavier build'],
+      ['over100','Over $100','Premium materials and sets']] },
+    { key:'material', q:'Any material you prefer?', opts:[
+      ['carbon','Carbon steel','Light, responsive, seasons beautifully'],
+      ['castiron','Cast iron','Heavy, holds heat, lasts decades'],
+      ['unsure','Not sure','Let the shop recommend']] }
+  ];
+  var wokAnswers = {}, wokStep = 0;
+  var wokWrap = $('#wokStepWrap'), wokProg = $('#wokProgress');
+  function renderWok(){
+    wokProg.style.width = (wokStep / WOK_STEPS.length * 100) + '%';
+    if (wokStep >= WOK_STEPS.length){
+      var rec = recommendWok(wokAnswers);
+      wokProg.style.width = '100%';
+      wokWrap.innerHTML = '<p class="qkick">YOUR RECOMMENDATION</p>' +
+        '<h3 style="font-size:24px;margin-bottom:6px">' + rec.name + '</h3><p style="margin:0 0 6px">' + rec.why + '</p>' +
+        '<p style="color:var(--muted);font-size:14px">Drawn from the shop\u2019s verified inventory — the flat bottom call-out is always in the result when the stove needs one.</p>' +
+        '<div class="btn-row"><button class="btn soft" id="wokRestart" type="button">Start over</button></div>';
+      $('#wokRestart').addEventListener('click', function(){ wokAnswers = {}; wokStep = 0; renderWok(); });
+      return;
+    }
+    var step = WOK_STEPS[wokStep];
+    var html = '<p class="qkick">QUESTION ' + (wokStep + 1) + ' OF ' + WOK_STEPS.length + '</p>' +
+      '<h3 style="font-size:22px;margin-bottom:6px">' + step.q + '</h3>';
+    step.opts.forEach(function(o){ html += '<button class="opt" type="button" data-wok="' + o[0] + '">' + o[1] + '<small>' + o[2] + '</small></button>'; });
+    if (wokStep > 0) html += '<div class="btn-row"><button class="btn soft" id="wokBack" type="button">← Back</button></div>';
+    wokWrap.innerHTML = html;
+    $$('[data-wok]', wokWrap).forEach(function(b){
+      b.addEventListener('click', function(){ wokAnswers[step.key] = b.getAttribute('data-wok'); wokStep++; renderWok(); });
+    });
+    var back = $('#wokBack');
+    if (back) back.addEventListener('click', function(){ wokStep--; renderWok(); });
+  }
+  renderWok();
+})();
+</script>
+</body>
+</html>

@@ -74,7 +74,7 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
 .back-btn{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px}
 .takeover-head .t{font-weight:700;font-size:16px}
 .takeover-head .s{color:var(--muted);font-size:13px}
-#utFrame{flex:1;width:100%;border:0;background:var(--bg);min-height:0}
+#utFrame,#wsFrame{flex:1;width:100%;border:0;background:var(--bg);min-height:0}
 
 /* ---------- drawer ---------- */
 .drawer-wrap{position:fixed;inset:0;z-index:80;display:none}
@@ -330,6 +330,15 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
     <iframe id="utFrame" title="UnitTraq — Julie's rentals" loading="lazy"></iframe>
   </section>
 
+  <!-- ===== OUR WEBSITE (full takeover — the real visitor view) ===== -->
+  <section class="view takeover" id="view-woksite">
+    <div class="takeover-head">
+      <button class="back-btn" data-backwok type="button">← Back to portal</button>
+      <div><div class="t">Our website</div><div class="s">The Wok Shop — exactly what a visitor sees</div></div>
+    </div>
+    <iframe id="wsFrame" title="The Wok Shop — our website" loading="lazy"></iframe>
+  </section>
+
   <!-- ===== THE WOK SHOP ===== -->
   <section class="view" id="view-wokshop">
     <h1 class="greet">The Wok Shop</h1>
@@ -375,25 +384,6 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
         <p style="color:var(--muted);margin:6px 0 0;font-size:14.5px">Plan once, post everywhere — Instagram, TikTok, YouTube, and Facebook connect right here in your portal, once, before anything is sent.</p>
         <div class="btn-row"><button class="btn soft" data-goto="connections">Connect the shop's accounts</button></div>
       </div>
-    </div>
-
-    <div id="wok-site" style="display:none">
-      <div class="hero">
-        <p class="kicker">SAN FRANCISCO CHINATOWN · THE WOK SHOP</p>
-        <h2>The right wok changes everything you cook.</h2>
-        <p>The Wok Shop was founded by <b>Tane Chan</b>, who believed a good wok — properly seasoned, honestly made — belongs in every kitchen. Her family still runs the shop the way she did: real advice, real cookware, nothing you don't need.</p>
-        <div class="btn-row"><button class="btn bronze" data-wokjump="finder">Find Your Perfect Wok</button></div>
-      </div>
-      <div class="section-head"><h2>On the shelves</h2><span class="hint">Your website, as customers see it</span></div>
-      <div class="prod-grid">
-        <div class="prod"><div class="art">🍳</div><b>Beginner Wok Starter Kit</b><p>14″ carbon steel wok, lid, spatula + seasoning guide.</p><span class="price">$89</span></div>
-        <div class="prod"><div class="art">🥟</div><b>Bamboo Steamer Set, 10″</b><p>Two tiers plus lid, woven the traditional way.</p><span class="price">$24</span></div>
-        <div class="prod"><div class="art">🔪</div><b>Chinese Cleaver — Carbon Steel</b><p>The shop's best-selling blade for decades.</p><span class="price">$42</span></div>
-        <div class="prod"><div class="art">🎁</div><b>Gift Set: First Apartment</b><p>Wok, steamer, and care kit in a gift box.</p><span class="price">$110</span></div>
-        <div class="prod"><div class="art">👨‍🍳</div><b>Professional Chef Package</b><p>16″ wok and high-output accessories for restaurants and culinary schools.</p><span class="price">$165</span></div>
-        <div class="prod"><div class="art">📖</div><b>Seasoning &amp; Care Guide</b><p>Free with every wok — tutorials, demos, and care guides.</p><span class="price">Free</span></div>
-      </div>
-      <p class="foot-note">This is your website inside your portal. The shelves come from the shop's verified inventory — a product only appears here when it's really on the shelf.</p>
     </div>
 
     <div id="wok-finder" style="display:none">
@@ -621,7 +611,7 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
   $('#drawerBg').addEventListener('click', closeDrawer);
 
   /* --- view switching (scroll saved per view — back returns her where she was) --- */
-  var LABELS = { home:'Home', unittraq:'UnitTraq', wokshop:'The Wok Shop', finances:'Financial Center', reports:'Reports', connections:'Connections', settings:'Settings' };
+  var LABELS = { home:'Home', unittraq:'UnitTraq', wokshop:'The Wok Shop', woksite:'Our Website', finances:'Financial Center', reports:'Reports', connections:'Connections', settings:'Settings' };
   var scrollMem = {}, current = 'home', utLoaded = false;
   function showView(name, instant){
     scrollMem[current] = main.scrollTop;
@@ -629,14 +619,16 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
     $$('.nav-item').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-nav') === name); });
     $('#wsLabel').textContent = LABELS[name] || '';
     current = name;
-    $('#askbar').classList.toggle('on', signedIn && name !== 'unittraq');
+    $('#askbar').classList.toggle('on', signedIn && name !== 'unittraq' && name !== 'woksite');
     if (name === 'unittraq' && !utLoaded){ utLoaded = true; $('#utFrame').src = 'unittraq.html?embed=1'; }
+    if (name === 'woksite' && !wsLoaded){ wsLoaded = true; $('#wsFrame').src = '../wokshop/'; }
     var y = scrollMem[name] || 0;
     if (instant) { main.scrollTop = y; } else { requestAnimationFrame(function(){ main.scrollTop = y; }); }
   }
   $$('.nav-item').forEach(function(n){ n.addEventListener('click', function(){ closeDrawer(); showView(n.getAttribute('data-nav')); }); });
   $$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
   $$('[data-backhome]').forEach(function(b){ b.addEventListener('click', function(){ showView('home'); }); });
+  $$('[data-backwok]').forEach(function(b){ b.addEventListener('click', function(){ wokTab('dash'); showView('wokshop'); }); });
 
   /* --- approvals sync from the UnitTraq workspace --- */
   var approvalsLeft = 2, decided = {};
@@ -670,11 +662,16 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
   });
 
   /* --- Wok Shop tabs --- */
+  var wsLoaded = false;
   function wokTab(name){
+    if (name === 'site'){ openSiteView(); return; }
     $$('[data-woktab]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-woktab') === name); });
     $('#wok-dash').style.display = name === 'dash' ? '' : 'none';
-    $('#wok-site').style.display = name === 'site' ? '' : 'none';
     $('#wok-finder').style.display = name === 'finder' ? '' : 'none';
+  }
+  function openSiteView(){
+    $$('[data-woktab]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-woktab') === 'site'); });
+    showView('woksite');
   }
   $$('[data-woktab]').forEach(function(b){ b.addEventListener('click', function(){ wokTab(b.getAttribute('data-woktab')); }); });
   $$('[data-wokjump]').forEach(function(b){ b.addEventListener('click', function(){ wokTab(b.getAttribute('data-wokjump')); main.scrollTop = 0; }); });

@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Muhammad Prayer Learning</title>
+<meta property="og:title" content="Muhammad Prayer Learning" />
+<meta property="og:description" content="Learn Al-Fatiha, Al-Asr, Al-Falaq and An-Nas slowly, line by line, with real recitation by Mishary Rashid Alafasy. Listen, repeat, and learn in Car Mode." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Opening_pages_from_the_Qur%27an_copied_by_Shaykh_Hamdallah_%28AKM_00262%29.jpg/960px-Opening_pages_from_the_Qur%27an_copied_by_Shaykh_Hamdallah_%28AKM_00262%29.jpg" />
+<meta property="og:url" content="https://ramoworks.com/demo/muhammad-prayer/" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital@0;1&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f2f5ef; --surface:#ffffff; --surface2:#e9efe4; --ink:#1c2a20; --muted:#5a6b5e;
+    --line:#d5ddcf; --green:#14532d; --green-deep:#0d3b21; --green-soft:#dcead9;
+    --gold:#a97e14; --gold-soft:#f3e9c8; --accent:#14532d; --on-green:#f5f1de;
+    --shadow:0 2px 14px rgba(20,60,35,.10);
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1710; --surface:#14231a; --surface2:#1a2e20; --ink:#e9eee2; --muted:#a7b8a4;
+      --line:#2b4232; --green:#2e7d4f; --green-deep:#081f12; --green-soft:#1d3626;
+      --gold:#d9ae3c; --gold-soft:#33290f; --accent:#7fc79b; --on-green:#f5f1de;
+      --shadow:0 2px 14px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,[role="button"],select,summary{ min-height:44px; }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+
+  /* ---------- Header ---------- */
+  header.top{padding:26px 16px 6px;text-align:center}
+  .bismillah{font-family:"Amiri Quran","Amiri",serif;font-size:34px;line-height:1.9;color:var(--green);margin:0}
+  @media (prefers-color-scheme: dark){ .bismillah{color:var(--gold)} }
+  .bismillah-tr{color:var(--muted);font-size:14.5px;margin:2px 0 0;font-style:italic}
+  h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:31px;line-height:1.2;margin:20px 0 6px}
+  .lede{color:var(--muted);max-width:560px;margin:0 auto;font-size:16.5px}
+  .lede strong{color:var(--ink)}
+
+  /* ---------- Control bar ---------- */
+  .controls{
+    position:sticky;top:0;z-index:30;margin:20px 0 8px;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow);padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;
+  }
+  .controls .seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px;flex:1 1 150px}
+  .controls .seg button{
+    flex:1;border:0;background:transparent;color:var(--muted);border-radius:9px;
+    font-size:15px;font-weight:600;padding:8px 6px;cursor:pointer;
+  }
+  .controls .seg button[aria-pressed="true"]{background:var(--surface);color:var(--green);box-shadow:0 1px 5px rgba(0,0,0,.15)}
+  @media (prefers-color-scheme: dark){ .controls .seg button[aria-pressed="true"]{color:var(--gold)} }
+  .seg-label{flex-basis:100%;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:2px 4px 0}
+  .car-btn{
+    flex:1 1 100%;border:0;border-radius:12px;cursor:pointer;
+    background:var(--green);color:var(--on-green);
+    font-size:18px;font-weight:700;padding:14px 12px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .car-btn small{display:block;font-size:13px;font-weight:500;opacity:.85}
+  .car-btn .car-txt{text-align:left;line-height:1.25}
+
+  /* ---------- Surah cards (home list) ---------- */
+  .surah-list{display:grid;gap:12px;margin:14px 0 6px}
+  @media(min-width:640px){ .surah-list{grid-template-columns:1fr 1fr} }
+  .surah-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:18px;text-align:left;width:100%;cursor:pointer;color:var(--ink);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .surah-card:active{transform:scale(.99)}
+  .sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .sc-num{
+    width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--green-soft);
+    color:var(--green);display:flex;align-items:center;justify-content:center;
+    font-family:"Newsreader",serif;font-weight:600;font-size:19px;
+  }
+  @media (prefers-color-scheme: dark){ .sc-num{color:var(--gold)} }
+  .sc-ar{font-family:"Amiri Quran","Amiri",serif;font-size:30px;line-height:1.5;color:var(--green)}
+  @media (prefers-color-scheme: dark){ .sc-ar{color:var(--gold)} }
+  .sc-name{font-family:"Newsreader",serif;font-size:22px;font-weight:600;margin:2px 0 0}
+  .sc-meta{color:var(--muted);font-size:14.5px}
+  .sc-why{font-size:15px;margin-top:6px}
+  .sc-go{margin-top:10px;font-weight:700;color:var(--green);font-size:15.5px}
+  @media (prefers-color-scheme: dark){ .sc-go{color:var(--accent)} }
+
+  /* ---------- Surah detail ---------- */
+  .surah-section{margin-top:38px;scroll-margin-top:110px}
+  .surah-head{text-align:center;padding:8px 0 4px}
+  .surah-head .ar-big{font-family:"Amiri Quran","Amiri",serif;font-size:44px;line-height:1.6;color:var(--green);margin:0}
+  @media (prefers-color-scheme: dark){ .surah-head .ar-big{color:var(--gold)} }
+  .surah-head h2{font-family:"Newsreader",serif;font-size:27px;margin:4px 0 2px;font-weight:600}
+  .surah-head .meta{color:var(--muted);font-size:15px}
+  .surah-head .about{max-width:560px;margin:10px auto 0;font-size:15.5px;color:var(--muted)}
+  .surah-head .about strong{color:var(--ink)}
+  .bismillah-line{
+    text-align:center;margin:16px 0 4px;padding:12px;
+    font-family:"Amiri Quran","Amiri",serif;font-size:28px;line-height:1.9;color:var(--ink);
+  }
+  .bismillah-line .tr{display:block;font-family:inherit;font-size:14px;color:var(--muted);font-style:italic;margin-top:2px}
+  .play-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+  .btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:10px 18px;font-size:15.5px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;
+  }
+  .btn.primary{background:var(--green);border-color:var(--green);color:var(--on-green)}
+  .btn:active{transform:scale(.98)}
+
+  .ayah{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:18px;margin-top:14px;
+  }
+  .ayah.playing{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft),var(--shadow)}
+  .ayah-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ayah-badge{
+    background:var(--gold-soft);color:var(--gold);border-radius:999px;
+    font-size:13.5px;font-weight:800;padding:5px 12px;letter-spacing:.02em;
+  }
+  .ayah-ar{
+    font-family:"Amiri Quran","Amiri",serif;direction:rtl;text-align:right;
+    font-size:31px;line-height:2.05;margin:12px 0 6px;color:var(--ink);
+  }
+  .ayah-tr{font-size:18.5px;font-weight:600;color:var(--green);line-height:1.5;margin:6px 0 2px}
+  @media (prefers-color-scheme: dark){ .ayah-tr{color:var(--accent)} }
+  .ayah-en{color:var(--muted);font-size:16.5px;margin:2px 0 0}
+  .listen-btn{
+    border:0;border-radius:999px;background:var(--green);color:var(--on-green);cursor:pointer;
+    font-size:15.5px;font-weight:700;padding:10px 18px;display:inline-flex;align-items:center;gap:8px;min-height:48px;
+  }
+  .listen-btn .icon{font-size:13px}
+  .ayah.playing .listen-btn{background:var(--gold);color:#241a02}
+  .words{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  .words-label{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .word-row{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;justify-content:flex-start}
+  .word{
+    direction:rtl;background:var(--surface2);border-radius:12px;padding:8px 12px 7px;text-align:center;min-width:64px;
+  }
+  .word .w-ar{display:block;font-family:"Amiri Quran","Amiri",serif;font-size:23px;line-height:1.7}
+  .word .w-tr{display:block;direction:ltr;font-size:13px;color:var(--muted);font-weight:600;margin-top:1px}
+
+  /* ---------- Sections ---------- */
+  .plain-section{margin-top:44px}
+  .plain-section h2{font-family:"Newsreader",serif;font-size:25px;font-weight:600;margin:0 0 6px}
+  .plain-section .sub{color:var(--muted);margin:0 0 14px;font-size:15.5px}
+  .step-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 18px;margin-top:10px}
+  .step-card h3{margin:0 0 4px;font-size:17px}
+  .step-card p{margin:4px 0;color:var(--muted);font-size:15.5px}
+  .step-card .phrase-ar{font-family:"Amiri Quran","Amiri",serif;direction:rtl;text-align:right;font-size:25px;line-height:1.95;color:var(--ink);margin:8px 0 2px}
+  .step-card .phrase-tr{font-weight:700;color:var(--green);font-size:16.5px}
+  @media (prefers-color-scheme: dark){ .step-card .phrase-tr{color:var(--accent)} }
+  .how-grid{display:grid;gap:10px}
+  @media(min-width:640px){ .how-grid{grid-template-columns:1fr 1fr 1fr} }
+  .how-grid .step-card{margin-top:0}
+  .how-num{font-family:"Newsreader",serif;font-size:26px;color:var(--gold);font-weight:600}
+
+  footer.sources{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:14px}
+  footer.sources p{margin:6px 0}
+  footer.sources a{color:var(--green)}
+  @media (prefers-color-scheme: dark){ footer.sources a{color:var(--accent)} }
+
+  /* ---------- Mini player ---------- */
+  .miniplayer{
+    position:fixed;left:12px;right:12px;z-index:40;
+    bottom:max(12px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    background:var(--green-deep);color:var(--on-green);border-radius:16px;
+    box-shadow:0 8px 28px rgba(0,0,0,.35);padding:12px 14px;
+    display:none;align-items:center;gap:12px;
+  }
+  .miniplayer.show{display:flex}
+  .miniplayer .mp-txt{flex:1;min-width:0}
+  .miniplayer .mp-title{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .miniplayer .mp-sub{font-size:13px;opacity:.8}
+  .miniplayer button{
+    border:0;border-radius:999px;width:52px;height:52px;flex:0 0 52px;cursor:pointer;
+    background:var(--gold);color:#241a02;font-size:19px;font-weight:800;
+  }
+  .miniplayer button.ghost{background:transparent;color:var(--on-green);font-size:16px;width:44px;height:44px;flex-basis:44px}
+
+  /* ---------- Car / Listen & Repeat overlay ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:60;background:var(--green-deep);color:var(--on-green);
+    display:none;flex-direction:column;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .overlay.open{display:flex}
+  .ov-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ov-mode{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);color:#e8c95c}
+  .ov-close{
+    border:1px solid rgba(245,241,222,.4);background:transparent;color:var(--on-green);
+    border-radius:999px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer;min-height:48px;
+  }
+  .ov-surah{text-align:center;margin-top:10px}
+  .ov-surah .ov-name{font-family:"Newsreader",serif;font-size:24px;font-weight:600}
+  .ov-surah .ov-count{opacity:.75;font-size:14.5px}
+  .ov-ayah{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:10px 0}
+  .ov-ar{font-family:"Amiri Quran","Amiri",serif;direction:rtl;font-size:clamp(34px,8.5vw,52px);line-height:1.95}
+  .ov-tr{font-size:clamp(19px,5vw,25px);font-weight:700;color:#e8c95c;line-height:1.4}
+  .ov-en{font-size:clamp(15px,4vw,18px);opacity:.85;max-width:520px;margin:0 auto}
+  .ov-status{
+    text-align:center;font-size:19px;font-weight:700;min-height:30px;
+  }
+  .ov-status .repeat-hint{display:block;font-size:15px;font-weight:500;opacity:.8;margin-top:2px}
+  .ov-progress{height:8px;border-radius:99px;background:rgba(245,241,222,.18);overflow:hidden;margin:12px 0 4px}
+  .ov-progress > div{height:100%;width:0%;background:#e8c95c;border-radius:99px;transition:width .2s linear}
+  .ov-controls{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin-top:12px}
+  .ov-controls button{
+    border:0;border-radius:16px;cursor:pointer;min-height:76px;
+    font-size:17px;font-weight:800;padding:10px 6px;
+  }
+  .ov-controls .side{background:rgba(245,241,222,.14);color:var(--on-green)}
+  .ov-controls .main{background:#e8c95c;color:#241a02;font-size:20px}
+  .ov-playlist{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .ov-playlist button{
+    border:1px solid rgba(245,241,222,.35);background:transparent;color:var(--on-green);
+    border-radius:999px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px;
+  }
+  .ov-playlist button[aria-pressed="true"]{background:var(--on-green);color:var(--green-deep)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <p class="bismillah-tr">Bismillaahir-Rahmaanir-Raheem — In the name of Allah, the Most Gracious, the Most Merciful</p>
+  <h1>Learn the Surahs, Muhammad</h1>
+  <p class="lede">Four short surahs to learn <strong>slowly, line by line</strong> — the ones you picked. Tap <strong>Listen</strong>, hear it said right, then say it back in the pause. At home or in the car, same way.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- Controls -->
+  <div class="controls" aria-label="Learning controls">
+    <div class="seg-label">Recitation speed</div>
+    <div class="seg" role="group" aria-label="Speed">
+      <button type="button" id="speedNormal" aria-pressed="true">Normal</button>
+      <button type="button" id="speedSlow" aria-pressed="false">Slow — for learning</button>
+    </div>
+    <div class="seg-label">Each line plays</div>
+    <div class="seg" role="group" aria-label="Repeats">
+      <button type="button" id="rep1" aria-pressed="true">1 time</button>
+      <button type="button" id="rep3" aria-pressed="false">3 times</button>
+    </div>
+    <button type="button" class="car-btn" id="openCar">
+      <span aria-hidden="true" style="font-size:26px">🚗</span>
+      <span class="car-txt">Car Mode — Listen &amp; Repeat<small>Big buttons. Plays a line, pauses so you can say it back.</small></span>
+    </button>
+  </div>
+
+  <!-- Surah list -->
+  <nav class="surah-list" id="surahList" aria-label="Choose a surah"></nav>
+
+  <p style="color:var(--muted);font-size:15px;text-align:center;margin:10px 0 0">Learn them in this order. Al-Fatiha first — you say it in every rak'ah of every prayer. The other three give you something to rotate after it.</p>
+
+  <!-- Surah sections render here -->
+  <div id="surahSections"></div>
+
+  <!-- How it fits in prayer -->
+  <section class="plain-section" aria-labelledby="fitH">
+    <h2 id="fitH">How these fit in your prayer</h2>
+    <p class="sub">The simple shape of it — so you know where each surah goes when you pray.</p>
+    <div class="step-card">
+      <h3>Every rak'ah starts with Al-Fatiha</h3>
+      <p>In each unit (rak'ah) of prayer, after “Allahu Akbar” and standing, you recite <strong>Al-Fatiha</strong>. It is in every rak'ah, every prayer, every day — that's why it's first on your list.</p>
+    </div>
+    <div class="step-card">
+      <h3>Then one short surah — in the first two rak'ahs</h3>
+      <p>After Al-Fatiha in the first and second rak'ah, you add one more surah. That's where <strong>Al-Asr, Al-Falaq, and An-Nas</strong> come in. Rotate them — a different one each prayer or each day — instead of the same one every time.</p>
+    </div>
+    <div class="step-card">
+      <h3>Al-Falaq &amp; An-Nas go together</h3>
+      <p>Surahs 113 and 114 are called <em>Al-Mu'awwidhatayn</em> — the two surahs of seeking protection. Many people recite them morning and evening as well as in prayer.</p>
+    </div>
+  </section>
+
+  <!-- Prayer essentials -->
+  <section class="plain-section" aria-labelledby="essH">
+    <h2 id="essH">Words you say through the prayer</h2>
+    <p class="sub">The fixed phrases around the surahs — same every time, so once these are in your ear, the whole prayer feels familiar.</p>
+    <div id="essentials"></div>
+  </section>
+
+  <!-- How to learn -->
+  <section class="plain-section" aria-labelledby="howH">
+    <h2 id="howH">The way to learn each line</h2>
+    <p class="sub">Same three steps every time — it's how these apps that work do it, and it sticks.</p>
+    <div class="how-grid">
+      <div class="step-card"><div class="how-num">1</div><h3>Listen</h3><p>Tap Listen and just hear the line. Use <strong>Slow</strong> while you're learning it.</p></div>
+      <div class="step-card"><div class="how-num">2</div><h3>Say it back</h3><p>Read the sound-it-out line under the Arabic and repeat it out loud. The word-by-word row shows you each piece.</p></div>
+      <div class="step-card"><div class="how-num">3</div><h3>Repeat, then move on</h3><p>Set <strong>3 times</strong> if a line is hard. When it feels easy at normal speed, go to the next line.</p></div>
+    </div>
+  </section>
+
+  <footer class="sources">
+    <p><strong>Kept accurate on purpose:</strong> Arabic text follows the standard Medina Mushaf. English meanings follow the Saheeh International translation. Recitation is by <strong>Mishary Rashid Alafasy</strong>, played verse by verse so you can learn one line at a time.</p>
+    <p>If any line ever sounds or reads differently from what your teacher or local imam says, follow them — and tell Omar, and we'll fix this page to match.</p>
+    <p style="margin-top:14px">Built for Muhammad · by Ramo Works — It really works. · We bridge the gap. · Just the link. No app.</p>
+  </footer>
+</div>
+
+<!-- Mini player -->
+<div class="miniplayer" id="miniplayer" role="region" aria-label="Now playing">
+  <div class="mp-txt">
+    <div class="mp-title" id="mpTitle">—</div>
+    <div class="mp-sub" id="mpSub">—</div>
+  </div>
+  <button type="button" class="ghost" id="mpStop" aria-label="Stop">■</button>
+  <button type="button" id="mpToggle" aria-label="Pause or play">❚❚</button>
+</div>
+
+<!-- Listen & Repeat / Car overlay -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Listen and repeat mode">
+  <div class="ov-top">
+    <span class="ov-mode">Listen &amp; Repeat</span>
+    <button type="button" class="ov-close" id="closeOverlay">✕ &nbsp;Done</button>
+  </div>
+  <div class="ov-surah">
+    <div class="ov-name" id="ovName">—</div>
+    <div class="ov-count" id="ovCount">—</div>
+  </div>
+  <div class="ov-playlist" id="ovPlaylist" aria-label="Choose what to play"></div>
+  <div class="ov-ayah">
+    <div class="ov-ar" id="ovAr" lang="ar" dir="rtl">—</div>
+    <div class="ov-tr" id="ovTr">—</div>
+    <div class="ov-en" id="ovEn">—</div>
+  </div>
+  <div class="ov-status" id="ovStatus">Press Play to start<span class="repeat-hint">It plays a line, then pauses so you can say it back out loud.</span></div>
+  <div class="ov-progress"><div id="ovBar"></div></div>
+  <div class="ov-controls">
+    <button type="button" class="side" id="ovPrev">⏮<br />Back</button>
+    <button type="button" class="main" id="ovPlay">▶ &nbsp;Play</button>
+    <button type="button" class="side" id="ovNext">Next<br />⏭</button>
+  </div>
+</div>
+
+<audio id="player" preload="none"></audio>
+
+<script>
+/* ================= DATA — verified text =================
+   Arabic: Medina Mushaf. Translation: Saheeh International (wording).
+   Audio: Mishary Rashid Alafasy, verse-by-verse from EveryAyah  */
+var BISMILLAH = {
+  ar: "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+  tr: "Bismillaahir-Rahmaanir-Raheem",
+  en: "In the name of Allah, the Most Gracious, the Most Merciful.",
+  file: "001001"
+};
+
+var SURAHS = [
+  {
+    id: "fatiha", num: 1, name: "Al-Fatiha", nameAr: "الفاتحة",
+    meaning: "The Opening", verses: 7, place: "Makkah",
+    why: "Said in every rak'ah of every prayer. Learn this one first — nothing else in prayer is used more.",
+    about: "The opening chapter of the Qur'an. Seven lines you will say more than any other words in prayer.",
+    ayahs: [
+      { n:1, file:"001001", ar:"بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", tr:"Bismillaahir-Rahmaanir-Raheem", en:"In the name of Allah, the Most Gracious, the Most Merciful.",
+        words:[["بِسْمِ","Bismi"],["ٱللَّهِ","llaahi"],["ٱلرَّحْمَٰنِ","ir-Rahmaani"],["ٱلرَّحِيمِ","ir-Raheem"]] },
+      { n:2, file:"001002", ar:"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", tr:"Alhamdu lillaahi Rabbil-'aalameen", en:"All praise is due to Allah, Lord of the worlds.",
+        words:[["ٱلْحَمْدُ","Alhamdu"],["لِلَّهِ","lillaahi"],["رَبِّ","Rabbi"],["ٱلْعَٰلَمِينَ","l-'aalameen"]] },
+      { n:3, file:"001003", ar:"ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", tr:"Ar-Rahmaanir-Raheem", en:"The Most Gracious, the Most Merciful.",
+        words:[["ٱلرَّحْمَٰنِ","Ar-Rahmaani"],["ٱلرَّحِيمِ","r-Raheem"]] },
+      { n:4, file:"001004", ar:"مَٰلِكِ يَوْمِ ٱلدِّينِ", tr:"Maaliki Yawmid-Deen", en:"Master of the Day of Judgment.",
+        words:[["مَٰلِكِ","Maaliki"],["يَوْمِ","Yawmi"],["ٱلدِّينِ","d-Deen"]] },
+      { n:5, file:"001005", ar:"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", tr:"Iyyaaka na'budu wa iyyaaka nasta'een", en:"You alone we worship, and You alone we ask for help.",
+        words:[["إِيَّاكَ","Iyyaaka"],["نَعْبُدُ","na'budu"],["وَإِيَّاكَ","wa iyyaaka"],["نَسْتَعِينُ","nasta'een"]] },
+      { n:6, file:"001006", ar:"ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", tr:"Ihdinas-Siraatal-Mustaqeem", en:"Guide us along the Straight Path.",
+        words:[["ٱهْدِنَا","Ihdinaa"],["ٱلصِّرَٰطَ","s-Siraata"],["ٱلْمُسْتَقِيمَ","l-Mustaqeem"]] },
+      { n:7, file:"001007", ar:"صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ", tr:"Siraatal-lazeena an'amta 'alayhim, ghayril-maghdoobi 'alayhim wa lad-daaalleen", en:"The path of those You have blessed — not of those who earned Your anger, nor of those who went astray.",
+        words:[["صِرَٰطَ","Siraata"],["ٱلَّذِينَ","llazeena"],["أَنْعَمْتَ","an'amta"],["عَلَيْهِمْ","'alayhim"],["غَيْرِ","ghayri"],["ٱلْمَغْضُوبِ","l-maghdoobi"],["عَلَيْهِمْ","'alayhim"],["وَلَا","wa laa"],["ٱلضَّآلِّينَ","d-daaalleen"]] }
+    ]
+  },
+  {
+    id: "asr", num: 103, name: "Al-'Asr", nameAr: "العصر",
+    meaning: "The Declining Day (Time)", verses: 3, place: "Makkah",
+    why: "Three short lines with a big meaning — a perfect first surah to add after Al-Fatiha.",
+    about: "One of the shortest chapters in the Qur'an, and one of the most complete: time, loss, faith, good deeds, truth, and patience — in three lines.",
+    bismillah: true,
+    ayahs: [
+      { n:1, file:"103001", ar:"وَٱلْعَصْرِ", tr:"Wal-'asr", en:"By time,",
+        words:[["وَٱلْعَصْرِ","Wal-'asr"]] },
+      { n:2, file:"103002", ar:"إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", tr:"Innal-insaana lafee khusr", en:"Indeed, mankind is in loss,",
+        words:[["إِنَّ","Inna"],["ٱلْإِنسَٰنَ","l-insaana"],["لَفِى","lafee"],["خُسْرٍ","khusr"]] },
+      { n:3, file:"103003", ar:"إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ", tr:"Illal-lazeena aamanoo wa 'amilus-saalihaati wa tawaasaw bil-haqqi wa tawaasaw bis-sabr", en:"Except those who believe and do righteous deeds and advise each other to truth and advise each other to patience.",
+        words:[["إِلَّا","Illaa"],["ٱلَّذِينَ","llazeena"],["ءَامَنُوا۟","aamanoo"],["وَعَمِلُوا۟","wa 'amilu"],["ٱلصَّٰلِحَٰتِ","s-saalihaati"],["وَتَوَاصَوْا۟","wa tawaasaw"],["بِٱلْحَقِّ","bil-haqqi"],["وَتَوَاصَوْا۟","wa tawaasaw"],["بِٱلصَّبْرِ","bis-sabr"]] }
+    ]
+  },
+  {
+    id: "falaq", num: 113, name: "Al-Falaq", nameAr: "الفلق",
+    meaning: "The Daybreak", verses: 5, place: "Makkah",
+    why: "A surah of protection — asking Allah for refuge. Pairs with An-Nas, the next one.",
+    about: "Seeking Allah's protection from every kind of harm — in five short lines, each one starting the same way, so it's easier to learn than it looks.",
+    bismillah: true,
+    ayahs: [
+      { n:1, file:"113001", ar:"قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ", tr:"Qul a'oodhu bi-Rabbil-falaq", en:"Say: I seek refuge in the Lord of the daybreak,",
+        words:[["قُلْ","Qul"],["أَعُوذُ","a'oodhu"],["بِرَبِّ","bi-Rabbi"],["ٱلْفَلَقِ","l-falaq"]] },
+      { n:2, file:"113002", ar:"مِن شَرِّ مَا خَلَقَ", tr:"Min sharri maa khalaq", en:"From the evil of that which He created,",
+        words:[["مِن","Min"],["شَرِّ","sharri"],["مَا","maa"],["خَلَقَ","khalaq"]] },
+      { n:3, file:"113003", ar:"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", tr:"Wa min sharri ghaasiqin idhaa waqab", en:"And from the evil of the darkness when it settles,",
+        words:[["وَمِن","Wa min"],["شَرِّ","sharri"],["غَاسِقٍ","ghaasiqin"],["إِذَا","idhaa"],["وَقَبَ","waqab"]] },
+      { n:4, file:"113004", ar:"وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ", tr:"Wa min sharrin-naffaathaati fil-'uqad", en:"And from the evil of the blowers in knots,",
+        words:[["وَمِن","Wa min"],["شَرِّ","sharri"],["ٱلنَّفَّٰثَٰتِ","n-naffaathaati"],["فِى","fee"],["ٱلْعُقَدِ","l-'uqad"]] },
+      { n:5, file:"113005", ar:"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", tr:"Wa min sharri haasidin idhaa hasad", en:"And from the evil of an envier when he envies.",
+        words:[["وَمِن","Wa min"],["شَرِّ","sharri"],["حَاسِدٍ","haasidin"],["إِذَا","idhaa"],["حَسَدَ","hasad"]] }
+    ]
+  },
+  {
+    id: "nas", num: 114, name: "An-Nas", nameAr: "الناس",
+    meaning: "The People (Mankind)", verses: 6, place: "Makkah",
+    why: "The last surah in the Qur'an — the one you asked for by name: “the People.” The closing words of the whole Book.",
+    about: "The final chapter of the Qur'an. Six short lines, three of them ending in the same word — An-Nas, the People — which makes the rhythm easy to pick up.",
+    bismillah: true,
+    ayahs: [
+      { n:1, file:"114001", ar:"قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", tr:"Qul a'oodhu bi-Rabbin-naas", en:"Say: I seek refuge in the Lord of mankind,",
+        words:[["قُلْ","Qul"],["أَعُوذُ","a'oodhu"],["بِرَبِّ","bi-Rabbi"],["ٱلنَّاسِ","n-naas"]] },
+      { n:2, file:"114002", ar:"مَلِكِ ٱلنَّاسِ", tr:"Malikin-naas", en:"The Sovereign of mankind,",
+        words:[["مَلِكِ","Maliki"],["ٱلنَّاسِ","n-naas"]] },
+      { n:3, file:"114003", ar:"إِلَٰهِ ٱلنَّاسِ", tr:"Ilaahin-naas", en:"The God of mankind,",
+        words:[["إِلَٰهِ","Ilaahi"],["ٱلنَّاسِ","n-naas"]] },
+      { n:4, file:"114004", ar:"مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ", tr:"Min sharril-waswaasil-khannaas", en:"From the evil of the retreating whisperer —",
+        words:[["مِن","Min"],["شَرِّ","sharri"],["ٱلْوَسْوَاسِ","l-waswaasi"],["ٱلْخَنَّاسِ","l-khannaas"]] },
+      { n:5, file:"114005", ar:"ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ", tr:"Alladhee yuwaswisu fee sudoorin-naas", en:"Who whispers into the breasts of mankind —",
+        words:[["ٱلَّذِى","Alladhee"],["يُوَسْوِسُ","yuwaswisu"],["فِى","fee"],["صُدُورِ","sudoori"],["ٱلنَّاسِ","n-naas"]] },
+      { n:6, file:"114006", ar:"مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", tr:"Minal-jinnati wan-naas", en:"From among the jinn and mankind.",
+        words:[["مِنَ","Mina"],["ٱلْجِنَّةِ","l-jinnati"],["وَٱلنَّاسِ","wan-naas"]] }
+    ]
+  }
+];
+
+var ESSENTIALS = [
+  { title:"To start — the Takbir", when:"You say this to begin the prayer, and each time you move to a new position.",
+    ar:"ٱللَّهُ أَكْبَرُ", tr:"Allahu Akbar", en:"Allah is the Greatest." },
+  { title:"Bowing — in ruku'", when:"Said three times while bowing.",
+    ar:"سُبْحَانَ رَبِّيَ ٱلْعَظِيمِ", tr:"Subhaana Rabbiyal-'Azeem", en:"Glory be to my Lord, the Most Great." },
+  { title:"Rising from bowing", when:"The imam (or you, praying alone) says the first line rising; the second is said standing.",
+    ar:"سَمِعَ ٱللَّهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ ٱلْحَمْدُ", tr:"Sami'allaahu liman hamidah — Rabbanaa lakal-hamd", en:"Allah hears the one who praises Him. — Our Lord, to You belongs all praise." },
+  { title:"Prostrating — in sujud", when:"Said three times with the forehead down — the closest a person is to Allah in prayer.",
+    ar:"سُبْحَانَ رَبِّيَ ٱلْأَعْلَىٰ", tr:"Subhaana Rabbiyal-A'laa", en:"Glory be to my Lord, the Most High." },
+  { title:"Sitting — the Tashahhud", when:"Said sitting in the second rak'ah, and again at the end of the prayer.",
+    ar:"ٱلتَّحِيَّاتُ لِلَّهِ وَٱلصَّلَوَاتُ وَٱلطَّيِّبَاتُ، ٱلسَّلَامُ عَلَيْكَ أَيُّهَا ٱلنَّبِيُّ وَرَحْمَةُ ٱللَّهِ وَبَرَكَاتُهُ، ٱلسَّلَامُ عَلَيْنَا وَعَلَىٰ عِبَادِ ٱللَّهِ ٱلصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا ٱللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+    tr:"At-tahiyyaatu lillaahi was-salawaatu wat-tayyibaat. As-salaamu 'alayka ayyuhan-nabiyyu wa rahmatullaahi wa barakaatuh. As-salaamu 'alaynaa wa 'alaa 'ibaadillaahis-saaliheen. Ash-hadu an laa ilaaha illallaah, wa ash-hadu anna Muhammadan 'abduhu wa rasooluh.",
+    en:"All greetings, prayers, and pure words are for Allah. Peace be upon you, O Prophet, and the mercy of Allah and His blessings. Peace be upon us and upon the righteous servants of Allah. I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and Messenger." },
+  { title:"To finish — the Taslim", when:"Turning the head right, then left — this ends the prayer.",
+    ar:"ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللَّهِ", tr:"As-salaamu 'alaykum wa rahmatullaah", en:"Peace be upon you, and the mercy of Allah." }
+];
+
+/* ================= STATE ================= */
+var player = document.getElementById('player');
+var speed = 1;          // 1 or 0.68 (slow)
+var repeatEach = 1;     // 1 or 3
+var queue = [];         // [{surah, ayah}] currently playing sequence
+var queuePos = -1;
+var playCount = 0;      // repeats of current item
+var mode = 'page';      // 'page' | 'overlay'
+var paused = false;
+var repeatTimer = null;
+
+function audioSrc(file){ return 'https://everyayah.com/data/Alafasy_128kbps/' + file + '.mp3'; }
+
+/* ================= RENDER ================= */
+function el(html){ var d=document.createElement('div'); d.innerHTML=html; return d.firstElementChild; }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+function renderList(){
+  var nav = document.getElementById('surahList');
+  SURAHS.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type='button'; b.className='surah-card';
+    b.innerHTML =
+      '<span class="sc-top"><span class="sc-num">'+s.num+'</span><span class="sc-ar" lang="ar" dir="rtl">'+s.nameAr+'</span></span>'+
+      '<span class="sc-name">'+(i+1)+'. '+s.name+' — “'+s.meaning+'”</span>'+
+      '<span class="sc-meta">Surah '+s.num+' · '+s.verses+' lines · Revealed in '+s.place+'</span>'+
+      '<span class="sc-why">'+s.why+'</span>'+
+      '<span class="sc-go">Open &amp; learn →</span>';
+    b.addEventListener('click', function(){
+      document.getElementById('sec-'+s.id).scrollIntoView({behavior:'smooth'});
+    });
+    nav.appendChild(b);
+  });
+}
+
+function ayahCard(s, a){
+  var words = a.words.map(function(w){
+    return '<span class="word"><span class="w-ar" lang="ar">'+w[0]+'</span><span class="w-tr">'+w[1]+'</span></span>';
+  }).join('');
+  var card = el(
+    '<article class="ayah" id="ayah-'+s.id+'-'+a.n+'">'+
+      '<div class="ayah-top"><span class="ayah-badge">Line '+a.n+' of '+s.verses+'</span>'+
+      '<button type="button" class="listen-btn"><span class="icon">▶</span> Listen</button></div>'+
+      '<p class="ayah-ar" lang="ar" dir="rtl">'+a.ar+' <span style="color:var(--gold)">۝</span></p>'+
+      '<p class="ayah-tr">'+a.tr+'</p>'+
+      '<p class="ayah-en">'+a.en+'</p>'+
+      '<div class="words"><div class="words-label">Word by word — say each piece</div><div class="word-row">'+words+'</div></div>'+
+    '</article>');
+  card.querySelector('.listen-btn').addEventListener('click', function(){
+    startQueue([{surah:s, ayah:a}], 'page');
+  });
+  return card;
+}
+
+function renderSections(){
+  var host = document.getElementById('surahSections');
+  SURAHS.forEach(function(s){
+    var sec = document.createElement('section');
+    sec.className='surah-section'; sec.id='sec-'+s.id;
+    var head =
+      '<div class="surah-head">'+
+        '<p class="ar-big" lang="ar" dir="rtl">سُورَةُ '+s.nameAr+'</p>'+
+        '<h2>Surah '+s.num+' — '+s.name+'</h2>'+
+        '<div class="meta">“'+s.meaning+'” · '+s.verses+' lines · Revealed in '+s.place+'</div>'+
+        '<p class="about">'+s.about+'</p>'+
+      '</div>';
+    if (s.bismillah){
+      head += '<div class="bismillah-line"><span lang="ar" dir="rtl">'+BISMILLAH.ar+'</span>'+
+              '<span class="tr">'+BISMILLAH.tr+' — '+BISMILLAH.en+' Every surah but one opens with this line; say it before you begin.</span></div>';
+    }
+    head += '<div class="play-row">'+
+      '<button type="button" class="btn primary" data-act="playall">▶ &nbsp;Play whole surah</button>'+
+      '<button type="button" class="btn" data-act="repeat">🔁 &nbsp;Listen &amp; Repeat</button>'+
+    '</div>';
+    sec.innerHTML = head;
+    sec.querySelector('[data-act="playall"]').addEventListener('click', function(){
+      startQueue(s.ayahs.map(function(a){ return {surah:s, ayah:a}; }), 'page');
+    });
+    sec.querySelector('[data-act="repeat"]').addEventListener('click', function(){
+      openOverlay(s.id);
+    });
+    s.ayahs.forEach(function(a){ sec.appendChild(ayahCard(s, a)); });
+    host.appendChild(sec);
+  });
+}
+
+function renderEssentials(){
+  var host = document.getElementById('essentials');
+  ESSENTIALS.forEach(function(e){
+    var c = el('<div class="step-card"><h3>'+e.title+'</h3><p>'+e.when+'</p>'+
+      '<p class="phrase-ar" lang="ar" dir="rtl">'+e.ar+'</p>'+
+      '<p class="phrase-tr">'+e.tr+'</p><p>'+e.en+'</p></div>');
+    host.appendChild(c);
+  });
+}
+
+/* ================= PLAYBACK (page mode) ================= */
+var mini = document.getElementById('miniplayer');
+var mpTitle = document.getElementById('mpTitle');
+var mpSub = document.getElementById('mpSub');
+var mpToggle = document.getElementById('mpToggle');
+
+function clearRepeatTimer(){ if (repeatTimer){ clearTimeout(repeatTimer); repeatTimer=null; } }
+
+function startQueue(items, m){
+  stopPlayback();
+  queue = items.slice(); queuePos = -1; mode = m; paused = false;
+  playNext();
+}
+
+function playNext(){
+  queuePos++;
+  if (queuePos >= queue.length){ endQueue(); return; }
+  playCount = 0;
+  playCurrent();
+}
+
+function playCurrent(){
+  var item = queue[queuePos];
+  playCount++;
+  player.src = audioSrc(item.ayah.file);
+  player.playbackRate = speed;
+  player.play().catch(function(){});
+  highlight(item);
+  if (mode === 'overlay'){ ovShow(item, 'playing'); }
+  else { showMini(item); }
+}
+
+player.addEventListener('ended', function(){
+  if (!queue.length) return;
+  if (playCount < repeatEach){ playCurrent(); return; }
+  if (mode === 'overlay'){
+    // Pause so the listener can repeat the line out loud.
+    var item = queue[queuePos];
+    var pauseMs = Math.max(2200, (player.duration || 3) * 1000 / speed + 1200);
+    ovShow(item, 'repeat');
+    startOvProgress(pauseMs);
+    repeatTimer = setTimeout(function(){ playNext(); }, pauseMs);
+  } else {
+    playNext();
+  }
+});
+
+function endQueue(){
+  queue = []; queuePos = -1; playCount = 0;
+  player.pause(); player.removeAttribute('src'); player.load();
+  clearHighlight(); mini.classList.remove('show');
+  if (mode === 'overlay'){ ovFinished(); }
+}
+
+function stopPlayback(){
+  clearRepeatTimer(); stopOvProgress();
+  queue = []; queuePos = -1;
+  player.pause();
+  clearHighlight(); mini.classList.remove('show');
+}
+
+function highlight(item){
+  clearHighlight();
+  var card = document.getElementById('ayah-'+item.surah.id+'-'+item.ayah.n);
+  if (card){
+    card.classList.add('playing');
+    var btn = card.querySelector('.listen-btn');
+    if (btn) btn.innerHTML = '<span class="icon">♪</span> Playing…';
+    if (mode !== 'overlay') card.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+function clearHighlight(){
+  var cards = document.querySelectorAll('.ayah.playing');
+  for (var i=0;i<cards.length;i++){
+    cards[i].classList.remove('playing');
+    var btn = cards[i].querySelector('.listen-btn');
+    if (btn) btn.innerHTML = '<span class="icon">▶</span> Listen';
+  }
+}
+
+function showMini(item){
+  mpTitle.textContent = item.surah.name + ' — Line ' + item.ayah.n + ' of ' + item.surah.verses;
+  mpSub.textContent = repeatEach > 1 ? ('Playing ' + playCount + ' of ' + repeatEach) : (speed < 1 ? 'Slow speed' : 'Normal speed');
+  mpToggle.textContent = '❚❚';
+  mini.classList.add('show');
+}
+
+mpToggle.addEventListener('click', function(){
+  if (player.paused){ player.play().catch(function(){}); mpToggle.textContent='❚❚'; }
+  else { player.pause(); mpToggle.textContent='▶'; }
+});
+document.getElementById('mpStop').addEventListener('click', stopPlayback);
+
+/* ================= CONTROLS ================= */
+function setPressed(idOn, idOff){
+  document.getElementById(idOn).setAttribute('aria-pressed','true');
+  document.getElementById(idOff).setAttribute('aria-pressed','false');
+}
+document.getElementById('speedNormal').addEventListener('click', function(){
+  speed = 1; player.playbackRate = 1; setPressed('speedNormal','speedSlow');
+});
+document.getElementById('speedSlow').addEventListener('click', function(){
+  speed = 0.68; player.playbackRate = 0.68; setPressed('speedSlow','speedNormal');
+});
+document.getElementById('rep1').addEventListener('click', function(){
+  repeatEach = 1; setPressed('rep1','rep3');
+});
+document.getElementById('rep3').addEventListener('click', function(){
+  repeatEach = 3; setPressed('rep3','rep1');
+});
+
+/* ================= OVERLAY / CAR MODE ================= */
+var overlay = document.getElementById('overlay');
+var ovName = document.getElementById('ovName'), ovCount = document.getElementById('ovCount');
+var ovAr = document.getElementById('ovAr'), ovTr = document.getElementById('ovTr'), ovEn = document.getElementById('ovEn');
+var ovStatus = document.getElementById('ovStatus'), ovBar = document.getElementById('ovBar');
+var ovPlayBtn = document.getElementById('ovPlay');
+var ovPlaylistId = 'fatiha';
+var progressAnim = null, progressStart = 0, progressDur = 0;
+
+function buildOvPlaylist(){
+  var host = document.getElementById('ovPlaylist');
+  host.innerHTML = '';
+  SURAHS.forEach(function(s){
+    var b = document.createElement('button');
+    b.type='button'; b.textContent = s.name;
+    b.setAttribute('aria-pressed', s.id === ovPlaylistId ? 'true' : 'false');
+    b.addEventListener('click', function(){ ovPlaylistId = s.id; buildOvPlaylist(); loadOvSurah(); });
+    host.appendChild(b);
+  });
+  var all = document.createElement('button');
+  all.type='button'; all.textContent = 'All 4 in a row';
+  all.setAttribute('aria-pressed', ovPlaylistId === 'all' ? 'true' : 'false');
+  all.addEventListener('click', function(){ ovPlaylistId = 'all'; buildOvPlaylist(); loadOvSurah(); });
+  host.appendChild(all);
+}
+
+function ovItems(){
+  if (ovPlaylistId === 'all'){
+    var out = [];
+    SURAHS.forEach(function(s){ s.ayahs.forEach(function(a){ out.push({surah:s, ayah:a}); }); });
+    return out;
+  }
+  var s = SURAHS.filter(function(x){ return x.id === ovPlaylistId; })[0];
+  return s.ayahs.map(function(a){ return {surah:s, ayah:a}; });
+}
+
+function loadOvSurah(){
+  stopPlayback(); mode = 'overlay';
+  var items = ovItems();
+  queue = items; queuePos = 0; playCount = 0;
+  var first = items[0];
+  ovName.textContent = ovPlaylistId === 'all' ? 'All four surahs' : ('Surah ' + first.surah.num + ' — ' + first.surah.name);
+  ovShow(first, 'ready');
+  // Park the queue at the first item without playing yet.
+  queuePos = -1;
+  ovStatus.innerHTML = 'Press Play to start<span class="repeat-hint">It plays a line, then pauses so you can say it back out loud.</span>';
+  ovPlayBtn.innerHTML = '▶ &nbsp;Play';
+}
+
+function ovShow(item, state){
+  ovName.textContent = 'Surah ' + item.surah.num + ' — ' + item.surah.name;
+  ovCount.textContent = 'Line ' + item.ayah.n + ' of ' + item.surah.verses +
+    (ovPlaylistId === 'all' ? ' · ' + (queuePos + 1) + ' of ' + queue.length + ' lines total' : '');
+  ovAr.textContent = item.ayah.ar;
+  ovTr.textContent = item.ayah.tr;
+  ovEn.textContent = item.ayah.en;
+  if (state === 'playing'){
+    ovStatus.innerHTML = '🔊 &nbsp;Listen…';
+    ovPlayBtn.innerHTML = '❚❚ &nbsp;Pause';
+    startOvProgressForAudio();
+  } else if (state === 'repeat'){
+    ovStatus.innerHTML = '🎙 &nbsp;Your turn — say it back<span class="repeat-hint">Out loud, at your own pace. The next line comes after the pause.</span>';
+    ovPlayBtn.innerHTML = '▶ &nbsp;Play';
+  } else if (state === 'paused'){
+    ovStatus.innerHTML = 'Paused<span class="repeat-hint">Press Play when you\'re ready.</span>';
+    ovPlayBtn.innerHTML = '▶ &nbsp;Play';
+  }
+}
+
+function ovFinished(){
+  ovStatus.innerHTML = '✓ &nbsp;Finished — well done.<span class="repeat-hint">Press Play to go through it again.</span>';
+  ovPlayBtn.innerHTML = '🔁 &nbsp;Play again';
+  stopOvProgress(); ovBar.style.width = '100%';
+}
+
+function startOvProgressForAudio(){
+  stopOvProgress();
+  var tick = function(){
+    if (player.duration && !player.paused){
+      ovBar.style.width = Math.min(100, (player.currentTime / player.duration) * 100) + '%';
+    }
+    progressAnim = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function startOvProgress(ms){
+  stopOvProgress();
+  progressStart = Date.now(); progressDur = ms;
+  var tick = function(){
+    var p = Math.min(100, ((Date.now() - progressStart) / progressDur) * 100);
+    ovBar.style.width = p + '%';
+    if (p < 100) progressAnim = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function stopOvProgress(){
+  if (progressAnim){ cancelAnimationFrame(progressAnim); progressAnim = null; }
+  ovBar.style.width = '0%';
+}
+
+function openOverlay(surahId){
+  if (surahId) ovPlaylistId = surahId;
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  buildOvPlaylist();
+  loadOvSurah();
+}
+function closeOverlayFn(){
+  stopPlayback();
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  mode = 'page';
+}
+document.getElementById('openCar').addEventListener('click', function(){ openOverlay('fatiha'); });
+document.getElementById('closeOverlay').addEventListener('click', closeOverlayFn);
+
+ovPlayBtn.addEventListener('click', function(){
+  if (!queue.length){ loadOvSurah(); }
+  if (!player.paused && player.src){
+    player.pause(); paused = true; ovShow(queue[Math.max(0,queuePos)], 'paused'); stopOvProgress();
+    return;
+  }
+  if (paused && player.src && queuePos >= 0){
+    paused = false; player.play().catch(function(){}); ovShow(queue[queuePos], 'playing');
+    return;
+  }
+  // Fresh start (or replay after finish)
+  var items = ovItems();
+  mode = 'overlay';
+  startQueue(items, 'overlay');
+});
+document.getElementById('ovNext').addEventListener('click', function(){
+  clearRepeatTimer(); stopOvProgress();
+  if (!queue.length){ loadOvSurah(); return; }
+  paused = false; playNext();
+});
+document.getElementById('ovPrev').addEventListener('click', function(){
+  clearRepeatTimer(); stopOvProgress();
+  if (!queue.length){ loadOvSurah(); return; }
+  paused = false;
+  queuePos = Math.max(-1, queuePos - 2);
+  playNext();
+});
+
+/* ================= INIT ================= */
+renderList();
+renderSections();
+renderEssentials();
+</script>
+</body>
+</html>

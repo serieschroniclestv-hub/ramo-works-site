@@ -115,6 +115,11 @@ body{overflow-x:hidden}
 .btn:disabled{opacity:.55;cursor:default}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 
+.stat.drill{cursor:pointer}
+.drill-hint{font-size:12px;color:var(--bronze,#d29a4b);font-weight:700;margin-top:6px}
+.drill-panel{margin-bottom:16px}
+.drill-panel h3{font-size:17px;margin:0 0 4px}
+.drill-panel .total-row{display:flex;justify-content:space-between;gap:10px;padding-top:12px;margin-top:4px;border-top:2px solid var(--line);font-weight:800;font-size:16.5px}
 .status-pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .status-pill.wait{color:var(--amber);background:var(--amber-soft)}
 .status-pill.ok{color:var(--green);background:var(--green-soft)}
@@ -451,7 +456,7 @@ body.rail-closed .shell{grid-template-columns:1fr}
       <div>
         <div class="section-head"><h2>Properties at a glance</h2></div>
         <div class="card">
-          <div class="row-item"><div><b>December rent roll</b><p id="glanceRollText">2 of 6 tenants paid · $6,200 collected of $17,650</p></div><div class="amt" id="glanceRollAmt">$6,200<small>of $17,650</small></div></div>
+          <div class="row-item" data-goto="rent" style="cursor:pointer"><div><b>December rent roll</b><p id="glanceRollText">2 of 6 tenants paid · $6,200 collected of $17,650</p></div><div class="amt" id="glanceRollAmt">$6,200<small>of $17,650</small></div></div>
           <div class="row-item"><div><b>Occupancy</b><p>6 of 6 units occupied across 2 properties</p></div><div class="amt">100%</div></div>
           <div class="row-item"><div><b>Leases ending soon</b><p>Sana Iqbal — Feb 14, 2027 · Grace Nolan — Feb 28, 2027</p></div><div class="amt">2</div></div>
           <div class="btn-row"><button class="btn soft" data-goto="properties">Open Buildings</button></div>
@@ -577,6 +582,15 @@ body.rail-closed .shell{grid-template-columns:1fr}
         <thead><tr><th>Tenant</th><th>Unit</th><th>Due</th><th>Amount</th><th>Status</th><th></th></tr></thead>
         <tbody id="rentRollBody"></tbody>
       </table></div>
+    </div>
+
+    <div class="section-head"><h2>January rent — due January 1, 2027</h2><span class="hint" id="janSummary">January collected: $0 of $17,650 · 0 of 6 tenants paid</span></div>
+    <div class="card">
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Tenant</th><th>Unit</th><th>Amount</th><th>January status</th></tr></thead>
+        <tbody id="janRollBody"></tbody>
+      </table></div>
+      <p class="foot-note" style="margin-top:10px">Tenants pay from their own Tenant View — the payment lands here the second it goes through, with the date, amount, how it was paid, and the receipt number. Anyone who has not paid stays Not paid.</p>
     </div>
 
     <div class="section-head"><h2>Payment calendar</h2><span class="hint">What's coming up</span></div>
@@ -778,11 +792,12 @@ body.rail-closed .shell{grid-template-columns:1fr}
       </div>
 
       <div class="grid-4">
-        <div class="card stat"><div class="lbl">Expected · Dec</div><div class="big" id="beExpected">$17,650</div><div class="delta">6 tenants</div></div>
-        <div class="card stat"><div class="lbl">Collected</div><div class="big" id="beCollected">$6,200</div><div class="delta up" id="beCollectedPct">35%</div></div>
-        <div class="card stat"><div class="lbl">Late</div><div class="big" id="beLate">2</div><div class="delta down" id="beLateAmt">$5,625 past due</div></div>
-        <div class="card stat"><div class="lbl">Open tickets</div><div class="big" id="beTickets">4</div><div class="delta">3 new · 1 in progress</div></div>
+        <div class="card stat drill" data-be-drill="expected" role="button" tabindex="0" aria-expanded="false"><div class="lbl">Expected · Dec</div><div class="big" id="beExpected">$17,650</div><div class="delta">6 tenants</div><div class="drill-hint">Tap for the breakdown</div></div>
+        <div class="card stat drill" data-be-drill="collected" role="button" tabindex="0" aria-expanded="false"><div class="lbl">Collected</div><div class="big" id="beCollected">$6,200</div><div class="delta up" id="beCollectedPct">35%</div><div class="drill-hint">Tap for the breakdown</div></div>
+        <div class="card stat drill" data-be-drill="late" role="button" tabindex="0" aria-expanded="false"><div class="lbl">Late</div><div class="big" id="beLate">2</div><div class="delta down" id="beLateAmt">$5,625 past due</div><div class="drill-hint">Tap for the breakdown</div></div>
+        <div class="card stat drill" data-be-drill="tickets" role="button" tabindex="0" aria-expanded="false"><div class="lbl">Open tickets</div><div class="big" id="beTickets">4</div><div class="delta">3 new · 1 in progress</div><div class="drill-hint">Tap for the breakdown</div></div>
       </div>
+      <div class="card drill-panel" id="beDrill" style="display:none"></div>
 
       <div class="section-head"><h2>Rent roll</h2></div>
       <div class="card"><div class="tbl-wrap"><table class="tbl">
@@ -1043,6 +1058,8 @@ var announcements = [
 ];
 
 var currentTenantId = "sana";
+var janPayments = {}; try{ janPayments = JSON.parse(localStorage.getItem("ut_jan_payments")||"{}"); }catch(e){ janPayments = {}; }
+function saveJan(){ try{ localStorage.setItem("ut_jan_payments", JSON.stringify(janPayments)); }catch(e){} }
 var threadTenantId = "ana";
 
 function tenantById(id){ for (var i=0;i<tenants.length;i++) if (tenants[i].id===id) return tenants[i]; return tenants[0]; }
@@ -1102,6 +1119,55 @@ $$('[data-pick]').forEach(function(b){ b.addEventListener('click', function(){
   else { showView('backend'); toast('Owner view — Julie\'s full portal'); }
 });});
 $$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
+
+/* --- Finances headline drill-downs: every headline number opens the detail that adds up to it, one at a time --- */
+var beDrillOpen = null;
+function beStatusPill(x){
+  if (x.status === 'paid') return '<span class="status-pill ok">Paid</span>';
+  if (x.status === 'late') return '<span class="status-pill no">Late' + (x.daysLate ? ' · ' + x.daysLate + 'd' : '') + '</span>';
+  return '<span class="status-pill wait">Pending</span>';
+}
+function beTenantRow(x, extra){
+  return '<div class="row-item"><div><b>' + esc(x.name) + '</b><p>Unit ' + esc(x.unit) + ' · ' + esc(x.property) + (extra ? '<br>' + extra : '') + '</p></div><div class="amt">' + money(x.rent) + '<br>' + beStatusPill(x) + '</div></div>';
+}
+function beDrillHTML(key){
+  var t = totals();
+  if (key === 'expected'){
+    return '<h3>Expected · December — all six tenants</h3>' + tenants.map(function(x){ return beTenantRow(x); }).join('')
+      + '<div class="total-row"><span>Expected total</span><span>' + money(t.expected) + '</span></div>';
+  }
+  if (key === 'collected'){
+    var paid = tenants.filter(function(x){ return x.status === 'paid'; });
+    return '<h3>Collected · December — who has paid</h3>' + paid.map(function(x){
+      var dec = null;
+      (x.history || []).forEach(function(h){ if (h[0] === 'December 2026') dec = h[2]; });
+      return beTenantRow(x, dec ? esc(dec) : 'Paid · December 2026');
+    }).join('') + '<div class="total-row"><span>Collected total</span><span>' + money(t.collected) + '</span></div>'
+      + '<p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Of ' + money(t.expected) + ' expected — the rest is pending or late.</p>';
+  }
+  if (key === 'late'){
+    var late = tenants.filter(function(x){ return x.status === 'late'; });
+    return '<h3>Late · December</h3>' + late.map(function(x){ return beTenantRow(x, 'Due ' + esc(x.due)); }).join('')
+      + '<div class="total-row"><span>Past due total</span><span>' + money(t.lateAmt) + '</span></div>';
+  }
+  var open = tickets.filter(function(x){ return x.status !== 'Done'; });
+  return '<h3>Open tickets — ' + open.length + '</h3>' + open.map(function(x){
+    var tn = tenantById(x.tenantId);
+    return '<div class="row-item"><div><b>' + esc(x.issue) + '</b><p>' + esc(x.unit) + (tn ? ' · ' + esc(tn.name) : '') + '</p></div><div class="amt"><span class="status-pill ' + (x.status === 'In progress' ? 'wait' : 'auto') + '">' + esc(x.status || 'New') + '</span></div></div>';
+  }).join('') + '<p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Full ticket detail lives in Repairs.</p>';
+}
+$$('[data-be-drill]').forEach(function(c){
+  c.addEventListener('click', function(){
+    var key = c.getAttribute('data-be-drill'), panel = document.querySelector('#beDrill');
+    if (!panel) return;
+    if (beDrillOpen === key){ panel.style.display = 'none'; panel.innerHTML = ''; beDrillOpen = null; c.setAttribute('aria-expanded', 'false'); return; }
+    $$('[data-be-drill]').forEach(function(x){ x.setAttribute('aria-expanded', 'false'); });
+    c.setAttribute('aria-expanded', 'true');
+    panel.innerHTML = beDrillHTML(key);
+    panel.style.display = '';
+    beDrillOpen = key;
+  });
+});
 $("#switchViewBtn").addEventListener("click", function(){ showView('entry'); });
 $("#signOutLink").addEventListener("click", function(){ showView('entry'); toast('Signed out — pick a view to come back in'); });
 
@@ -1370,6 +1436,31 @@ function renderAnnouncements(){
   }).join("");
 }
 
+function janBlock(x){
+  var p=janPayments[x.id];
+  if(p) return '<div class="row-item" style="margin-top:12px"><div><b>January rent</b><p>Due January 1, 2027</p></div><div class="amt">'+money(x.rent)+'</div></div>'
+    +'<p style="color:var(--green);font-weight:600;margin:10px 0 0">Paid — thank you. Receipt '+esc(p.receipt)+' · '+esc(p.how)+' · '+esc(p.when)+'<br><span style="font-weight:400;color:var(--muted);font-size:14px">Receipt sent to '+esc(p.email||x.email)+'</span></p>';
+  return '<div class="row-item" style="margin-top:12px"><div><b>January rent</b><p>Due January 1, 2027</p></div><div class="amt">'+money(x.rent)+'</div></div>'
+    +'<div class="btn-row"><button class="btn green" id="janPayBtn" style="font-size:17px;padding:13px 24px">PAY — January rent '+money(x.rent)+'</button></div>'
+    +'<div id="janPayForm" style="display:none;margin-top:12px">'
+    +'<div class="field"><label for="janEmail">Email for your receipt</label><input id="janEmail" type="email" value="'+esc(x.email)+'"></div>'
+    +'<div class="field"><label for="janCard">Card number</label><input id="janCard" type="text" inputmode="numeric" value="4242 4242 4242 4242"></div>'
+    +'<div class="grid-2"><div class="field"><label for="janExp">Expiry</label><input id="janExp" type="text" value="12/28"></div><div class="field"><label for="janCvc">CVC</label><input id="janCvc" type="text" inputmode="numeric" value="123"></div></div>'
+    +'<p style="font-size:13.5px;color:var(--red);margin:0 0 10px"><b>Demo card — use this to test:</b> 4242 4242 4242 4242 · any future expiry · any CVC.</p>'
+    +'<p id="janErr" style="font-size:13.5px;color:var(--red);margin:0 0 8px"></p>'
+    +'<div class="btn-row"><button class="btn green" id="janPaySubmit">Pay '+money(x.rent)+'</button></div></div>';
+}
+function renderJan(){
+  var el=document.querySelector("#janRollBody"); if(!el) return;
+  var col=0, n=0;
+  el.innerHTML=tenants.map(function(x){ var p=janPayments[x.id]; if(p){ col+=x.rent; n++; }
+    return '<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.unit)+' · '+esc(x.property)+'</td><td>'+money(x.rent)+'</td><td>'
+      +(p ? '<span class="status-pill ok">Paid</span><div style="font-size:12.5px;color:var(--muted)">'+esc(p.when)+' · '+esc(p.how)+'<br>Receipt '+esc(p.receipt)+'</div>'
+          : '<span class="status-pill no">Not paid</span><div style="font-size:12.5px;color:var(--muted)">Due January 1, 2027</div>')
+      +'</td></tr>';
+  }).join("");
+  var sm=document.querySelector("#janSummary"); if(sm) sm.textContent="January collected: "+money(col)+" of "+money(totals().expected)+" · "+n+" of "+tenants.length+" tenants paid";
+}
 function renderTenant(){
   $("#tenantSeg").innerHTML=tenants.map(function(x){
     return '<button data-tenant="'+x.id+'" class="'+(x.id===currentTenantId?'on':'')+'">'+esc(x.name)+'</button>';
@@ -1383,13 +1474,28 @@ function renderTenant(){
     +'<div class="row-item"><div><b>December rent</b><p>Due '+esc(x.due)+'</p></div><div class="amt">'+money(x.rent)+'</div></div>'
     +(x.status==="paid"
       ? '<p style="color:var(--green);font-weight:600;margin:10px 0 0">Paid — thank you. Your December rent is in.</p>'
-      : '<div class="btn-row"><button class="btn green" id="payRentBtn">Pay rent — '+money(x.rent)+'</button></div>');
+      : '<div class="btn-row"><button class="btn green" id="payRentBtn">Pay rent — '+money(x.rent)+'</button></div>')
+    + janBlock(x);
   var payBtn=$("#payRentBtn");
   if(payBtn) payBtn.addEventListener("click", function(){
     x.status="paid"; x.daysLate=0;
     x.history.unshift(["December 2026", money(x.rent), "Paid Dec 9"]);
     x.marks.unshift({d:"Dec 10, 2026", k:"pay", t:"December rent paid — "+money(x.rent)});
     renderAll(); toast("Rent paid — "+money(x.rent)+" received. Thank you, "+x.name.split(" ")[0]+".");
+  });
+  var jBtn=document.querySelector("#janPayBtn");
+  if(jBtn) jBtn.addEventListener("click", function(){ var f=document.querySelector("#janPayForm"); if(f) f.style.display="block"; jBtn.style.display="none"; var c=document.querySelector("#janCard"); if(c) c.focus(); });
+  var jSub=document.querySelector("#janPaySubmit");
+  if(jSub) jSub.addEventListener("click", function(){
+    var card=(document.querySelector("#janCard").value||"").replace(/[^0-9]/g,"");
+    var err=document.querySelector("#janErr");
+    if(card.length<12){ err.textContent="That card number looks short — the demo card is 4242 4242 4242 4242."; return; }
+    var rcpt="UT-"+Math.floor(100000+Math.random()*900000);
+    janPayments[x.id]={ amount:x.rent, when:"Dec 11, 2026", how:"Card •••• "+card.slice(-4), receipt:rcpt, email:document.querySelector("#janEmail").value };
+    saveJan();
+    x.history.unshift(["January 2027", money(x.rent), "Paid Dec 11, 2026 · Receipt "+rcpt]);
+    if(x.marks) x.marks.unshift({d:"Dec 11, 2026", k:"pay", t:"January rent paid — "+money(x.rent)+" · Receipt "+rcpt});
+    renderAll(); toast("January rent paid — "+money(x.rent)+" · Receipt "+rcpt);
   });
   $("#tenantHistory").innerHTML=x.history.map(function(h){
     return '<div class="row-item"><div><b>'+esc(h[0])+'</b><p>'+esc(h[2])+'</p></div><div class="amt">'+esc(h[1])+'</div></div>';
@@ -1542,7 +1648,7 @@ $("#menuToggle").addEventListener("click", function(){ document.body.classList.t
 
 function renderAll(){
   renderJulieApprovals();
-  renderStats(); renderPriorities(); renderProperties(); renderRent(); renderTickets(); renderThread(); renderTenant(); renderBackendRent(); renderMaintenance(); renderApprovals();
+  renderStats(); renderPriorities(); renderProperties(); renderRent(); renderJan(); renderTickets(); renderThread(); renderTenant(); renderBackendRent(); renderMaintenance(); renderApprovals();
   renderTenantExtras(); renderLog(); renderAiLine(); renderCrm();
 }
 

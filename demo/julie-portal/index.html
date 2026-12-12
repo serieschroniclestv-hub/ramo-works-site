@@ -68,13 +68,11 @@ img.face{object-fit:cover;padding:0;background:#fff}
 main{flex:1;overflow-y:auto;min-height:0;position:relative}
 .view{display:none;padding:18px 16px 30px;max-width:1060px;margin:0 auto}
 .view.on{display:block}
-.view.takeover{display:none;padding:0;max-width:none;height:100%}
-.view.takeover.on{display:flex;flex-direction:column}
-.takeover-head{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line-soft)}
-.back-btn{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px}
-.takeover-head .t{font-weight:700;font-size:16px}
-.takeover-head .s{color:var(--muted);font-size:13px}
+.view.takeover{display:none;padding:0;max-width:none}
+.view.takeover.on{display:flex;flex-direction:column;position:fixed;inset:0;z-index:120;height:100dvh;background:var(--bg)}
 #utFrame,#wsFrame{flex:1;width:100%;border:0;background:var(--bg);min-height:0}
+.fs-back{position:absolute;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:6px;min-height:52px;padding:12px 18px;border-radius:999px;background:rgba(13,18,32,.72);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:700;font-size:15.5px;box-shadow:0 8px 24px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:.88}
+.fs-back:active{opacity:1}
 
 /* ---------- drawer ---------- */
 .drawer-wrap{position:fixed;inset:0;z-index:80;display:none}
@@ -108,6 +106,12 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
 .stat .lbl{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .stat .big{font-size:30px;font-weight:800;margin-top:4px;font-family:Georgia,serif}
 .stat .delta{font-size:13.5px;color:var(--muted);margin-top:2px}
+.stat.drill{cursor:pointer}
+.drill-hint{font-size:12px;color:var(--bronze);font-weight:700;margin-top:6px}
+.drill-panel{margin-top:14px}
+.drill-panel h3{font-size:17px;margin-bottom:4px}
+.drill-panel .row-item .amt{text-align:right;font-weight:700;white-space:nowrap}
+.drill-panel .total-row{display:flex;justify-content:space-between;gap:10px;padding-top:12px;margin-top:4px;border-top:2px solid var(--line);font-weight:800;font-size:16.5px}
 .delta.up{color:var(--green)} .delta.down{color:var(--red)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:10px 18px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
 .btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -152,8 +156,9 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
 /* ---------- ask bar ---------- */
 .askbar{flex:none;display:none;background:var(--rail);border-top:1px solid var(--line-soft);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 .askbar.on{display:block}
-.ask-reply{display:none;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;font-size:14.5px;margin-bottom:10px;max-height:180px;overflow-y:auto}
+.ask-reply{display:none;position:relative;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 52px 12px 14px;font-size:14.5px;margin-bottom:10px;max-height:180px;overflow-y:auto}
 .ask-reply.on{display:block}
+.ask-close{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--surface-3);border:1px solid var(--line);color:var(--ink);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center}
 .ask-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
 .ask-chips button{flex:none;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;min-height:2.2rem}
 .ask-form{display:flex;gap:8px}
@@ -289,11 +294,12 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
     </div>
 
     <div class="grid-4">
-      <div class="card stat" style="margin-top:0"><div class="lbl">Approvals waiting</div><div class="big" id="homeApprovalCount">2</div><div class="delta down">Repairs over $300 need you</div></div>
-      <div class="card stat" style="margin-top:0"><div class="lbl">Rent collected · Dec</div><div class="big">$6,200</div><div class="delta">of $17,650 expected · 35%</div></div>
-      <div class="card stat" style="margin-top:0"><div class="lbl">Wok Shop sales · yesterday</div><div class="big">$1,000</div><div class="delta up">▲ online up 12%</div></div>
-      <div class="card stat" style="margin-top:0"><div class="lbl">Bills due · 14 days</div><div class="big">$5,152</div><div class="delta">2 scheduled payments</div></div>
+      <div class="card stat drill" style="margin-top:0" data-drill="approvals" role="button" tabindex="0" aria-expanded="false"><div class="lbl">Approvals waiting</div><div class="big" id="homeApprovalCount">2</div><div class="delta down">Repairs over $300 need you</div><div class="drill-hint">Tap for the breakdown</div></div>
+      <div class="card stat drill" style="margin-top:0" data-drill="collected" role="button" tabindex="0" aria-expanded="false"><div class="lbl">Rent collected · Dec</div><div class="big">$6,200</div><div class="delta">of $17,650 expected · 35%</div><div class="drill-hint">Tap for the breakdown</div></div>
+      <div class="card stat drill" style="margin-top:0" data-drill="sales" role="button" tabindex="0" aria-expanded="false"><div class="lbl">Wok Shop sales · yesterday</div><div class="big">$1,000</div><div class="delta up">▲ online up 12%</div><div class="drill-hint">Tap for the breakdown</div></div>
+      <div class="card stat drill" style="margin-top:0" data-drill="bills" role="button" tabindex="0" aria-expanded="false"><div class="lbl">Bills due · 14 days</div><div class="big">$5,152</div><div class="delta">2 scheduled payments</div><div class="drill-hint">Tap for the breakdown</div></div>
     </div>
+    <div class="card drill-panel" id="homeDrill" style="display:none"></div>
 
     <div class="section-head"><h2>Needs you today</h2><span class="hint">In the order they matter</span></div>
     <div class="card" style="margin-top:12px">
@@ -321,22 +327,16 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
     <div class="lockup"><b>by Ramo Works</b><br>It really works.<br>No app. Just a link.</div>
   </section>
 
-  <!-- ===== UNITTRAQ (full takeover) ===== -->
+  <!-- ===== UNITTRAQ (full-screen takeover) ===== -->
   <section class="view takeover" id="view-unittraq">
-    <div class="takeover-head">
-      <button class="back-btn" data-backhome type="button">← Portal home</button>
-      <div><div class="t">UnitTraq</div><div class="s">Your rentals — the whole screen is UnitTraq now</div></div>
-    </div>
     <iframe id="utFrame" title="UnitTraq — Julie's rentals" loading="lazy"></iframe>
+    <button class="fs-back" data-backhome type="button">← Back to portal</button>
   </section>
 
-  <!-- ===== OUR WEBSITE (full takeover — the real visitor view) ===== -->
+  <!-- ===== OUR WEBSITE (full-screen takeover — the real visitor view) ===== -->
   <section class="view takeover" id="view-woksite">
-    <div class="takeover-head">
-      <button class="back-btn" data-backwok type="button">← Back to portal</button>
-      <div><div class="t">Our website</div><div class="s">The Wok Shop — exactly what a visitor sees</div></div>
-    </div>
     <iframe id="wsFrame" title="The Wok Shop — our website" loading="lazy"></iframe>
+    <button class="fs-back" data-backwok type="button">← Back to portal</button>
   </section>
 
   <!-- ===== THE WOK SHOP ===== -->
@@ -389,6 +389,10 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
             <div class="bar-row"><span>Orders started</span><div class="bar-track"><div class="bar-fill wok" style="width:38%"></div></div><span class="v">37</span></div>
             <div class="bar-row"><span>Ask bar questions</span><div class="bar-track"><div class="bar-fill wok" style="width:24%"></div></div><span class="v">19</span></div>
             <p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Most opened: 14&Prime; Carbon Steel Wok Set, Carbon Steel Pow Wok, Bamboo Steamer. Full detail lives in Reports.</p>
+          </div>
+          <div class="section-head" style="margin-top:18px"><h2>Online orders</h2><span class="hint">Live from your website</span></div>
+          <div class="card" style="margin-top:12px" id="wsOrdersCard">
+            <div id="wsLiveOrders"><p style="color:var(--muted);font-size:14px;margin:0">No online orders on this device yet — when a customer checks out on your website, the order lands here with its receipt.</p></div>
           </div>
           <div class="section-head" style="margin-top:18px"><h2>Unanswered questions</h2><span class="hint">From your website's Ask bar</span></div>
           <div class="card" style="margin-top:12px" id="wsInbox">
@@ -581,7 +585,7 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
 
   <!-- ===== Ask bar ===== -->
   <div class="askbar" id="askbar">
-    <div class="ask-reply" id="askReply" role="status"></div>
+    <div class="ask-reply" id="askReply" role="status"><button class="ask-close" id="askClose" type="button" aria-label="Close this answer">✕</button><div id="askReplyText"></div></div>
     <div class="ask-chips" id="askChips">
       <button data-q="attention" type="button">What needs my attention today?</button>
       <button data-q="approvals" type="button">Which repairs need my approval?</button>
@@ -646,8 +650,9 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
 
   /* --- view switching (scroll saved per view — back returns her where she was) --- */
   var LABELS = { home:'Home', unittraq:'UnitTraq', wokshop:'The Wok Shop', woksite:'Our Website', finances:'Financial Center', reports:'Reports', connections:'Connections', settings:'Settings' };
-  var scrollMem = {}, current = 'home', utLoaded = false;
+  var scrollMem = {}, current = 'home', utLoaded = false, takeoverReturn = 'home';
   function showView(name, instant){
+    if ((name === 'woksite' || name === 'unittraq') && current !== 'woksite' && current !== 'unittraq') takeoverReturn = current;
     scrollMem[current] = main.scrollTop;
     $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'view-' + name); });
     $$('.nav-item').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-nav') === name); });
@@ -661,8 +666,59 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
   }
   $$('.nav-item').forEach(function(n){ n.addEventListener('click', function(){ closeDrawer(); showView(n.getAttribute('data-nav')); }); });
   $$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); }); });
-  $$('[data-backhome]').forEach(function(b){ b.addEventListener('click', function(){ showView('home'); }); });
-  $$('[data-backwok]').forEach(function(b){ b.addEventListener('click', function(){ wokTab('dash'); showView('wokshop'); }); });
+  function backFromTakeover(){
+    var target = takeoverReturn || 'home';
+    if (target === 'wokshop') wokTab('dash');
+    showView(target);
+  }
+  $$('[data-backhome]').forEach(function(b){ b.addEventListener('click', backFromTakeover); });
+  $$('[data-backwok]').forEach(function(b){ b.addEventListener('click', backFromTakeover); });
+
+  /* --- Home headline drill-downs: every headline number opens the breakdown under the tap, one at a time --- */
+  var homeDrillOpen = null;
+  function drillRow(name, sub, amt){ return '<div class="row-item"><div><b>' + name + '</b><p>' + sub + '</p></div><div class="amt">' + amt + '</div></div>'; }
+  function homeDrillHTML(key){
+    if (key === 'approvals'){
+      if (approvalsLeft <= 0) return '<h3>Approvals waiting</h3>' + drillRow('All clear', 'Nothing over $300 is waiting on you right now. Decisions you made are logged in UnitTraq.', '');
+      var h = '<h3>Approvals waiting — ' + approvalsLeft + '</h3>';
+      if (!decided['1450']) h += drillRow('Water heater leaking', 'Sunset Terrace Duplex, Unit A · Grace Nolan · over Bay City Property Care\u2019s $300 limit', '$1,450');
+      if (!decided['620']) h += drillRow('Front steps railing loose', 'Sunset Terrace Duplex, Unit B · Kenji Sato · over the $300 limit', '$620');
+      return h + '<p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Decide in the \u201cNeeds you today\u201d list below, or open UnitTraq.</p>';
+    }
+    if (key === 'collected'){
+      return '<h3>December rent — all six tenants</h3>'
+        + drillRow('Ana Delgado', 'Unit 1 · Valencia Street Fourplex', '$2,850<br><span class="tag green">Paid</span>')
+        + drillRow('Tom Becker', 'Unit 4 · Valencia Street Fourplex', '$3,350<br><span class="tag green">Paid</span>')
+        + drillRow('Marcus Lee', 'Unit 2 · Valencia Street Fourplex', '$3,100<br><span class="tag navy">Pending</span>')
+        + drillRow('Kenji Sato', 'Unit B · Sunset Terrace Duplex', '$2,725<br><span class="tag navy">Pending</span>')
+        + drillRow('Sana Iqbal', 'Unit 3 · Valencia Street Fourplex', '$2,975<br><span class="tag red">Late</span>')
+        + drillRow('Grace Nolan', 'Unit A · Sunset Terrace Duplex', '$2,650<br><span class="tag red">Late</span>')
+        + '<div class="total-row"><span>Collected so far</span><span>$6,200</span></div>'
+        + '<p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Of $17,650 expected — the other $11,450 is pending ($5,825) or late ($5,625).</p>';
+    }
+    if (key === 'sales'){
+      return '<h3>The Wok Shop — yesterday</h3>'
+        + drillRow('In the store', '718 Grant Avenue · walk-in sales', '$612')
+        + drillRow('Online', 'Your website · 12% up on last Saturday', '$388')
+        + '<div class="total-row"><span>Total</span><span>$1,000</span></div>'
+        + '<p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Across 9 orders. Full sales detail lives in The Wok Shop workspace.</p>';
+    }
+    return '<h3>Bills due — next 14 days</h3>'
+      + drillRow('Property tax installment', 'Valencia Street Fourplex · due December 15 · on autopay', '$3,912')
+      + drillRow('Landlord insurance', 'Sunset Terrace Duplex policy · due December 18', '$1,240')
+      + '<div class="total-row"><span>Total due</span><span>$5,152</span></div>';
+  }
+  $$('#view-home [data-drill]').forEach(function(c){
+    c.addEventListener('click', function(){
+      var key = c.getAttribute('data-drill'), panel = $('#homeDrill');
+      if (homeDrillOpen === key){ panel.style.display = 'none'; panel.innerHTML = ''; homeDrillOpen = null; c.setAttribute('aria-expanded', 'false'); return; }
+      $$('#view-home [data-drill]').forEach(function(x){ x.setAttribute('aria-expanded', 'false'); });
+      c.setAttribute('aria-expanded', 'true');
+      panel.innerHTML = homeDrillHTML(key);
+      panel.style.display = '';
+      homeDrillOpen = key;
+    });
+  });
 
   /* --- approvals sync from the UnitTraq workspace --- */
   var approvalsLeft = 2, decided = {};
@@ -856,9 +912,13 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
   }
   function ask(text){
     var r = $('#askReply');
-    r.innerHTML = answerFor(text);
+    $('#askReplyText').innerHTML = answerFor(text);
     r.classList.add('on');
   }
+  $('#askClose').addEventListener('click', function(){
+    $('#askReply').classList.remove('on');
+    $('#askReplyText').innerHTML = '';
+  });
   $$('#askChips [data-q]').forEach(function(b){ b.addEventListener('click', function(){ ask(b.getAttribute('data-q') === 'attention' ? 'attention' : b.textContent); }); });
   $('#askForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -869,5 +929,23 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
 })();
 </script>
 <script>try{var u=JSON.parse(localStorage.getItem('ws_unanswered')||'[]');var b=document.getElementById('wsInboxNew');if(b&&u.length){b.innerHTML=u.map(function(x){return '<div class="row-item"><div><b>&ldquo;'+String(x.q).replace(/</g,'&lt;')+'&rdquo;</b><p>From the website Ask bar &mdash; '+x.when+'</p></div><div class="amt"><span class="tag navy">Reply</span></div></div>'}).join('')}}catch(e){}</script>
+<script>
+function renderWsLive(){
+  try{
+    var os=JSON.parse(localStorage.getItem('ws_orders')||'[]');
+    var box=document.getElementById('wsLiveOrders');
+    if(box&&os.length){
+      var tot=os.reduce(function(a,o){return a+(+o.total||0)},0);
+      box.innerHTML=os.slice().reverse().map(function(o){
+        var items=(o.items||[]).map(function(c){return c.qty+' \u00d7 '+c.name+(c.label?' ('+c.label+')':'')}).join(' \u00b7 ');
+        return '<div class="row-item"><div><b>'+o.num+'</b><p>'+items+'<br>'+(o.when||'')+(o.email?' \u00b7 receipt to '+o.email:'')+(o.receipt?'<br>Receipt '+o.receipt:'')+'</p></div><div class="amt">$'+(+o.total).toFixed(2)+'<br><span class="tag green">Paid</span></div></div>';
+      }).join('')+'<p style="color:var(--muted);font-size:13.5px;margin:8px 0 0">Online orders on this device: '+os.length+' \u00b7 $'+tot.toFixed(2)+' taken by card, straight to the shop\u2019s own account.</p>';
+    }
+  }catch(e){}
+}
+renderWsLive();
+window.addEventListener('storage', renderWsLive);
+window.addEventListener('focus', renderWsLive);
+</script>
 </body>
 </html>

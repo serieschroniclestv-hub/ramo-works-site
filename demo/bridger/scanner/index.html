@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:,">
+<title>Secret Door · Bridger's Secret Compartment</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#141b33; --ink:#f4f6ff; --ink2:#aab3d6; --line:#26305a;
+    --go:#22c55e; --go-deep:#15803d; --no:#475569; --amber:#f59e0b; --red:#ef4444;
+    --lamp:#e7ecff; --r:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+  .app{height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));max-width:620px;margin:0 auto}
+  header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;height:52px;flex:none}
+  .pill{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-size:20px}
+  .pill svg{width:22px;height:22px}
+  .title{font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+  .grown{position:relative;width:48px;height:48px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2);touch-action:none}
+  .grown svg{width:24px;height:24px}
+  .grown::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent}
+  .grown.holding::after{border-color:var(--ink2);animation:fill 2s linear}
+  @keyframes fill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  .grown .dot{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);display:none}
+  .grown.alert .dot{display:block}
+  .lampwrap{flex:none;height:118px;display:grid;place-items:center}
+  .lamp{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--lamp) 45%,color-mix(in srgb,var(--lamp) 70%,#000));box-shadow:0 0 30px 6px color-mix(in srgb,var(--lamp) 55%,transparent),0 0 90px 20px color-mix(in srgb,var(--lamp) 25%,transparent);transition:background .5s,box-shadow .5s}
+  .lamp.idle{opacity:.55}
+  .stage{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
+  .view{display:none;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+  .view.on{display:flex;animation:pop .25s ease-out}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  .cam{position:relative;width:min(78vw,440px,38dvh);aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#000}
+  .cam video{width:100%;height:100%;object-fit:cover;display:block}
+  .cam .corner{position:absolute;width:44px;height:44px;border:6px solid #fff;opacity:.9}
+  .cam .c1{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+  .cam .c2{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+  .cam .c3{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 14px}
+  .cam .c4{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+  .cam .sweep{position:absolute;left:10%;right:10%;height:4px;border-radius:4px;background:#fff;opacity:.7;box-shadow:0 0 14px #fff;animation:sweep 2.4s ease-in-out infinite}
+  @keyframes sweep{0%,100%{top:16%}50%{top:82%}}
+  .big{font-size:28px;font-weight:900;line-height:1.15;margin:0}
+  .sub{font-size:18px;color:var(--ink2);margin:0;font-weight:600}
+  .link{background:none;border:0;color:var(--ink2);font:inherit;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:10px 14px;min-height:48px}
+  .who{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;border:8px solid var(--mc,#fff);background:color-mix(in srgb,var(--mc,#fff) 18%,var(--panel))}
+  .who svg{width:84px;height:84px;color:var(--mc,#fff)}
+  .check{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:17px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--go) 22%,transparent);color:#bbf7d0}
+  .check.manual{background:color-mix(in srgb,var(--amber) 22%,transparent);color:#fde68a}
+  .btns{width:100%;display:grid;gap:12px;margin-top:4px}
+  .btn{border:0;border-radius:var(--r);font:inherit;font-weight:900;color:#fff;width:100%;min-height:84px;font-size:30px;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 0 rgba(0,0,0,.35);touch-action:manipulation}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .btn svg{width:36px;height:36px}
+  .btn.go{background:linear-gradient(180deg,var(--go),var(--go-deep));min-height:104px;font-size:36px}
+  .btn.no{background:var(--no);min-height:72px;font-size:24px}
+  .wait .btns .btn.go{min-height:76px;font-size:26px}
+  .bigstar{width:150px;height:150px;color:#facc15;filter:drop-shadow(0 0 24px #facc15);animation:spin 1s ease-out}
+  @keyframes spin{from{transform:scale(.3) rotate(-160deg);opacity:0}to{transform:none;opacity:1}}
+  .amber{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--amber) 22%,var(--panel));border:8px solid var(--amber)}
+  .amber svg{width:70px;height:70px;color:var(--amber)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .tile{border:0;border-radius:var(--r);background:var(--panel);color:var(--ink);font:inherit;font-weight:800;font-size:20px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:4px solid var(--mc);touch-action:manipulation}
+  .tile svg{width:56px;height:56px;color:var(--mc)}
+  .hour{width:110px;height:110px;color:var(--ink2);animation:tip 2s ease-in-out infinite}
+  @keyframes tip{0%,40%{transform:none}50%,90%{transform:rotate(180deg)}100%{transform:rotate(180deg)}}
+  /* Julie panel */
+  .sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;flex-direction:column;overflow:hidden}
+  .sheet.on{display:flex}
+  .sheet header{padding:max(10px,env(safe-area-inset-top)) 16px 0;max-width:620px;margin:0 auto;height:auto;min-height:60px}
+  [hidden]{display:none!important}
+  .sheet header{width:100%}
+  .tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 16px 0;max-width:620px;width:100%;margin:0 auto}
+  .tab{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);font:inherit;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px}
+  .tab.on{background:#2a3570;color:var(--ink);border-color:#4b5aa8}
+  .sheet .body{flex:1;min-height:0;overflow:hidden;padding:12px 16px max(14px,env(safe-area-inset-bottom));max-width:620px;width:100%;margin:0 auto;display:flex;flex-direction:column}
+  .pane{display:none;flex:1;min-height:0;flex-direction:column;gap:10px}
+  .pane.on{display:flex}
+  .loglist{flex:1;min-height:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 12px}
+  .loglist .ev{height:60px;padding:8px 0;align-items:center}
+  .loglist .ev .tx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.3}
+  .pager{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pager span{color:var(--ink2);font-weight:700;font-size:14px}
+  .sbtn:disabled{opacity:.4}
+  .memlist{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 12px}
+  .mem .sbtn{min-height:48px}
+  .back{background:var(--panel);border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:800;font-size:17px;border-radius:999px;padding:10px 16px;min-height:48px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+  .card h2{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  input[type=range]{flex:1;min-width:160px;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;touch-action:none}
+  input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#3b4675}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:#7c8cff;border:3px solid #fff}
+  input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:#3b4675}
+  input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#7c8cff;border:3px solid #fff}
+  .sbtn{background:#222b52;border:1px solid var(--line);color:var(--ink);font:inherit;font-weight:700;font-size:15px;border-radius:12px;padding:10px 12px;min-height:48px}
+  .ev{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+  .ev:first-child{border-top:0}
+  .ev .l{width:12px;height:12px;border-radius:50%;margin-top:4px;flex:none;background:#3b4675}
+  .ev.att .l{background:var(--red);box-shadow:0 0 8px var(--red)}
+  .ev .tm{color:var(--ink2);font-size:13px}
+  .mem{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .mem:first-child{border-top:0}
+  .mem .sym{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--mc)}
+  .mem .sym svg{width:22px;height:22px;color:var(--mc)}
+  .mem .nm{flex:1;font-weight:800}
+  .tag{font-size:12px;font-weight:800;border-radius:999px;padding:4px 8px;background:#222b52;color:var(--ink2)}
+  .tag.in{background:#14532d;color:#bbf7d0}
+  .redcount{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--red);color:#fff;font-size:13px;padding:0 6px}
+  .note{color:var(--ink2);font-size:13px;line-height:1.45}
+  /* Badge */
+  .badgebox{position:fixed;inset:0;z-index:20;background:rgba(5,8,20,.92);display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:14px}
+  .badgebox.on{display:flex}
+  .badge{width:min(320px,86vw);background:#fff;color:#111;border-radius:24px;padding:18px;text-align:center;border:10px solid var(--mc)}
+  .badge .bt{font-weight:900;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#555}
+  .badge .bs{width:64px;height:64px;color:var(--mc);margin:6px auto}
+  .badge .bn{font-weight:900;font-size:26px;margin-bottom:8px}
+  .badge .qr svg{width:100%;height:auto;display:block}
+  /* Short phones held upright (SE size): shrink the lamp and art so the buttons stay on screen */
+  @media (orientation:portrait) and (max-height:740px){
+    .lampwrap{height:86px}.lamp{width:66px;height:66px}
+    .who{width:110px;height:110px}.who svg{width:62px;height:62px}
+    .btn.go{min-height:88px;font-size:32px}.btn.no{min-height:64px}
+    .stage,.view{gap:10px}
+    .bigstar{width:120px;height:120px}.amber{width:110px;height:110px}
+  }
+  /* Phone held sideways: lamp gets its own column, each screen lays out in two columns */
+  @media (orientation:landscape) and (max-height:560px){
+    .app{max-width:none;display:grid;grid-template-columns:118px 1fr;grid-template-rows:48px minmax(0,1fr);column-gap:12px;padding:max(6px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+    header{grid-column:1/-1;height:48px}
+    .pill{padding:6px 12px;font-size:18px}
+    .grown{width:46px;height:46px}
+    .lampwrap{grid-column:1;grid-row:2;height:auto}
+    .lamp{width:76px;height:76px}
+    .stage{grid-column:2;grid-row:2;max-width:760px;justify-self:center}
+    .big{font-size:24px}.sub{font-size:16px}
+    #v-scan.on,#v-review.on,#v-wait.on{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;row-gap:8px;align-items:center;justify-items:center;align-content:center}
+    #v-scan .cam{grid-column:1;grid-row:1/4;width:min(calc(100dvh - 90px),260px)}
+    #v-scan .big{grid-column:2;grid-row:1;align-self:end}#v-scan .sub{grid-column:2;grid-row:2}#v-scan .link{grid-column:2;grid-row:3;align-self:start}
+    #v-review .who{grid-column:1;grid-row:1;width:92px;height:92px;border-width:6px}#v-review .who svg{width:52px;height:52px}
+    #v-review .big{grid-column:1;grid-row:2}#v-review .sub{grid-column:1;grid-row:3}#v-review .check{grid-column:1;grid-row:4;font-size:15px}
+    #v-review .btns,#v-wait .btns{grid-column:2;grid-row:1/5;margin:0;width:100%}
+    .btn.go{min-height:96px;font-size:32px}.btn.no{min-height:68px;font-size:22px}
+    #v-wait .hour{grid-column:1;grid-row:1;width:80px;height:80px}#v-wait .big{grid-column:1;grid-row:2;font-size:30px!important}#v-wait .sub{grid-column:1;grid-row:3}
+    .bigstar{width:110px;height:110px}.amber{width:96px;height:96px;border-width:6px}.amber svg{width:48px;height:48px}
+    .grid{grid-template-columns:repeat(4,1fr);gap:10px}
+    .tile{min-height:112px;font-size:18px}.tile svg{width:48px;height:48px}
+    #v-manual{gap:8px}#v-manual .link{min-height:44px;padding:6px 14px}
+    .sheet header{min-height:52px}
+    .tabs{max-width:none;padding:6px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+    .sheet .body{max-width:none;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+    .memlist{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+    .mem{padding:6px 0}.mem:nth-child(2){border-top:0}
+    .badgebox{flex-direction:row;padding:10px}
+    .badge{width:auto;display:grid;grid-template-columns:auto 210px;column-gap:14px;align-items:center;padding:12px}
+    .badge .qr{grid-column:2;grid-row:1/4}.badgebox .row{flex-direction:column}
+  }
+  @media print{body *{visibility:hidden}.badgebox,.badgebox .badge,.badgebox .badge *{visibility:visible}.badgebox{position:absolute;background:#fff}.badgebox .row{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <div class="pill" aria-label="Stars"><svg viewBox="0 0 24 24" fill="#facc15"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span id="starCount">0</span></div>
+    <div class="title">Secret Door</div>
+    <button class="grown" id="grown" aria-label="Grown ups: hold for 2 seconds"><span class="dot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+  </header>
+  <div class="lampwrap"><div class="lamp idle" id="lamp" aria-hidden="true"></div></div>
+  <main class="stage">
+    <section class="view" id="v-scan" aria-live="polite">
+      <div class="cam"><video id="video" playsinline muted autoplay></video><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><i class="sweep"></i></div>
+      <p class="big">Show your badge</p>
+      <p class="sub" id="camNote">Hold it up to the camera</p>
+      <button class="link" id="toManual">No badge? Pick a name</button>
+    </section>
+    <section class="view" id="v-review">
+      <div class="who" id="rWho"></div>
+      <p class="big" id="rName"></p>
+      <p class="sub" id="rDir"></p>
+      <span class="check" id="rCheck"></span>
+      <div class="btns">
+        <button class="btn go" id="bClear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>CLEARED</button>
+        <button class="btn no" id="bNot">NOT CLEARED</button>
+      </div>
+    </section>
+    <section class="view wait" id="v-wait">
+      <svg class="hour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2h12M6 22h12M7 2c0 5 10 5 10 10S7 17 7 22M17 2c0 5-10 5-10 10s10 5 10 10"/></svg>
+      <p class="big" style="font-size:38px">PLEASE WAIT</p>
+      <p class="sub">Bridger will be right with you</p>
+      <div class="btns">
+        <button class="btn go" data-act="clear">CLEARED</button>
+        <button class="btn no" data-act="not">NOT CLEARED</button>
+      </div>
+    </section>
+    <section class="view" id="v-cleared">
+      <svg class="bigstar" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+      <p class="big" id="cMsg"></p>
+      <p class="sub">You earned a star!</p>
+    </section>
+    <section class="view" id="v-not">
+      <div class="amber" style="border-color:var(--no);background:var(--panel)"><svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg></div>
+      <p class="big">Not this time</p>
+      <p class="sub">The door stays closed</p>
+    </section>
+    <section class="view" id="v-wrong">
+      <div class="amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg></div>
+      <p class="big">This badge doesn't<br>open this door</p>
+      <p class="sub">Ask a grown up for help</p>
+    </section>
+    <section class="view" id="v-manual">
+      <p class="big" id="mTitle">Who is here?</p>
+      <p class="sub" id="mNote" style="display:none">The camera is off. Pick a name instead.</p>
+      <div class="grid" id="mGrid"></div>
+      <button class="link" id="mBack">Back to camera</button>
+    </section>
+  </main>
+</div>
+
+<!-- Julie's panel: the Bridger area of her portal (on this device) -->
+<div class="sheet" id="sheet" role="dialog" aria-label="Grown up panel">
+  <header><button class="back" id="sBack">‹ Back to door</button><div class="title">Grown ups</div><span style="width:48px"></span></header>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="act" role="tab">Activity <span class="redcount" id="redCount" hidden></span></button>
+    <button class="tab" data-tab="mem" role="tab">Members</button>
+    <button class="tab" data-tab="snd" role="tab">Sound</button>
+    <button class="tab" data-tab="how" role="tab">How</button>
+  </nav>
+  <div class="body">
+    <section class="pane on" id="p-act">
+      <div class="row"><button class="sbtn" id="seen">Mark red lights seen</button><a class="sbtn" href="../../julie-portal/#bridger" style="text-decoration:none;display:inline-flex;align-items:center">Open in Julie's portal</a></div>
+      <div id="log" class="loglist"></div>
+      <div class="pager"><button class="sbtn" id="pgNew">‹ Newer</button><span id="pgTxt"></span><button class="sbtn" id="pgOld">Older ›</button></div>
+    </section>
+    <section class="pane" id="p-mem">
+      <div id="members" class="memlist"></div>
+      <div class="row"><button class="sbtn" id="wrongBadge">Show a wrong badge (for testing)</button></div>
+    </section>
+    <section class="pane" id="p-snd">
+      <div class="row"><input type="range" id="vol" min="0" max="1" step="0.05" aria-label="Volume"><b id="volPct" style="width:52px;text-align:right"></b></div>
+      <div class="row"><button class="sbtn" id="tLow">Play wrong badge tone</button><button class="sbtn" id="tChime">Play star chime</button><button class="sbtn" id="tMute">Mute</button></div>
+    </section>
+    <section class="pane" id="p-how">
+      <p class="note">Each badge is made before the visit. Its code holds only the club ID, a member number, the member's symbol and a signature. No names, no photos, no personal details. The door checks the signature right here on this device, so it works with no internet. Bridger has the last word with CLEARED or NOT CLEARED. If nobody answers in 30 seconds the door says PLEASE WAIT and a red light shows here and in your portal. Demo note: badges are signed with a key kept on this device; the live version keeps the signing key on your phone only.</p>
+    </section>
+  </div>
+</div>
+
+<div class="badgebox" id="badgebox" role="dialog" aria-label="Badge">
+  <div class="badge" id="badge"><div class="bt">Bridger's Club Badge</div><div class="bs" id="bSym"></div><div class="bn" id="bName"></div><div class="qr" id="bQr"></div></div>
+  <div class="row"><button class="sbtn" onclick="window.print()">Print</button><button class="sbtn" id="bClose">Close</button></div>
+</div>
+
+<script src="../assets/bsc.js"></script>
+<script src="../assets/jsQR.js"></script>
+<script src="../assets/qrcode.js"></script>
+<script>
+(function(){
+'use strict';
+var CLUB='HQ', PREFIX='BSC1';
+var params=new URLSearchParams(location.search);
+var WAIT_MS=(+params.get('wait')||30)*1000, BACK_MS=3500;
+var SYM={
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.8 1.2 5.3 3 1.5-1.8 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  rocket:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8c3.4 2.3 5 6 5 10.2l2.6 2.8-.7 5-3.4-2.3H8.5l-3.4 2.3-.7-5L7 12c0-4.2 1.6-7.9 5-10.2zm0 6.2a2 2 0 100 4 2 2 0 000-4zM10 19h4l-2 3.4z"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 1.5L4 13.5h6.5L9 22.5l10-13h-6.6z"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5A8.5 8.5 0 019 4.2 8.5 8.5 0 1020 15.5z"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3.5a5.5 5.5 0 014.9 8H22v3.5h-2.5V18H16v-3h-3.1A5.5 5.5 0 118 3.5zm0 3.2a2.3 2.3 0 100 4.6 2.3 2.3 0 000-4.6z"/></svg>'
+};
+var SEED=[
+  {id:'K7Q2',nick:'Mom',color:'#ff6b9a',sym:'heart',inside:false},
+  {id:'R4T9',nick:'Grandpa',color:'#38bdf8',sym:'rocket',inside:false},
+  {id:'L2M8',nick:'Ms. Lee',color:'#facc15',sym:'star',inside:false},
+  {id:'P6W3',nick:'Leo',color:'#4ade80',sym:'bolt',inside:false}
+];
+var members=BSC.get('members',null)||SEED.slice();
+function saveMembers(){BSC.set('members',members);}
+function byId(id){for(var i=0;i<members.length;i++) if(members[i].id===id) return members[i]; return null;}
+var $=function(id){return document.getElementById(id);};
+
+/* ---------- Signing: ECDSA P-256. Badge = club|member|symbol|signature ---------- */
+var keys=null, enc=new TextEncoder();
+function b64u(buf){var s='',b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var bin=atob(s),b=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;}
+var ALG={name:'ECDSA',namedCurve:'P-256'}, SIG={name:'ECDSA',hash:'SHA-256'};
+async function loadKeys(){
+  var saved=BSC.get('keys',null);
+  if(saved){
+    try{return {pub:await crypto.subtle.importKey('jwk',saved.pub,ALG,true,['verify']),priv:await crypto.subtle.importKey('jwk',saved.priv,ALG,true,['sign'])};}catch(e){}
+  }
+  var kp=await crypto.subtle.generateKey(ALG,true,['sign','verify']);
+  BSC.set('keys',{pub:await crypto.subtle.exportKey('jwk',kp.publicKey),priv:await crypto.subtle.exportKey('jwk',kp.privateKey)});
+  return {pub:kp.publicKey,priv:kp.privateKey};
+}
+async function makeBadge(m,symOverride,forge){
+  var body=[PREFIX,CLUB,m.id,symOverride||m.sym].join('|');
+  var sig=forge?b64u(crypto.getRandomValues(new Uint8Array(64))):b64u(await crypto.subtle.sign(SIG,keys.priv,enc.encode(body)));
+  return body+'|'+sig;
+}
+async function checkBadge(text){
+  var p=String(text||'').trim().split('|');
+  if(p.length!==5||p[0]!==PREFIX) return {ok:false,why:'not a club badge'};
+  if(p[1]!==CLUB) return {ok:false,why:'badge from another club'};
+  var m=byId(p[2]); if(!m) return {ok:false,why:'member not on this door'};
+  var good=false;
+  try{good=await crypto.subtle.verify(SIG,keys.pub,unb64u(p[4]),enc.encode(p.slice(0,4).join('|')));}catch(e){good=false;}
+  if(!good) return {ok:false,why:'secret symbol signature did not match',m:m};
+  if(p[3]!==m.sym) return {ok:false,why:'wrong secret symbol',m:m};
+  return {ok:true,m:m};
+}
+
+/* ---------- Screens ---------- */
+var state='scan', cur=null, waitTimer=null, backTimer=null, lastAt=0;
+/* Held badge guard: a badge that was just handled stays ignored until it has been
+   out of view for HELD_GONE_MS in a row. One missed camera frame does not count. */
+var HELD_GONE_MS=1500, heldText=null, heldMissSince=null;
+function holdBadge(text){if(text){heldText=text;heldMissSince=null;}}
+function show(v){state=v;document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});document.body.dataset.state=v;}
+function lamp(color){var l=$('lamp');if(color){l.style.setProperty('--lamp',color);l.classList.remove('idle');}else{l.style.removeProperty('--lamp');l.classList.add('idle');}}
+function refreshStars(){$('starCount').textContent=BSC.stars();}
+function refreshAlert(){var n=BSC.get('log',[]).filter(function(e){return e.attention&&!e.seen;}).length;$('grown').classList.toggle('alert',n>0);var rc=$('redCount');rc.hidden=!n;rc.textContent=n;}
+function toScan(){clearTimeout(waitTimer);clearTimeout(backTimer);cur=null;lamp(null);setCamNote();show(camOK?'scan':'manual');if(!camOK){$('mNote').style.display='';$('mBack').style.display='none';}}
+function setCamNote(held){if(!camOK) return;$('camNote').textContent=held?'Take the badge away, then show it again':'Hold it up to the camera';}
+
+function review(m,how,text){
+  holdBadge(text);
+  cur={m:m,how:how,at:Date.now()};
+  BSC.sounds.soft();
+  var who=$('rWho');who.style.setProperty('--mc',m.color);who.innerHTML=SYM[m.sym];
+  $('v-review').style.setProperty('--mc',m.color);
+  $('rName').textContent=m.nick;
+  $('rDir').textContent=m.inside?'is heading OUT':'wants to come IN';
+  var c=$('rCheck');
+  if(how==='manual'){c.className='check manual';c.textContent='Picked by hand';}
+  else{c.className='check';c.innerHTML='&#10003; Secret symbol matches';}
+  lamp(m.color);
+  show('review');
+  clearTimeout(waitTimer);
+  waitTimer=setTimeout(function(){
+    if(state!=='review') return;
+    show('wait');
+    BSC.log({kind:'wait',attention:true,member:m.id,nick:m.nick,text:m.nick+' waited '+Math.round(WAIT_MS/1000)+' seconds with no answer. The door said PLEASE WAIT.'});
+    refreshAlert();
+  },WAIT_MS);
+}
+function decide(clear){
+  if(!cur) return;
+  clearTimeout(waitTimer);
+  var m=cur.m, dir=m.inside?'out':'in', waited=(state==='wait');
+  lastAt=Date.now();
+  if(clear){
+    m.inside=!m.inside;saveMembers();
+    var s=BSC.addStar();refreshStars();
+    BSC.sounds.chime();
+    $('cMsg').textContent=dir==='in'?'Welcome in, '+m.nick+'!':'See you soon, '+m.nick+'!';
+    lamp(m.color);
+    show('cleared');
+    BSC.log({kind:'cleared',member:m.id,nick:m.nick,dir:dir,how:cur.how,text:'Bridger CLEARED '+m.nick+' ('+(dir==='in'?'checked in':'checked out')+(cur.how==='manual'?', picked by hand':'')+'). Star '+s+'.'});
+  }else{
+    BSC.sounds.soft();
+    lamp('#64748b');
+    show('not');
+    BSC.log({kind:'not',attention:true,member:m.id,nick:m.nick,text:'Bridger said NOT CLEARED for '+m.nick+'.'+(waited?' After PLEASE WAIT.':'')});
+  }
+  refreshAlert();
+  backTimer=setTimeout(toScan,BACK_MS);
+}
+function wrong(why,m,text){
+  holdBadge(text);
+  lastAt=Date.now();
+  BSC.sounds.low();
+  lamp('#f59e0b');
+  show('wrong');
+  BSC.log({kind:'wrong',attention:true,member:m?m.id:null,text:'A badge that does not open this door was shown ('+why+').'});
+  refreshAlert();
+  backTimer=setTimeout(toScan,BACK_MS);
+}
+$('bClear').onclick=function(){decide(true);};
+$('bNot').onclick=function(){decide(false);};
+document.querySelectorAll('#v-wait [data-act]').forEach(function(b){b.onclick=function(){decide(b.dataset.act==='clear');};});
+
+/* Manual fallback */
+function buildManual(){
+  var g=$('mGrid');g.innerHTML='';
+  members.forEach(function(m){var b=document.createElement('button');b.className='tile';b.style.setProperty('--mc',m.color);b.innerHTML=SYM[m.sym]+'<span></span>';b.lastChild.textContent=m.nick;b.onclick=function(){review(m,'manual');};g.appendChild(b);});
+}
+$('toManual').onclick=function(){buildManual();$('mNote').style.display='none';$('mBack').style.display='';show('manual');};
+$('mBack').onclick=toScan;
+
+/* ---------- Camera: auto-detect, no scan button ---------- */
+var camOK=false, video=$('video'), can=document.createElement('canvas'), cx=can.getContext('2d',{willReadFrequently:true}), detector=null, busy=false;
+async function startCam(){
+  try{
+    var st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720}},audio:false});
+    video.srcObject=st;await video.play();camOK=true;
+    if('BarcodeDetector' in window){try{var f=await BarcodeDetector.getSupportedFormats();if(f.indexOf('qr_code')>=0) detector=new BarcodeDetector({formats:['qr_code']});}catch(e){}}
+    loop();
+  }catch(e){
+    camOK=false;$('camNote').textContent='Camera is off';buildManual();toScan();
+  }
+}
+async function scanFrame(){
+  if(state!=='scan'||video.readyState<2) return null;
+  if(detector){try{var r=await detector.detect(video);if(r&&r.length) return r[0].rawValue;}catch(e){detector=null;}}
+  var w=video.videoWidth,h=video.videoHeight;if(!w) return null;
+  var s=Math.min(1,640/Math.max(w,h));can.width=Math.round(w*s);can.height=Math.round(h*s);
+  cx.drawImage(video,0,0,can.width,can.height);
+  var img=cx.getImageData(0,0,can.width,can.height);
+  var q=jsQR(img.data,img.width,img.height,{inversionAttempts:'attemptBoth'});
+  return q?q.data:null;
+}
+function loop(){
+  setTimeout(async function(){
+    if(!busy&&state==='scan'){
+      busy=true;
+      try{
+        var text=await scanFrame(), now=Date.now();
+        if(heldText){
+          if(text===heldText){heldMissSince=null;setCamNote(true);text=null;}
+          else if(!text){heldMissSince=heldMissSince||now;if(now-heldMissSince>=HELD_GONE_MS){heldText=null;heldMissSince=null;setCamNote(false);}}
+          else{heldText=null;heldMissSince=null;setCamNote(false);} /* a different badge: handle it */
+        }
+        if(text&&now-lastAt>1500){
+          window.__bscLastScan=text;
+          var r=await checkBadge(text);
+          if(state==='scan'){ if(r.ok) review(r.m,'badge',text); else wrong(r.why,r.m,text); }
+        }
+      }finally{busy=false;}
+    }
+    loop();
+  },140);
+}
+
+/* ---------- Julie's panel ---------- */
+function fmt(t){var d=new Date(t);return d.toLocaleDateString([], {month:'short',day:'numeric'})+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+var page=0, ROWH=60;
+function perPage(){var L=$('log');var h=L.clientHeight||300;return Math.max(1,Math.floor(h/ROWH));}
+function renderPanel(){
+  var v=BSC.vol();$('vol').value=v;$('volPct').textContent=Math.round(v*100)+'%';
+  var L=$('log');L.innerHTML='';
+  var lg=BSC.get('log',[]), n=perPage(), pages=Math.max(1,Math.ceil(lg.length/n));
+  page=Math.min(page,pages-1);
+  $('pgTxt').textContent=lg.length?('Page '+(page+1)+' of '+pages):'';
+  $('pgNew').disabled=page<=0;$('pgOld').disabled=page>=pages-1;
+  if(!lg.length){L.innerHTML='<p class="note">Nothing yet.</p>';}
+  lg.slice(page*n,page*n+n).forEach(function(e){var d=document.createElement('div');d.className='ev'+(e.attention&&!e.seen?' att':'');d.innerHTML='<i class="l"></i><div><div class="tx"></div><div class="tm"></div></div>';d.querySelector('.tx').textContent=e.text;d.querySelector('.tm').textContent=fmt(e.t);L.appendChild(d);});
+  var M=$('members');M.innerHTML='';
+  members.forEach(function(m){var d=document.createElement('div');d.className='mem';d.style.setProperty('--mc',m.color);d.innerHTML='<span class="sym">'+SYM[m.sym]+'</span><span class="nm"></span><span class="tag'+(m.inside?' in':'')+'">'+(m.inside?'IN':'OUT')+'</span><button class="sbtn">Badge</button>';d.querySelector('.nm').textContent=m.nick;d.querySelector('button').onclick=function(){openBadge(m);};M.appendChild(d);});
+  refreshAlert();
+}
+async function openBadge(m,opts){
+  opts=opts||{};
+  var text=await makeBadge(m,opts.sym,opts.forge);
+  var b=$('badge');b.style.setProperty('--mc',m.color);
+  $('bSym').innerHTML=SYM[m.sym];$('bName').textContent=opts.label||m.nick;
+  var qr=qrcode(0,'M');qr.addData(text);qr.make();
+  $('bQr').innerHTML=qr.createSvgTag({cellSize:4,margin:4,scalable:true});
+  $('badgebox').dataset.code=text;
+  $('badgebox').classList.add('on');
+  return text;
+}
+window.__bscMakeBadge=async function(id,opts){var m=byId(id);return makeBadge(m,opts&&opts.sym,opts&&opts.forge);};
+$('bClose').onclick=function(){$('badgebox').classList.remove('on');};
+$('wrongBadge').onclick=function(){openBadge(members[1],{sym:'heart',forge:true,label:'Test: wrong badge'});};
+$('vol').oninput=function(){BSC.setVol(+this.value);$('volPct').textContent=Math.round(this.value*100)+'%';};
+$('tLow').onclick=function(){BSC.sounds.low();};
+$('tChime').onclick=function(){BSC.sounds.chime();};
+$('tMute').onclick=function(){BSC.setVol(0);renderPanel();};
+$('seen').onclick=function(){var lg=BSC.get('log',[]);lg.forEach(function(e){e.seen=true;});BSC.set('log',lg);renderPanel();};
+function tab(name){document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.tab===name);});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+name);});renderPanel();}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){tab(t.dataset.tab);};});
+$('pgNew').onclick=function(){page=Math.max(0,page-1);renderPanel();};
+$('pgOld').onclick=function(){page++;renderPanel();};
+window.addEventListener('resize',function(){if($('sheet').classList.contains('on')) renderPanel();});
+/* Julie's portal marks red lights seen in the same storage: keep the door in step */
+window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('bsc.v1.')===0){refreshAlert();if($('sheet').classList.contains('on')) renderPanel();}});
+function openSheet(){page=0;$('sheet').classList.add('on');renderPanel();}
+BSC.holdToOpen($('grown'),openSheet,2000);
+if(params.get('grown')==='1') window.__openGrown=openSheet;
+$('sBack').onclick=function(){$('sheet').classList.remove('on');};
+document.addEventListener('pointerdown',function(){BSC.ac();},{once:true});
+
+(async function init(){
+  refreshStars();refreshAlert();saveMembers();
+  if(!window.crypto||!crypto.subtle){$('camNote').textContent='This page needs a secure (https) link';}
+  else{keys=await loadKeys();}
+  show('scan');
+  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia) startCam(); else {camOK=false;buildManual();toScan();}
+  window.__bscReady=true;
+})();
+})();
+</script>
+</body>
+</html>

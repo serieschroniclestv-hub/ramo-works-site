@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0d192a">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="water-pipe.css">
+  <title>Water Pipe Puzzle · Bridger’s Secret Compartment</title>
+</head>
+<body>
+  <main class="station">
+    <header class="station-header">
+      <a id="back" class="icon-button" href="../" aria-label="Back to the compartment">←</a>
+      <h1>Water Pipe Puzzle</h1>
+      <button id="reset" class="icon-button" type="button" aria-label="Reset the pipes">↺</button>
+    </header>
+    <section id="machine" class="machine" aria-label="Water machine">
+      <div class="reservoir">
+        <span class="inlet" aria-hidden="true"></span>
+        <span>Water in</span>
+      </div>
+      <div id="pipes" class="pipes" role="group" aria-label="Turn the pipes"></div>
+      <div class="devices">
+        <div class="robot" aria-hidden="true">
+          <div class="robot-head"><i></i><i></i></div>
+          <div class="battery"><div></div></div>
+        </div>
+        <div class="cable" aria-hidden="true"></div>
+        <div class="outlet">
+          <div class="wheel" aria-hidden="true"><div class="rotor"></div><div class="axle"></div></div>
+          <span>Water wheel</span>
+        </div>
+      </div>
+    </section>
+    <div class="controls">
+      <p id="status" class="status" role="status" aria-live="polite">Tap each pipe to turn it. Connect the water to the wheel.</p>
+      <button id="run" class="action" type="button">Run water</button>
+      <a id="next" class="action" href="../mission-one/?station=gear-works" hidden>Next · Gear Works →</a>
+    </div>
+  </main>
+  <script src="../assets/bsc.js"></script>
+  <script src="water-pipe.js"></script>
+</body>
+</html>

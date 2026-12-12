@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="data:,">
+  <title>Mission One · Bridger’s Secret Compartment</title>
+  <link rel="stylesheet" href="mission.css">
+</head>
+<body>
+  <main class="mission">
+    <header>
+      <a class="back" href="../"><span aria-hidden="true">‹</span> Compartment</a>
+      <span class="progress" id="progress" aria-live="polite">0 of 7 stations</span>
+    </header>
+    <section class="brief" aria-labelledby="title">
+      <div class="planet" aria-hidden="true"></div>
+      <div class="brief-copy">
+        <h1 id="title">Mission One<span>In Space</span></h1>
+        <p id="briefing">Bring the space station back online.</p>
+        <a class="launch" id="launch" href="../water-pipe/?mission=1">Start mission <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <nav class="stations" aria-label="Mission One stations" id="stations">
+      <a data-station="water-pipe" href="../water-pipe/?mission=1"><span class="patch water" aria-hidden="true">◒</span><span class="station-name">Water Pipe Puzzle</span><span class="status" aria-hidden="true">›</span></a>
+      <a data-station="gear-works" href="../gearworks/?mission=1"><span class="patch gear" aria-hidden="true">⚙</span><span class="station-name">Gear Works</span><span class="status" aria-hidden="true">›</span></a>
+      <a data-station="element-mixer" href="../element-mixer/?mission=1"><span class="patch element" aria-hidden="true">✳</span><span class="station-name">Element Mixer Lab</span><span class="status" aria-hidden="true">›</span></a>
+      <a data-station="potion-lab" href="../potion-lab/?mission=1"><span class="patch potion" aria-hidden="true">♢</span><span class="station-name">Potion Lab</span><span class="status" aria-hidden="true">›</span></a>
+      <a data-station="bridge-test" href="../bridge-test/?mission=1"><span class="patch bridge" aria-hidden="true">≋</span><span class="station-name">Bridge Test</span><span class="status" aria-hidden="true">›</span></a>
+      <a data-station="morse-signaler" href="../morse-signaler/?mission=1"><span class="patch morse" aria-hidden="true">·−</span><span class="station-name">Morse Code Signaler</span><span class="status" aria-hidden="true">›</span></a>
+      <a data-station="symbol-code" href="../symbol-code/?mission=1"><span class="patch symbol" aria-hidden="true">✦</span><span class="station-name">Symbol Code Maker</span><span class="status" aria-hidden="true">›</span></a>
+    </nav>
+  </main>
+  <script src="../assets/bsc.js"></script>
+  <script src="mission.js"></script>
+</body>
+</html>

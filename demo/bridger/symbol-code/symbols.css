@@ -1,0 +1,69 @@
+:root { --accent: #a5e6d2; }
+.display {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  width: min(94%, 470px);
+  min-height: 70%;
+  padding: clamp(8px, 1.4dvh, 20px);
+  border: 2px solid #677db3;
+  border-radius: 19px;
+  background: #203557;
+  box-shadow: 0 6px 0 #18274a, inset 0 2px 0 #374e7d;
+}
+.encoded {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(4px, 1.2vw, 7px);
+  min-height: 48px;
+  color: #b5d3f9;
+  text-align: center;
+}
+.encoded .pair {
+  padding: 5px;
+  border-radius: 6px;
+  background: #152845;
+  font-size: clamp(1rem, 4vw, 1.75rem);
+}
+.encoded .word-break { width: 5px; }
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 7px);
+}
+.symbol {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid #586c98;
+  border-radius: 10px;
+  background: #26385e;
+  color: #f4f6ff;
+  font-size: clamp(1.2rem, 5vmin, 1.7rem);
+}
+.symbol[aria-pressed="true"] { border-color: #a5e6d2; background: #234954; }
+.pair { display: inline-flex; align-items: center; gap: .15em; white-space: nowrap; }
+.glyph { font-family: "DejaVu Sans", system-ui, sans-serif; }
+#alphabet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+#alphabet div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: #25395d;
+}
+#alphabet dt { font-weight: 800; }
+#alphabet dd { margin: 0; color: #bbebdb; }
+@media (orientation: landscape) and (max-height: 430px) {
+  #alphabet { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

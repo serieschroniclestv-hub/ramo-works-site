@@ -44,8 +44,12 @@
   .done.on{display:flex}
   .done svg{width:140px;height:140px;color:#facc15;filter:drop-shadow(0 0 22px #facc15);animation:spin .9s ease-out}
   .done p{margin:0;font-size:28px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .more{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--panel);color:var(--ink);font-weight:800;text-decoration:none}
   @keyframes spin{from{transform:scale(.3) rotate(-160deg);opacity:0}to{transform:none;opacity:1}}
   .placed{cursor:grab}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){.run.ready,.done svg{animation:none}}
   /* Phone held sideways: board takes the full height on the left, controls on the right */
   @media (orientation:landscape) and (max-height:560px){
     .app{max-width:none;display:grid;grid-template-columns:calc((100dvh - 16px) * 360 / 440) minmax(0,1fr);grid-template-rows:52px auto auto 1fr;column-gap:16px;row-gap:10px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
@@ -60,7 +64,7 @@
 <body>
 <div class="app">
   <header>
-    <a class="ib" href="../" aria-label="Back to the compartment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a class="ib" id="back" href="../" aria-label="Back to the compartment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     <div class="lvl" id="lvl">Level 1</div>
     <button class="ib" id="reset" aria-label="Reset level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
     <button class="ib" id="volBtn" aria-label="Volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
@@ -69,9 +73,11 @@
   <div class="vpop" id="vpop"><label for="vol">Volume <span id="volPct"></span></label><input type="range" id="vol" min="0" max="1" step="0.05"></div>
   <div class="boardwrap">
     <svg id="board" viewBox="0 0 360 440" preserveAspectRatio="xMidYMid meet" aria-label="Machine board"></svg>
-    <div class="done" id="done"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><p id="doneMsg">It works!</p></div>
+    <div class="done" id="done"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><p id="doneMsg">It works!</p><a class="more" id="more" href="?level=4" hidden>More Gear Works</a></div>
   </div>
-  <div class="tray" id="tray" aria-label="Parts"></div>
+  <div class="tray" id="tray" aria-label="Parts" aria-describedby="keyboardHint"></div>
+  <p class="sr-only" id="keyboardHint">Use Enter or Space to try fitting a part.</p>
+  <p class="sr-only" id="gearStatus" role="status"></p>
   <button class="run" id="run" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>RUN</span></button>
 </div>
 <script src="../assets/bsc.js"></script>
@@ -79,6 +85,8 @@
 (function(){
 'use strict';
 var NS='http://www.w3.org/2000/svg';
+var q=new URLSearchParams(location.search), mission=q.get('mission')==='1';
+var reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 var R={S:24,M:34,L:46};          /* pitch radius by size; centers sit r1+r2 apart */
 var SNAP=46;                     /* board units */
 var board=document.getElementById('board'), trayEl=document.getElementById('tray'), runBtn=document.getElementById('run');
@@ -162,7 +170,18 @@ function build(){
   });
   /* tray */
   trayEl.innerHTML='';
-  L.tray.forEach(function(t,i){var b=document.createElement('button');b.className='part';b.dataset.type=t;b.dataset.i=i;b.setAttribute('aria-label',t==='S'?'small gear':t==='M'?'medium gear':t==='L'?'big gear':t);b.appendChild(partIcon(t));b.addEventListener('pointerdown',function(e){startDrag(e,t,b,null);});trayEl.appendChild(b);});
+  document.getElementById('gearStatus').textContent='';
+  L.tray.forEach(function(t,i){
+    var b=document.createElement('button');
+    b.className='part';
+    b.dataset.type=t;
+    b.dataset.i=i;
+    b.setAttribute('aria-label',t==='S'?'small gear':t==='M'?'medium gear':t==='L'?'big gear':t);
+    b.appendChild(partIcon(t));
+    b.addEventListener('pointerdown',function(e){startDrag(e,t,b,null);});
+    b.addEventListener('click',function(e){if(e.detail===0) fitFromKeyboard(t,b);});
+    trayEl.appendChild(b);
+  });
   updateRun();
 }
 function pos(id){var s=L.slots.filter(function(x){return x.id===id;})[0];return s?{x:s.x,y:s.y}:nodes[id];}
@@ -218,6 +237,17 @@ function startDrag(e,type,btn,fromSlot){
 function moveGhost(x,y){drag.gh.style.transform='translate('+x+'px,'+y+'px)';drag.x=x;drag.y=y;}
 function onMove(e){if(drag&&e.pointerId===drag.id) moveGhost(e.clientX,e.clientY);}
 function fits(s,type){if(placed[s.id]) return false;if(s.kind==='gear') return R[type]&&type===s.size;return s.kind===type;}
+function fitFromKeyboard(type,button){
+  if(running||doneLv||drag||button.classList.contains('used')) return;
+  var status=document.getElementById('gearStatus');
+  var slot=L.slots.find(function(s){return fits(s,type);});
+  if(!slot){status.textContent='Try another part.';return;}
+  button.classList.add('used');
+  place(slot,type,button);
+  BSC.sounds.click();
+  status.textContent=runBtn.disabled?'Part fitted.':'Ready to run.';
+  (runBtn.disabled?trayEl.querySelector('.part:not(.used)'):runBtn).focus();
+}
 function cancelDrag(){
   if(!drag) return;
   window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onUp);
@@ -240,7 +270,7 @@ function slideBack(d0){
   var r=btn?btn.getBoundingClientRect():{left:innerWidth/2,top:innerHeight-100,width:0,height:0};
   d0.gh.classList.add('back');
   requestAnimationFrame(function(){d0.gh.style.transform='translate('+(r.left+r.width/2)+'px,'+(r.top+r.height/2)+'px) scale(.7)';});
-  setTimeout(function(){d0.gh.remove();if(btn) btn.classList.remove('used');},400);
+  setTimeout(function(){d0.gh.remove();if(btn){btn.classList.remove('used');btn.tabIndex=0;}},400);
   window.__gwSlides=(window.__gwSlides||0)+1;
 }
 function place(s,type,btn){
@@ -261,8 +291,9 @@ function place(s,type,btn){
     el('path',{d:'M0 -4 V 14 a9 9 0 1 1 -13 -6',fill:'none',stroke:'#e2e8f0','stroke-width':6,'stroke-linecap':'round'},g);el('circle',{r:6,fill:'#94a3b8'},g);
   }
   placed[s.id]={type:type,g:g,btn:btn};
+  if(btn) btn.tabIndex=-1;
   if(s.kind==='gear'&&L.rodGear===s.id) updateRod(0);
-  g.addEventListener('pointerdown',function(e){ if(running||doneLv) return; if(drag){e.preventDefault();return;} unplace(s); startDrag(e,type,null,s); });
+  g.addEventListener('pointerdown',function(e){ if(running||doneLv) return; if(drag){e.preventDefault();return;} unplace(s); startDrag(e,type,btn,s); });
   if(s.kind==='gear') L.slots.forEach(function(c){ if(c.kind==='chain'&&placed[c.id]&&(c.a===s.id)){ /* refresh chain to new gear size */ var t=placed[c.id];unplace(c);place(c,t.type,t.btn);} });
   updateRun();
 }
@@ -290,7 +321,7 @@ function run(){
   if(doneLv){next();return;}
   if(!complete()||running) return;
   running=true;BSC.ac();runBtn.classList.remove('ready');
-  var w=speeds(),t0=performance.now(),last=t0,ang={},T=3400,rang=0,rung=false;
+  var w=speeds(),t0=performance.now(),last=t0,ang={},T=reduceMotion.matches?1:3400,rung=false;
   Object.keys(w).forEach(function(k){ang[k]=0;});
   var chains=L.slots.filter(function(s){return s.kind==='chain'&&s.chainEl;});
   (function frame(now){
@@ -298,7 +329,7 @@ function run(){
     Object.keys(w).forEach(function(k){ang[k]+=w[k]*dt;if(nodes[k]&&nodes[k].rot) nodes[k].rot.setAttribute('transform','rotate('+(ang[k]*57.2958).toFixed(1)+')');});
     chains.forEach(function(c){c.off=(c.off||0)-w[c.a]*nodes[c.a].r*dt;c.chainEl.setAttribute('stroke-dashoffset',c.off.toFixed(1));});
     if(L.goal==='zipper'){setZip(p);updateRod(ang[L.rodGear]);}
-    else if(L.goal==='bell'){var sw=Math.sin(t/90)*22*Math.min(1,t/400)*(1-p*.4);goal.bellBody.setAttribute('transform','translate(0 -40) rotate('+sw.toFixed(1)+' 0 -46)');goal.waves.setAttribute('opacity',(0.5+0.5*Math.sin(t/90)).toFixed(2));if(!rung&&t>300){rung=true;BSC.sounds.bell();}}
+    else if(L.goal==='bell'){var sw=Math.sin(t/90)*22*Math.min(1,t/400)*(1-p*.4);goal.bellBody.setAttribute('transform','translate(0 -40) rotate('+sw.toFixed(1)+' 0 -46)');goal.waves.setAttribute('opacity',(0.5+0.5*Math.sin(t/90)).toFixed(2));if(!rung&&(t>300||p===1)){rung=true;BSC.sounds.bell();}}
     else{setShade(p);var b=nodes.W;goal.rope.setAttribute('opacity',1);goal.rope.setAttribute('d','M330 27 L318 150 L318 250 L'+(b.x+b.r)+' '+b.y);}
     window.__gwT=p;
     if(p<1) requestAnimationFrame(frame); else finish();
@@ -309,14 +340,25 @@ function finish(){
   var s=BSC.addStar();BSC.sounds.chime();
   window.__gwRuns=(window.__gwRuns||0)+1;
   var shade=L.goal==='shade';
+  var finishedStation=mission && lvIndex===2;
+  if(mission){
+    if(finishedStation) BSC.recordStation('gear-works');
+    BSC.set('missionOneGearLevel',finishedStation?0:lvIndex+1);
+  }
   /* The screen came down: the next puzzle is waiting behind it */
-  document.getElementById('doneMsg').textContent=lvIndex===2?'You built all 3 machines! Next puzzle is ready.':shade?'Next puzzle is ready!':'It works!';
+  document.getElementById('doneMsg').textContent=finishedStation?'You built all 3 machines!':lvIndex===2?'You built all 3 machines! Next puzzle is ready.':shade?'Next puzzle is ready!':'It works!';
   if(goal.label) goal.label.setAttribute('opacity',0);
   document.getElementById('done').classList.add('on');
-  runBtn.disabled=false;runBtn.classList.add('next');runBtn.querySelector('span').textContent=shade?'NEXT PUZZLE':'NEXT';
+  document.getElementById('more').hidden=!finishedStation;
+  runBtn.disabled=false;runBtn.classList.add('next');runBtn.querySelector('span').textContent=finishedStation?'NEXT STATION':shade?'NEXT PUZZLE':'NEXT';
   BSC.log({kind:'gearworks',text:'Bridger finished Gear Works level '+(lvIndex+1)+'. Star '+s+'.'});
 }
-function next(){lvIndex=lvIndex+1>=MAXLV?0:lvIndex+1;BSC.set('gwLevel',lvIndex);build();}
+function next(){
+  if(mission && lvIndex===2){location.href='../mission-one/?station=element-mixer';return;}
+  lvIndex=lvIndex+1>=MAXLV?0:lvIndex+1;
+  BSC.set(mission?'missionOneGearLevel':'gwLevel',lvIndex);
+  build();
+}
 runBtn.addEventListener('click',run);
 document.getElementById('reset').addEventListener('click',function(){if(!running) build();});
 document.getElementById('skip').addEventListener('click',function(){if(!running) next();});
@@ -327,8 +369,15 @@ document.getElementById('volBtn').addEventListener('click',function(){vr.value=B
 vr.addEventListener('input',function(){BSC.setVol(+vr.value);vtxt();});
 document.addEventListener('pointerdown',function(e){if(!vp.contains(e.target)&&e.target.id!=='volBtn'&&!e.target.closest('#volBtn')) vp.classList.remove('on');});
 
-var q=new URLSearchParams(location.search);
-lvIndex=q.has('level')?Math.max(0,Math.min(MAXLV-1,(+q.get('level')||1)-1)):Math.max(0,Math.min(MAXLV-1,BSC.get('gwLevel',0)||0));
+if(mission){
+  var back=document.getElementById('back');
+  back.href='../mission-one/';
+  back.setAttribute('aria-label','Back to Mission One');
+  document.getElementById('skip').hidden=true;
+  lvIndex=Math.max(0,Math.min(2,BSC.get('missionOneGearLevel',0)||0));
+}else{
+  lvIndex=q.has('level')?Math.max(0,Math.min(MAXLV-1,(+q.get('level')||1)-1)):Math.max(0,Math.min(MAXLV-1,BSC.get('gwLevel',0)||0));
+}
 build();
 window.__gw={slots:function(){return L.slots.map(function(s){return {id:s.id,kind:s.kind,size:s.size,x:s.x,y:s.y};});},level:function(){return lvIndex+1;}};
 })();

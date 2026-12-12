@@ -242,7 +242,7 @@
       <div class="row"><button class="sbtn" id="tLow">Play wrong badge tone</button><button class="sbtn" id="tChime">Play star chime</button><button class="sbtn" id="tMute">Mute</button></div>
     </section>
     <section class="pane" id="p-how">
-      <p class="note">Each badge is made before the visit. Its code holds only the club ID, a member number, the member's symbol and a signature. No names, no photos, no personal details. The door checks the signature right here on this device, so it works with no internet. Bridger has the last word with CLEARED or NOT CLEARED. If nobody answers in 30 seconds the door says PLEASE WAIT and a red light shows here and in your portal. Demo note: badges are signed with a key kept on this device; the live version keeps the signing key on your phone only.</p>
+      <p class="note">Each badge is made before the visit. Its code holds only the club ID, a member number, the member's symbol and a signature. No names, no photos, no personal details. The door checks the signature right here on this device, so it works with no internet. Bridger has the last word with CLEARED or NOT CLEARED. If nobody answers in 30 seconds the door says PLEASE WAIT and a red light shows here. The connected preview also shows the light in Julie's portal. The demo signing key stays on this device.</p>
     </section>
   </div>
 </div>
@@ -253,6 +253,7 @@
 </div>
 
 <script src="../assets/bsc.js"></script>
+<script src="../assets/door-connection.js"></script>
 <script src="../assets/jsQR.js"></script>
 <script src="../assets/qrcode.js"></script>
 <script>
@@ -269,13 +270,7 @@ var SYM={
   moon:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5A8.5 8.5 0 019 4.2 8.5 8.5 0 1020 15.5z"/></svg>',
   key:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3.5a5.5 5.5 0 014.9 8H22v3.5h-2.5V18H16v-3h-3.1A5.5 5.5 0 118 3.5zm0 3.2a2.3 2.3 0 100 4.6 2.3 2.3 0 000-4.6z"/></svg>'
 };
-var SEED=[
-  {id:'K7Q2',nick:'Mom',color:'#ff6b9a',sym:'heart',inside:false},
-  {id:'R4T9',nick:'Grandpa',color:'#38bdf8',sym:'rocket',inside:false},
-  {id:'L2M8',nick:'Ms. Lee',color:'#facc15',sym:'star',inside:false},
-  {id:'P6W3',nick:'Leo',color:'#4ade80',sym:'bolt',inside:false}
-];
-var members=BSC.get('members',null)||SEED.slice();
+var members=BSC.get('members',null)||BridgerDoor.seedMembers();
 function saveMembers(){BSC.set('members',members);}
 function byId(id){for(var i=0;i<members.length;i++) if(members[i].id===id) return members[i]; return null;}
 var $=function(id){return document.getElementById(id);};
@@ -320,7 +315,12 @@ function holdBadge(text){if(text){heldText=text;heldMissSince=null;}}
 function show(v){state=v;document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});document.body.dataset.state=v;}
 function lamp(color){var l=$('lamp');if(color){l.style.setProperty('--lamp',color);l.classList.remove('idle');}else{l.style.removeProperty('--lamp');l.classList.add('idle');}}
 function refreshStars(){$('starCount').textContent=BSC.stars();}
-function refreshAlert(){var n=BSC.get('log',[]).filter(function(e){return e.attention&&!e.seen;}).length;$('grown').classList.toggle('alert',n>0);var rc=$('redCount');rc.hidden=!n;rc.textContent=n;}
+function refreshAlert(){var n=BridgerDoor.activity().filter(function(e){return e.attention&&!e.seen;}).length;$('grown').classList.toggle('alert',n>0);var rc=$('redCount');rc.hidden=!n;rc.textContent=n;}
+function recordEvent(event){
+  event.id=BridgerDoor.makeId();
+  BSC.log(event);
+  BridgerDoor.record(event);
+}
 function toScan(){clearTimeout(waitTimer);clearTimeout(backTimer);cur=null;lamp(null);setCamNote();show(camOK?'scan':'manual');if(!camOK){$('mNote').style.display='';$('mBack').style.display='none';}}
 function setCamNote(held){if(!camOK) return;$('camNote').textContent=held?'Take the badge away, then show it again':'Hold it up to the camera';}
 
@@ -341,7 +341,7 @@ function review(m,how,text){
   waitTimer=setTimeout(function(){
     if(state!=='review') return;
     show('wait');
-    BSC.log({kind:'wait',attention:true,member:m.id,nick:m.nick,text:m.nick+' waited '+Math.round(WAIT_MS/1000)+' seconds with no answer. The door said PLEASE WAIT.'});
+    recordEvent({kind:'wait',attention:true,member:m.id,nick:m.nick,text:m.nick+' waited '+Math.round(WAIT_MS/1000)+' seconds with no answer. The door said PLEASE WAIT.'});
     refreshAlert();
   },WAIT_MS);
 }
@@ -357,12 +357,12 @@ function decide(clear){
     $('cMsg').textContent=dir==='in'?'Welcome in, '+m.nick+'!':'See you soon, '+m.nick+'!';
     lamp(m.color);
     show('cleared');
-    BSC.log({kind:'cleared',member:m.id,nick:m.nick,dir:dir,how:cur.how,text:'Bridger CLEARED '+m.nick+' ('+(dir==='in'?'checked in':'checked out')+(cur.how==='manual'?', picked by hand':'')+'). Star '+s+'.'});
+    recordEvent({kind:'cleared',member:m.id,nick:m.nick,dir:dir,how:cur.how,text:'Bridger CLEARED '+m.nick+' ('+(dir==='in'?'checked in':'checked out')+(cur.how==='manual'?', picked by hand':'')+'). Star '+s+'.'});
   }else{
     BSC.sounds.soft();
     lamp('#64748b');
     show('not');
-    BSC.log({kind:'not',attention:true,member:m.id,nick:m.nick,text:'Bridger said NOT CLEARED for '+m.nick+'.'+(waited?' After PLEASE WAIT.':'')});
+    recordEvent({kind:'not',attention:true,member:m.id,nick:m.nick,text:'Bridger said NOT CLEARED for '+m.nick+'.'+(waited?' After PLEASE WAIT.':'')});
   }
   refreshAlert();
   backTimer=setTimeout(toScan,BACK_MS);
@@ -373,7 +373,7 @@ function wrong(why,m,text){
   BSC.sounds.low();
   lamp('#f59e0b');
   show('wrong');
-  BSC.log({kind:'wrong',attention:true,member:m?m.id:null,text:'A badge that does not open this door was shown ('+why+').'});
+  recordEvent({kind:'wrong',attention:true,member:m?m.id:null,text:'A badge that does not open this door was shown ('+why+').'});
   refreshAlert();
   backTimer=setTimeout(toScan,BACK_MS);
 }
@@ -440,7 +440,7 @@ function perPage(){var L=$('log');var h=L.clientHeight||300;return Math.max(1,Ma
 function renderPanel(){
   var v=BSC.vol();$('vol').value=v;$('volPct').textContent=Math.round(v*100)+'%';
   var L=$('log');L.innerHTML='';
-  var lg=BSC.get('log',[]), n=perPage(), pages=Math.max(1,Math.ceil(lg.length/n));
+  var lg=BridgerDoor.activity(), n=perPage(), pages=Math.max(1,Math.ceil(lg.length/n));
   page=Math.min(page,pages-1);
   $('pgTxt').textContent=lg.length?('Page '+(page+1)+' of '+pages):'';
   $('pgNew').disabled=page<=0;$('pgOld').disabled=page>=pages-1;
@@ -468,14 +468,15 @@ $('vol').oninput=function(){BSC.setVol(+this.value);$('volPct').textContent=Math
 $('tLow').onclick=function(){BSC.sounds.low();};
 $('tChime').onclick=function(){BSC.sounds.chime();};
 $('tMute').onclick=function(){BSC.setVol(0);renderPanel();};
-$('seen').onclick=function(){var lg=BSC.get('log',[]);lg.forEach(function(e){e.seen=true;});BSC.set('log',lg);renderPanel();};
+$('seen').onclick=BridgerDoor.markSeen;
 function tab(name){document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.tab===name);});document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+name);});renderPanel();}
 document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){tab(t.dataset.tab);};});
 $('pgNew').onclick=function(){page=Math.max(0,page-1);renderPanel();};
 $('pgOld').onclick=function(){page++;renderPanel();};
 window.addEventListener('resize',function(){if($('sheet').classList.contains('on')) renderPanel();});
-/* Julie's portal marks red lights seen in the same storage: keep the door in step */
-window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('bsc.v1.')===0){refreshAlert();if($('sheet').classList.contains('on')) renderPanel();}});
+function updateActivity(){refreshAlert();if($('sheet').classList.contains('on')) renderPanel();}
+window.addEventListener(BridgerDoor.eventName,updateActivity);
+window.addEventListener('storage',function(e){if(!e.key||e.key==='bsc.v1.log') updateActivity();});
 function openSheet(){page=0;$('sheet').classList.add('on');renderPanel();}
 BSC.holdToOpen($('grown'),openSheet,2000);
 if(params.get('grown')==='1') window.__openGrown=openSheet;

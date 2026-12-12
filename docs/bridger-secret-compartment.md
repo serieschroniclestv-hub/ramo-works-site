@@ -2,6 +2,20 @@
 
 Issue 13, SCTV JOB SET comment 7647587681 and Gear Works job comment 7647506608. Demo only, nothing live.
 
+## Mission One · In Space
+
+Open `/demo/bridger/` and choose **Builder**. Mission One starts at Water Pipe Puzzle, runs through the three original Gear Works levels, then continues to Element Mixer Lab, Potion Lab, Bridge Test, Morse Code Signaler, and Symbol Code Maker. The map also lets you replay any station. Mission progress and the games' notebooks are stored in that browser.
+
+The launch order and game designs follow [the seven-game brief](https://github.com/serieschroniclestv-hub/ramo-works-site/issues/13#issuecomment-7649003946). The first connection slice addresses [the scanner-to-portal recheck](https://github.com/serieschroniclestv-hub/ramo-works-site/issues/13#issuecomment-7650653514).
+
+### Try the scanner connection
+
+Run `node services/bridger-demo/server.js` from the repository root. Open `http://127.0.0.1:3000/demo/bridger/scanner/` and `http://127.0.0.1:3000/demo/julie-portal/#bridger` in separate browser profiles. Use a demo name at the door, then choose **Cleared** or **Not Cleared**. The portal receives the activity. A **Not Cleared** event lights the portal indicator until Julie marks it seen.
+
+The relay holds synthetic events in memory for the preview session. Game progress, badge verification, and the Family Radio practice inbox use browser storage.
+
+## Original scanner and Gear Works demo
+
 Pages:
 * `demo/bridger/` compartment home with two tiles: DOOR and BUILDER
 * `demo/bridger/scanner/` Badge Scanner v2 (the door)

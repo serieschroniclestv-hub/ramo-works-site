@@ -559,15 +559,16 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
   <!-- ===== BRIDGER (Secret Compartment door feed) ===== -->
   <section class="view" id="view-bridger">
     <h1 class="greet">Bridger</h1>
-    <p class="sub">His Secret Compartment door, as it happens. A red light means he needs you.</p>
+    <p class="sub">A red light means the Secret Compartment door needs your attention.</p>
     <div class="grid-4">
       <div class="card stat" style="margin-top:0"><div class="lbl">Waiting on you</div><div class="big" id="bxWaiting">0</div><div class="delta" id="bxWaitingTxt">All clear</div></div>
-      <div class="card stat" style="margin-top:0"><div class="lbl">Stars earned</div><div class="big" id="bxStars">0</div><div class="delta">Door and Gear Works</div></div>
+      <div class="card stat" style="margin-top:0"><div class="lbl">Stars earned</div><div class="big" id="bxStars">0</div><div class="delta" id="bxStarSource">Door and Gear Works</div></div>
       <div class="card stat" style="margin-top:0"><div class="lbl">Inside right now</div><div class="big" id="bxInside">0</div><div class="delta">Club members</div></div>
       <div class="card stat" style="margin-top:0"><div class="lbl">Door events today</div><div class="big" id="bxToday">0</div><div class="delta">Scans, waits, wrong badges</div></div>
     </div>
     <div class="card">
       <h3>Door activity</h3>
+      <p class="sub" id="bxConnection" role="status" style="margin:0">Showing door activity from this browser.</p>
       <div class="btn-row" style="margin-top:8px"><button class="btn navy" type="button" id="bxSeen">Mark red lights seen</button><a class="btn soft" href="../bridger/scanner/">Open the door</a></div>
       <div id="bxLog" style="margin-top:6px"></div>
       <div class="btn-row"><button class="btn soft" type="button" id="bxMore" hidden>Show older</button></div>
@@ -983,39 +984,46 @@ renderWsLive();
 window.addEventListener('storage', renderWsLive);
 window.addEventListener('focus', renderWsLive);
 </script>
+<script src="../bridger/assets/door-connection.js"></script>
 <script>
-/* Bridger door feed. The door (demo/bridger/scanner) and this portal are on the same site,
-   so the door's event log (bsc.v1.log) is read here directly. Marking red lights seen
-   writes back to the same log, so the door's red dot clears too. Demo data only. */
 (function(){
   var K='bsc.v1.', shown=20;
   function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
-  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v));}catch(e){}}
   function $(id){return document.getElementById(id);}
   function fmt(t){var d=new Date(t);return d.toLocaleDateString([], {month:'short',day:'numeric'})+' · '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
   function render(){
-    var lg=get('log',[]), mem=get('members',[])||[], waiting=lg.filter(function(e){return e.attention&&!e.seen;}).length;
+    var lg=BridgerDoor.activity(), mem=BridgerDoor.roster(), waiting=lg.filter(function(e){return e.attention&&!e.seen;}).length;
     ['bxMenuDot','bxNavDot'].forEach(function(id){var d=$(id);if(d) d.classList.toggle('on',waiting>0);});
     if(!$('bxLog')) return;
     $('bxWaiting').textContent=waiting;
-    $('bxWaitingTxt').textContent=waiting?'Red lights to look at':'All clear';
+    $('bxWaitingTxt').textContent=waiting?'Red lights to look at':(BridgerDoor.enabled&&!BridgerDoor.isOnline()?'Door connection offline':'All clear');
     $('bxWaitingTxt').className='delta'+(waiting?' down':'');
-    $('bxStars').textContent=get('stars',0);
+    var connection='Showing door activity from this browser.';
+    if(BridgerDoor.enabled){
+      if(!BridgerDoor.isOnline()) connection='Door connection paused. Showing the last available activity.';
+      else if(BridgerDoor.hasPending()) connection='Syncing door updates…';
+      else connection='Connected to the demo door.';
+    }
+    if($('bxConnection').textContent!==connection) $('bxConnection').textContent=connection;
+    $('bxSeen').disabled=!waiting;
+    $('bxStars').textContent=BridgerDoor.enabled?lg.filter(function(e){return e.kind==='cleared';}).length:get('stars',0);
+    $('bxStarSource').textContent=BridgerDoor.enabled?'Door scans':'Door and Gear Works';
     $('bxInside').textContent=mem.filter(function(m){return m.inside;}).length;
     var day=new Date();day.setHours(0,0,0,0);
-    $('bxToday').textContent=lg.filter(function(e){return e.t>=day.getTime()&&e.kind!=='gearworks';}).length;
+    $('bxToday').textContent=lg.filter(function(e){return e.t>=day.getTime()&&['cleared','not','wait','wrong'].includes(e.kind);}).length;
     var L=$('bxLog');L.innerHTML='';
-    if(!lg.length){L.innerHTML='<p class="sub" style="margin:8px 0 0">Nothing yet. Door scans show up here the moment they happen.</p>';}
+    if(!lg.length){L.innerHTML='<p class="sub" style="margin:8px 0 0">Door activity will appear here after the first scan.</p>';}
     lg.slice(0,shown).forEach(function(e){var d=document.createElement('div');d.className='bx-ev'+(e.attention&&!e.seen?' att':'');d.innerHTML='<i class="l"></i><div><b></b><p></p></div>';d.querySelector('b').textContent=e.text;d.querySelector('p').textContent=fmt(e.t)+(e.attention&&!e.seen?' · needs you':'');L.appendChild(d);});
     $('bxMore').hidden=lg.length<=shown;
     var M=$('bxMembers');M.innerHTML='';
     if(!mem.length){M.innerHTML='<p class="sub" style="margin:8px 0 0">The member list appears after the door is opened once.</p>';}
     mem.forEach(function(m){var d=document.createElement('div');d.className='bx-mem';d.innerHTML='<i></i><b style="flex:1"></b><span class="tag"></span>';d.querySelector('i').style.background=m.color;d.querySelector('b').textContent=m.nick;var t=d.querySelector('.tag');t.textContent=m.inside?'In':'Out';if(m.inside) t.className='tag green';M.appendChild(d);});
   }
-  $('bxSeen').addEventListener('click',function(){var lg=get('log',[]);lg.forEach(function(e){e.seen=true;});set('log',lg);render();});
+  $('bxSeen').addEventListener('click',BridgerDoor.markSeen);
   $('bxMore').addEventListener('click',function(){shown+=20;render();});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-nav="bridger"],[data-goto="bridger"]')){shown=20;render();}},true);
-  window.addEventListener('storage',function(e){if(!e.key||e.key.indexOf(K)===0) render();});
+  window.addEventListener(BridgerDoor.eventName,render);
+  window.addEventListener('storage',function(e){if(!e.key||[K+'log',K+'members',K+'stars'].includes(e.key)) render();});
   document.addEventListener('visibilitychange',function(){if(!document.hidden) render();});
   render();
   window.__bxRender=render;

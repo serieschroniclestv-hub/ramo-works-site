@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121110">
+<title>What's your vision? · Ramo Works</title>
+<meta name="description" content="Tell us your vision. We build you a working website, deck or customer portal you can click through, ready in about 30 minutes. By Ramo Works.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramoworks.com/demo/vision/">
+<meta property="og:title" content="What's your vision? · Ramo Works">
+<meta property="og:description" content="Answer a few questions. We build a working version you can click through, ready in about 30 minutes. No app. Just a link.">
+<meta name="twitter:card" content="summary">
+<script src="/demo/assets/rw-analytics.js" data-product="vision" async></script>
+<script src="/demo/assets/rw-support.js" data-product="ramoworks" defer></script>
+<style>
+:root{
+  --bg:#ffffff;--bg-2:#f4f1ec;--ink:#141311;--ink-2:#3d3a36;--muted:#6f6a63;--line:#e6e0d6;
+  --accent:#e94e1b;--accent-ink:#fff;--accent-soft:#fff0e9;--green:#0f6b4f;--green-soft:#e6f2ec;
+  --gold:#b7791f;--gold-soft:#fdf3d7;--card:#fff;--r:18px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121110;--bg-2:#1c1a18;--ink:#f5f2ed;--ink-2:#d8d2c9;--muted:#a8a099;--line:#2e2a26;
+  --accent:#ff6b35;--accent-soft:#2b1a12;--green:#4fc795;--green-soft:#122a22;--gold:#e0a84a;--gold-soft:#2a2112;--card:#191715;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button,input,textarea,a.btn{min-height:44px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 18px 40px}
+.hidden{display:none!important}
+.brand{font-family:"Archivo",system-ui,sans-serif;font-weight:900;letter-spacing:-.02em;font-size:20px;text-decoration:none;color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.demo-pill{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:4px 10px}
+h1,h2{font-family:"Archivo",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0 0 10px}
+h1{font-size:36px;font-weight:900}
+h2{font-size:26px;font-weight:800}
+.lead{color:var(--ink-2);margin:0 0 18px}
+.muted{color:var(--muted);font-size:14.5px}
+.progress{height:6px;background:var(--bg-2);border-radius:99px;overflow:hidden;margin:0 0 6px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.stepcount{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+textarea,input[type=text],input[type=email],input[type=tel],input[type=url]{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px;font-size:17px}
+textarea{min-height:130px;resize:vertical}
+label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+label.f small{font-weight:500;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:11px 20px;font-weight:700;font-size:16px;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.block{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.row .btn{flex:1 1 auto}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;font-weight:700}
+.choice small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.choice .ic{font-size:22px;width:30px;text-align:center;flex:none}
+.choice[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.err{color:#d23c2c;font-weight:600;font-size:14.5px;margin:8px 0 0;min-height:1em}
+.bubble{background:var(--bg-2);border-radius:18px 18px 18px 6px;padding:12px 16px;margin:0 0 12px;font-weight:600}
+.bubble .who{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.answered{background:var(--accent-soft);border-radius:18px 18px 6px 18px;padding:10px 14px;margin:0 0 14px auto;max-width:85%;width:fit-content;font-size:15.5px}
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.style{border:2px solid var(--line);border-radius:16px;padding:0;overflow:hidden;background:var(--card);text-align:left}
+.style[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.style .sw{height:74px;display:flex;align-items:flex-end;padding:10px;font-weight:900;font-size:19px;letter-spacing:-.01em}
+.style .nm{display:block;padding:8px 10px 10px;font-weight:700;font-size:14.5px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}
+.check input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+.done-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--green-soft);color:var(--green);font-size:28px;margin-bottom:12px}
+.note{background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:14.5px;margin:14px 0}
+details{margin-top:10px}
+summary{font-weight:700;cursor:pointer;display:flex;align-items:center}
+pre{white-space:pre-wrap;word-break:break-word;font-size:12.5px;background:var(--bg-2);border-radius:12px;padding:12px;max-height:320px;overflow:auto}
+/* preview */
+.pv-banner{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;font-weight:700;padding:8px 12px;border-radius:12px;margin-bottom:12px}
+.pv{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.pv-hero{padding:28px 20px 24px}
+.pv-hero .logo{width:52px;height:52px;border-radius:14px;object-fit:cover;display:block;margin-bottom:12px}
+.pv-hero .mark{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:22px;margin-bottom:12px}
+.pv-hero h3{font-family:"Archivo",system-ui,sans-serif;font-size:30px;line-height:1.08;margin:0 0 8px;letter-spacing:-.02em}
+.pv-hero p{margin:0 0 14px;opacity:.9}
+.pv-sec{padding:18px 20px;border-top:1px solid var(--line)}
+.pv-sec h4{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.slides{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.slide{flex:0 0 78%;scroll-snap-align:start;border-radius:14px;padding:16px;min-height:130px;font-weight:700}
+.slide small{display:block;font-weight:600;opacity:.75;margin-bottom:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--bg-2);border-radius:14px;padding:12px;font-weight:700;font-size:15px}
+.tile small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.video{border-radius:14px;background:var(--bg-2);aspect-ratio:16/9;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14.5px;padding:16px}
+.pv-actions{display:grid;gap:10px}
+.rw-lockup{margin:30px auto 8px;max-width:320px;text-align:center;padding:16px;border-radius:16px;background:var(--bg-2)}
+.rw-lockup .rw{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:800;font-size:12px;margin-bottom:6px}
+.rw-lockup .by{display:block;font-family:Georgia,serif;font-size:17px;font-weight:600}
+.rw-lockup hr{border:0;border-top:1px solid var(--gold);width:48px;margin:8px auto}
+.rw-lockup .tl{color:var(--gold);font-weight:800;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;z-index:90}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="/">Ramo Works</a><span class="demo-pill">Demo</span></div>
+
+  <!-- 0: the first question -->
+  <section id="s-vision" class="step">
+    <h1>What's your vision?</h1>
+    <p class="lead">Tell us what you want to build, in your own words. We'll ask a couple of questions back, then build you a working version you can click through. Ready in about 30 minutes.</p>
+    <label class="f" for="vision">Your vision <small>(type or tap the mic on your keyboard)</small></label>
+    <textarea id="vision" placeholder="Example: I run a catering business in DC. I want a site where people can see our menus and book us for events."></textarea>
+    <p class="err" id="err-vision"></p>
+    <button class="btn primary block" id="startBtn" type="button">Start</button>
+    <p class="muted" style="margin-top:14px">About 2 minutes. No account, no card.</p>
+  </section>
+
+  <!-- 1..5: the questionnaire -->
+  <section id="s-q" class="step hidden" aria-live="polite">
+    <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+    <p class="stepcount" id="stepcount"></p>
+    <div id="qbody"></div>
+    <p class="err" id="err-q"></p>
+    <div class="row">
+      <button class="btn" id="backBtn" type="button">Back</button>
+      <button class="btn primary" id="nextBtn" type="button">Next</button>
+    </div>
+  </section>
+
+  <!-- confirm -->
+  <section id="s-done" class="step hidden">
+    <div class="done-ic" aria-hidden="true">✓</div>
+    <h2>Got it. We're building it.</h2>
+    <p class="lead" id="doneLead"></p>
+    <div class="note"><b>Demo:</b> nothing was sent and nothing was saved. In the live version, your link arrives by email in about 30 minutes. Here, you can see a sample of it right now.</div>
+    <div class="pv-actions">
+      <button class="btn primary block" id="seePreview" type="button">See my sample build now</button>
+      <button class="btn block" id="rushBtn" type="button">Need it faster? Rush it (paid)</button>
+      <a class="btn block" id="bookBtn" href="/demo/racal-ramoworks/?ref=vision">Book a call with Omar now</a>
+    </div>
+    <details>
+      <summary>What our builder receives (the brief)</summary>
+      <pre id="briefOut"></pre>
+    </details>
+  </section>
+
+  <!-- preview -->
+  <section id="s-preview" class="step hidden">
+    <div class="pv-banner">Concept by Ramo Works · sample content</div>
+    <div id="pv"></div>
+    <div class="row">
+      <button class="btn" id="restartBtn" type="button">Start over</button>
+      <button class="btn" id="backToDone" type="button">Back</button>
+    </div>
+  </section>
+
+  <footer class="rw-lockup"><span class="rw">RW</span><span class="by">by Ramo Works</span><hr><span class="tl">No app. Just a link.</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ Pure logic (tested in node) ============ */
+var VisionLogic = (function(){
+  var TOPICS = [
+    { key:'food', re:/cater|restaurant|food|chef|menu|bakery|cafe|coffee|kitchen|meal|truck/,
+      q:'Do customers book a date with you first, or order off a menu?',
+      opts:['Book a date first','Order off a menu','Both'] },
+    { key:'booking', re:/salon|barber|nail|coach|lesson|tutor|trainer|therap|clinic|appointment|book|session|class|studio|photograph/,
+      q:'How do people book you today?',
+      opts:['Text or DM me','A booking app','Phone calls','They don’t yet'] },
+    { key:'shop', re:/shop|store|sell|clothing|apparel|merch|product|boutique|brand|retail/,
+      q:'Where do you sell right now?',
+      opts:['Online only','In person only','Both','Not selling yet'] },
+    { key:'events', re:/event|venue|bar|trivia|party|festival|concert|club|lounge|tickets?/,
+      q:'What do you want guests to do first?',
+      opts:['Buy tickets','Reserve a table','See what’s on','Join the list'] },
+    { key:'property', re:/rental|tenant|landlord|property|apartment|unit|real estate|realtor/,
+      q:'Who is this mainly for?',
+      opts:['My tenants','Buyers or renters','Investors','My team'] },
+    { key:'nonprofit', re:/nonprofit|non-profit|foundation|charity|church|ministry|donat|community|youth/,
+      q:'What matters most on the site?',
+      opts:['Donations','Volunteers','Events','Our story'] }
+  ];
+  var ACTION = { q:'What’s the one thing a visitor should do?', opts:['Call or text me','Book a time','Buy something','Sign up or join'] };
+  var PORTAL = { q:'When your customers sign in, what should they see first?', opts:['Their bookings','Their orders','Messages from me','Their account and payments'] };
+  var DECK = { q:'Who is the deck for?', opts:['Investors','Sponsors','Customers','My team'] };
+
+  /* up to 3 ask-backs, drawn from the answers */
+  function followups(vision, sells, wants){
+    var text = ((vision||'') + ' ' + (sells||'')).toLowerCase();
+    var out = [];
+    for (var i = 0; i < TOPICS.length && out.length < 1; i++) if (TOPICS[i].re.test(text)) out.push(TOPICS[i]);
+    wants = wants || [];
+    if (wants.indexOf('portal') > -1) out.push(PORTAL);
+    if (wants.indexOf('deck') > -1 && out.length < 3) out.push(DECK);
+    if (out.length < 3) out.push(ACTION);
+    return out.slice(0,3).map(function(t){ return { q:t.q, opts:t.opts.slice() }; });
+  }
+
+  function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||'').trim()); }
+
+  function brief(st, ref, now){
+    return {
+      version: 1,
+      created: now || new Date().toISOString(),
+      source: 'inbound', ref: ref || null,
+      vision: st.vision,
+      wants: st.wants.length ? st.wants : ['notsure'],
+      business: { name: st.name, sells: st.sells, city: st.city, link: st.link || null },
+      followups: st.fu.map(function(f, i){ return { q: f.q, a: st.fuA[i] || null }; }),
+      style: st.style,
+      logo: !!st.logo,
+      contact: { name: st.cname, email: st.email, phone: st.phone || null, consent: !!st.consent },
+      promise: 'about 30 minutes'
+    };
+  }
+
+  var STYLES = {
+    bold:{ name:'Bold & bright', bg:'#e94e1b', fg:'#fff', soft:'#fff0e9' },
+    calm:{ name:'Clean & calm', bg:'#e8f0f2', fg:'#18323a', soft:'#f3f8f9' },
+    warm:{ name:'Warm & local', bg:'#7a4a2b', fg:'#fbeee2', soft:'#f7ebe0' },
+    luxe:{ name:'Luxe', bg:'#14110f', fg:'#e7c98a', soft:'#f6efe1' },
+    street:{ name:'Street', bg:'#1d1d1d', fg:'#c6ff3d', soft:'#f1ffd6' },
+    classic:{ name:'Classic navy', bg:'#1d3557', fg:'#f1e9da', soft:'#eef2f8' }
+  };
+
+  return { followups:followups, validEmail:validEmail, brief:brief, STYLES:STYLES };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = VisionLogic;
+
+/* ============ DOM ============ */
+if (typeof document !== 'undefined') (function(){
+  var $ = function(s){ return document.querySelector(s); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function track(ev, label){ try { if (window.RWA && RWA.track) RWA.track(ev, label || ''); } catch(e){} }
+  var toastT; function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('show'); },3400); }
+  function ref(){ try { var p=new URLSearchParams(location.search); return p.get('ref') || p.get('to'); } catch(e){ return null; } }
+
+  var st = { vision:'', wants:[], name:'', sells:'', city:'', link:'', fu:[], fuA:[], style:'', logo:null, cname:'', email:'', phone:'', consent:false };
+  var step = 0;            /* 0 wants, 1 business, 2 ask-backs, 3 style, 4 contact */
+  var fuIdx = 0;
+  var TOTAL = 5;
+
+  function show(id){
+    ['#s-vision','#s-q','#s-done','#s-preview'].forEach(function(s){ $(s).classList.toggle('hidden', s !== id); });
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+  function err(msg){ $('#err-q').textContent = msg || ''; }
+
+  $('#startBtn').addEventListener('click', function(){
+    var v = $('#vision').value.trim();
+    if (v.length < 8){ $('#err-vision').textContent = 'Tell us a little more, even one sentence.'; $('#vision').focus(); return; }
+    $('#err-vision').textContent = '';
+    st.vision = v; step = 0; track('vision_start'); show('#s-q'); render();
+  });
+
+  function choiceBtn(val, label, sub, ic, pressed){
+    return '<button type="button" class="choice" data-v="' + esc(val) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' +
+      (ic ? '<span class="ic" aria-hidden="true">' + ic + '</span>' : '') + '<span>' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></button>';
+  }
+
+  function render(){
+    err('');
+    var shown = step + 1;
+    $('#prog').style.width = (shown / TOTAL * 100) + '%';
+    $('#stepcount').textContent = 'Step ' + shown + ' of ' + TOTAL;
+    $('#backBtn').textContent = 'Back';
+    $('#nextBtn').textContent = step === TOTAL - 1 ? 'Build it' : 'Next';
+    var b = $('#qbody'), h = '';
+    if (step === 0){
+      h = '<h2>What do you want to see?</h2><p class="lead">Pick any. You can have more than one.</p><div class="choices">' +
+        choiceBtn('site','Website','Your business online, phone first','🌐', st.wants.indexOf('site')>-1) +
+        choiceBtn('deck','Pitch deck','Slides you can present from your phone','🗂️', st.wants.indexOf('deck')>-1) +
+        choiceBtn('portal','Customer portal','Your customers sign in and get things done','🔐', st.wants.indexOf('portal')>-1) +
+        choiceBtn('notsure','Not sure yet','We’ll suggest the right mix','💡', st.wants.indexOf('notsure')>-1) + '</div>';
+      b.innerHTML = h;
+      b.querySelectorAll('.choice').forEach(function(c){ c.addEventListener('click', function(){
+        var v = c.getAttribute('data-v'), on = c.getAttribute('aria-pressed') !== 'true';
+        if (v === 'notsure' && on){ st.wants = ['notsure']; }
+        else { st.wants = st.wants.filter(function(w){ return w !== 'notsure'; }); }
+        if (on && st.wants.indexOf(v) < 0) st.wants.push(v);
+        if (!on) st.wants = st.wants.filter(function(w){ return w !== v; });
+        render();
+      }); });
+    } else if (step === 1){
+      h = '<h2>Tell us about the business</h2>' +
+        '<label class="f" for="bname">Business name</label><input id="bname" type="text" autocomplete="organization" value="' + esc(st.name) + '">' +
+        '<label class="f" for="bsells">What do you sell or do?</label><input id="bsells" type="text" placeholder="Example: event catering" value="' + esc(st.sells) + '">' +
+        '<label class="f" for="bcity">City</label><input id="bcity" type="text" autocomplete="address-level2" value="' + esc(st.city) + '">' +
+        '<label class="f" for="blink">Website or Instagram <small>(optional, saves you typing)</small></label><input id="blink" type="url" inputmode="url" placeholder="instagram.com/yourbusiness" value="' + esc(st.link) + '">';
+      b.innerHTML = h;
+    } else if (step === 2){
+      if (!st.fu.length){ st.fu = VisionLogic.followups(st.vision, st.sells, st.wants); st.fuA = []; fuIdx = 0; }
+      var f = st.fu[fuIdx];
+      h = '';
+      for (var i = 0; i < fuIdx; i++) h += '<div class="bubble"><span class="who">Ramo Works</span>' + esc(st.fu[i].q) + '</div><div class="answered">' + esc(st.fuA[i]) + '</div>';
+      h += '<div class="bubble"><span class="who">Ramo Works · question ' + (fuIdx+1) + ' of ' + st.fu.length + '</span>' + esc(f.q) + '</div><div class="choices">';
+      f.opts.forEach(function(o){ h += choiceBtn(o, o, '', '', st.fuA[fuIdx] === o); });
+      h += '</div><label class="f" for="fuOther">Or say it your way</label><input id="fuOther" type="text" value="' + esc(f.opts.indexOf(st.fuA[fuIdx]) < 0 ? (st.fuA[fuIdx]||'') : '') + '">';
+      b.innerHTML = h;
+      b.querySelectorAll('.choice').forEach(function(c){ c.addEventListener('click', function(){
+        st.fuA[fuIdx] = c.getAttribute('data-v'); $('#fuOther').value = ''; next();
+      }); });
+    } else if (step === 3){
+      h = '<h2>Pick a look</h2><p class="lead">Tap the one that feels like you. We can change it later.</p><div class="styles">';
+      Object.keys(VisionLogic.STYLES).forEach(function(k){
+        var s = VisionLogic.STYLES[k];
+        h += '<button type="button" class="style" data-v="' + k + '" aria-pressed="' + (st.style===k) + '"><span class="sw" style="background:' + s.bg + ';color:' + s.fg + '">Aa</span><span class="nm">' + esc(s.name) + '</span></button>';
+      });
+      h += '</div><label class="f" for="logo">Your logo <small>(optional)</small></label><input id="logo" type="file" accept="image/*">' +
+        (st.logo ? '<p class="muted">Logo added. It stays on your phone in this demo.</p>' : '');
+      b.innerHTML = h;
+      b.querySelectorAll('.style').forEach(function(c){ c.addEventListener('click', function(){ st.style = c.getAttribute('data-v'); render(); }); });
+      $('#logo').addEventListener('change', function(){
+        var file = this.files && this.files[0]; if (!file) return;
+        if (!/^image\//.test(file.type)){ err('That file isn’t a picture.'); return; }
+        var r = new FileReader(); r.onload = function(){ st.logo = r.result; render(); }; r.readAsDataURL(file);
+      });
+    } else if (step === 4){
+      h = '<h2>Where should we send it?</h2><p class="lead">Your build arrives as a link. Open it on your phone.</p>' +
+        '<label class="f" for="cname">Your name</label><input id="cname" type="text" autocomplete="name" value="' + esc(st.cname) + '">' +
+        '<label class="f" for="cemail">Email</label><input id="cemail" type="email" autocomplete="email" inputmode="email" value="' + esc(st.email) + '">' +
+        '<label class="f" for="cphone">Phone <small>(optional)</small></label><input id="cphone" type="tel" autocomplete="tel" value="' + esc(st.phone) + '">' +
+        '<label class="check"><input id="consent" type="checkbox"' + (st.consent ? ' checked' : '') + '><span>Email me my build and occasional updates from Ramo Works. Unsubscribe anytime.</span></label>';
+      b.innerHTML = h;
+    }
+    track('vision_step', 'step ' + shown);
+  }
+
+  function collect(){
+    if (step === 0){
+      if (!st.wants.length){ err('Pick at least one, or tap Not sure yet.'); return false; }
+    } else if (step === 1){
+      st.name = $('#bname').value.trim(); st.sells = $('#bsells').value.trim(); st.city = $('#bcity').value.trim(); st.link = $('#blink').value.trim();
+      if (!st.name){ err('Add your business name. A working name is fine.'); $('#bname').focus(); return false; }
+      if (!st.sells){ err('Tell us what you sell or do, in a few words.'); $('#bsells').focus(); return false; }
+      st.fu = []; /* answers changed, so the ask-backs are redrawn */
+    } else if (step === 2){
+      var o = $('#fuOther').value.trim(); if (o) st.fuA[fuIdx] = o;
+      if (!st.fuA[fuIdx]){ err('Tap an answer, or type your own.'); return false; }
+    } else if (step === 3){
+      if (!st.style){ err('Tap a look. You can change it later.'); return false; }
+    } else if (step === 4){
+      st.cname = $('#cname').value.trim(); st.email = $('#cemail').value.trim(); st.phone = $('#cphone').value.trim(); st.consent = $('#consent').checked;
+      if (!st.cname){ err('Add your name so we know who it’s for.'); $('#cname').focus(); return false; }
+      if (!VisionLogic.validEmail(st.email)){ err('That email doesn’t look right.'); $('#cemail').focus(); return false; }
+      if (!st.consent){ err('Tick the box so we’re allowed to email you your build.'); return false; }
+    }
+    return true;
+  }
+
+  function next(){
+    if (!collect()) return;
+    if (step === 2 && fuIdx < st.fu.length - 1){ fuIdx++; render(); return; }
+    if (step === TOTAL - 1){ finish(); return; }
+    step++; render();
+  }
+  $('#nextBtn').addEventListener('click', next);
+  $('#backBtn').addEventListener('click', function(){
+    err('');
+    if (step === 2 && fuIdx > 0){ fuIdx--; render(); return; }
+    if (step === 0){ show('#s-vision'); return; }
+    step--; render();
+  });
+
+  function finish(){
+    var br = VisionLogic.brief(st, ref());
+    $('#briefOut').textContent = JSON.stringify(br, null, 2);
+    $('#doneLead').textContent = 'Your build for ' + st.name + ' will be ready in about 30 minutes. We’ll email the link to ' + st.email + '.';
+    track('vision_submit', (br.wants || []).join('+'));
+    show('#s-done');
+  }
+
+  $('#rushBtn').addEventListener('click', function(){ track('vision_rush'); toast('Rush is a paid option. Pricing is being set, so nothing was charged in this demo.'); });
+  $('#seePreview').addEventListener('click', function(){ renderPreview(); track('vision_preview'); show('#s-preview'); });
+  $('#backToDone').addEventListener('click', function(){ show('#s-done'); });
+  $('#restartBtn').addEventListener('click', function(){ location.href = location.pathname + location.search; });
+
+  function renderPreview(){
+    var s = VisionLogic.STYLES[st.style] || VisionLogic.STYLES.classic;
+    var w = st.wants.indexOf('notsure') > -1 ? ['site','portal'] : st.wants;
+    var initials = st.name.split(/\s+/).filter(Boolean).slice(0,2).map(function(x){ return x[0]; }).join('').toUpperCase();
+    var fuLine = st.fu.map(function(f, i){ return st.fuA[i]; }).filter(Boolean);
+    var CTA = { 'Call or text me':'Call or text us', 'Book a time':'Book a time', 'Buy something':'Shop now', 'Sign up or join':'Join us' };
+    var cta = 'Get in touch';
+    st.fu.forEach(function(f, i){ if (/one thing/.test(f.q) && st.fuA[i]) cta = CTA[st.fuA[i]] || st.fuA[i]; });
+    var h = '<div class="pv">';
+    h += '<div class="pv-hero" style="background:' + s.bg + ';color:' + s.fg + '">' +
+      (st.logo ? '<img class="logo" src="' + esc(st.logo) + '" alt="' + esc(st.name) + ' logo">' : '<div class="mark" style="background:' + s.fg + ';color:' + s.bg + '">' + esc(initials) + '</div>') +
+      '<h3>' + esc(st.name) + '</h3><p>' + esc(st.sells) + (st.city ? ' · ' + esc(st.city) : '') + '</p>' +
+      '<button type="button" class="btn pv-cta" style="background:' + s.fg + ';color:' + s.bg + ';border-color:' + s.fg + '">' + esc(cta) + '</button></div>';
+    h += '<div class="pv-sec"><h4>Your vision, in your words</h4><p style="margin:0">' + esc(st.vision) + '</p></div>';
+    if (w.indexOf('site') > -1){
+      h += '<div class="pv-sec"><h4>Website</h4><div class="tiles">' +
+        '<div class="tile">About ' + esc(st.name) + '<small>Your story, written from your answers</small></div>' +
+        '<div class="tile">' + esc(st.sells) + '<small>What you offer, front and center</small></div>' +
+        '<div class="tile">' + esc(fuLine[0] || 'How it works') + '<small>Built from your answer</small></div>' +
+        '<div class="tile">Contact<small>Tap to call, text or book</small></div></div></div>';
+    }
+    if (w.indexOf('deck') > -1){
+      var aud = '';
+      st.fu.forEach(function(f, i){ if (/deck/.test(f.q)) aud = st.fuA[i]; });
+      h += '<div class="pv-sec"><h4>Pitch deck' + (aud ? ' for ' + esc(aud.toLowerCase()) : '') + '</h4><div class="slides">' +
+        '<div class="slide" style="background:' + s.bg + ';color:' + s.fg + '"><small>Slide 1</small>' + esc(st.name) + '</div>' +
+        '<div class="slide" style="background:' + s.soft + ';color:#141311"><small>Slide 2 · The vision</small>' + esc(st.vision.length > 110 ? st.vision.slice(0,110) + '…' : st.vision) + '</div>' +
+        '<div class="slide" style="background:' + s.soft + ';color:#141311"><small>Slide 3 · What we do</small>' + esc(st.sells) + '</div>' +
+        '<div class="slide" style="background:' + s.bg + ';color:' + s.fg + '"><small>Slide 4 · Next step</small>Let’s talk</div></div>' +
+        '<p class="muted" style="margin:6px 0 0">Swipe. In the live build this opens in DeckTraq, with your phone as the remote.</p></div>';
+    }
+    if (w.indexOf('portal') > -1){
+      var first = 'Their account';
+      st.fu.forEach(function(f, i){ if (/sign in/.test(f.q)) first = st.fuA[i]; });
+      h += '<div class="pv-sec"><h4>Customer portal</h4><div class="tiles">' +
+        '<div class="tile">' + esc(first) + '<small>First thing customers see</small></div>' +
+        '<div class="tile">Messages<small>Straight to you</small></div>' +
+        '<div class="tile">Payments<small>Go straight to your account</small></div>' +
+        '<div class="tile">Ray Support<small>Help on every screen</small></div></div>' +
+        '<button type="button" class="btn block pv-demo-signin" style="margin-top:12px">Demo sign in</button></div>';
+    }
+    h += '<div class="pv-sec"><h4>See how it works</h4><div class="video">Features and benefits video<br>(the short product video plays here)</div></div>';
+    h += '<div class="pv-sec pv-actions">' +
+      '<a class="btn primary block" href="/demo/racal-ramoworks/?ref=vision-preview">Book a call with Omar</a>' +
+      '<button type="button" class="btn block" id="claimBtn">Make it mine</button></div>';
+    h += '</div>';
+    $('#pv').innerHTML = h;
+    var c = document.querySelector('.pv-cta'); if (c) c.addEventListener('click', function(){ toast('In your live build, this button does exactly what it says.'); });
+    var d = document.querySelector('.pv-demo-signin'); if (d) d.addEventListener('click', function(){ toast('Demo sign in: in your preview, any name works and nothing is saved.'); });
+    $('#claimBtn').addEventListener('click', function(){ track('vision_claim'); toast('Make it mine signs you in with Google and turns this into your real account. Coming next.'); });
+  }
+})();
+</script>
+</body>
+</html>

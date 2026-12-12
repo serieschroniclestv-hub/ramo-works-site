@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Duet device frame (QA only)</title>
+<style>
+body{margin:0;background:#222;font:14px system-ui;color:#eee}
+#bar{padding:6px 10px;background:#000;white-space:pre-wrap}
+#wrap{transform-origin:0 0;margin:10px}
+iframe{border:0;background:#fff;display:block}
+</style></head><body>
+<div id="bar">loading</div>
+<div id="wrap"><iframe id="f"></iframe></div>
+<script>
+/* QA harness for Duet: shows one page at an exact device size in a fresh iframe
+   and reports whether anything scrolls or spills past the screen. Test only. */
+var q=new URLSearchParams(location.search);
+var w=+q.get('w')||390,h=+q.get('h')||844,s=+(q.get('s')||1),src=q.get('src')||'';
+var f=document.getElementById('f'),wrap=document.getElementById('wrap'),bar=document.getElementById('bar');
+f.style.width=w+'px';f.style.height=h+'px';wrap.style.transform='scale('+s+')';
+if(q.get('fresh')!=='0'){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('bsc.')===0)localStorage.removeItem(k);});}catch(e){}}
+f.src=src;
+function check(){
+  try{
+    var d=f.contentDocument,win=f.contentWindow,de=d.documentElement,b=d.body;
+    var sh=Math.max(de.scrollHeight,b?b.scrollHeight:0),sw=Math.max(de.scrollWidth,b?b.scrollWidth:0);
+    var spill=[];
+    d.querySelectorAll('body *').forEach(function(el){
+      var r=el.getBoundingClientRect(),cs=win.getComputedStyle(el);
+      if(!r.width||!r.height||cs.visibility==='hidden'||cs.display==='none')return;
+      if(el.closest('[hidden],.view:not(.on),[aria-hidden="true"]'))return;
+      if(r.bottom>h+1||r.right>w+1||r.left<-1||r.top<-1){
+        var vis=true,p=el.parentElement;
+        while(p&&p!==b){var pc=win.getComputedStyle(p);if(pc.overflow!=='visible'){var pr=p.getBoundingClientRect();if(r.top>=pr.bottom||r.bottom<=pr.top||r.left>=pr.right||r.right<=pr.left)vis=false;}p=p.parentElement;}
+        if(vis)spill.push((el.id?'#'+el.id:el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.split(' ')[0]:''))+' '+Math.round(r.left)+','+Math.round(r.top)+' '+Math.round(r.width)+'x'+Math.round(r.height));
+      }
+    });
+    var small=[];
+    d.querySelectorAll('button,a[href],input,[role=button],.part,.tile').forEach(function(el){var r=el.getBoundingClientRect();if(r.width&&r.height&&r.top<h&&r.bottom>0&&(r.width<44||r.height<44))small.push((el.id||el.textContent.trim().slice(0,14)||el.className)+' '+Math.round(r.width)+'x'+Math.round(r.height));});
+    var res={size:w+'x'+h,docH:sh,docW:sw,scrolls:(sh>h+1||sw>w+1),spill:spill.slice(0,12),spillCount:spill.length,smallTaps:small.slice(0,12),tones:win.__bscTones||0,lastTone:win.__bscLastTone||null};
+    bar.textContent=JSON.stringify(res);window.__res=res;
+  }catch(e){bar.textContent='check error '+e;}
+}
+f.addEventListener('load',function(){setTimeout(check,900);});
+setInterval(check,1500);
+</script></body></html>

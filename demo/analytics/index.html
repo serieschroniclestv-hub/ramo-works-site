@@ -33,7 +33,7 @@ button{font:800 17px Inter;padding:13px 18px;border-radius:12px;border:0;backgro
   var isTest=function(t){return /^(claude-test|test|qa|demo)/.test(t)};
   var mins=function(s){return s<60?s+' sec':Math.round(s/60)+' min'};
   var when=function(t){var d=new Date(t);return d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'};
-  var NAMES={gametraq:'GameTraq',racal:'RaCaL'}, data=null, cur=null;
+  var NAMES={gametraq:'GameTraq',racal:'RaCaL','muhammad-prayer':'Muhammad Prayer Learning'}, data=null, cur=null;
   function tagChip(t){return t==='(no tag)'?'<span class="tag none">NO TAG</span>':'<b>'+esc(t)+'</b>'+(isTest(t)?'<span class="tag test">TEST DATA</span>':'')}
   function rows(list,fmt){return '<table>'+list.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+(fmt?fmt(r[1]):r[1])+'</td></tr>'}).join('')+'</table>'}
   function render(){

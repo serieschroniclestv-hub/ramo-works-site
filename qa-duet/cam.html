@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Duet fake camera frame (QA only)</title>
+<style>
+body{margin:0;background:#222;font:13px system-ui;color:#eee}
+#bar{padding:4px 8px;background:#000;white-space:pre-wrap;min-height:34px}
+#ctl{padding:4px 8px;display:flex;flex-wrap:wrap;gap:4px}
+#ctl button{font:13px system-ui;padding:6px 8px}
+#row{display:flex;gap:12px;align-items:flex-start;margin:8px}
+#wrap{transform-origin:0 0}
+iframe{border:0;background:#fff;display:block}
+#cam{width:160px;border:1px solid #666;background:#fff}
+</style></head><body>
+<div id="bar">loading</div>
+<div id="ctl">
+ <button data-m="K7Q2">Badge Mom</button><button data-m="R4T9">Badge Grandpa</button><button data-m="L2M8">Badge Ms Lee</button><button data-m="P6W3">Badge Leo</button>
+ <button id="wsym">Real signature, wrong symbol</button><button id="forge">Forged badge</button><button id="drop">Dropout 0.3s</button><button id="away">Take badge away</button>
+</div>
+<div id="row"><div id="wrap"><iframe id="f"></iframe></div><div><canvas id="cam" width="480" height="360"></canvas><div id="camtx" style="max-width:160px;word-break:break-all;font-size:10px"></div></div></div>
+<script src="https://raw.githack.com/serieschroniclestv-hub/ramo-works-site/55f6dde057145fe085acbebdd486337fefab851c/demo/bridger/assets/qrcode.js"></script>
+<script>
+/* QA harness for Duet: loads a page at a device size with a FAKE camera.
+   The page's getUserMedia is replaced by a canvas stream; buttons put a badge QR in front of it.
+   This proves the scanning code path, not a real phone camera. Test only. */
+var q=new URLSearchParams(location.search);
+var w=+q.get('w')||390,h=+q.get('h')||844,s=+(q.get('s')||1),src=q.get('src')||'';
+var f=document.getElementById('f'),wrap=document.getElementById('wrap'),bar=document.getElementById('bar');
+f.style.width=w+'px';f.style.height=h+'px';wrap.style.transform='scale('+s+')';
+wrap.style.width=(w*s)+'px';wrap.style.height=(h*s)+'px';
+if(q.get('fresh')!=='0'){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('bsc.')===0)localStorage.removeItem(k);});}catch(e){}}
+var cam=document.getElementById('cam'),cx=cam.getContext('2d'),showText=null,blank=false;
+function draw(){
+  cx.fillStyle='#fff';cx.fillRect(0,0,cam.width,cam.height);
+  if(showText&&!blank){var qr=qrcode(0,'M');qr.addData(showText);qr.make();var n=qr.getModuleCount(),cell=Math.floor(300/(n+8)),off=Math.floor((cam.height-cell*n)/2),offx=Math.floor((cam.width-cell*n)/2);
+    cx.fillStyle='#000';for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(qr.isDark(r,c))cx.fillRect(offx+c*cell,off+r*cell,cell,cell);}
+  document.getElementById('camtx').textContent=showText?(blank?'(dropout) ':'')+showText.slice(0,40)+'…':'(nothing in view)';
+}
+setInterval(draw,100);draw();
+var stream=cam.captureStream(15);
+window.__fakeGUM=function(){return Promise.resolve(stream);};
+fetch(src).then(function(r){return r.text();}).then(function(html){
+  var base=src.replace(/[^\/]*$/,'');
+  var inj='<base href="'+base+'"><script>navigator.mediaDevices.getUserMedia=function(){return parent.__fakeGUM();};<\/script>';
+  html=html.replace(/<head[^>]*>/i,function(m){return m+inj;});
+  var d=f.contentDocument;d.open();d.write(html);d.close();
+});
+function win(){return f.contentWindow;}
+document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=async function(){showText=await win().__bscMakeBadge(b.dataset.m);blank=false;};});
+document.getElementById('wsym').onclick=async function(){showText=await win().__bscMakeBadge('R4T9',{sym:'heart'});blank=false;};
+document.getElementById('forge').onclick=async function(){showText=await win().__bscMakeBadge('R4T9',{forge:true});blank=false;};
+document.getElementById('drop').onclick=function(){blank=true;setTimeout(function(){blank=false;},300);};
+document.getElementById('away').onclick=function(){showText=null;};
+function check(){
+  try{
+    var d=f.contentDocument,wn=f.contentWindow,de=d.documentElement,b=d.body;
+    var sh=Math.max(de.scrollHeight,b?b.scrollHeight:0),sw=Math.max(de.scrollWidth,b?b.scrollWidth:0);
+    var small=[];
+    d.querySelectorAll('button,a[href],input,[role=button],.tile').forEach(function(el){var r=el.getBoundingClientRect();var cs=wn.getComputedStyle(el);if(cs.visibility==='hidden'||el.closest('.view:not(.on),[hidden]'))return;if(r.width&&r.height&&r.top<h&&r.bottom>0&&(r.width<44||r.height<44))small.push((el.id||el.textContent.trim().slice(0,14))+' '+Math.round(r.width)+'x'+Math.round(r.height));});
+    var res={size:w+'x'+h,state:b&&b.dataset.state,scrolls:(sh>h+1||sw>w+1),docH:sh,docW:sw,small:small.slice(0,6),tones:wn.__bscTones||0,lastTone:wn.__bscLastTone?wn.__bscLastTone.freq:null,camNote:(d.getElementById('camNote')||{}).textContent,lastScan:wn.__bscLastScan?wn.__bscLastScan.slice(0,22):null};
+    bar.textContent=JSON.stringify(res);window.__res=res;
+  }catch(e){bar.textContent='check error '+e;}
+}
+setInterval(check,1000);
+</script></body></html>

@@ -71,7 +71,8 @@
   ROOMS.forEach(function(r){ (r.games || []).forEach(function(g){ if (g.code && /^[A-Z0-9-]{3,10}$/.test(g.code)) SAMPLE[g.code] = r.name; }); });
   function hosted(){ try { return JSON.parse(localStorage.getItem("gtHubRooms") || "{}"); } catch(e){ return {}; } }
   var joinForm = $("gd-join"), joinNote = $("gd-join-note");
-  joinForm.addEventListener("submit", function(e){
+  /* pages that show room play as Coming Soon have no join or host form (issue #13) */
+  if (joinForm) joinForm.addEventListener("submit", function(e){
     e.preventDefault();
     var code = $("gd-code").value.trim().toUpperCase();
     var n = $("gd-join-name").value.trim();
@@ -84,12 +85,12 @@
     if (!(pageId && !pageId.hidden)){ nameEl.textContent = n; subEl.textContent = "In room " + code + " · on the board"; avatar.textContent = n.charAt(0).toUpperCase(); }
   });
   var hostForm = $("gd-hostform"), hostNote = $("gd-host-note");
-  $("gd-host").addEventListener("click", function(e){
+  if (hostForm && $("gd-host")) $("gd-host").addEventListener("click", function(e){
     e.preventDefault();
     hostForm.hidden = !hostForm.hidden;
     if (!hostForm.hidden){ land(hostForm); setTimeout(function(){ $("gd-host-name").focus({preventScroll:true}); }, 350); }
   });
-  hostForm.addEventListener("submit", function(e){
+  if (hostForm) hostForm.addEventListener("submit", function(e){
     e.preventDefault();
     var name = $("gd-host-name").value.trim();
     if (!name){ hostNote.style.color = "#ffb3ab"; hostNote.textContent = "Type your name first."; return; }
@@ -158,7 +159,8 @@
     });
     var realCode = null;
     (pl.games || []).forEach(function(g){ if (!realCode && g.code && SAMPLE[g.code]) realCode = g.code; });
-    if (realCode) html += '<div class="gtd-actions"><button type="button" class="gtd-btn" id="gtd-join">Join with code ' + esc(realCode) + "</button></div>";
+    if (realCode && joinForm) html += '<div class="gtd-actions"><button type="button" class="gtd-btn" id="gtd-join">Join with code ' + esc(realCode) + "</button></div>";
+    else if (realCode) html += '<p class="gtd-where" style="margin-top:8px"><b>Joining rooms from your phone: gameplay coming soon.</b></p>';
     detail.innerHTML = html;
     detail.classList.add("active");
     var jb = $("gtd-join");

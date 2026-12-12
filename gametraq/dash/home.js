@@ -21,7 +21,8 @@
     var wrap = root.querySelector(".wrap");
     var top = wrap && wrap.querySelector(".gd-top");
     var actions = wrap && wrap.querySelector(".gd-actions");
-    if (!top || !actions) return false;
+    var FIRST = !!window.GT_PLAYABLE_FIRST; /* issue #13: playable first, no join dead ends */
+    if (!top || (!actions && !FIRST)) return false;
     var rooms = window.__gtRooms || window.__placesList;
     if (!rooms) return false;
     root.classList.add("gt-home");
@@ -43,9 +44,9 @@
     pill.addEventListener("click", function(){ land(pts); });
 
     /* 2. join card wording */
-    var jh = actions.querySelector(".gd-join h3");
+    var jh = actions && actions.querySelector(".gd-join h3");
     if (jh) jh.innerHTML = 'Got a code? <span>Jump in.</span>';
-    var jf = actions.querySelector(".gd-join");
+    var jf = actions && actions.querySelector(".gd-join");
     if (jf && !jf.querySelector(".gh-jsub")){ var js = document.createElement("p"); js.className = "gh-jsub"; js.textContent = "The host shows the code in the room."; jh.parentNode.insertBefore(js, jh.nextSibling); }
 
     /* 3. Live now strip */
@@ -67,7 +68,7 @@
     var strip = live.querySelector(".gh-strip");
     items.forEach(function(r){
       var isLive = r.g.status === "live";
-      var code = r.g.code && /^[A-Z0-9-]{3,10}$/.test(r.g.code) ? r.g.code : "";
+      var code = !FIRST && r.g.code && /^[A-Z0-9-]{3,10}$/.test(r.g.code) ? r.g.code : "";
       var c = document.createElement("div");
       c.className = "gh-ev" + (isLive ? " is-live" : ""); c.setAttribute("role", "listitem");
       var prize = r.g.prize && r.g.prize !== "—" ? r.g.prize : "";
@@ -129,6 +130,8 @@
     tile(T + "poker.jpg", "Poker Night", "Tables · at venues", "In the room", "Join with code", joinFocus, false);
     tile(T + "tic-tac-toe.jpg", "Head-to-head", "Challenge a friend", "1-on-1", "Pick a duel", via(duelBtn, null) , false);
 
+    if (FIRST) play = null; /* the full game list below is the one place games live */
+
     /* same HR Music & Film mark in the top bar everywhere */
     var logo = top.querySelector(".gd-logo");
     if (logo && !logo.classList.contains("gd-logo-hr")){
@@ -137,7 +140,7 @@
     }
 
     /* desktop: arrows to page through the strips */
-    [live, play].forEach(function(sec){
+    [live, play].filter(Boolean).forEach(function(sec){
       var st = sec.querySelector(".gh-strip"), head = sec.querySelector(".gh-head");
       var nav = document.createElement("span"); nav.className = "gh-arrows";
       nav.innerHTML = '<button type="button" aria-label="Scroll back">‹</button><button type="button" aria-label="Scroll forward">›</button>';
@@ -149,12 +152,24 @@
 
     /* 5. order: top, join, live, play, map, duels, points, info */
     var hostForm = document.getElementById("gd-hostform");
-    var anchor = (hostForm && hostForm.parentNode === wrap) ? hostForm : actions;
+    var anchor = (hostForm && hostForm.parentNode === wrap) ? hostForm : (actions || top);
+    if (FIRST){
+      /* playable games first: the game list and Coming Soon sit right under the top bar */
+      var games = document.getElementById("games"), soon = document.getElementById("gt-soon");
+      var after = top.nextElementSibling && top.nextElementSibling.classList.contains("gd-slot") ? top.nextElementSibling : top;
+      /* keep the catalog's own layout rules (they hang off .gt-page) after the move */
+      var box = document.createElement("div");
+      box.className = "gt-page gt-moved"; box.style.cssText = "padding:0;max-width:none;margin:0";
+      if (games) box.appendChild(games);
+      if (soon && !(games && games.contains(soon))) box.appendChild(soon);
+      wrap.insertBefore(box, after.nextSibling); after = box;
+      anchor = after;
+    }
     wrap.insertBefore(live, anchor.nextSibling);
-    wrap.insertBefore(play, live.nextSibling);
+    if (play) wrap.insertBefore(play, live.nextSibling);
     if (map){
       var mh = map.querySelector(".gtmap-head h3"); if (mh) mh.textContent = "Find a game near you";
-      wrap.insertBefore(map, play.nextSibling);
+      wrap.insertBefore(map, (play || live).nextSibling);
     }
     var duels = document.getElementById("gd-duels");
     if (duels && map) wrap.insertBefore(duels, map.nextSibling);

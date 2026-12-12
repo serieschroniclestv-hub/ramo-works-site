@@ -128,6 +128,19 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
 .tag.green{background:var(--green-soft);color:var(--green)}
 .tag.amber{background:var(--amber-soft);color:var(--amber)}
 .tag.red{background:var(--red-soft);color:var(--red)}
+.reddot{display:none;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);flex:none}
+.reddot.on{display:inline-block}
+.menu-btn .reddot{margin-left:2px}
+.nav-item .reddot{margin-left:auto}
+.nav-item .reddot.on + .chev{margin-left:8px}
+.bx-ev{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft)}
+.bx-ev:last-child{border-bottom:0}
+.bx-ev .l{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none;background:var(--surface-3)}
+.bx-ev.att .l{background:var(--red);box-shadow:0 0 8px var(--red)}
+.bx-ev p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.bx-mem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.bx-mem:last-child{border-bottom:0}
+.bx-mem i{width:14px;height:14px;border-radius:50%;flex:none}
 .tag.wok{background:var(--wok-soft);color:var(--wok)}
 .tag.navy{background:var(--navy);color:#fff}
 .bar-row{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;padding:7px 0;font-size:14.5px}
@@ -256,7 +269,7 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
 <!-- ===== App ===== -->
 <div id="app">
   <div class="topbar">
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the menu">☰ Menu</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the menu">☰ Menu<span class="reddot" id="bxMenuDot" aria-label="Bridger needs you"></span></button>
     <div><div class="ttl">Julie's Portal</div><div class="ws" id="wsLabel">Home</div></div>
     <button class="signout-link" id="signOutTop" type="button">Sign out</button>
   </div>
@@ -270,6 +283,7 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
       <div class="grp">Your businesses</div>
       <button class="nav-item" data-nav="unittraq"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2m-2 4h2m-2 4h2"/></svg>UnitTraq<span class="cnt" id="menuApprovalCount">2</span><svg class="ic chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <button class="nav-item" data-nav="wokshop"><svg class="ic" viewBox="0 0 24 24"><path d="M4 10h16a8 8 0 0 1-16 0Z"/><path d="M2 10h20"/><path d="M9 6c1-1.5 5-1.5 6 0"/></svg>The Wok Shop<svg class="ic chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button class="nav-item" data-nav="bridger"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="15.5" cy="12" r="1.2"/></svg>Bridger<span class="reddot" id="bxNavDot"></span><svg class="ic chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="grp">Money</div>
       <button class="nav-item" data-nav="finances"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-8"/></svg>Financial Center<svg class="ic chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <button class="nav-item" data-nav="reports"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h13"/></svg>Reports<svg class="ic chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -542,6 +556,28 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
     <div class="lockup"><b>by Ramo Works</b><br>It really works.<br>No app. Just a link.</div>
   </section>
 
+  <!-- ===== BRIDGER (Secret Compartment door feed) ===== -->
+  <section class="view" id="view-bridger">
+    <h1 class="greet">Bridger</h1>
+    <p class="sub">His Secret Compartment door, as it happens. A red light means he needs you.</p>
+    <div class="grid-4">
+      <div class="card stat" style="margin-top:0"><div class="lbl">Waiting on you</div><div class="big" id="bxWaiting">0</div><div class="delta" id="bxWaitingTxt">All clear</div></div>
+      <div class="card stat" style="margin-top:0"><div class="lbl">Stars earned</div><div class="big" id="bxStars">0</div><div class="delta">Door and Gear Works</div></div>
+      <div class="card stat" style="margin-top:0"><div class="lbl">Inside right now</div><div class="big" id="bxInside">0</div><div class="delta">Club members</div></div>
+      <div class="card stat" style="margin-top:0"><div class="lbl">Door events today</div><div class="big" id="bxToday">0</div><div class="delta">Scans, waits, wrong badges</div></div>
+    </div>
+    <div class="card">
+      <h3>Door activity</h3>
+      <div class="btn-row" style="margin-top:8px"><button class="btn navy" type="button" id="bxSeen">Mark red lights seen</button><a class="btn soft" href="../bridger/scanner/">Open the door</a></div>
+      <div id="bxLog" style="margin-top:6px"></div>
+      <div class="btn-row"><button class="btn soft" type="button" id="bxMore" hidden>Show older</button></div>
+    </div>
+    <div class="card">
+      <h3>Club members</h3>
+      <div id="bxMembers" style="margin-top:6px"></div>
+    </div>
+  </section>
+
   <!-- ===== CONNECTIONS ===== -->
   <section class="view" id="view-connections">
     <h1 class="greet">Connections</h1>
@@ -628,7 +664,7 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
     $('#signin').style.display = 'none';
     $('#app').classList.add('on');
     $('#askbar').classList.add('on');
-    showView('home', true);
+    showView(location.hash === '#bridger' ? 'bridger' : 'home', true);
   });
   function signOut(){
     signedIn = false;
@@ -649,7 +685,7 @@ main{flex:1;overflow-y:auto;min-height:0;position:relative}
   $('#drawerBg').addEventListener('click', closeDrawer);
 
   /* --- view switching (scroll saved per view — back returns her where she was) --- */
-  var LABELS = { home:'Home', unittraq:'UnitTraq', wokshop:'The Wok Shop', woksite:'Our Website', finances:'Financial Center', reports:'Reports', connections:'Connections', settings:'Settings' };
+  var LABELS = { home:'Home', unittraq:'UnitTraq', wokshop:'The Wok Shop', woksite:'Our Website', bridger:'Bridger', finances:'Financial Center', reports:'Reports', connections:'Connections', settings:'Settings' };
   var scrollMem = {}, current = 'home', utLoaded = false, takeoverReturn = 'home';
   function showView(name, instant){
     if ((name === 'woksite' || name === 'unittraq') && current !== 'woksite' && current !== 'unittraq') takeoverReturn = current;
@@ -946,6 +982,44 @@ function renderWsLive(){
 renderWsLive();
 window.addEventListener('storage', renderWsLive);
 window.addEventListener('focus', renderWsLive);
+</script>
+<script>
+/* Bridger door feed. The door (demo/bridger/scanner) and this portal are on the same site,
+   so the door's event log (bsc.v1.log) is read here directly. Marking red lights seen
+   writes back to the same log, so the door's red dot clears too. Demo data only. */
+(function(){
+  var K='bsc.v1.', shown=20;
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v));}catch(e){}}
+  function $(id){return document.getElementById(id);}
+  function fmt(t){var d=new Date(t);return d.toLocaleDateString([], {month:'short',day:'numeric'})+' · '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+  function render(){
+    var lg=get('log',[]), mem=get('members',[])||[], waiting=lg.filter(function(e){return e.attention&&!e.seen;}).length;
+    ['bxMenuDot','bxNavDot'].forEach(function(id){var d=$(id);if(d) d.classList.toggle('on',waiting>0);});
+    if(!$('bxLog')) return;
+    $('bxWaiting').textContent=waiting;
+    $('bxWaitingTxt').textContent=waiting?'Red lights to look at':'All clear';
+    $('bxWaitingTxt').className='delta'+(waiting?' down':'');
+    $('bxStars').textContent=get('stars',0);
+    $('bxInside').textContent=mem.filter(function(m){return m.inside;}).length;
+    var day=new Date();day.setHours(0,0,0,0);
+    $('bxToday').textContent=lg.filter(function(e){return e.t>=day.getTime()&&e.kind!=='gearworks';}).length;
+    var L=$('bxLog');L.innerHTML='';
+    if(!lg.length){L.innerHTML='<p class="sub" style="margin:8px 0 0">Nothing yet. Door scans show up here the moment they happen.</p>';}
+    lg.slice(0,shown).forEach(function(e){var d=document.createElement('div');d.className='bx-ev'+(e.attention&&!e.seen?' att':'');d.innerHTML='<i class="l"></i><div><b></b><p></p></div>';d.querySelector('b').textContent=e.text;d.querySelector('p').textContent=fmt(e.t)+(e.attention&&!e.seen?' · needs you':'');L.appendChild(d);});
+    $('bxMore').hidden=lg.length<=shown;
+    var M=$('bxMembers');M.innerHTML='';
+    if(!mem.length){M.innerHTML='<p class="sub" style="margin:8px 0 0">The member list appears after the door is opened once.</p>';}
+    mem.forEach(function(m){var d=document.createElement('div');d.className='bx-mem';d.innerHTML='<i></i><b style="flex:1"></b><span class="tag"></span>';d.querySelector('i').style.background=m.color;d.querySelector('b').textContent=m.nick;var t=d.querySelector('.tag');t.textContent=m.inside?'In':'Out';if(m.inside) t.className='tag green';M.appendChild(d);});
+  }
+  $('bxSeen').addEventListener('click',function(){var lg=get('log',[]);lg.forEach(function(e){e.seen=true;});set('log',lg);render();});
+  $('bxMore').addEventListener('click',function(){shown+=20;render();});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-nav="bridger"],[data-goto="bridger"]')){shown=20;render();}},true);
+  window.addEventListener('storage',function(e){if(!e.key||e.key.indexOf(K)===0) render();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden) render();});
+  render();
+  window.__bxRender=render;
+})();
 </script>
 </body>
 </html>

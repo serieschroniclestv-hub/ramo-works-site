@@ -49,3 +49,22 @@ No analytics script on any of these pages (child privacy). Everything is stored 
 * Julie's real portal (private repo `julie-command-center-`) does not read this log yet. The events sit on this device under `bsc.v1.log`.
 * Tested in Chromium at phone and iPad sizes with a fake camera feed of real signed badges. Not yet tested on a real iPhone, real camera, or Safari audio.
 * "Bridger's Secret Compartment artifact" and Ray's `GEARS-GAME-DESIGN.md` / SPEC were not reachable from GitHub; built from the issue comments.
+
+## Fix pass 1 (2026-12-12): Codex review 1 of 2 (7649610116) and Duet proof (7649513244)
+
+Locked decisions unchanged. Retest: 92 of 92 checks pass in Chromium at 844x390, 390x844, 375x667, 820x1180 and 1180x820, fake camera, 0 page errors. Screenshots: `docs/qa/bridger-2026-12-12/fix/` when pushed.
+
+| Fail | Fix |
+|---|---|
+| Badge held in view reopened a checkout review ~4 s after CLEARED | A badge just handled is ignored until it has been out of view 1.5 s in a row (one missed camera frame doesn't count). Door says "Take the badge away, then show it again". A wrong badge held in view now plays its low tone once, not every 4 s |
+| Events never reached Julie's portal | Julie's portal (`demo/julie-portal`, same site) has a Bridger section that reads the door log live: waiting count, stars, who is inside, today's events, full activity, club members |
+| No red light in Julie's portal | Red dot on her Menu button and the Bridger menu item while anything needs her. "Mark red lights seen" in the portal clears the door's red dot too, and the other way round |
+| Second finger mid-drag hid the first part | One part at a time; a second touch is ignored. A cancelled touch, or leaving the app mid-drag, slides the part back |
+| Level 3 ended with PLAY AGAIN | The screen comes down to "Next puzzle is ready" and NEXT PUZZLE. Levels 1 to 3 are unchanged; level 4 on brings the same three machines back with new gear sizes and angles |
+| Phone sideways: home scrolled, BUILDER cut | Tiles side by side |
+| Phone sideways: scanner scrolled, tiles hidden, lamp on the title | Lamp gets its own column; each screen is two columns; 4 name tiles in one row |
+| Phone sideways: Gear Works board ~75x95 | Board takes the full height on the left (306x374), tray and RUN on the right |
+| Grown-up panel scrolled; slider 40 px | Tabs (Activity, Members, Sound, How); activity pages Newer/Older sized to the screen; slider 48 px with a big thumb |
+| Polish | Red "0" bubble gone; L3 rope stays on the board; log says the real wait time; short phones (SE) fit |
+
+Still open: Julie's portal sees the door only on the same browser/device (shared storage). Door on Bridger's iPad and portal on Julie's phone needs a small server link. Real iPhone camera, Safari audio still unproven.

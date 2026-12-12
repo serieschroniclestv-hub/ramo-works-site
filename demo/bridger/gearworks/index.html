@@ -35,13 +35,26 @@
   .vpop{position:absolute;top:66px;right:12px;z-index:30;background:var(--panel);border-radius:16px;padding:14px;display:none;width:230px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
   .vpop.on{display:block}
   .vpop label{font-weight:800;font-size:15px;display:block;margin-bottom:6px}
-  .vpop input{width:100%;height:40px;accent-color:#7c8cff}
+  .vpop input{width:100%;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;touch-action:none}
+  .vpop input::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:#3b4570}
+  .vpop input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-12px;border-radius:50%;background:#7c8cff;border:3px solid #fff}
+  .vpop input::-moz-range-track{height:12px;border-radius:6px;background:#3b4570}
+  .vpop input::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:#7c8cff;border:3px solid #fff}
   .done{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;z-index:5}
   .done.on{display:flex}
   .done svg{width:140px;height:140px;color:#facc15;filter:drop-shadow(0 0 22px #facc15);animation:spin .9s ease-out}
   .done p{margin:0;font-size:28px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.6)}
   @keyframes spin{from{transform:scale(.3) rotate(-160deg);opacity:0}to{transform:none;opacity:1}}
   .placed{cursor:grab}
+  /* Phone held sideways: board takes the full height on the left, controls on the right */
+  @media (orientation:landscape) and (max-height:560px){
+    .app{max-width:none;display:grid;grid-template-columns:calc((100dvh - 16px) * 360 / 440) minmax(0,1fr);grid-template-rows:52px auto auto 1fr;column-gap:16px;row-gap:10px;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+    .boardwrap{grid-column:1;grid-row:1/5;height:calc(100dvh - 16px)}
+    header{grid-column:2;grid-row:1}
+    .tray{grid-column:2;grid-row:2;height:100px}
+    .run{grid-column:2;grid-row:3;height:84px}
+    .vpop{top:64px}
+  }
 </style>
 </head>
 <body>
@@ -73,19 +86,23 @@ function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttr
 function at(base,dist,dx,dy){return [Math.round((base[0]+dist*dx)*10)/10,Math.round((base[1]+dist*dy)*10)/10];}
 
 /* ---------- Level layouts (our own) ---------- */
-function L1(){var D=[276,352],P1=at(D,R.S+R.L,-0.6,-0.8);
+/* v = round. Round 0 is levels 1 to 3 exactly as first built. Each later round keeps the
+   same three machines with new gear sizes and angles, so level 3 always leads to a next puzzle. */
+var DIRS=[[0.6,0.8],[0.8,0.6],[0.28,0.96]];
+function others(sizes){return ['S','M','L'].filter(function(z){return sizes.indexOf(z)<0;});}
+function L1(v){v=v||0;var sz=['L','M','S'][v%3],dr=DIRS[v%3],D=[276,352],P1=at(D,R.S+R[sz],-dr[0],-dr[1]),o=others([sz]);
   return {name:'Open the zipper',goal:'zipper',driver:{id:'D',x:D[0],y:D[1],size:'S'},
-    slots:[{id:'P1',kind:'gear',size:'L',x:P1[0],y:P1[1]},{id:'ROD',kind:'rod',from:'P1',x:(P1[0]+46)/2,y:(P1[1]+150)/2}],
-    links:[['D','P1','mesh']],rodGear:'P1',tray:['S','rod','L','M']};}
-function L2(){var D=[78,372],P1=at(D,R.S+R.M,0.8,-0.6),P2=at(P1,R.M+R.S,0.6,-0.8),W=[292,150];
+    slots:[{id:'P1',kind:'gear',size:sz,x:P1[0],y:P1[1]},{id:'ROD',kind:'rod',from:'P1',x:(P1[0]+46)/2,y:(P1[1]+150)/2}],
+    links:[['D','P1','mesh']],rodGear:'P1',tray:v?[o[0],'rod',sz,o[1]]:['S','rod','L','M']};}
+function L2(v){v=v||0;var a=['M','L','S'][v%3],b=['S','M','M'][v%3],D=[78,372],P1=at(D,R.S+R[a],0.8,-0.6),P2=at(P1,R[a]+R[b],0.6,-0.8),W=[292,150],o=others([a,b]);
   return {name:'Ring the bell',goal:'bell',driver:{id:'D',x:D[0],y:D[1],size:'S'},fixed:[{id:'W',x:W[0],y:W[1],r:20,kind:'wheel'}],
-    slots:[{id:'P1',kind:'gear',size:'M',x:P1[0],y:P1[1]},{id:'P2',kind:'gear',size:'S',x:P2[0],y:P2[1]},{id:'CH',kind:'chain',a:'P2',b:'W',x:(P2[0]+W[0])/2,y:(P2[1]+W[1])/2}],
-    links:[['D','P1','mesh'],['P1','P2','mesh'],['P2','W','chain']],tray:['M','chain','L','S']};}
-function L3(){var D=[70,384],P1=at(D,R.S+R.L,0.8,-0.6),W=[286,352];
+    slots:[{id:'P1',kind:'gear',size:a,x:P1[0],y:P1[1]},{id:'P2',kind:'gear',size:b,x:P2[0],y:P2[1]},{id:'CH',kind:'chain',a:'P2',b:'W',x:(P2[0]+W[0])/2,y:(P2[1]+W[1])/2}],
+    links:[['D','P1','mesh'],['P1','P2','mesh'],['P2','W','chain']],tray:v?[a,'chain',o[0]||'L',b]:['M','chain','L','S']};}
+function L3(v){v=v||0;var sz=['L','M','S'][v%3],D=[70,384],P1=at(D,R.S+R[sz],0.8,-0.6),W=[286,352],o=others([sz]);
   return {name:'Pull down the screen',goal:'shade',driver:{id:'D',x:D[0],y:D[1],size:'S'},fixed:[{id:'W',x:W[0],y:W[1],r:22,kind:'drum'}],
-    slots:[{id:'P1',kind:'gear',size:'L',x:P1[0],y:P1[1]},{id:'CH',kind:'chain',a:'P1',b:'W',x:(P1[0]+W[0])/2,y:(P1[1]+W[1])/2},{id:'H1',kind:'hook',x:318,y:250},{id:'H2',kind:'hook',x:318,y:150}],
-    links:[['D','P1','mesh'],['P1','W','chain']],tray:['hook','M','chain','L','hook']};}
-var LEVELS=[L1,L2,L3];
+    slots:[{id:'P1',kind:'gear',size:sz,x:P1[0],y:P1[1]},{id:'CH',kind:'chain',a:'P1',b:'W',x:(P1[0]+W[0])/2,y:(P1[1]+W[1])/2},{id:'H1',kind:'hook',x:318,y:250},{id:'H2',kind:'hook',x:318,y:150}],
+    links:[['D','P1','mesh'],['P1','W','chain']],tray:v?['hook',o[0],'chain',sz,'hook']:['hook','M','chain','L','hook']};}
+var LEVELS=[L1,L2,L3], MAXLV=99;
 
 /* ---------- Art ---------- */
 function gearD(r){var n=Math.max(8,Math.round(r/3.6)),ro=r+5,ri=r-4,d='';
@@ -118,7 +135,7 @@ function wood(){
 }
 function build(){
   board.innerHTML='';placed={};nodes={};running=false;doneLv=false;
-  L=LEVELS[lvIndex]();
+  L=LEVELS[lvIndex%3](Math.floor(lvIndex/3));
   var lv=document.getElementById('lvl');lv.textContent='Level '+(lvIndex+1);lv.setAttribute('aria-label','Level '+(lvIndex+1)+': '+L.name);board.setAttribute('aria-label',L.name);
   document.getElementById('done').classList.remove('on');
   wood();
@@ -189,6 +206,7 @@ var drag=null;
 function toBoard(cx,cy){var pt=board.createSVGPoint();pt.x=cx;pt.y=cy;var m=board.getScreenCTM();return pt.matrixTransform(m.inverse());}
 function startDrag(e,type,btn,fromSlot){
   if(running||doneLv) return;
+  if(drag){e.preventDefault();return;} /* one part at a time: a second finger is ignored */
   e.preventDefault();BSC.ac();
   var gh=document.createElement('div');gh.className='ghost';gh.appendChild(partIcon(type));document.body.appendChild(gh);
   var scale=board.getScreenCTM().a;var sz=R[type]?(R[type]+6)*2*scale*1.25:96;gh.style.width=gh.style.height=sz+'px';gh.style.margin=(-sz/2)+'px 0 0 '+(-sz/2)+'px';
@@ -200,8 +218,16 @@ function startDrag(e,type,btn,fromSlot){
 function moveGhost(x,y){drag.gh.style.transform='translate('+x+'px,'+y+'px)';drag.x=x;drag.y=y;}
 function onMove(e){if(drag&&e.pointerId===drag.id) moveGhost(e.clientX,e.clientY);}
 function fits(s,type){if(placed[s.id]) return false;if(s.kind==='gear') return R[type]&&type===s.size;return s.kind===type;}
+function cancelDrag(){
+  if(!drag) return;
+  window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onUp);
+  var d0=drag;drag=null;slideBack(d0);
+}
+window.addEventListener('blur',cancelDrag);
+document.addEventListener('visibilitychange',function(){if(document.hidden) cancelDrag();});
 function onUp(e){
   if(!drag||e.pointerId!==drag.id) return;
+  if(e.type==='pointercancel'){cancelDrag();return;}
   window.removeEventListener('pointermove',onMove);window.removeEventListener('pointerup',onUp);window.removeEventListener('pointercancel',onUp);
   var p=toBoard(drag.x,drag.y),best=null,bd=1e9;
   L.slots.forEach(function(s){var d=Math.hypot(s.x-p.x,s.y-p.y);if(d<SNAP&&d<bd&&fits(s,drag.type)){best=s;bd=d;}});
@@ -236,7 +262,7 @@ function place(s,type,btn){
   }
   placed[s.id]={type:type,g:g,btn:btn};
   if(s.kind==='gear'&&L.rodGear===s.id) updateRod(0);
-  g.addEventListener('pointerdown',function(e){ if(running||doneLv) return; unplace(s); startDrag(e,type,null,s); });
+  g.addEventListener('pointerdown',function(e){ if(running||doneLv) return; if(drag){e.preventDefault();return;} unplace(s); startDrag(e,type,null,s); });
   if(s.kind==='gear') L.slots.forEach(function(c){ if(c.kind==='chain'&&placed[c.id]&&(c.a===s.id)){ /* refresh chain to new gear size */ var t=placed[c.id];unplace(c);place(c,t.type,t.btn);} });
   updateRun();
 }
@@ -273,7 +299,7 @@ function run(){
     chains.forEach(function(c){c.off=(c.off||0)-w[c.a]*nodes[c.a].r*dt;c.chainEl.setAttribute('stroke-dashoffset',c.off.toFixed(1));});
     if(L.goal==='zipper'){setZip(p);updateRod(ang[L.rodGear]);}
     else if(L.goal==='bell'){var sw=Math.sin(t/90)*22*Math.min(1,t/400)*(1-p*.4);goal.bellBody.setAttribute('transform','translate(0 -40) rotate('+sw.toFixed(1)+' 0 -46)');goal.waves.setAttribute('opacity',(0.5+0.5*Math.sin(t/90)).toFixed(2));if(!rung&&t>300){rung=true;BSC.sounds.bell();}}
-    else{setShade(p);var b=nodes.W;goal.rope.setAttribute('opacity',1);goal.rope.setAttribute('d','M318 '+goal.shadeY+' L318 150 L318 250 L'+(b.x+b.r)+' '+b.y);}
+    else{setShade(p);var b=nodes.W;goal.rope.setAttribute('opacity',1);goal.rope.setAttribute('d','M330 27 L318 150 L318 250 L'+(b.x+b.r)+' '+b.y);}
     window.__gwT=p;
     if(p<1) requestAnimationFrame(frame); else finish();
   })(t0);
@@ -282,14 +308,15 @@ function finish(){
   running=false;doneLv=true;
   var s=BSC.addStar();BSC.sounds.chime();
   window.__gwRuns=(window.__gwRuns||0)+1;
-  var last=lvIndex===LEVELS.length-1;
-  document.getElementById('doneMsg').textContent=last?'You built all 3 machines!':'It works!';
+  var shade=L.goal==='shade';
+  /* The screen came down: the next puzzle is waiting behind it */
+  document.getElementById('doneMsg').textContent=lvIndex===2?'You built all 3 machines! Next puzzle is ready.':shade?'Next puzzle is ready!':'It works!';
   if(goal.label) goal.label.setAttribute('opacity',0);
   document.getElementById('done').classList.add('on');
-  runBtn.disabled=false;runBtn.classList.add('next');runBtn.querySelector('span').textContent=last?'PLAY AGAIN':'NEXT';
+  runBtn.disabled=false;runBtn.classList.add('next');runBtn.querySelector('span').textContent=shade?'NEXT PUZZLE':'NEXT';
   BSC.log({kind:'gearworks',text:'Bridger finished Gear Works level '+(lvIndex+1)+'. Star '+s+'.'});
 }
-function next(){lvIndex=(lvIndex+1)%LEVELS.length;BSC.set('gwLevel',lvIndex);build();}
+function next(){lvIndex=lvIndex+1>=MAXLV?0:lvIndex+1;BSC.set('gwLevel',lvIndex);build();}
 runBtn.addEventListener('click',run);
 document.getElementById('reset').addEventListener('click',function(){if(!running) build();});
 document.getElementById('skip').addEventListener('click',function(){if(!running) next();});
@@ -301,7 +328,7 @@ vr.addEventListener('input',function(){BSC.setVol(+vr.value);vtxt();});
 document.addEventListener('pointerdown',function(e){if(!vp.contains(e.target)&&e.target.id!=='volBtn'&&!e.target.closest('#volBtn')) vp.classList.remove('on');});
 
 var q=new URLSearchParams(location.search);
-lvIndex=q.has('level')?Math.max(0,Math.min(2,(+q.get('level')||1)-1)):Math.min(2,BSC.get('gwLevel',0)||0);
+lvIndex=q.has('level')?Math.max(0,Math.min(MAXLV-1,(+q.get('level')||1)-1)):Math.max(0,Math.min(MAXLV-1,BSC.get('gwLevel',0)||0));
 build();
 window.__gw={slots:function(){return L.slots.map(function(s){return {id:s.id,kind:s.kind,size:s.size,x:s.x,y:s.y};});},level:function(){return lvIndex+1;}};
 })();

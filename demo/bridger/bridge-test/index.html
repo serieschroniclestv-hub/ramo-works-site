@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#11182d">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="bridge.css">
+  <title>Bridge Test · Bridger's Secret Compartment</title>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <a class="back" href="../mission-one/" aria-label="Back to Mission One">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7m-7-7h13"/></svg>
+      </a>
+      <h1>Bridge Test</h1>
+      <button class="sound" type="button" id="sound" aria-label="Mute sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16.5 8a6 6 0 0 1 0 8m2.5-10.5a9 9 0 0 1 0 13"/><path class="muted" d="m17 10 4 4m0-4-4 4"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 400 256" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#172345"/><stop offset="1" stop-color="#3b3f75"/>
+          </linearGradient>
+          <linearGradient id="pool" x2="0" y2="1">
+            <stop stop-color="#40b7ba"/><stop offset="1" stop-color="#16617d"/>
+          </linearGradient>
+          <linearGradient id="rack" x2="0" y2="1">
+            <stop stop-color="#7788bb"/><stop offset="1" stop-color="#304363"/>
+          </linearGradient>
+          <g id="plank">
+            <rect width="52" height="17" rx="5" fill="#f6c16d" stroke="#5f482b" stroke-width="2"/>
+            <path d="M6 5h40" stroke="#fae2a6" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="6" cy="11" r="2" fill="#936528"/><circle cx="46" cy="11" r="2" fill="#936528"/>
+          </g>
+        </defs>
+        <rect width="400" height="256" rx="24" fill="url(#sky)"/>
+        <g fill="#c7d9fd">
+          <circle cx="25" cy="80" r="2"/><circle cx="70" cy="32" r="1.5"/><circle cx="139" cy="42" r="2"/><circle cx="268" cy="32" r="1.5"/>
+          <circle cx="191" cy="64" r="1.5"/><circle cx="341" cy="58" r="2"/><circle cx="375" cy="26" r="1.5"/><circle cx="224" cy="24" r="2"/>
+        </g>
+        <circle cx="302" cy="60" r="22" fill="#b2a3f3"/>
+        <ellipse cx="302" cy="60" rx="36" ry="8" transform="rotate(-22 302 60)" fill="none" stroke="#d8c6ff" stroke-width="2"/>
+        <path d="M0 154 39 102l24 14 17-38 48 44 30-25 52 42 43-32 49 28 49-52 49 71v42H0Z" fill="#292f59"/>
+        <path d="M8 157h384v76q0 15-15 15H23q-15 0-15-15Z" fill="#202e4a"/>
+        <path d="M102 160h196v68H102Z" fill="url(#pool)"/>
+        <g fill="none" stroke="#7bd7d5" stroke-width="2" stroke-linecap="round" opacity=".6">
+          <path d="M120 179h25m29 0h42m27 0h34m-144 18h42m28 0h26m24 0h32m-169 18h29m63 0h53"/>
+        </g>
+        <path d="M8 147q0-8 8-8h99v85H8Zm277-8h99q8 0 8 8v77H285Z" fill="url(#rack)"/>
+        <path d="M19 155h87m188 0h87" stroke="#a4b1da" stroke-width="2" stroke-linecap="round"/>
+        <path d="M18 211h84m196 0h84" stroke="#253555" stroke-width="2" stroke-linecap="round"/>
+        <path d="M116 142h168" stroke="#b4d4d8" stroke-width="2" stroke-dasharray="4 6"/>
+        <g fill="#506588" stroke="#263958" stroke-width="3">
+          <path d="M107 136h12v52h-12Z"/><path d="M166 145h12v43h-12Z"/>
+          <path d="M222 145h12v43h-12Z"/><path d="M281 136h12v52h-12Z"/>
+        </g>
+        <g class="guides" fill="#334260" stroke="#b5c6d9" stroke-width="1.5" stroke-dasharray="4 4">
+          <rect x="118" y="133" width="52" height="17" rx="5"/><rect x="174" y="133" width="52" height="17" rx="5"/><rect x="230" y="133" width="52" height="17" rx="5"/>
+        </g>
+        <use href="#plank" x="118" y="133" class="laid-plank"/><use href="#plank" x="174" y="133" class="laid-plank"/><use href="#plank" x="230" y="133" class="laid-plank"/>
+        <g>
+          <path d="M351 136V93h24v20h-24" fill="#76d0bb" stroke="#203854" stroke-width="3" stroke-linejoin="round"/>
+          <path d="m359 103 3 3 6-6" fill="none" stroke="#203854" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g class="splash" id="splash" fill="#b8f0e8" aria-hidden="true">
+          <path d="M40 173q11-12 22 0-11-3-22 0Zm45 0q10-12 21 0-10-3-21 0Z"/>
+          <path d="M47 157q-9-13-4-11 5 2 4 11Zm52 0q3-12 9-11 3 3-9 11Z"/>
+        </g>
+        <g id="rover">
+          <path d="M68 103v-8" stroke="#c7e4f5" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="68" cy="94" r="4" fill="#f6c16d"/>
+          <rect x="52" y="101" width="34" height="24" rx="8" fill="#82d9d6" stroke="#203854" stroke-width="3"/>
+          <rect x="61" y="107" width="20" height="11" rx="5" fill="#1c344c"/>
+          <circle cx="67" cy="112.5" r="1.75" fill="#c9f6ed"/><circle cx="75" cy="112.5" r="1.75" fill="#c9f6ed"/>
+          <rect x="46" y="119" width="46" height="15" rx="6" fill="#def3f1" stroke="#203854" stroke-width="3"/>
+          <circle cx="57" cy="133" r="6" fill="#344e72" stroke="#12233b" stroke-width="2"/><circle cx="81" cy="133" r="6" fill="#344e72" stroke="#12233b" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+
+    <section class="controls" aria-label="Bridge controls">
+      <p id="status" role="status" aria-live="polite" aria-atomic="true">Lay planks, then run the rover.</p>
+      <div class="planks" role="group" aria-label="Planks">
+        <button type="button" class="plank" aria-label="Left plank" aria-pressed="false"><span class="plank-icon" aria-hidden="true"></span>Left</button>
+        <button type="button" class="plank" aria-label="Middle plank" aria-pressed="false"><span class="plank-icon" aria-hidden="true"></span>Middle</button>
+        <button type="button" class="plank" aria-label="Right plank" aria-pressed="false"><span class="plank-icon" aria-hidden="true"></span>Right</button>
+      </div>
+      <button type="button" class="run" id="run">Run</button>
+      <a href="../mission-one/?station=morse-signaler" class="next" id="next" hidden>Next station →</a>
+    </section>
+  </main>
+  <script src="../assets/bsc.js"></script>
+  <script src="bridge.js"></script>
+</body>
+</html>

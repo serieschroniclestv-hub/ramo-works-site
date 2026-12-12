@@ -47,6 +47,18 @@
   }
   function stars() { return get('stars', 0); }
   function addStar() { var s = stars() + 1; set('stars', s); return s; }
+  function completedStations() { return get('missionOneStations', []); }
+  function recordStation(id) {
+    var completed = completedStations();
+    if (completed.indexOf(id) !== -1) return false;
+    set('missionOneStations', completed.concat(id));
+    return true;
+  }
+  function completeStation(id) {
+    if (!recordStation(id)) return false;
+    addStar();
+    return true;
+  }
 
   /* Grown up lock: hold the element for 2 seconds. */
   function holdToOpen(el, fn, ms) {
@@ -58,5 +70,5 @@
     el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   }
 
-  w.BSC = { get: get, set: set, ac: ac, vol: vol, setVol: function (v) { set('volume', v); }, tone: tone, sounds: sounds, log: log, stars: stars, addStar: addStar, holdToOpen: holdToOpen };
+  w.BSC = { get: get, set: set, ac: ac, vol: vol, setVol: function (v) { set('volume', v); }, tone: tone, sounds: sounds, log: log, stars: stars, addStar: addStar, holdToOpen: holdToOpen, completedStations: completedStations, recordStation: recordStation, completeStation: completeStation };
 })(window);

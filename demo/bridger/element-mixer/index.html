@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1020">
+  <title>Element Mixer Lab · Bridger's Secret Compartment</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/builder-labs.css">
+</head>
+<body class="element" data-lab="element-mixer">
+  <main class="lab">
+    <header class="top-bar">
+      <a class="back" href="../mission-one/" aria-label="Back to Mission One"><span aria-hidden="true">‹</span></a>
+      <h1>Element Mixer Lab</h1>
+      <button class="sound" id="sound" type="button" aria-label="Sound" aria-pressed="true">Sound on</button>
+    </header>
+
+    <div class="chamber" id="chamber">
+      <div class="instrument" aria-hidden="true">
+        <div class="planet"></div>
+        <i class="socket" id="socket-a"></i>
+        <i class="socket" id="socket-b"></i>
+        <div class="reactor"><div class="core"></div></div>
+      </div>
+      <div class="readout" id="readout" role="status">
+        <strong id="outcome">Ready to mix</strong>
+        <span id="hint">Pick two ingredients.</span>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="choices" role="group" aria-label="Ingredients">
+        <button type="button" value="dust" class="choice" aria-pressed="false" style="--choice:#facd8c"><i aria-hidden="true">✦</i><span>Moon Dust</span></button>
+        <button type="button" value="ice" class="choice" aria-pressed="false" style="--choice:#abeaff"><i aria-hidden="true">❋</i><span>Ice</span></button>
+        <button type="button" value="light" class="choice" aria-pressed="false" style="--choice:#ffeb98"><i aria-hidden="true">☀</i><span>Sunlight</span></button>
+        <button type="button" value="moss" class="choice" aria-pressed="false" style="--choice:#acf1b2"><i aria-hidden="true">✿</i><span>Moss</span></button>
+      </div>
+      <button class="run" id="run" type="button" disabled>MIX</button>
+      <div class="footer">
+        <button class="book" id="open-book" type="button" aria-haspopup="dialog">Discovery Book <span id="count" aria-hidden="true">0 / 6</span></button>
+        <a class="next" id="next" href="../mission-one/?station=potion-lab" hidden>Next station <span aria-hidden="true">›</span></a>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="book" aria-labelledby="book-title">
+    <div class="book-header">
+      <h2 id="book-title">Discovery Book</h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <ul class="book-grid" id="entries"></ul>
+  </dialog>
+  <script src="../assets/bsc.js"></script>
+  <script src="../assets/builder-labs.js"></script>
+</body>
+</html>
